@@ -91,13 +91,13 @@ export default function ShippingPage() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-2xl p-5 border-2 border-[#D4AF37]/65 shadow-md flex items-start gap-4"
+              className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-2xl p-5 border-2 border-[#D6B676]/65 shadow-md flex items-start gap-4"
             >
-              <div className="w-10 h-10 rounded-xl bg-[#0E0B09] border border-[#D4AF37] flex items-center justify-center text-[#FFE59E] shrink-0">
-                <item.icon className="w-5 h-5 text-[#D4AF37]" />
+              <div className="w-10 h-10 rounded-xl bg-[#1E1326] border border-[#D6B676] flex items-center justify-center text-[#FFE59E] shrink-0">
+                <item.icon className="w-5 h-5 text-[#D6B676]" />
               </div>
               <div className="space-y-1">
-                <h4 className="font-serif font-bold text-sm text-[#0E0B09]">{item.title}</h4>
+                <h4 className="font-serif font-bold text-sm text-[#1E1326]">{item.title}</h4>
                 <p className="text-xs text-[#5C4934] leading-relaxed font-normal">{item.desc}</p>
               </div>
             </div>
@@ -111,7 +111,7 @@ export default function ShippingPage() {
           <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#8C6518]">
             ✦ DELIVERY TIME
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#0E0B09] font-bold">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#1E1326] font-bold">
             Delivery Time &amp;{' '}
             <span className="font-script italic font-normal text-4xl sm:text-5xl text-[#8C6518]">
               Charges
@@ -126,14 +126,14 @@ export default function ShippingPage() {
           {deliveryTiers.map((tier, idx) => (
             <div
               key={idx}
-              className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 sm:p-8 border-2 border-[#D4AF37]/65 shadow-sm space-y-4 overflow-hidden"
+              className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 sm:p-8 border-2 border-[#D6B676]/65 shadow-sm space-y-4 overflow-hidden"
             >
-              <div className="flex items-center justify-between gap-2 border-b border-[#D4AF37]/35 pb-4">
+              <div className="flex items-center justify-between gap-2 border-b border-[#D6B676]/35 pb-4">
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0E0B09] text-[#FFE59E] border border-[#D4AF37]">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#1E1326] text-[#FFE59E] border border-[#D6B676]">
                     {tier.badge}
                   </span>
-                  <h3 className="font-serif text-xl font-bold text-[#0E0B09] mt-2">
+                  <h3 className="font-serif text-xl font-bold text-[#1E1326] mt-2">
                     {tier.title}
                   </h3>
                 </div>
@@ -146,10 +146,10 @@ export default function ShippingPage() {
 
               <div className="space-y-2 text-xs">
                 <p className="text-[#5C4934]">
-                  <strong className="text-[#0E0B09]">Cities Covered:</strong> {tier.coverage}
+                  <strong className="text-[#1E1326]">Cities Covered:</strong> {tier.coverage}
                 </p>
                 <p className="text-[#5C4934]">
-                  <strong className="text-[#0E0B09]">Delivery Charge:</strong> {tier.charge}
+                  <strong className="text-[#1E1326]">Delivery Charge:</strong> {tier.charge}
                 </p>
               </div>
             </div>
@@ -158,10 +158,10 @@ export default function ShippingPage() {
       </section>
 
       {/* 4. DETAILED POLICY INFORMATION CARDS */}
-      <section className="bg-[#F5EFE4] border-t-2 border-[#D4AF37]/50 py-16 px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE4] border-t-2 border-[#D6B676]/50 py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="text-center space-y-2">
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0E0B09]">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1326]">
               Simple Delivery Guidelines
             </h3>
             <p className="text-xs text-[#5C4934] font-normal">
@@ -170,8 +170,8 @@ export default function ShippingPage() {
           </div>
 
           <div className="space-y-5 text-xs sm:text-sm text-[#3F3122] leading-relaxed font-normal">
-            <div className="p-6 rounded-2xl bg-[#FFFDF9] border border-[#D4AF37]/55 space-y-2">
-              <h4 className="font-serif font-bold text-base text-[#0E0B09] flex items-center gap-2">
+            <div className="p-6 rounded-2xl bg-[#FFFDF9] border border-[#D6B676]/55 space-y-2">
+              <h4 className="font-serif font-bold text-base text-[#1E1326] flex items-center gap-2">
                 <Truck className="w-4 h-4 text-[#8C6518]" />
                 Trusted Courier Partners (ST Courier, Professional, BlueDart &amp; Delhivery)
               </h4>
@@ -180,8 +180,8 @@ export default function ShippingPage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#FFFDF9] border border-[#D4AF37]/55 space-y-2">
-              <h4 className="font-serif font-bold text-base text-[#0E0B09] flex items-center gap-2">
+            <div className="p-6 rounded-2xl bg-[#FFFDF9] border border-[#D6B676]/55 space-y-2">
+              <h4 className="font-serif font-bold text-base text-[#1E1326] flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#8C6518]" />
                 Custom Stitching &amp; Fall/Pico Orders
               </h4>
@@ -190,19 +190,19 @@ export default function ShippingPage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#FFFDF9] border border-[#D4AF37]/55 space-y-2">
-              <h4 className="font-serif font-bold text-base text-[#0E0B09] flex items-center gap-2">
+            <div className="p-6 rounded-2xl bg-[#FFFDF9] border border-[#D6B676]/55 space-y-2">
+              <h4 className="font-serif font-bold text-base text-[#1E1326] flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-[#8C6518]" />
                 Need to Change Your Delivery Address?
               </h4>
               <p>
-                If you made a mistake in your address or pincode, please call or WhatsApp our Thoothukudi store team immediately at <strong className="text-[#0E0B09]">6383163609 | 7871207631</strong> before the parcel is dispatched.
+                If you made a mistake in your address or pincode, please call or WhatsApp our Thoothukudi store team immediately at <strong className="text-[#1E1326]">6383163609 | 7871207631</strong> before the parcel is dispatched.
               </p>
             </div>
           </div>
 
           {/* Urgent Delivery Callout */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0E0B09] via-[#17120D] to-[#0E0B09] text-white flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-[#D4AF37] shadow-xl">
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#1E1326] via-[#17120D] to-[#1E1326] text-white flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-[#D6B676] shadow-xl">
             <div className="space-y-1 text-center sm:text-left">
               <h4 className="font-serif text-lg font-bold text-[#FFE59E]">
                 Need Urgent Next-Day Delivery for a Function or Wedding?
@@ -213,7 +213,7 @@ export default function ShippingPage() {
             </div>
             <Link
               href="/contact"
-              className="px-6 py-3 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D4AF37] text-[#0E0B09] border border-[#FFFDF9] text-xs font-extrabold uppercase tracking-wider shrink-0 transition-all shadow-md inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D6B676] text-[#1E1326] border border-[#FFFDF9] text-xs font-extrabold uppercase tracking-wider shrink-0 transition-all shadow-md inline-flex items-center gap-2"
             >
               Contact Store <ArrowRight className="w-4 h-4" />
             </Link>

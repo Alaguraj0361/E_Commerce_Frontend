@@ -2,68 +2,27 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-export const LotusIcon = ({ className = 'w-6 h-6 text-[#C5A059]' }: { className?: string }) => (
-  <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-    {/* Center tall petal */}
+export const LotusIcon = ({ className = 'w-5 h-5 text-[#D6B676]' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     <path
-      d="M60 4 C58 22 52 48 60 70 C68 48 62 22 60 4 Z"
-      fill="url(#goldGradLotus)"
+      d="M12 3C10.5 7 9.5 11.5 12 16C14.5 11.5 13.5 7 12 3Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
     />
     <path
-      d="M60 12 C59 26 55 45 60 62 C65 45 61 26 60 12 Z"
-      fill="#FFF3C4"
-      opacity="0.35"
-    />
-    {/* Inner left petal */}
-    <path
-      d="M60 18 C46 26 36 44 44 67 C53 62 57 44 60 18 Z"
-      fill="url(#goldGradLotus)"
-    />
-    {/* Inner right petal */}
-    <path
-      d="M60 18 C74 26 84 44 76 67 C67 62 63 44 60 18 Z"
-      fill="url(#goldGradLotus)"
-    />
-    {/* Middle left petal */}
-    <path
-      d="M52 35 C34 42 20 54 26 73 C38 73 47 62 52 52 Z"
-      fill="url(#goldGradLotus)"
-      opacity="0.95"
-    />
-    {/* Middle right petal */}
-    <path
-      d="M68 35 C86 42 100 54 94 73 C82 73 73 62 68 52 Z"
-      fill="url(#goldGradLotus)"
-      opacity="0.95"
-    />
-    {/* Outer wings */}
-    <path
-      d="M38 53 C18 55 6 67 9 78 C24 79 34 71 41 62 Z"
-      fill="url(#goldGradLotus)"
-      opacity="0.9"
+      d="M12 16C8.5 14.5 6 11 7 7.5C9 8.5 10.8 11.5 12 16Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
     />
     <path
-      d="M82 53 C102 55 114 67 111 78 C96 79 86 71 79 62 Z"
-      fill="url(#goldGradLotus)"
-      opacity="0.9"
+      d="M12 16C15.5 14.5 18 11 17 7.5C15 8.5 13.2 11.5 12 16Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
     />
-    {/* Base cup */}
-    <path
-      d="M40 73 C48 78 72 78 80 73 C75 83 45 83 40 73 Z"
-      fill="url(#goldGradDarkLotus)"
-    />
-    <defs>
-      <linearGradient id="goldGradLotus" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#F5D77F" />
-        <stop offset="40%" stopColor="#D4AF37" />
-        <stop offset="85%" stopColor="#B38928" />
-        <stop offset="100%" stopColor="#8C6514" />
-      </linearGradient>
-      <linearGradient id="goldGradDarkLotus" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#D4AF37" />
-        <stop offset="100%" stopColor="#755010" />
-      </linearGradient>
-    </defs>
+    <path d="M5 18.5C8 20 16 20 19 18.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
   </svg>
 );
 
@@ -72,9 +31,9 @@ interface NalmaraEmblemProps {
   sizePx?: number;
 }
 
-export const NalmaraEmblem = ({ className = 'w-12 h-12', sizePx = 64 }: NalmaraEmblemProps) => (
+export const NalmaraEmblem = ({ className = 'w-11 h-11', sizePx = 56 }: NalmaraEmblemProps) => (
   <div
-    className={`relative rounded-full overflow-hidden border border-[#D4AF37] bg-[#0D0A08] shadow-[0_4px_16px_rgba(0,0,0,0.45)] shrink-0 select-none ${className}`}
+    className={`relative rounded-full overflow-hidden border border-[#D6B676]/70 bg-[#4D013A] shadow-sm shrink-0 select-none ${className}`}
   >
     <Image
       src="/images/nalmara-logo.jpg"
@@ -82,7 +41,7 @@ export const NalmaraEmblem = ({ className = 'w-12 h-12', sizePx = 64 }: NalmaraE
       width={sizePx}
       height={sizePx}
       unoptimized
-      className="w-full h-full object-cover object-center scale-[1.35] select-none"
+      className="w-full h-full object-cover object-center scale-[1.34] select-none"
     />
   </div>
 );
@@ -101,30 +60,30 @@ export const BrandLogo = ({
   showTagline = false,
 }: BrandLogoProps) => {
   const isDark = theme === 'dark';
-  const textColor = isDark ? 'text-[#FFFDF9]' : 'text-[#0D0A08]';
-  const subColor = isDark ? 'text-[#E5C158]' : 'text-[#9E7024]';
+  const textColor = isDark ? 'text-white' : 'text-[#720156]';
+  const subColor = isDark ? 'text-[#EFE1BD]' : 'text-[#9E7E43]';
 
   const sizeConfigs = {
     sm: {
-      emblem: 'w-9 h-9 sm:w-10 sm:h-10',
-      px: 48,
-      mainText: 'text-sm sm:text-base tracking-[0.18em]',
-      subText: 'text-[7px] tracking-[0.28em]',
-      gap: 'gap-2 sm:gap-2.5',
+      emblem: 'w-9 h-9',
+      px: 44,
+      mainText: 'text-base tracking-[0.12em]',
+      subText: 'text-[8px] tracking-[0.28em]',
+      gap: 'gap-2.5',
     },
     md: {
-      emblem: 'w-11 h-11 sm:w-13 sm:h-13',
-      px: 64,
-      mainText: 'text-base sm:text-xl lg:text-2xl tracking-[0.2em]',
-      subText: 'text-[8px] sm:text-[9px] tracking-[0.32em]',
+      emblem: 'w-10 h-10 sm:w-11 sm:h-11',
+      px: 56,
+      mainText: 'text-lg sm:text-xl tracking-[0.14em]',
+      subText: 'text-[8.5px] sm:text-[9px] tracking-[0.3em]',
       gap: 'gap-2.5 sm:gap-3',
     },
     lg: {
-      emblem: 'w-14 h-14 sm:w-16 sm:h-16',
-      px: 80,
-      mainText: 'text-xl sm:text-3xl tracking-[0.22em]',
-      subText: 'text-[10px] sm:text-[11px] tracking-[0.36em]',
-      gap: 'gap-3 sm:gap-3.5',
+      emblem: 'w-12 h-12 sm:w-14 sm:h-14',
+      px: 72,
+      mainText: 'text-xl sm:text-2xl tracking-[0.16em]',
+      subText: 'text-[9.5px] sm:text-[10px] tracking-[0.32em]',
+      gap: 'gap-3',
     },
   };
 
@@ -133,37 +92,30 @@ export const BrandLogo = ({
   return (
     <Link
       href="/"
-      className={`inline-flex flex-col items-center justify-center select-none group text-center focus:outline-none ${className}`}
+      className={`inline-flex items-center select-none group focus:outline-none ${cfg.gap} ${className}`}
       aria-label="NALMARA FASHION Home"
     >
-      <div className={`flex items-center ${cfg.gap}`}>
-        <NalmaraEmblem
-          className={`${cfg.emblem} transition-transform duration-300 group-hover:scale-105 ring-1 ring-[#D4AF37]/60`}
-          sizePx={cfg.px}
-        />
-        <div className="flex flex-col items-start text-left">
+      <NalmaraEmblem
+        className={`${cfg.emblem} transition-transform duration-300 group-hover:scale-105`}
+        sizePx={cfg.px}
+      />
+      <div className="flex flex-col items-start text-left">
+        <span className={`font-serif font-semibold uppercase leading-none ${textColor} ${cfg.mainText}`}>
+          NALMARA
+        </span>
+        <span className={`font-sans font-semibold uppercase leading-none mt-1 ${subColor} ${cfg.subText}`}>
+          FASHION
+        </span>
+        {showTagline && (
           <span
-            className={`font-serif font-bold uppercase leading-none ${textColor} ${cfg.mainText} transition-colors`}
+            className={`hidden lg:inline-block text-[10px] font-sans mt-1 tracking-wide ${
+              isDark ? 'text-[#EFE1BD]/80' : 'text-[#6A5A78]'
+            }`}
           >
-            NALMARA
+            Timeless Elegance • Handcrafted Couture
           </span>
-          <span
-            className={`font-serif font-semibold uppercase leading-none mt-1 ${subColor} ${cfg.subText}`}
-          >
-            FASHION
-          </span>
-          {showTagline && (
-            <span
-              className={`hidden lg:inline-block text-[9.5px] font-serif italic mt-1 tracking-wide ${
-                isDark ? 'text-[#E8D7B4]/90' : 'text-[#5A4632]'
-              }`}
-            >
-              Traditional Elegance • Timeless Collections
-            </span>
-          )}
-        </div>
+        )}
       </div>
     </Link>
   );
 };
-

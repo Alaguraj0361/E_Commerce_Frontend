@@ -67,10 +67,10 @@ export default function BlogPage() {
           {ARTICLES.map((article) => (
             <article
               key={article.slug}
-              className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl border-2 border-[#D4AF37]/65 overflow-hidden shadow-[0_14px_34px_rgba(14,11,9,0.08)] hover:border-[#D4AF37] transition-all duration-300 flex flex-col justify-between group p-2.5"
+              className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl border-2 border-[#D6B676]/65 overflow-hidden shadow-[0_14px_34px_rgba(14,11,9,0.08)] hover:border-[#D6B676] transition-all duration-300 flex flex-col justify-between group p-2.5"
             >
               {/* Image banner */}
-              <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden bg-[#0E0B09] border border-[#D4AF37]/50">
+              <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden bg-[#0E0B09] border border-[#D6B676]/50">
                 <Image
                   src={article.image}
                   alt={article.title}
@@ -78,7 +78,7 @@ export default function BlogPage() {
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09]/70 via-transparent to-transparent" />
-                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#0E0B09]/90 text-[#FFE59E] text-[10px] font-extrabold uppercase tracking-wider border border-[#D4AF37]">
+                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#0E0B09]/90 text-[#FFE59E] text-[10px] font-extrabold uppercase tracking-wider border border-[#D6B676]">
                   {article.category}
                 </span>
               </div>
@@ -107,7 +107,7 @@ export default function BlogPage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#D4AF37]/35 flex items-center justify-between text-xs">
+                <div className="pt-4 border-t border-[#D6B676]/35 flex items-center justify-between text-xs">
                   <Link
                     href="/shop"
                     className="font-extrabold text-[#0E0B09] flex items-center gap-1.5 group-hover:text-[#8C6518] transition-colors uppercase tracking-wider"

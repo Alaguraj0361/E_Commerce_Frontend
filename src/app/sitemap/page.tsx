@@ -61,14 +61,14 @@ export default function SitemapPage() {
         {DIRECTORY.map((group) => (
           <div
             key={group.heading}
-            className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6]/90 to-[#F5E9D3]/75 rounded-2xl border-2 border-[#D4AF37]/60 p-6 md:p-8 shadow-[0_16px_40px_-12px_rgba(14,11,9,0.14)]"
+            className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6]/90 to-[#F5E9D3]/75 rounded-2xl border-2 border-[#D6B676]/60 p-6 md:p-8 shadow-[0_16px_40px_-12px_rgba(14,11,9,0.14)]"
           >
-            <div className="pointer-events-none absolute inset-[4px] rounded-[12px] border border-[#D4AF37]/25" />
-            <span className="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t-2 border-l-2 border-[#D4AF37]" />
-            <span className="pointer-events-none absolute top-2.5 right-2.5 h-3 w-3 border-t-2 border-r-2 border-[#D4AF37]" />
+            <div className="pointer-events-none absolute inset-[4px] rounded-[12px] border border-[#D6B676]/25" />
+            <span className="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t-2 border-l-2 border-[#D6B676]" />
+            <span className="pointer-events-none absolute top-2.5 right-2.5 h-3 w-3 border-t-2 border-r-2 border-[#D6B676]" />
 
             <div className="relative z-10">
-              <div className="flex items-center gap-2.5 mb-5 pb-3 border-b border-[#D4AF37]/35">
+              <div className="flex items-center gap-2.5 mb-5 pb-3 border-b border-[#D6B676]/35">
                 <Compass className="w-4 h-4 text-[#8C6518]" />
                 <h2 className="text-base font-serif font-bold text-[#0E0B09]">
                   {group.heading}
@@ -82,7 +82,7 @@ export default function SitemapPage() {
                       className="group flex items-center justify-between text-sm text-[#4A3B2C] hover:text-[#0E0B09] font-medium transition-colors"
                     >
                       <span>{item.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#8C6518] group-hover:text-[#D4AF37] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#8C6518] group-hover:text-[#D6B676] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                     </Link>
                   </li>
                 ))}

@@ -50,7 +50,7 @@ export default function ResetPasswordPage() {
       <div className="max-w-md w-full space-y-6 relative z-10">
         {/* Brand Emblem & Header */}
         <div className="text-center space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E0B09] border border-[#D4AF37]/65 text-[#FFE59E] shadow-md">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E0B09] border border-[#D6B676]/65 text-[#FFE59E] shadow-md">
             <NalmaraEmblem className="w-4 h-4" />
             <span className="text-[10px] uppercase tracking-[0.28em] font-bold">
               Patron Credentials
@@ -68,18 +68,18 @@ export default function ResetPasswordPage() {
         </div>
 
         {/* Royal Ivory & 24K Gold Card */}
-        <div className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6]/90 to-[#F5E9D3]/80 rounded-2xl p-8 md:p-10 border-2 border-[#D4AF37]/70 shadow-[0_24px_60px_-15px_rgba(14,11,9,0.2)] space-y-5">
-          <div className="pointer-events-none absolute inset-[5px] rounded-[12px] border border-[#D4AF37]/25" />
-          <span className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t-2 border-l-2 border-[#D4AF37]" />
-          <span className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t-2 border-r-2 border-[#D4AF37]" />
-          <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b-2 border-l-2 border-[#D4AF37]" />
-          <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b-2 border-r-2 border-[#D4AF37]" />
+        <div className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6]/90 to-[#F5E9D3]/80 rounded-2xl p-8 md:p-10 border-2 border-[#D6B676]/70 shadow-[0_24px_60px_-15px_rgba(14,11,9,0.2)] space-y-5">
+          <div className="pointer-events-none absolute inset-[5px] rounded-[12px] border border-[#D6B676]/25" />
+          <span className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t-2 border-l-2 border-[#D6B676]" />
+          <span className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t-2 border-r-2 border-[#D6B676]" />
+          <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b-2 border-l-2 border-[#D6B676]" />
+          <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b-2 border-r-2 border-[#D6B676]" />
 
           <div className="relative z-10">
             {isSuccess ? (
-              <div className="p-6 bg-[#FFFDF9] border border-[#D4AF37]/60 rounded-xl text-center space-y-3">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-b from-[#0E0B09] to-[#1F1811] border-2 border-[#D4AF37] flex items-center justify-center mx-auto shadow-md">
-                  <CheckCircle2 className="w-7 h-7 text-[#D4AF37]" />
+              <div className="p-6 bg-[#FFFDF9] border border-[#D6B676]/60 rounded-xl text-center space-y-3">
+                <div className="w-14 h-14 rounded-full bg-gradient-to-b from-[#0E0B09] to-[#1F1811] border-2 border-[#D6B676] flex items-center justify-center mx-auto shadow-md">
+                  <CheckCircle2 className="w-7 h-7 text-[#D6B676]" />
                 </div>
                 <h3 className="font-serif font-semibold text-lg text-[#0E0B09]">
                   Password Reset Successfully
@@ -103,7 +103,7 @@ export default function ResetPasswordPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-[#FFFDF9] border border-[#D4AF37]/55 rounded-xl py-3.5 pl-11 pr-4 text-sm focus:outline-none focus:border-[#0E0B09] text-[#0E0B09]"
+                      className="w-full bg-[#FFFDF9] border border-[#D6B676]/55 rounded-xl py-3.5 pl-11 pr-4 text-sm focus:outline-none focus:border-[#0E0B09] text-[#0E0B09]"
                     />
                   </div>
                 </div>
@@ -121,7 +121,7 @@ export default function ResetPasswordPage() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-[#FFFDF9] border border-[#D4AF37]/55 rounded-xl py-3.5 pl-11 pr-4 text-sm focus:outline-none focus:border-[#0E0B09] text-[#0E0B09]"
+                      className="w-full bg-[#FFFDF9] border border-[#D6B676]/55 rounded-xl py-3.5 pl-11 pr-4 text-sm focus:outline-none focus:border-[#0E0B09] text-[#0E0B09]"
                     />
                   </div>
                 </div>
@@ -129,7 +129,7 @@ export default function ResetPasswordPage() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D4AF37] text-[#0E0B09] border border-[#FFFDF9] py-4 rounded-full text-xs font-extrabold uppercase tracking-[0.22em] flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(212,175,55,0.35)] transition-all hover:brightness-105 disabled:opacity-50 mt-4"
+                  className="w-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D6B676] text-[#0E0B09] border border-[#FFFDF9] py-4 rounded-full text-xs font-extrabold uppercase tracking-[0.22em] flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(212,175,55,0.35)] transition-all hover:brightness-105 disabled:opacity-50 mt-4"
                 >
                   {isLoading ? (
                     <>

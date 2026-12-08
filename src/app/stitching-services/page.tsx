@@ -207,13 +207,13 @@ function StitchingServicesContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDF6EC] text-[#23120B] overflow-x-hidden select-none">
+    <div className="min-h-screen bg-[#FCFBFD] text-[#23120B] overflow-x-hidden select-none">
       {/* =================================================================== */}
       {/* 00. DIRECT LINKS TO ALL 6 SEPARATE STITCHING SERVICE PAGES          */}
       {/* =================================================================== */}
-      <div className="bg-gradient-to-r from-[#280619] via-[#3E0829] to-[#280619] border-b border-[#D4AF37]/50 py-2.5 px-4 sm:px-8">
+      <div className="bg-gradient-to-r from-[#4D013A] via-[#3E0829] to-[#4D013A] border-b border-[#D6B676]/50 py-2.5 px-4 sm:px-8">
         <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE59E]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#EFE1BD]">
             Dedicated Stitching Pages:
           </span>
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
@@ -221,7 +221,7 @@ function StitchingServicesContent() {
               <Link
                 key={item.slug}
                 href={`/stitching-services/${item.slug}`}
-                className="px-3 py-1 rounded-full text-[10.5px] font-serif font-bold whitespace-nowrap transition-all bg-[#760159]/85 text-[#FFE59E] border border-[#D4AF37]/55 hover:bg-gradient-to-r hover:from-[#FFF4C2] hover:to-[#D4AF37] hover:text-[#280619]"
+                className="px-3 py-1 rounded-full text-[10.5px] font-serif font-bold whitespace-nowrap transition-all bg-[#720156]/85 text-[#EFE1BD] border border-[#D6B676]/55 hover:bg-gradient-to-r hover:from-[#FFF4C2] hover:to-[#D6B676] hover:text-[#4D013A]"
               >
                 {item.name}
               </Link>
@@ -246,11 +246,11 @@ function StitchingServicesContent() {
       {/* =================================================================== */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-[#760159] via-[#5B0E3D] to-[#760159] border border-[#FFE59E] text-[10px] font-bold uppercase tracking-[0.24em] text-[#FFE59E] mb-2.5">
+          <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-[#720156] via-[#720156] to-[#720156] border border-[#EFE1BD] text-[10px] font-bold uppercase tracking-[0.24em] text-[#EFE1BD] mb-2.5">
             <Sparkles className="w-3 h-3" />
             <span>6 DEDICATED TAILORING PAGES</span>
           </span>
-          <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-[#280619] tracking-wider uppercase">
+          <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-[#4D013A] tracking-wider uppercase">
             Bespoke Tailoring Categories
           </h2>
           <p className="text-xs sm:text-sm text-[#5C3D1E] mt-1.5">
@@ -267,25 +267,25 @@ function StitchingServicesContent() {
                 href={`/stitching-services/${srv.slug}`}
                 className={`group rounded-2xl p-[2.5px] cursor-pointer card-royal-lift block ${
                   isSelected
-                    ? 'bg-gradient-to-b from-[#FFF4C2] via-[#D4AF37] to-[#8C5818] shadow-[0_18px_40px_rgba(56,7,37,0.22)] -translate-y-1.5'
-                    : 'bg-gradient-to-b from-[#FFE59E]/70 via-[#D4AF37]/60 to-[#8C5818]/60 shadow-md'
+                    ? 'bg-gradient-to-b from-[#FFF4C2] via-[#D6B676] to-[#8C5818] shadow-[0_18px_40px_rgba(56,7,37,0.22)] -translate-y-1.5'
+                    : 'bg-gradient-to-b from-[#EFE1BD]/70 via-[#D6B676]/60 to-[#8C5818]/60 shadow-md'
                 }`}
               >
-                <div className="h-full rounded-[14px] bg-gradient-to-b from-[#FFFDF9] via-[#FAF0DD] to-[#EFE0C2] p-4 flex flex-col justify-between">
+                <div className="h-full rounded-[14px] bg-gradient-to-b from-[#FFFFFF] via-[#F7F3FA] to-[#EFE0C2] p-4 flex flex-col justify-between">
                   <div>
-                    <div className="relative h-56 rounded-xl overflow-hidden bg-[#280619] border border-[#D4AF37]/50 mb-4">
+                    <div className="relative h-56 rounded-xl overflow-hidden bg-[#4D013A] border border-[#D6B676]/50 mb-4">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={srv.image}
                         alt={srv.name}
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-[#760159]/90 border border-[#FFE59E]/80 text-[9.5px] font-bold uppercase tracking-wider text-[#FFE59E]">
+                      <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-[#720156]/90 border border-[#EFE1BD]/80 text-[9.5px] font-bold uppercase tracking-wider text-[#EFE1BD]">
                         {srv.turnaround}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-lg sm:text-xl font-extrabold text-[#280619] tracking-wider uppercase group-hover:text-[#9E1946] transition-colors">
+                    <h3 className="font-serif text-lg sm:text-xl font-extrabold text-[#4D013A] tracking-wider uppercase group-hover:text-[#9E1946] transition-colors">
                       {srv.name}
                     </h3>
                     <p className="text-xs text-[#5C3D1E] mt-1.5 leading-relaxed line-clamp-2">
@@ -296,7 +296,7 @@ function StitchingServicesContent() {
                       {srv.popularStyles.map((st) => (
                         <span
                           key={st}
-                          className="px-2.5 py-0.5 rounded-full bg-[#FFFDF9] border border-[#D4AF37]/50 text-[10px] font-semibold text-[#4E3629]"
+                          className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D6B676]/50 text-[10px] font-semibold text-[#4E3629]"
                         >
                           {st}
                         </span>
@@ -304,11 +304,11 @@ function StitchingServicesContent() {
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#D4AF37]/30 flex items-center justify-between">
+                  <div className="mt-4 pt-3 border-t border-[#D6B676]/30 flex items-center justify-between">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C5818]">
                       Dedicated Form &amp; Fit
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-serif font-bold text-[#760159] group-hover:translate-x-1 transition-transform">
+                    <span className="inline-flex items-center gap-1 text-xs font-serif font-bold text-[#720156] group-hover:translate-x-1 transition-transform">
                       <span>Open {srv.shortName} Page</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
@@ -328,9 +328,9 @@ function StitchingServicesContent() {
         className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pb-16 sm:pb-24"
       >
         <div className="rounded-3xl p-[3px] bg-gradient-to-r from-[#B88228] via-[#FFF2B8] to-[#B88228] shadow-[0_22px_55px_rgba(40,6,25,0.18)]">
-          <div className="rounded-[22px] bg-gradient-to-br from-[#FFFDF9] via-[#FAF0DD] to-[#F3E0C0] p-5 sm:p-9 lg:p-12">
+          <div className="rounded-[22px] bg-gradient-to-br from-[#FFFFFF] via-[#F7F3FA] to-[#F3E0C0] p-5 sm:p-9 lg:p-12">
             {/* Service Switcher Tabs inside Form */}
-            <div className="mb-6 pb-5 border-b border-[#D4AF37]/40">
+            <div className="mb-6 pb-5 border-b border-[#D6B676]/40">
               <span className="block text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#8C5818] mb-2.5">
                 SELECT COLLECTION TO LOAD ITS DEDICATED FORM FIELDS:
               </span>
@@ -344,8 +344,8 @@ function StitchingServicesContent() {
                       onClick={() => selectServiceSlide(idx)}
                       className={`px-3.5 py-2 rounded-full text-xs font-serif font-bold transition-all cursor-pointer border ${
                         active
-                          ? 'bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] border-[#D4AF37] shadow-md'
-                          : 'bg-[#FFFDF9] text-[#280619] border-[#D4AF37]/60 hover:border-[#760159]'
+                          ? 'bg-gradient-to-r from-[#720156] to-[#720156] text-[#EFE1BD] border-[#D6B676] shadow-md'
+                          : 'bg-[#FFFFFF] text-[#4D013A] border-[#D6B676]/60 hover:border-[#720156]'
                       }`}
                     >
                       {srv.name}
@@ -355,19 +355,19 @@ function StitchingServicesContent() {
               </div>
             </div>
 
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#D4AF37]/45 mb-8">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#D6B676]/45 mb-8">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#760159] text-[#FFE59E] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#720156] text-[#EFE1BD] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
                   <Layers className="w-3 h-3" />
                   <span>COLLECTION-SPECIFIC TAILORING FORM</span>
                 </div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#280619]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4D013A]">
                   Customize: {activeService.name}
                 </h2>
               </div>
               <Link
                 href={`/stitching-services/${activeService.slug}`}
-                className="inline-flex items-center gap-2 text-xs font-serif font-bold text-[#760159] bg-[#FFFDF9] hover:bg-[#760159] hover:text-[#FFE59E] px-4 py-2.5 rounded-full border border-[#D4AF37] transition-colors self-start lg:self-center"
+                className="inline-flex items-center gap-2 text-xs font-serif font-bold text-[#720156] bg-[#FFFFFF] hover:bg-[#720156] hover:text-[#EFE1BD] px-4 py-2.5 rounded-full border border-[#D6B676] transition-colors self-start lg:self-center"
               >
                 <span>Go to Full {activeService.name} Page</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -382,7 +382,7 @@ function StitchingServicesContent() {
               <div className="lg:col-span-7 space-y-6">
                 {/* Step 1 */}
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#280619] mb-2.5">
+                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A] mb-2.5">
                     {activeService.step1Label}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -393,8 +393,8 @@ function StitchingServicesContent() {
                         onClick={() => setStep1Value(opt)}
                         className={`px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all cursor-pointer border ${
                           step1Value === opt
-                            ? 'bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] border-[#D4AF37] shadow-md'
-                            : 'bg-[#FFFDF9] text-[#280619] border-[#D4AF37]/50 hover:border-[#760159]'
+                            ? 'bg-gradient-to-r from-[#720156] to-[#720156] text-[#EFE1BD] border-[#D6B676] shadow-md'
+                            : 'bg-[#FFFFFF] text-[#4D013A] border-[#D6B676]/50 hover:border-[#720156]'
                         }`}
                       >
                         {opt}
@@ -405,7 +405,7 @@ function StitchingServicesContent() {
 
                 {/* Step 2 */}
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#280619] mb-2.5">
+                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A] mb-2.5">
                     {activeService.step2Label}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -416,8 +416,8 @@ function StitchingServicesContent() {
                         onClick={() => setStep2Value(opt)}
                         className={`px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all cursor-pointer border ${
                           step2Value === opt
-                            ? 'bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] border-[#D4AF37] shadow-md'
-                            : 'bg-[#FFFDF9] text-[#280619] border-[#D4AF37]/50 hover:border-[#760159]'
+                            ? 'bg-gradient-to-r from-[#720156] to-[#720156] text-[#EFE1BD] border-[#D6B676] shadow-md'
+                            : 'bg-[#FFFFFF] text-[#4D013A] border-[#D6B676]/50 hover:border-[#720156]'
                         }`}
                       >
                         {opt}
@@ -428,7 +428,7 @@ function StitchingServicesContent() {
 
                 {/* Step 3 */}
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#280619] mb-2.5">
+                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A] mb-2.5">
                     {activeService.step3Label}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -439,8 +439,8 @@ function StitchingServicesContent() {
                         onClick={() => setStep3Value(opt)}
                         className={`px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all cursor-pointer border ${
                           step3Value === opt
-                            ? 'bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] border-[#D4AF37] shadow-md'
-                            : 'bg-[#FFFDF9] text-[#280619] border-[#D4AF37]/50 hover:border-[#760159]'
+                            ? 'bg-gradient-to-r from-[#720156] to-[#720156] text-[#EFE1BD] border-[#D6B676] shadow-md'
+                            : 'bg-[#FFFFFF] text-[#4D013A] border-[#D6B676]/50 hover:border-[#720156]'
                         }`}
                       >
                         {opt}
@@ -450,8 +450,8 @@ function StitchingServicesContent() {
                 </div>
 
                 {/* Step 4: Collection-Related Info Fields */}
-                <div className="rounded-2xl bg-[#FFFDF9]/90 border border-[#D4AF37]/65 p-4 sm:p-5 space-y-4">
-                  <span className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#760159]">
+                <div className="rounded-2xl bg-[#FFFFFF]/90 border border-[#D6B676]/65 p-4 sm:p-5 space-y-4">
+                  <span className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#720156]">
                     {activeService.step4SectionTitle}
                   </span>
 
@@ -467,8 +467,8 @@ function StitchingServicesContent() {
                           onClick={() => setStep4Choice(ch)}
                           className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                             step4Choice === ch
-                              ? 'bg-[#760159] text-[#FFE59E] border-[#D4AF37]'
-                              : 'bg-[#FAF0DD]/70 text-[#280619] border-[#D4AF37]/50'
+                              ? 'bg-[#720156] text-[#EFE1BD] border-[#D6B676]'
+                              : 'bg-[#F7F3FA]/70 text-[#4D013A] border-[#D6B676]/50'
                           }`}
                         >
                           {ch}
@@ -480,7 +480,7 @@ function StitchingServicesContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     {activeService.customInfoFields.map((field) => (
                       <div key={field.key}>
-                        <label className="block text-[11px] font-bold text-[#280619] mb-1">
+                        <label className="block text-[11px] font-bold text-[#4D013A] mb-1">
                           {field.label}
                         </label>
                         {field.type === 'select' && field.options ? (
@@ -492,7 +492,7 @@ function StitchingServicesContent() {
                                 [field.key]: e.target.value,
                               })
                             }
-                            className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D4AF37]/75 text-xs font-semibold text-[#280619] focus:outline-none"
+                            className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D6B676]/75 text-xs font-semibold text-[#4D013A] focus:outline-none"
                           >
                             {field.options.map((op) => (
                               <option key={op} value={op}>
@@ -511,7 +511,7 @@ function StitchingServicesContent() {
                                 [field.key]: e.target.value,
                               })
                             }
-                            className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D4AF37]/75 text-xs font-semibold text-[#280619] focus:outline-none"
+                            className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D6B676]/75 text-xs font-semibold text-[#4D013A] focus:outline-none"
                           />
                         )}
                       </div>
@@ -521,7 +521,7 @@ function StitchingServicesContent() {
 
                 {/* Step 5: Add-ons */}
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#280619] mb-2.5">
+                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A] mb-2.5">
                     {activeService.step5Label}
                   </label>
                   <div className="flex flex-wrap gap-2.5">
@@ -534,13 +534,13 @@ function StitchingServicesContent() {
                           onClick={() => toggleAddon(addon)}
                           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer border ${
                             active
-                              ? 'bg-[#760159] text-[#FFE59E] border-[#D4AF37] shadow-xs'
-                              : 'bg-[#FFFDF9] text-[#4E3629] border-[#D4AF37]/50 hover:border-[#760159]'
+                              ? 'bg-[#720156] text-[#EFE1BD] border-[#D6B676] shadow-xs'
+                              : 'bg-[#FFFFFF] text-[#4E3629] border-[#D6B676]/50 hover:border-[#720156]'
                           }`}
                         >
                           <CheckCircle2
                             className={`w-3.5 h-3.5 ${
-                              active ? 'text-[#FFE59E]' : 'text-[#D4AF37]'
+                              active ? 'text-[#EFE1BD]' : 'text-[#D6B676]'
                             }`}
                           />
                           <span>{addon}</span>
@@ -551,23 +551,23 @@ function StitchingServicesContent() {
                 </div>
 
                 {/* Step 6: Collection-Specific Measurements */}
-                <div className="rounded-2xl bg-[#FFFDF9]/95 border border-[#D4AF37]/70 p-4 sm:p-5">
+                <div className="rounded-2xl bg-[#FFFFFF]/95 border border-[#D6B676]/70 p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div>
-                      <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#280619]">
+                      <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A]">
                         {activeService.measurementTitle}
                       </label>
                       <p className="text-[11px] text-[#5C3D1E] mt-0.5">
                         {activeService.measurementSubtitle}
                       </p>
                     </div>
-                    <div className="inline-flex rounded-full p-0.5 bg-[#EFE0C2] border border-[#D4AF37]/60">
+                    <div className="inline-flex rounded-full p-0.5 bg-[#EFE0C2] border border-[#D6B676]/60">
                       <button
                         type="button"
                         onClick={() => setMeasurementMode('online')}
                         className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all ${
                           measurementMode === 'online'
-                            ? 'bg-[#760159] text-[#FFE59E]'
+                            ? 'bg-[#720156] text-[#EFE1BD]'
                             : 'text-[#4E3629]'
                         }`}
                       >
@@ -578,7 +578,7 @@ function StitchingServicesContent() {
                         onClick={() => setMeasurementMode('whatsapp')}
                         className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all ${
                           measurementMode === 'whatsapp'
-                            ? 'bg-[#760159] text-[#FFE59E]'
+                            ? 'bg-[#720156] text-[#EFE1BD]'
                             : 'text-[#4E3629]'
                         }`}
                       >
@@ -592,9 +592,9 @@ function StitchingServicesContent() {
                       {activeService.measurementFields.map((field) => (
                         <div
                           key={field.key}
-                          className="bg-[#FAF0DD]/55 rounded-xl p-2.5 border border-[#D4AF37]/45"
+                          className="bg-[#F7F3FA]/55 rounded-xl p-2.5 border border-[#D6B676]/45"
                         >
-                          <span className="block text-[10.5px] font-bold text-[#280619] leading-tight">
+                          <span className="block text-[10.5px] font-bold text-[#4D013A] leading-tight">
                             {field.label}
                           </span>
                           <span className="block text-[9.5px] text-[#7A542E] mb-1.5">
@@ -610,13 +610,13 @@ function StitchingServicesContent() {
                                 [field.key]: e.target.value,
                               })
                             }
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#D4AF37]/70 text-xs font-bold text-[#280619] focus:outline-none focus:border-[#760159]"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#D6B676]/70 text-xs font-bold text-[#4D013A] focus:outline-none focus:border-[#720156]"
                           />
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-xl bg-[#FAF0DD]/70 border border-[#D4AF37]/60 p-4 text-xs text-[#4E3629] flex items-start gap-3">
+                    <div className="rounded-xl bg-[#F7F3FA]/70 border border-[#D6B676]/60 p-4 text-xs text-[#4E3629] flex items-start gap-3">
                       <HeartHandshake className="w-5 h-5 text-[#9E1946] shrink-0 mt-0.5" />
                       <span>
                         Our Master Tailor will guide you step-by-step on WhatsApp video/voice call or arrange a sample garment pickup from your address.
@@ -628,15 +628,15 @@ function StitchingServicesContent() {
 
               {/* Right 5 Cols: Customer Details & Instant Booking Summary */}
               <div className="lg:col-span-5">
-                <div className="sticky top-28 rounded-2xl bg-gradient-to-b from-[#280619] via-[#760159] to-[#240415] text-[#FAF0DD] p-6 sm:p-7 border-2 border-[#D4AF37] shadow-xl space-y-4">
-                  <div className="border-b border-[#D4AF37]/35 pb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#FFE59E]">
+                <div className="sticky top-28 rounded-2xl bg-gradient-to-b from-[#4D013A] via-[#720156] to-[#240415] text-[#F7F3FA] p-6 sm:p-7 border-2 border-[#D6B676] shadow-xl space-y-4">
+                  <div className="border-b border-[#D6B676]/35 pb-3">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#EFE1BD]">
                       YOUR TAILORING SUMMARY
                     </span>
-                    <h3 className="font-serif text-xl font-bold text-[#FFFDF9] mt-0.5">
+                    <h3 className="font-serif text-xl font-bold text-[#FFFFFF] mt-0.5">
                       {activeService.name}
                     </h3>
-                    <div className="mt-2 space-y-1 text-[11px] text-[#FFE59E]/90">
+                    <div className="mt-2 space-y-1 text-[11px] text-[#EFE1BD]/90">
                       <p>• {step1Value}</p>
                       <p>• {step2Value}</p>
                       <p>• {step3Value}</p>
@@ -645,7 +645,7 @@ function StitchingServicesContent() {
 
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#FFE59E] mb-1">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#EFE1BD] mb-1">
                         Your Name *
                       </label>
                       <input
@@ -656,12 +656,12 @@ function StitchingServicesContent() {
                         onChange={(e) =>
                           setCustomerInfo({ ...customerInfo, name: e.target.value })
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] text-[#280619] text-xs font-semibold border border-[#D4AF37] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] text-[#4D013A] text-xs font-semibold border border-[#D6B676] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#FFE59E] mb-1">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#EFE1BD] mb-1">
                         WhatsApp / Mobile Number *
                       </label>
                       <input
@@ -672,12 +672,12 @@ function StitchingServicesContent() {
                         onChange={(e) =>
                           setCustomerInfo({ ...customerInfo, phone: e.target.value })
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] text-[#280619] text-xs font-semibold border border-[#D4AF37] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] text-[#4D013A] text-xs font-semibold border border-[#D6B676] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#FFE59E] mb-1">
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#EFE1BD] mb-1">
                         Special Design Notes (Optional)
                       </label>
                       <textarea
@@ -687,7 +687,7 @@ function StitchingServicesContent() {
                         onChange={(e) =>
                           setCustomerInfo({ ...customerInfo, notes: e.target.value })
                         }
-                        className="w-full px-3.5 py-2 rounded-xl bg-[#FFFDF9] text-[#280619] text-xs font-semibold border border-[#D4AF37] focus:outline-none"
+                        className="w-full px-3.5 py-2 rounded-xl bg-[#FFFFFF] text-[#4D013A] text-xs font-semibold border border-[#D6B676] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -696,7 +696,7 @@ function StitchingServicesContent() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3 rounded-full bg-gradient-to-r from-[#FFF4C2] via-[#FFE59E] to-[#D4AF37] text-[#280619] font-serif font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-[1.02] transition-all cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full py-3 rounded-full bg-gradient-to-r from-[#FFF4C2] via-[#EFE1BD] to-[#D6B676] text-[#4D013A] font-serif font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-[1.02] transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       <Send className="w-4 h-4" />
                       <span>
@@ -707,7 +707,7 @@ function StitchingServicesContent() {
                     <button
                       type="button"
                       onClick={handleBookViaWhatsApp}
-                      className="w-full py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-serif font-bold text-xs sm:text-sm uppercase tracking-wider border border-[#FFE59E]/50 shadow-md hover:scale-[1.02] transition-all cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-serif font-bold text-xs sm:text-sm uppercase tracking-wider border border-[#EFE1BD]/50 shadow-md hover:scale-[1.02] transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Send Specifications on WhatsApp</span>
@@ -727,8 +727,8 @@ export default function StitchingServicesPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FDF6EC] flex items-center justify-center">
-          <div className="w-10 h-10 rounded-full border-2 border-[#760159] border-t-transparent animate-spin" />
+        <div className="min-h-screen bg-[#FCFBFD] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-full border-2 border-[#720156] border-t-transparent animate-spin" />
         </div>
       }
     >

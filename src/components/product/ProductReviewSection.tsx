@@ -102,17 +102,17 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
     <div className="py-10">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
         <div>
-          <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#8C6518] mb-1">
-            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#720156] mb-1">
+            <Sparkles className="w-3.5 h-3.5 text-[#D6B676]" />
             <span>Clientele Testimonials</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0E0B09]">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#1E1326]">
             Patron{' '}
-            <span className="font-script italic font-normal text-3xl sm:text-4xl text-[#8C6518]">
+            <span className="font-script italic font-normal text-3xl sm:text-4xl text-[#720156]">
               Reviews
             </span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#5C4934] mt-1">
+          <p className="text-xs sm:text-sm text-[#5B4E66] mt-1">
             Real feedback from verified purchasers and handloom connoisseurs.
           </p>
         </div>
@@ -125,9 +125,9 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
             }
             setIsFormOpen(!isFormOpen);
           }}
-          className="inline-flex items-center gap-2 bg-gradient-to-r from-[#0E0B09] via-[#1F1811] to-[#0E0B09] border border-[#D4AF37] text-[#FFE59E] px-6 py-3 rounded-full text-xs font-extrabold uppercase tracking-[0.18em] hover:shadow-lg transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 bg-gradient-to-r from-[#1E1326] via-[#1F1811] to-[#1E1326] border border-[#D6B676] text-[#FFE59E] px-6 py-3 rounded-full text-xs font-extrabold uppercase tracking-[0.18em] hover:shadow-lg transition-all cursor-pointer"
         >
-          <PenLine className="w-4 h-4 text-[#D4AF37]" /> Write a Review
+          <PenLine className="w-4 h-4 text-[#D6B676]" /> Write a Review
         </button>
       </div>
 
@@ -135,15 +135,15 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
       {isFormOpen && (
         <form
           onSubmit={handleSubmitReview}
-          className="mb-10 p-6 md:p-8 bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl border-2 border-[#D4AF37]/65 shadow-lg animate-slide-up"
+          className="mb-10 p-6 md:p-8 bg-gradient-to-b from-[#FFFFFF] via-[#F7F3FA] to-[#F5E9D3] rounded-3xl border-2 border-[#D6B676]/65 shadow-lg animate-slide-up"
         >
-          <h3 className="text-lg font-serif font-bold text-[#0E0B09] mb-4">
+          <h3 className="text-lg font-serif font-bold text-[#1E1326] mb-4">
             Share Your Couture Experience
           </h3>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C4934] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#5B4E66] mb-2">
                 Overall Rating
               </label>
               <div className="flex items-center gap-2">
@@ -152,23 +152,23 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
                     type="button"
                     key={star}
                     onClick={() => setRating(star)}
-                    className="p-1 text-zinc-300 hover:text-[#D4AF37] transition-colors cursor-pointer"
+                    className="p-1 text-zinc-300 hover:text-[#D6B676] transition-colors cursor-pointer"
                   >
                     <Star
                       className={`w-6 h-6 ${
-                        star <= rating ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-zinc-300'
+                        star <= rating ? 'fill-[#D6B676] text-[#D6B676]' : 'text-zinc-300'
                       }`}
                     />
                   </button>
                 ))}
-                <span className="text-xs font-bold text-[#0E0B09] ml-2">
+                <span className="text-xs font-bold text-[#1E1326] ml-2">
                   {rating} of 5 stars
                 </span>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C4934] mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#5B4E66] mb-1.5">
                 Review Headline
               </label>
               <input
@@ -177,12 +177,12 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Summarize your review in one line"
                 required
-                className="w-full bg-[#FFFDF9] border border-[#D4AF37]/50 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#0E0B09] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                className="w-full bg-[#FFFFFF] border border-[#D6B676]/50 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#1E1326] focus:outline-none focus:ring-2 focus:ring-[#D6B676]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#5C4934] mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#5B4E66] mb-1.5">
                 Detailed Review
               </label>
               <textarea
@@ -191,7 +191,7 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="How is the silk quality, zari luster, and drape comfort?"
                 required
-                className="w-full bg-[#FFFDF9] border border-[#D4AF37]/50 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#0E0B09] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                className="w-full bg-[#FFFFFF] border border-[#D6B676]/50 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#1E1326] focus:outline-none focus:ring-2 focus:ring-[#D6B676]"
               />
             </div>
 
@@ -199,14 +199,14 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D4AF37] text-[#0E0B09] border border-[#FFFDF9] px-6 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-md disabled:opacity-50 cursor-pointer"
+                className="bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D6B676] text-[#1E1326] border border-[#FFFFFF] px-6 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-md disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting ? 'Publishing...' : 'Publish Review'}
               </button>
               <button
                 type="button"
                 onClick={() => setIsFormOpen(false)}
-                className="px-6 py-2.5 rounded-full text-xs font-bold text-[#5C4934] hover:text-[#0E0B09] cursor-pointer"
+                className="px-6 py-2.5 rounded-full text-xs font-bold text-[#5B4E66] hover:text-[#1E1326] cursor-pointer"
               >
                 Cancel
               </button>
@@ -216,14 +216,14 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
       )}
 
       {/* Ratings Overview Summary Card */}
-      <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 p-6 md:p-8 bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl border-2 border-[#D4AF37]/65 shadow-[0_14px_34px_rgba(14,11,9,0.07)] mb-10">
-        <div className="absolute inset-[5px] rounded-[20px] border border-[#D4AF37]/25 pointer-events-none" />
+      <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 p-6 md:p-8 bg-gradient-to-b from-[#FFFFFF] via-[#F7F3FA] to-[#F5E9D3] rounded-3xl border-2 border-[#D6B676]/65 shadow-[0_14px_34px_rgba(14,11,9,0.07)] mb-10">
+        <div className="absolute inset-[5px] rounded-[20px] border border-[#D6B676]/25 pointer-events-none" />
         {/* Average Score */}
-        <div className="relative z-10 flex flex-col items-center justify-center text-center md:border-r border-[#D4AF37]/35 pr-0 md:pr-8">
-          <span className="text-5xl font-serif font-extrabold text-[#0E0B09] mb-2">
+        <div className="relative z-10 flex flex-col items-center justify-center text-center md:border-r border-[#D6B676]/35 pr-0 md:pr-8">
+          <span className="text-5xl font-serif font-extrabold text-[#1E1326] mb-2">
             {averageRating > 0 ? averageRating.toFixed(1) : '4.9'}
           </span>
-          <div className="flex items-center text-[#D4AF37] mb-2">
+          <div className="flex items-center text-[#D6B676] mb-2">
             {[...Array(5)].map((_, i) => (
               <Star
                 key={i}
@@ -248,9 +248,9 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
             return (
               <div key={star} className="flex items-center gap-3 text-xs">
                 <span className="w-14 text-[#2C2117] font-bold">{star} Stars</span>
-                <div className="flex-1 bg-[#E8DEC8] h-2.5 rounded-full overflow-hidden border border-[#D4AF37]/30">
+                <div className="flex-1 bg-[#E8DEC8] h-2.5 rounded-full overflow-hidden border border-[#D6B676]/30">
                   <div
-                    className="bg-gradient-to-r from-[#0E0B09] via-[#8C6518] to-[#D4AF37] h-full rounded-full transition-all duration-500"
+                    className="bg-gradient-to-r from-[#1E1326] via-[#720156] to-[#D6B676] h-full rounded-full transition-all duration-500"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
@@ -264,8 +264,8 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
       {/* Reviews List */}
       <div className="space-y-4">
         {reviews.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-[#FFFDF9] border border-[#D4AF37]/40 text-center">
-            <p className="text-xs sm:text-sm text-[#5C4934]">
+          <div className="p-8 rounded-2xl bg-[#FFFFFF] border border-[#D6B676]/40 text-center">
+            <p className="text-xs sm:text-sm text-[#5B4E66]">
               Be the first patron to review this handcrafted masterpiece!
             </p>
           </div>
@@ -273,19 +273,19 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
           reviews.map((review) => (
             <div
               key={review._id}
-              className="p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-[#FFFDF9] to-[#FAF3E6] border border-[#D4AF37]/50 shadow-xs"
+              className="p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-[#FFFFFF] to-[#F7F3FA] border border-[#D6B676]/50 shadow-xs"
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#0E0B09] border border-[#D4AF37] flex items-center justify-center font-serif font-bold text-xs text-[#FFE59E]">
+                  <div className="w-9 h-9 rounded-full bg-[#1E1326] border border-[#D6B676] flex items-center justify-center font-serif font-bold text-xs text-[#FFE59E]">
                     {review.user?.firstName?.[0] || 'N'}
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0E0B09] flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-[#1E1326] flex items-center gap-2">
                       {review.user?.firstName} {review.user?.lastName}
                       {review.isVerifiedPurchase && (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-[#0E0B09] bg-[#FFE59E]/50 border border-[#D4AF37] px-2 py-0.5 rounded-full font-bold">
-                          <CheckCircle className="w-3 h-3 text-[#8C6518]" /> Verified Patron
+                        <span className="inline-flex items-center gap-1 text-[10px] text-[#1E1326] bg-[#FFE59E]/50 border border-[#D6B676] px-2 py-0.5 rounded-full font-bold">
+                          <CheckCircle className="w-3 h-3 text-[#720156]" /> Verified Patron
                         </span>
                       )}
                     </h4>
@@ -300,7 +300,7 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
                 </div>
 
                 {/* Stars */}
-                <div className="flex items-center text-[#D4AF37]">
+                <div className="flex items-center text-[#D6B676]">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
@@ -312,7 +312,7 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
                 </div>
               </div>
 
-              <h5 className="font-serif font-bold text-sm text-[#0E0B09] mb-1">
+              <h5 className="font-serif font-bold text-sm text-[#1E1326] mb-1">
                 {review.title}
               </h5>
               <p className="text-xs sm:text-sm text-[#3F3122] leading-relaxed mb-3">
@@ -322,9 +322,9 @@ export const ProductReviewSection = ({ productId }: ProductReviewSectionProps) =
               <div className="flex items-center gap-4 text-xs text-[#6B5740]">
                 <button
                   onClick={() => handleVoteHelpful(review._id)}
-                  className="flex items-center gap-1.5 hover:text-[#0E0B09] font-semibold transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 hover:text-[#1E1326] font-semibold transition-colors cursor-pointer"
                 >
-                  <ThumbsUp className="w-3.5 h-3.5 text-[#8C6518]" /> Helpful ({review.helpfulVotes || 0})
+                  <ThumbsUp className="w-3.5 h-3.5 text-[#720156]" /> Helpful ({review.helpfulVotes || 0})
                 </button>
               </div>
             </div>

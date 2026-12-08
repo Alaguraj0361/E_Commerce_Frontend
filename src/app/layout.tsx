@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cinzel, Montserrat, Great_Vibes } from 'next/font/google';
+import { Playfair_Display, Plus_Jakarta_Sans, Alex_Brush } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
@@ -8,25 +8,26 @@ import { ToastProvider } from '../components/ui/ToastProvider';
 import { WhatsAppButton } from '../components/ui/WhatsAppButton';
 import { BottomNav } from '../components/layout/BottomNav';
 
-const cinzel = Cinzel({
+const playfair = Playfair_Display({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800', '900'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
 });
 
-const montserrat = Montserrat({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
 });
 
-const greatVibes = Great_Vibes({
-  weight: '400',
+const alexBrush = Alex_Brush({
   subsets: ['latin'],
-  variable: '--font-script',
+  variable: '--font-signature',
   display: 'swap',
+  weight: '400',
 });
 
 export const metadata: Metadata = {
@@ -64,12 +65,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cinzel.variable} ${montserrat.variable} ${greatVibes.variable}`}>
-      <body className="font-sans min-h-screen flex flex-col bg-[#FAF7F2] text-[#0E0B09] selection:bg-[#760159] selection:text-[#FFE59E] w-full max-w-full overflow-x-hidden relative">
+    <html lang="en" className={`${playfair.variable} ${plusJakarta.variable} ${alexBrush.variable}`}>
+      <body className="font-sans min-h-screen flex flex-col bg-[#FCFBFD] text-[#1E1326] selection:bg-[#720156] selection:text-[#F7EED7] w-full max-w-full overflow-x-hidden relative antialiased">
         <ToastProvider />
         <Navbar />
         <CartDrawer />
-        <main className="flex-1 w-full max-w-full overflow-x-hidden pb-16 md:pb-0">{children}</main>
+        <main className="flex-1 w-full max-w-full overflow-x-hidden pb-16 lg:pb-0">{children}</main>
         <WhatsAppButton />
         <BottomNav />
         <Footer />
@@ -77,4 +78,3 @@ export default function RootLayout({
     </html>
   );
 }
-

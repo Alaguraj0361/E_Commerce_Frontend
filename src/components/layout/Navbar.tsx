@@ -10,18 +10,21 @@ import {
   Menu,
   X,
   LogOut,
-  Instagram,
-  Youtube,
-  Share2,
-  Truck,
-  Gem,
   ChevronDown,
   Search,
+  Sparkles,
 } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 import { useAuthStore } from '../../store/authStore';
 import { useCategoryStore } from '../../store/categoryStore';
+
+const ANNOUNCEMENTS = [
+  'Free Pan-India Delivery Above ₹2,999 • Express Tamil Nadu Shipping',
+  'Custom Boutique Stitching, Bridal Aari & Designer Blouses',
+  'Handpicked Kanchipuram Silks, Festive Lehengas & Kids Pattu Wear',
+  '100% Quality Checked Fabrics • Crafted with Love in Thoothukudi',
+];
 
 export const Navbar = () => {
   const pathname = usePathname();
@@ -33,7 +36,6 @@ export const Navbar = () => {
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
-  // Sync search input with URL search param on /shop
   useEffect(() => {
     if (typeof window !== 'undefined' && pathname === '/shop') {
       const params = new URLSearchParams(window.location.search);
@@ -75,19 +77,17 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+      setIsScrolled(window.scrollY > 12);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menus on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setIsUserMenuOpen(false);
   }, [pathname]);
 
-  // Click outside to close user dropdown
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent | TouchEvent) => {
       if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
@@ -129,160 +129,70 @@ export const Navbar = () => {
 
   return (
     <>
-      {/* ========================================================= */}
-      {/* 01. TOP ANNOUNCEMENT BAR (Deep Royal #760159 & 24K Gold)   */}
-      {/* ========================================================= */}
-      <div className="w-full max-w-full overflow-hidden bg-gradient-to-r from-[#54013F] via-[#760159] to-[#54013F] text-[#FDF6EC] text-[11px] sm:text-xs py-1.5 px-3 sm:px-8 border-b border-[#D4AF37]/50">
-        <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-3">
-          {/* Left Spacer on Desktop for true center alignment */}
-          <div className="hidden lg:block w-44 shrink-0" />
-
-          {/* Center Perks: Free Shipping Across India | Premium Quality | Stitched with Love */}
-          <div className="flex-1 flex items-center justify-center gap-2.5 sm:gap-5 text-center whitespace-nowrap overflow-hidden">
-            <span className="inline-flex items-center gap-1.5 text-[#FFF3D6] font-medium tracking-wide">
-              <Truck className="w-3.5 h-3.5 text-[#F5C85B] shrink-0" />
-              <span>Free Delivery Above ₹2,999</span>
-            </span>
-            <span className="text-[#D4AF37]/70">|</span>
-            <span className="inline-flex items-center gap-1.5 text-[#FFF3D6] font-medium tracking-wide">
-              <Gem className="w-3.5 h-3.5 text-[#F5C85B] shrink-0" />
-              <span>Premium Quality</span>
-            </span>
-            <span className="hidden sm:inline text-[#D4AF37]/70">|</span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[#FFF3D6] font-medium tracking-wide">
-              <Heart className="w-3.5 h-3.5 text-[#F5C85B] fill-[#F5C85B] shrink-0" />
-              <span>Stitched with Love</span>
-            </span>
-          </div>
-
-          {/* Right Socials: Follow Us : [IG] [YT] [Pin] */}
-          <div className="hidden md:flex items-center justify-end gap-2 text-[11px] text-[#FFF3D6] w-44 shrink-0">
-            <span className="opacity-90 font-medium">Follow Us :</span>
-            <div className="flex items-center gap-1.5">
-              <a
-                href="https://www.instagram.com/nalmarafashion"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-5 h-5 rounded bg-gradient-to-b from-[#F5D37E]/25 to-[#C8912E]/25 border border-[#E5B85B]/75 text-[#FFE59E] hover:bg-[#D4AF37] hover:text-[#2A061C] flex items-center justify-center transition-all"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-3 h-3" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-5 h-5 rounded bg-gradient-to-b from-[#F5D37E]/25 to-[#C8912E]/25 border border-[#E5B85B]/75 text-[#FFE59E] hover:bg-[#D4AF37] hover:text-[#2A061C] flex items-center justify-center transition-all"
-                aria-label="YouTube"
-              >
-                <Youtube className="w-3 h-3" />
-              </a>
-              <a
-                href="https://pinterest.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-5 h-5 rounded bg-gradient-to-b from-[#F5D37E]/25 to-[#C8912E]/25 border border-[#E5B85B]/75 text-[#FFE59E] hover:bg-[#D4AF37] hover:text-[#2A061C] flex items-center justify-center transition-all"
-                aria-label="Pinterest"
-              >
-                <Share2 className="w-3 h-3" />
-              </a>
+      {/* 01. Top Marquee Announcement Bar — Brand Purple #720156 */}
+      <div className="w-full bg-[#720156] text-white text-[11px] sm:text-xs py-2 overflow-hidden select-none">
+        <div className="animate-marquee flex items-center">
+          {[...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((text, idx) => (
+            <div
+              key={idx}
+              className="flex items-center gap-3 px-6 whitespace-nowrap font-sans font-medium tracking-wide"
+            >
+              <Sparkles className="w-3 h-3 text-[#EFE1BD] shrink-0" />
+              <span className="text-[#FFFDFB]">{text}</span>
             </div>
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* ========================================================= */}
-      {/* 02. MAIN HEADER BAR (Royal Champagne Silk & 24K Gold)     */}
-      {/* ========================================================= */}
+      {/* 02. Clean Minimal Editorial Header */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 border-b-2 border-[#D4AF37] relative ${
+        className={`sticky top-0 z-40 transition-all duration-300 bg-[#FFFDFB]/95 backdrop-blur-md border-b ${
           isScrolled
-            ? 'bg-[#FFF9F0]/95 backdrop-blur-md shadow-[0_10px_30px_rgba(45,5,30,0.18)] py-2'
-            : 'bg-gradient-to-r from-[#F4DFC0] via-[#FFF9F0] to-[#F4DFC0] shadow-[0_4px_18px_rgba(90,45,15,0.08)] py-2.5 sm:py-3'
+            ? 'border-[#EFE4EB] shadow-[0_6px_24px_rgba(114,1,86,0.08)] py-2.5'
+            : 'border-[#F3E9EF] py-3 sm:py-3.5'
         }`}
       >
-        {/* Top Inner Gold Hairline */}
-        <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#FFFDF9] to-transparent pointer-events-none" />
-
-        {/* Left & Right Ornamental Gold Filigree Watermarks */}
-        <svg
-          viewBox="0 0 160 80"
-          fill="none"
-          className="hidden xl:block absolute left-2 top-1/2 -translate-y-1/2 w-32 h-16 text-[#C8912E]/35 pointer-events-none"
-        >
-          <path
-            d="M4 68 C28 52, 54 28, 108 12 M28 56 C24 34, 40 18, 60 16 M56 42 C54 24, 70 14, 88 12"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-          <circle cx="60" cy="16" r="2.5" fill="currentColor" />
-          <circle cx="88" cy="12" r="2" fill="currentColor" />
-          <circle cx="108" cy="12" r="2.5" fill="currentColor" />
-        </svg>
-        <svg
-          viewBox="0 0 160 80"
-          fill="none"
-          className="hidden xl:block absolute right-2 top-1/2 -translate-y-1/2 w-32 h-16 text-[#C8912E]/35 pointer-events-none -scale-x-100"
-        >
-          <path
-            d="M4 68 C28 52, 54 28, 108 12 M28 56 C24 34, 40 18, 60 16 M56 42 C54 24, 70 14, 88 12"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-          <circle cx="60" cy="16" r="2.5" fill="currentColor" />
-          <circle cx="88" cy="12" r="2" fill="currentColor" />
-          <circle cx="108" cy="12" r="2.5" fill="currentColor" />
-        </svg>
-
-        <div className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-4 relative z-10">
-          {/* Left: Mobile Menu Button + Official Circular Emblem & Brand Title */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          {/* Left: Mobile Menu Button + Clean Brand Logo */}
+          <div className="flex items-center gap-2.5">
             <button
               onClick={() => {
                 setIsUserMenuOpen(false);
                 setIsMobileMenuOpen(true);
               }}
-              className="lg:hidden p-2 rounded-lg text-[#2A0E1B] hover:bg-[#EED9BA]/60 transition-colors"
+              className="lg:hidden p-2 -ml-1 rounded-lg text-[#720156] hover:bg-[#FAF5F8] transition-colors"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
 
-            <Link href="/" className="flex items-center gap-3 sm:gap-3.5 group">
-              <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-[2.5px] bg-gradient-to-b from-[#FFF2B8] via-[#D4AF37] to-[#8C6518] shadow-[0_4px_14px_rgba(90,45,15,0.28)] group-hover:scale-105 transition-transform shrink-0">
-                <div className="w-full h-full rounded-full overflow-hidden bg-[#0E0B09] border border-[#FFF6D6]/50">
-                  <img
-                    src="/images/nalmara-logo.jpg"
-                    alt="NALMARA FASHION"
-                    className="w-full h-full object-cover scale-[1.34]"
-                  />
-                </div>
+            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#D6B676]/80 bg-[#4D013A] shrink-0 transition-transform duration-300 group-hover:scale-105">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/nalmara-logo.jpg"
+                  alt="NALMARA FASHION"
+                  className="w-full h-full object-cover scale-[1.34]"
+                />
               </div>
-
-              <div className="flex flex-col items-center sm:items-start leading-none">
-                <span className="font-serif text-xl sm:text-[26px] font-bold tracking-[0.14em] text-[#23120B] uppercase drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]">
+              <div className="flex flex-col leading-none">
+                <span className="font-serif text-lg sm:text-[22px] font-bold tracking-[0.08em] text-[#720156] uppercase">
                   NALMARA
                 </span>
-                <div className="flex items-center gap-2 mt-1 w-full">
-                  <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#8C6518]" />
-                  <span className="text-[9px] sm:text-[10px] font-semibold tracking-[0.3em] text-[#5C3D1E] uppercase">
-                    FASHION
-                  </span>
-                  <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#8C6518]" />
-                </div>
+                <span className="text-[8.5px] sm:text-[9px] font-sans font-semibold tracking-[0.28em] text-[#A28142] uppercase mt-0.5">
+                  FASHION
+                </span>
               </div>
             </Link>
           </div>
 
-          {/* Center: Navigation Links (Home | Shop v | Stitching Services v | About Us | Contact Us) */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-9 text-[14.5px] font-serif font-semibold text-[#23120B]">
+          {/* Center: Clean Editorial Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-7 xl:gap-8 text-[13.5px] font-sans font-medium text-[#2A1B24]">
             <Link
               href="/"
-              className={`relative py-1.5 transition-colors hover:text-[#760159] ${
+              className={`relative py-1 transition-colors hover:text-[#720156] ${
                 pathname === '/'
-                  ? 'text-[#760159] font-bold after:content-[""] after:absolute after:bottom-0 after:inset-x-0 after:h-[2px] after:bg-gradient-to-r after:from-transparent after:via-[#760159] after:to-transparent'
+                  ? 'text-[#720156] font-semibold after:content-[""] after:absolute after:-bottom-0.5 after:inset-x-0 after:h-[2px] after:bg-[#720156] after:rounded-full'
                   : ''
               }`}
             >
@@ -290,23 +200,25 @@ export const Navbar = () => {
             </Link>
 
             {/* Shop Dropdown */}
-            <div className="relative group py-1.5">
+            <div className="relative group py-1">
               <Link
                 href="/shop"
-                className={`inline-flex items-center gap-1 hover:text-[#760159] transition-colors ${
-                  pathname.startsWith('/shop') ? 'font-bold text-[#760159]' : ''
+                className={`inline-flex items-center gap-1 hover:text-[#720156] transition-colors ${
+                  pathname.startsWith('/shop')
+                    ? 'text-[#720156] font-semibold after:content-[""] after:absolute after:-bottom-0.5 after:inset-x-0 after:h-[2px] after:bg-[#720156] after:rounded-full'
+                    : ''
                 }`}
               >
                 <span>Shop</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#8C6518] group-hover:rotate-180 transition-transform" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#8A7582] group-hover:text-[#720156] group-hover:rotate-180 transition-all" />
               </Link>
-              <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <div className="w-52 rounded-2xl glass border-[1.5px] border-[#D4AF37]/90 shadow-[0_14px_36px_rgba(45,5,30,0.22)] py-2 px-1.5 font-sans">
+              <div className="absolute left-0 top-full pt-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="w-56 rounded-2xl bg-white border border-[#EFE4EB] shadow-[0_16px_40px_rgba(114,1,86,0.12)] py-2 px-1.5">
                   {shopDropdownItems.map((item) => (
                     <Link
                       key={item.label}
                       href={item.href}
-                      className="block px-3.5 py-2 rounded-xl text-xs font-semibold text-[#23120B] hover:bg-[#FAF0DF] hover:text-[#760159] transition-colors"
+                      className="block px-3.5 py-2 rounded-xl text-[13px] font-medium text-[#2A1B24] hover:bg-[#FAF5F8] hover:text-[#720156] transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -316,30 +228,30 @@ export const Navbar = () => {
             </div>
 
             {/* Stitching Services Dropdown */}
-            <div className="relative group py-1.5">
+            <div className="relative group py-1">
               <Link
                 href="/stitching-services"
-                className={`inline-flex items-center gap-1 hover:text-[#760159] transition-colors ${
+                className={`inline-flex items-center gap-1 hover:text-[#720156] transition-colors ${
                   pathname.startsWith('/stitching-services')
-                    ? 'font-bold text-[#760159] after:content-[""] after:absolute after:bottom-0 after:inset-x-0 after:h-[2px] after:bg-gradient-to-r after:from-transparent after:via-[#760159] after:to-transparent'
+                    ? 'text-[#720156] font-semibold after:content-[""] after:absolute after:-bottom-0.5 after:inset-x-0 after:h-[2px] after:bg-[#720156] after:rounded-full'
                     : ''
                 }`}
               >
-                <span>Stitching Services</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#8C6518] group-hover:rotate-180 transition-transform" />
+                <span>Custom Stitching</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#8A7582] group-hover:text-[#720156] group-hover:rotate-180 transition-all" />
               </Link>
-              <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <div className="w-64 rounded-2xl glass border-[1.5px] border-[#D4AF37]/90 shadow-[0_14px_36px_rgba(45,5,30,0.22)] py-2 px-1.5 font-sans">
+              <div className="absolute left-0 top-full pt-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="w-64 rounded-2xl bg-white border border-[#EFE4EB] shadow-[0_16px_40px_rgba(114,1,86,0.12)] py-2 px-1.5">
                   {stitchingDropdownItems.map((item) => {
                     const isItemActive = pathname === item.href;
                     return (
                       <Link
                         key={item.label}
                         href={item.href}
-                        className={`block px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                        className={`block px-3.5 py-2 rounded-xl text-[13px] font-medium transition-colors ${
                           isItemActive
-                            ? 'bg-gradient-to-r from-[#760159] to-[#940270] text-[#FFE59E]'
-                            : 'text-[#23120B] hover:bg-[#FAF0DF] hover:text-[#760159]'
+                            ? 'bg-[#720156] text-[#F7EED7]'
+                            : 'text-[#2A1B24] hover:bg-[#FAF5F8] hover:text-[#720156]'
                         }`}
                       >
                         {item.label}
@@ -352,30 +264,50 @@ export const Navbar = () => {
 
             <Link
               href="/about"
-              className={`relative py-1.5 hover:text-[#760159] transition-colors ${
+              className={`relative py-1 hover:text-[#720156] transition-colors ${
                 pathname === '/about'
-                  ? 'font-bold text-[#760159] after:content-[""] after:absolute after:bottom-0 after:inset-x-0 after:h-[2px] after:bg-gradient-to-r after:from-transparent after:via-[#760159] after:to-transparent'
+                  ? 'text-[#720156] font-semibold after:content-[""] after:absolute after:-bottom-0.5 after:inset-x-0 after:h-[2px] after:bg-[#720156] after:rounded-full'
                   : ''
               }`}
             >
-              About Us
+              About
+            </Link>
+
+            <Link
+              href="/faq"
+              className={`relative py-1 hover:text-[#720156] transition-colors ${
+                pathname === '/faq'
+                  ? 'text-[#720156] font-semibold after:content-[""] after:absolute after:-bottom-0.5 after:inset-x-0 after:h-[2px] after:bg-[#720156] after:rounded-full'
+                  : ''
+              }`}
+            >
+              FAQ
             </Link>
 
             <Link
               href="/contact"
-              className={`relative py-1.5 hover:text-[#760159] transition-colors ${
+              className={`relative py-1 hover:text-[#720156] transition-colors ${
                 pathname === '/contact'
-                  ? 'font-bold text-[#760159] after:content-[""] after:absolute after:bottom-0 after:inset-x-0 after:h-[2px] after:bg-gradient-to-r after:from-transparent after:via-[#760159] after:to-transparent'
+                  ? 'text-[#720156] font-semibold after:content-[""] after:absolute after:-bottom-0.5 after:inset-x-0 after:h-[2px] after:bg-[#720156] after:rounded-full'
                   : ''
               }`}
             >
-              Contact Us
+              Contact
             </Link>
           </nav>
 
-          {/* Right: Luxury Icon Medallions (User, Wishlist Heart, Cart) */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5 text-[#23120B]">
-            {/* User Account */}
+          {/* Right: Clean Minimal Action Bar (Search | Sign In | Wishlist | Cart) */}
+          <div className="flex items-center gap-3.5 sm:gap-5 text-[#2A1B24]">
+            {/* Search */}
+            <Link
+              href="/shop"
+              className="hidden sm:inline-flex items-center justify-center hover:text-[#720156] transition-colors"
+              aria-label="Search collections"
+            >
+              <Search className="w-[18px] h-[18px] stroke-[1.75]" />
+            </Link>
+
+            {/* Sign In / Account */}
             <div className="relative" ref={userMenuRef}>
               {isAuthenticated ? (
                 <button
@@ -383,10 +315,11 @@ export const Navbar = () => {
                     setIsMobileMenuOpen(false);
                     setIsUserMenuOpen(!isUserMenuOpen);
                   }}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] border border-[#D4AF37]/75 text-[#23120B] hover:text-[#760159] flex items-center justify-center shadow-xs transition-all cursor-pointer hover:scale-105"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium hover:text-[#720156] transition-colors cursor-pointer"
                   aria-label="User account"
                 >
-                  <UserIcon className="w-[18px] h-[18px] stroke-[2.2]" />
+                  <UserIcon className="w-[18px] h-[18px] stroke-[1.75]" />
+                  <span className="hidden sm:inline">{user?.firstName || 'Account'}</span>
                 </button>
               ) : (
                 <Link
@@ -395,32 +328,33 @@ export const Navbar = () => {
                     setIsMobileMenuOpen(false);
                     setIsUserMenuOpen(false);
                   }}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] border border-[#D4AF37]/75 text-[#23120B] hover:text-[#760159] flex items-center justify-center shadow-xs transition-all hover:scale-105"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium hover:text-[#720156] transition-colors"
                   aria-label="Sign in"
                 >
-                  <UserIcon className="w-[18px] h-[18px] stroke-[2.2]" />
+                  <UserIcon className="w-[18px] h-[18px] stroke-[1.75]" />
+                  <span className="hidden sm:inline">Sign In</span>
                 </Link>
               )}
 
               {isUserMenuOpen && isAuthenticated && (
-                <div className="absolute right-0 top-full mt-2 w-56 glass border border-[#D4AF37]/80 rounded-2xl shadow-[0_14px_36px_rgba(45,5,30,0.22)] py-2 z-50 text-xs">
-                  <div className="px-4 py-2.5 border-b border-[#D4AF37]/30">
-                    <p className="font-serif font-bold text-[#23120B] truncate">
+                <div className="absolute right-0 top-full mt-3 w-56 bg-white border border-[#EFE4EB] rounded-2xl shadow-[0_16px_40px_rgba(114,1,86,0.12)] py-2 z-50 text-xs">
+                  <div className="px-4 py-2.5 border-b border-[#F5EBF1]">
+                    <p className="font-semibold text-[#1E1326] truncate">
                       {user?.firstName} {user?.lastName}
                     </p>
-                    <p className="text-[10px] text-zinc-500 truncate">{user?.email}</p>
+                    <p className="text-[11px] text-[#7D6E8A] truncate">{user?.email}</p>
                   </div>
                   <Link
                     href="/account"
                     onClick={() => setIsUserMenuOpen(false)}
-                    className="block px-4 py-2 text-zinc-700 hover:bg-[#FAF3E3] hover:text-[#760159] font-medium"
+                    className="block px-4 py-2.5 text-[#2A1B24] hover:bg-[#FAF5F8] hover:text-[#720156] font-medium"
                   >
                     My Account
                   </Link>
                   <Link
                     href="/account/orders"
                     onClick={() => setIsUserMenuOpen(false)}
-                    className="block px-4 py-2 text-zinc-700 hover:bg-[#FAF3E3] hover:text-[#760159] font-medium"
+                    className="block px-4 py-2.5 text-[#2A1B24] hover:bg-[#FAF5F8] hover:text-[#720156] font-medium"
                   >
                     Order History
                   </Link>
@@ -429,7 +363,7 @@ export const Navbar = () => {
                       setIsUserMenuOpen(false);
                       setShowLogoutConfirm(true);
                     }}
-                    className="w-full text-left px-4 py-2 text-rose-600 hover:bg-[#FAF3E3] flex items-center gap-2 font-medium"
+                    className="w-full text-left px-4 py-2.5 text-rose-600 hover:bg-rose-50 flex items-center gap-2 font-medium"
                   >
                     <LogOut className="w-3.5 h-3.5" /> Logout
                   </button>
@@ -437,182 +371,185 @@ export const Navbar = () => {
               )}
             </div>
 
-            {/* Wishlist Heart with Deep Royal #760159 & Gold Badge */}
+            {/* Wishlist */}
             <Link
               href="/wishlist"
-              className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] border border-[#D4AF37]/75 text-[#23120B] hover:text-[#760159] flex items-center justify-center shadow-xs transition-all hover:scale-105"
+              className="relative inline-flex items-center justify-center hover:text-[#720156] transition-colors"
               aria-label="Wishlist"
             >
-              <Heart className="w-[18px] h-[18px] fill-[#23120B] text-[#23120B]" />
-              <span className="absolute -top-1 -right-1 bg-gradient-to-b from-[#760159] to-[#450036] border border-[#FFE59E] text-[#FFFDF9] text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none shadow-sm">
-                {wishlistCount}
-              </span>
+              <Heart className="w-[18px] h-[18px] stroke-[1.75]" />
+              {wishlistCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-[#720156] text-white text-[10px] font-bold min-w-[16px] h-[16px] px-1 rounded-full flex items-center justify-center leading-none">
+                  {wishlistCount}
+                </span>
+              )}
             </Link>
 
-            {/* Cart with Deep Royal #760159 & Gold Badge */}
+            {/* Cart */}
             <button
               onClick={() => {
                 setIsUserMenuOpen(false);
                 setIsMobileMenuOpen(false);
                 setIsCartOpen(true);
               }}
-              className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] border border-[#D4AF37]/75 text-[#23120B] hover:text-[#760159] flex items-center justify-center shadow-xs transition-all cursor-pointer hover:scale-105"
+              className="relative inline-flex items-center justify-center hover:text-[#720156] transition-colors cursor-pointer"
               aria-label="Shopping cart"
             >
-              <ShoppingCart className="w-[18px] h-[18px] fill-[#23120B] text-[#23120B]" />
-              <span className="absolute -top-1 -right-1 bg-gradient-to-b from-[#760159] to-[#450036] border border-[#FFE59E] text-[#FFFDF9] text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none shadow-sm">
+              <ShoppingCart className="w-[18px] h-[18px] stroke-[1.75]" />
+              <span className="absolute -top-2 -right-2.5 bg-[#720156] text-white text-[10px] font-bold min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center leading-none">
                 {totalCartCount}
               </span>
             </button>
           </div>
         </div>
 
-        {/* Mobile View Top Header: Fixed Full-Width Luxury Search Bar */}
-        <div className="block lg:hidden px-3 pt-1.5 pb-2.5 w-full max-w-[1360px] mx-auto">
-          <form
-            onSubmit={handleMobileSearchSubmit}
-            className="relative w-full flex items-center"
-          >
-            <div className="relative w-full rounded-full p-[1.5px] bg-gradient-to-r from-[#D4AF37] via-[#FFE59E] to-[#D4AF37] shadow-[0_2px_10px_rgba(74,10,46,0.14)]">
-              <div className="relative w-full bg-[#FFFDF9] rounded-full flex items-center pl-3.5 pr-1.5 py-1.5 border border-[#FFE59E]/50">
-                <Search className="w-4 h-4 text-[#760159] shrink-0 mr-2 stroke-[2.4]" />
-                <input
-                  type="search"
-                  value={mobileSearchQuery}
-                  onChange={(e) => setMobileSearchQuery(e.target.value)}
-                  placeholder="Search sarees, blouses, lehengas, gowns..."
-                  className="w-full bg-transparent text-xs text-[#23120B] placeholder:text-[#8C7355]/85 focus:outline-none font-sans"
-                  enterKeyHint="search"
-                />
-                {mobileSearchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileSearchQuery('');
-                      if (pathname === '/shop') {
-                        router.push('/shop');
-                      }
-                    }}
-                    className="p-1 text-zinc-400 hover:text-zinc-700 mr-1 shrink-0"
-                    aria-label="Clear search"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
+        {/* Clean Mobile Search Bar */}
+        <div className="block lg:hidden px-4 pt-2.5 pb-0.5 w-full max-w-7xl mx-auto">
+          <form onSubmit={handleMobileSearchSubmit} className="relative w-full flex items-center">
+            <div className="w-full bg-[#FAF5F8] border border-[#EFE4EB] focus-within:border-[#720156] focus-within:bg-white rounded-full flex items-center pl-3.5 pr-1.5 py-1.5 transition-colors">
+              <Search className="w-4 h-4 text-[#8A7582] shrink-0 mr-2" />
+              <input
+                type="search"
+                value={mobileSearchQuery}
+                onChange={(e) => setMobileSearchQuery(e.target.value)}
+                placeholder="Search sarees, blouses, lehengas, gowns..."
+                className="w-full bg-transparent text-xs text-[#1E1326] placeholder:text-[#8A7582] focus:outline-none font-sans"
+                enterKeyHint="search"
+              />
+              {mobileSearchQuery && (
                 <button
-                  type="submit"
-                  className="px-3.5 py-1 rounded-full bg-gradient-to-r from-[#760159] to-[#9E0B68] text-[#FFE59E] text-[11px] font-serif font-bold tracking-wide shadow-xs shrink-0 active:scale-95 transition-transform"
-                  aria-label="Search"
+                  type="button"
+                  onClick={() => {
+                    setMobileSearchQuery('');
+                    if (pathname === '/shop') {
+                      router.push('/shop');
+                    }
+                  }}
+                  className="p-1 text-[#8A7582] hover:text-[#1E1326] mr-1 shrink-0"
+                  aria-label="Clear search"
                 >
-                  Search
+                  <X className="w-3.5 h-3.5" />
                 </button>
-              </div>
+              )}
+              <button
+                type="submit"
+                className="px-3.5 py-1 rounded-full bg-[#720156] text-white text-[11px] font-sans font-semibold shrink-0 active:scale-95 transition-transform"
+                aria-label="Search"
+              >
+                Search
+              </button>
             </div>
           </form>
         </div>
       </header>
 
-      {/* ========================================================= */}
-      {/* MOBILE SLIDEOUT DRAWER                                    */}
-      {/* ========================================================= */}
+      {/* Mobile Slideout Drawer */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
+            className="fixed inset-0 bg-[#2E0023]/45 backdrop-blur-xs animate-fade-in"
             onClick={() => setIsMobileMenuOpen(false)}
           />
-          <div className="fixed inset-y-0 left-0 w-full max-w-xs bg-[#FDF6EC] text-[#23120B] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto border-r-2 border-[#D4AF37]/60">
+          <div className="fixed inset-y-0 left-0 w-full max-w-xs bg-white text-[#1E1326] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto border-r border-[#EFE4EB]">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#D4AF37]/40">
+              <div className="flex items-center justify-between pb-4 border-b border-[#F3E9EF]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-full overflow-hidden border border-[#D4AF37] bg-[#0E0B09]">
+                  <div className="w-9 h-9 rounded-full overflow-hidden border border-[#D6B676]/80 bg-[#4D013A]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/images/nalmara-logo.jpg"
                       alt="NALMARA FASHION"
                       className="w-full h-full object-cover scale-[1.34]"
                     />
                   </div>
-                  <span className="font-serif font-bold text-base tracking-[0.14em] text-[#23120B]">
+                  <span className="font-serif font-bold text-base tracking-[0.1em] text-[#720156]">
                     NALMARA
                   </span>
                 </div>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-1.5 text-zinc-600 hover:text-[#23120B]"
+                  className="p-1.5 rounded-lg text-[#7D6E8A] hover:bg-[#FAF5F8] hover:text-[#1E1326]"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="py-4 space-y-2.5">
+              <div className="py-4 space-y-1">
                 <Link
                   href="/"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-sm font-serif font-bold text-[#23120B] hover:text-[#760159] py-1.5 border-b border-[#D4AF37]/25"
+                  className="block text-sm font-semibold text-[#1E1326] hover:text-[#720156] py-2.5 border-b border-[#F5EBF1]"
                 >
                   Home
                 </Link>
                 <Link
                   href="/shop"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-sm font-serif font-bold text-[#23120B] hover:text-[#760159] py-1.5 border-b border-[#D4AF37]/25"
+                  className="block text-sm font-semibold text-[#1E1326] hover:text-[#720156] py-2.5 border-b border-[#F5EBF1]"
                 >
                   Shop All Collections
                 </Link>
-                <div className="pl-3 space-y-1.5 py-1 border-b border-[#D4AF37]/25">
-                  {shopDropdownItems.map((item) => (
+                <div className="pl-3 space-y-1 py-2 border-b border-[#F5EBF1]">
+                  {shopDropdownItems.slice(1).map((item) => (
                     <Link
                       key={item.label}
                       href={item.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="block text-xs font-medium text-[#5C3D1E] hover:text-[#760159] py-1"
+                      className="block text-xs font-medium text-[#5B4E66] hover:text-[#720156] py-1.5"
                     >
-                      • {item.label}
+                      {item.label}
                     </Link>
                   ))}
                 </div>
                 <Link
                   href="/stitching-services"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-sm font-serif font-bold text-[#23120B] hover:text-[#760159] py-1.5 border-b border-[#D4AF37]/25"
+                  className="block text-sm font-semibold text-[#1E1326] hover:text-[#720156] py-2.5 border-b border-[#F5EBF1]"
                 >
-                  Stitching Services
+                  Custom Stitching
                 </Link>
-                <div className="pl-3 space-y-1.5 py-1 border-b border-[#D4AF37]/25">
+                <div className="pl-3 space-y-1 py-2 border-b border-[#F5EBF1]">
                   {stitchingDropdownItems.slice(1).map((item) => (
                     <Link
                       key={item.label}
                       href={item.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="block text-xs font-medium text-[#5C3D1E] hover:text-[#760159] py-1"
+                      className="block text-xs font-medium text-[#5B4E66] hover:text-[#720156] py-1.5"
                     >
-                      • {item.label}
+                      {item.label}
                     </Link>
                   ))}
                 </div>
                 <Link
                   href="/about"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-sm font-serif font-bold text-[#23120B] hover:text-[#760159] py-1.5 border-b border-[#D4AF37]/25"
+                  className="block text-sm font-semibold text-[#1E1326] hover:text-[#720156] py-2.5 border-b border-[#F5EBF1]"
                 >
-                  About Us
+                  About
+                </Link>
+                <Link
+                  href="/faq"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block text-sm font-semibold text-[#1E1326] hover:text-[#720156] py-2.5 border-b border-[#F5EBF1]"
+                >
+                  FAQ
                 </Link>
                 <Link
                   href="/contact"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-sm font-serif font-bold text-[#23120B] hover:text-[#760159] py-1.5 border-b border-[#D4AF37]/25"
+                  className="block text-sm font-semibold text-[#1E1326] hover:text-[#720156] py-2.5"
                 >
-                  Contact Us
+                  Contact
                 </Link>
               </div>
             </div>
 
-            <div className="border-t border-[#D4AF37]/40 pt-4 text-xs">
+            <div className="border-t border-[#F3E9EF] pt-4 text-xs">
               {isAuthenticated ? (
-                <div className="space-y-2">
-                  <p className="text-zinc-600">
-                    Signed in as <strong className="text-[#23120B]">{user?.firstName}</strong>
+                <div className="space-y-2.5">
+                  <p className="text-[#5B4E66]">
+                    Signed in as <strong className="text-[#1E1326]">{user?.firstName}</strong>
                   </p>
                   <button
                     onClick={() => {
@@ -628,7 +565,7 @@ export const Navbar = () => {
                 <Link
                   href="/login"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block w-full py-2.5 text-center bg-gradient-to-r from-[#760159] to-[#54013F] border border-[#D4AF37] text-[#FFE59E] rounded-full font-serif font-bold tracking-wider uppercase shadow-md"
+                  className="block w-full py-2.5 text-center bg-[#720156] hover:bg-[#580142] text-white rounded-full font-sans font-semibold tracking-wide transition-colors"
                 >
                   Sign In / Register
                 </Link>
@@ -640,16 +577,16 @@ export const Navbar = () => {
 
       {/* Logout Confirmation Modal */}
       {showLogoutConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#FFFDF9] rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl border-2 border-[#D4AF37]/60">
-            <h3 className="font-serif text-lg font-bold text-[#23120B]">Sign Out</h3>
-            <p className="text-xs text-zinc-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E0023]/45 backdrop-blur-xs animate-fade-in">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl border border-[#EFE4EB]">
+            <h3 className="font-serif text-xl font-semibold text-[#1E1326]">Sign Out</h3>
+            <p className="text-sm text-[#5B4E66]">
               Are you sure you want to sign out of your NALMARA FASHION account?
             </p>
             <div className="flex gap-3 pt-2">
               <button
                 onClick={() => setShowLogoutConfirm(false)}
-                className="flex-1 py-2 text-xs font-semibold rounded-full border border-[#D4AF37]/60 text-zinc-700 hover:bg-zinc-50"
+                className="flex-1 py-2.5 text-xs font-semibold rounded-full border border-[#E5D4DF] text-[#2A1B24] hover:bg-[#FAF5F8] transition-colors"
               >
                 Cancel
               </button>
@@ -658,7 +595,7 @@ export const Navbar = () => {
                   logout();
                   setShowLogoutConfirm(false);
                 }}
-                className="flex-1 py-2 text-xs font-semibold rounded-full bg-[#760159] border border-[#D4AF37] text-[#FFE59E] hover:bg-[#8E016B]"
+                className="flex-1 py-2.5 text-xs font-semibold rounded-full bg-[#720156] text-white hover:bg-[#580142] transition-colors"
               >
                 Sign Out
               </button>

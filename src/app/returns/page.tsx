@@ -55,36 +55,36 @@ export default function ReturnsPage() {
       {/* 2. THREE CORE GUARANTEES */}
       <section className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 -mt-8 relative z-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 border-2 border-[#D4AF37]/65 shadow-lg flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#0E0B09] border border-[#D4AF37] flex items-center justify-center text-[#FFE59E] shrink-0">
-              <RotateCcw className="w-6 h-6 text-[#D4AF37]" />
+          <div className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 border-2 border-[#D6B676]/65 shadow-lg flex items-start gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#1E1326] border border-[#D6B676] flex items-center justify-center text-[#FFE59E] shrink-0">
+              <RotateCcw className="w-6 h-6 text-[#D6B676]" />
             </div>
             <div>
-              <h4 className="font-serif font-bold text-base text-[#0E0B09]">7-Day Easy Exchange</h4>
+              <h4 className="font-serif font-bold text-base text-[#1E1326]">7-Day Easy Exchange</h4>
               <p className="text-xs text-[#5C4934] mt-1 font-normal leading-relaxed">
                 7 days from delivery date to request a size change, saree exchange, or return.
               </p>
             </div>
           </div>
 
-          <div className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 border-2 border-[#D4AF37]/65 shadow-lg flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#0E0B09] border border-[#D4AF37] flex items-center justify-center text-[#FFE59E] shrink-0">
-              <Truck className="w-6 h-6 text-[#D4AF37]" />
+          <div className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 border-2 border-[#D6B676]/65 shadow-lg flex items-start gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#1E1326] border border-[#D6B676] flex items-center justify-center text-[#FFE59E] shrink-0">
+              <Truck className="w-6 h-6 text-[#D6B676]" />
             </div>
             <div>
-              <h4 className="font-serif font-bold text-base text-[#0E0B09]">Easy Pickup Support</h4>
+              <h4 className="font-serif font-bold text-base text-[#1E1326]">Easy Pickup Support</h4>
               <p className="text-xs text-[#5C4934] mt-1 font-normal leading-relaxed">
                 Doorstep return pickup arranged across Tamil Nadu &amp; India.
               </p>
             </div>
           </div>
 
-          <div className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 border-2 border-[#D4AF37]/65 shadow-lg flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#0E0B09] border border-[#D4AF37] flex items-center justify-center text-[#FFE59E] shrink-0">
-              <CreditCard className="w-6 h-6 text-[#D4AF37]" />
+          <div className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 border-2 border-[#D6B676]/65 shadow-lg flex items-start gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#1E1326] border border-[#D6B676] flex items-center justify-center text-[#FFE59E] shrink-0">
+              <CreditCard className="w-6 h-6 text-[#D6B676]" />
             </div>
             <div>
-              <h4 className="font-serif font-bold text-base text-[#0E0B09]">Quick UPI / Bank Refund</h4>
+              <h4 className="font-serif font-bold text-base text-[#1E1326]">Quick UPI / Bank Refund</h4>
               <p className="text-xs text-[#5C4934] mt-1 font-normal leading-relaxed">
                 Fast refund directly to your Google Pay, PhonePe, UPI, or bank card.
               </p>
@@ -99,7 +99,7 @@ export default function ReturnsPage() {
           <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#8C6518]">
             ✦ HOW IT WORKS
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#0E0B09] font-bold">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#1E1326] font-bold">
             4 Simple Steps to{' '}
             <span className="font-script italic font-normal text-4xl sm:text-5xl text-[#8C6518]">
               Exchange or Return
@@ -114,12 +114,12 @@ export default function ReturnsPage() {
           {steps.map((item, idx) => (
             <div
               key={idx}
-              className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 border-2 border-[#D4AF37]/65 shadow-sm space-y-3 relative overflow-hidden"
+              className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 border-2 border-[#D6B676]/65 shadow-sm space-y-3 relative overflow-hidden"
             >
               <div className="text-3xl font-serif font-extrabold text-[#8C6518]">
                 {item.step}
               </div>
-              <h3 className="font-serif text-lg font-bold text-[#0E0B09]">
+              <h3 className="font-serif text-lg font-bold text-[#1E1326]">
                 {item.title}
               </h3>
               <p className="text-xs text-[#5C4934] leading-relaxed font-normal">
@@ -131,11 +131,11 @@ export default function ReturnsPage() {
       </section>
 
       {/* 4. ELIGIBILITY CRITERIA & REFUND TIMELINES */}
-      <section className="bg-[#F5EFE4] border-t-2 border-[#D4AF37]/50 py-16 px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#F5EFE4] border-t-2 border-[#D6B676]/50 py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto space-y-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-6 rounded-3xl bg-[#FFFDF9] border-2 border-[#D4AF37]/60 space-y-4">
-              <div className="flex items-center gap-2 text-[#0E0B09] font-serif font-bold text-lg">
+            <div className="p-6 rounded-3xl bg-[#FFFDF9] border-2 border-[#D6B676]/60 space-y-4">
+              <div className="flex items-center gap-2 text-[#1E1326] font-serif font-bold text-lg">
                 <CheckCircle2 className="w-5 h-5 text-emerald-700" />
                 <span>What Can Be Returned / Exchanged</span>
               </div>
@@ -147,8 +147,8 @@ export default function ReturnsPage() {
               </ul>
             </div>
 
-            <div className="p-6 rounded-3xl bg-[#FFFDF9] border-2 border-[#D4AF37]/60 space-y-4">
-              <div className="flex items-center gap-2 text-[#0E0B09] font-serif font-bold text-lg">
+            <div className="p-6 rounded-3xl bg-[#FFFDF9] border-2 border-[#D6B676]/60 space-y-4">
+              <div className="flex items-center gap-2 text-[#1E1326] font-serif font-bold text-lg">
                 <AlertCircle className="w-5 h-5 text-[#8C6518]" />
                 <span>Items That Cannot Be Returned</span>
               </div>
@@ -162,31 +162,31 @@ export default function ReturnsPage() {
 
           {/* Refund Timelines Table */}
           <div className="space-y-4">
-            <h3 className="font-serif text-xl font-bold text-[#0E0B09]">
+            <h3 className="font-serif text-xl font-bold text-[#1E1326]">
               How Fast Will I Get My Refund?
             </h3>
-            <div className="overflow-x-auto rounded-2xl border-2 border-[#D4AF37]/65">
+            <div className="overflow-x-auto rounded-2xl border-2 border-[#D6B676]/65">
               <table className="w-full text-xs text-left">
-                <thead className="bg-[#0E0B09] text-[#FFE59E] uppercase tracking-wider font-extrabold">
+                <thead className="bg-[#1E1326] text-[#FFE59E] uppercase tracking-wider font-extrabold">
                   <tr>
                     <th className="py-3.5 px-4">How You Paid</th>
                     <th className="py-3.5 px-4">How You Get Refund</th>
                     <th className="py-3.5 px-4">Time Taken</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D4AF37]/30 bg-[#FFFDF9]">
+                <tbody className="divide-y divide-[#D6B676]/30 bg-[#FFFDF9]">
                   <tr>
-                    <td className="py-3.5 px-4 font-bold text-[#0E0B09]">GPay / PhonePe / Paytm / UPI</td>
+                    <td className="py-3.5 px-4 font-bold text-[#1E1326]">GPay / PhonePe / Paytm / UPI</td>
                     <td className="py-3.5 px-4 text-[#5C4934]">Same UPI Bank Account</td>
                     <td className="py-3.5 px-4 text-emerald-800 font-bold">Within 24 Hours</td>
                   </tr>
                   <tr>
-                    <td className="py-3.5 px-4 font-bold text-[#0E0B09]">Debit / Credit Card / NetBanking</td>
+                    <td className="py-3.5 px-4 font-bold text-[#1E1326]">Debit / Credit Card / NetBanking</td>
                     <td className="py-3.5 px-4 text-[#5C4934]">Same Bank Account / Card</td>
                     <td className="py-3.5 px-4 text-[#5C4934]">3 – 5 Working Days</td>
                   </tr>
                   <tr>
-                    <td className="py-3.5 px-4 font-bold text-[#0E0B09]">Cash on Delivery (COD)</td>
+                    <td className="py-3.5 px-4 font-bold text-[#1E1326]">Cash on Delivery (COD)</td>
                     <td className="py-3.5 px-4 text-[#5C4934]">Sent to your GPay / PhonePe / Bank Account</td>
                     <td className="py-3.5 px-4 text-[#5C4934]">1 – 2 Working Days</td>
                   </tr>
@@ -196,7 +196,7 @@ export default function ReturnsPage() {
           </div>
 
           {/* Help Banner */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0E0B09] via-[#17120D] to-[#0E0B09] text-white flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-[#D4AF37] shadow-xl">
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#1E1326] via-[#17120D] to-[#1E1326] text-white flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-[#D6B676] shadow-xl">
             <div className="space-y-1 text-center sm:text-left">
               <h4 className="font-serif text-lg font-bold text-[#FFE59E]">
                 Need Help With an Exchange or Return?
@@ -208,13 +208,13 @@ export default function ReturnsPage() {
             <div className="flex items-center gap-3">
               <Link
                 href="/account/orders"
-                className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D4AF37] text-[#0E0B09] border border-[#FFFDF9] text-xs font-extrabold uppercase tracking-wider transition-all"
+                className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D6B676] text-[#1E1326] border border-[#FFFDF9] text-xs font-extrabold uppercase tracking-wider transition-all"
               >
                 My Orders
               </Link>
               <Link
                 href="/contact"
-                className="px-5 py-2.5 rounded-full border border-[#D4AF37] text-[#FFE59E] hover:bg-[#1F1811] text-xs font-extrabold uppercase tracking-wider transition-all"
+                className="px-5 py-2.5 rounded-full border border-[#D6B676] text-[#FFE59E] hover:bg-[#1F1811] text-xs font-extrabold uppercase tracking-wider transition-all"
               >
                 Contact Support
               </Link>

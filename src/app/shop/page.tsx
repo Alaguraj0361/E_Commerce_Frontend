@@ -305,12 +305,12 @@ function ShopContent() {
   const heroProfile = getCategoryHeroDetails(selectedCategory, categories);
 
   return (
-    <div className="min-h-screen bg-[#FDF6EC] text-[#23120B]">
-      {/* 1. ROYAL PALACE 450PX HERO BANNER */}
+    <div className="min-h-screen bg-[#FCFBFD] text-[#1E1326]">
+      {/* 1. CLEAN EDITORIAL BANNER */}
       <InnerPageBanner
-        title={heroProfile.line1 || 'Royal Couture'}
-        titleHighlight={heroProfile.line2 || 'Collections'}
-        badge={heroProfile.badge || 'HANDPICKED SILKS & ATELIER TAILORING'}
+        title={heroProfile.line1 || 'Collections'}
+        titleHighlight={heroProfile.line2 || ''}
+        badge={heroProfile.badge || 'NALMARA FASHION'}
         image={heroProfile.image || '/images/nalmara/hd/hero_panoramic_master.jpg'}
         subtitle={heroProfile.description}
         breadcrumb={[
@@ -321,15 +321,15 @@ function ShopContent() {
 
       {/* QUICK CATEGORY PILLS BAR */}
       {categories.length > 0 && (
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 sm:-mt-5 relative z-20 isolate">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none justify-start sm:justify-center touch-pan-x">
             <button
               type="button"
               onClick={() => handleCategorySelect('')}
-              className={`px-4 py-2 rounded-full text-xs font-sans font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-sm cursor-pointer border ${
+              className={`px-4 py-2 rounded-full text-xs font-sans font-semibold whitespace-nowrap transition-all cursor-pointer border ${
                 !selectedCategory
-                  ? 'bg-gradient-to-r from-[#760159] to-[#9E0277] text-[#FFE59E] border-[#D4AF37] shadow-[0_4px_12px_rgba(118,1,89,0.3)]'
-                  : 'bg-[#FFFDF9] text-[#280619] border-[#D4AF37]/50 hover:border-[#D4AF37]'
+                  ? 'bg-[#720156] text-[#F7EED7] border-[#720156] shadow-xs'
+                  : 'bg-white text-[#2E203B] border-[#E5DBEE] hover:border-[#720156]'
               }`}
             >
               All Collections
@@ -341,10 +341,10 @@ function ShopContent() {
                   key={cat._id}
                   type="button"
                   onClick={() => handleCategorySelect(cat.slug)}
-                  className={`px-4 py-2 rounded-full text-xs font-sans font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-sm cursor-pointer border ${
+                  className={`px-4 py-2 rounded-full text-xs font-sans font-semibold whitespace-nowrap transition-all cursor-pointer border ${
                     active
-                      ? 'bg-gradient-to-r from-[#760159] to-[#9E0277] text-[#FFE59E] border-[#D4AF37] shadow-[0_4px_12px_rgba(118,1,89,0.3)]'
-                      : 'bg-[#FFFDF9] text-[#280619] border-[#D4AF37]/50 hover:border-[#D4AF37]'
+                      ? 'bg-[#720156] text-[#F7EED7] border-[#720156] shadow-xs'
+                      : 'bg-white text-[#2E203B] border-[#E5DBEE] hover:border-[#720156]'
                   }`}
                 >
                   {cat.name}
@@ -356,33 +356,30 @@ function ShopContent() {
       )}
 
       {/* 2. MAIN SHOP CONTENT */}
-      <div className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-10">
-        {/* Results Count & Sort Controls Plaque */}
-        <div className="relative rounded-2xl bg-[#FFFDF9] border-2 border-[#D4AF37]/75 px-4 sm:px-6 py-3.5 shadow-sm sm:shadow-[0_10px_28px_rgba(56,7,37,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 isolate">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#FFE59E] to-[#8C5818]" />
-            <p className="text-xs sm:text-sm text-[#4A2C2A]">
-              Showing <strong className="text-[#280619] font-bold">{products.length}</strong> of{' '}
-              <strong className="text-[#280619] font-bold">{totalProducts}</strong> handcrafted couture ensembles
-            </p>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        {/* Clean Results Count & Sort Bar */}
+        <div className="rounded-2xl bg-white border border-[#EAE2F0] px-4 sm:px-6 py-3.5 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-xs sm:text-sm text-[#5B4E66]">
+            Showing <strong className="text-[#1E1326] font-semibold">{products.length}</strong> of{' '}
+            <strong className="text-[#1E1326] font-semibold">{totalProducts}</strong> pieces
+          </p>
 
           <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-3 w-full sm:w-auto">
             {/* Mobile Filter Toggle */}
             <button
               onClick={() => setIsMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-2 bg-gradient-to-r from-[#760159] via-[#8E016B] to-[#760159] border border-[#D4AF37] text-[#FFE59E] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm shrink-0"
+              className="lg:hidden flex items-center gap-2 bg-[#720156] text-[#F7EED7] px-4 py-2 rounded-full text-xs font-semibold shrink-0 cursor-pointer"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#FFE59E]" />
+              <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Filters {activeFiltersCount > 0 && `(${activeFiltersCount})`}</span>
             </button>
 
             {/* Sort Select */}
-            <div className="relative flex-1 sm:flex-initial min-w-[165px]">
+            <div className="relative flex-1 sm:flex-initial min-w-[175px]">
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="w-full appearance-none bg-[#FFFDF9] border border-[#D4AF37]/75 rounded-full px-4 py-2 pr-8 text-xs font-bold text-[#280619] focus:outline-none focus:ring-2 focus:ring-[#D4AF37] shadow-2xs cursor-pointer"
+                className="w-full appearance-none bg-[#FCFBFD] border border-[#E5DBEE] rounded-full px-4 py-2 pr-8 text-xs font-semibold text-[#1E1326] focus:outline-none focus:border-[#720156] cursor-pointer"
               >
                 <option value="featured">Featured Collection</option>
                 <option value="newest">Newest Releases</option>
@@ -390,17 +387,17 @@ function ShopContent() {
                 <option value="price-desc">Price: High to Low</option>
                 <option value="rating">Customer Rating</option>
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-[#8C5818] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#7D6E8A] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
 
             {/* View Mode Switcher */}
-            <div className="hidden sm:flex items-center bg-[#FFFDF9] border border-[#D4AF37]/70 rounded-full p-1 shadow-2xs">
+            <div className="hidden sm:flex items-center bg-[#F7F3FA] border border-[#EAE2F0] rounded-full p-1">
               <button
                 onClick={() => setViewMode('grid')}
                 className={`p-1.5 rounded-full transition-all cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-gradient-to-r from-[#760159] to-[#9E0277] text-[#FFE59E] shadow-xs'
-                    : 'text-[#6B5740] hover:text-[#280619]'
+                    ? 'bg-[#720156] text-[#F7EED7]'
+                    : 'text-[#6B5A7A] hover:text-[#1E1326]'
                 }`}
                 aria-label="Grid view"
               >
@@ -410,8 +407,8 @@ function ShopContent() {
                 onClick={() => setViewMode('list')}
                 className={`p-1.5 rounded-full transition-all cursor-pointer ${
                   viewMode === 'list'
-                    ? 'bg-gradient-to-r from-[#760159] to-[#9E0277] text-[#FFE59E] shadow-xs'
-                    : 'text-[#6B5740] hover:text-[#280619]'
+                    ? 'bg-[#720156] text-[#F7EED7]'
+                    : 'text-[#6B5A7A] hover:text-[#1E1326]'
                 }`}
                 aria-label="List view"
               >
@@ -423,22 +420,18 @@ function ShopContent() {
 
         {/* Layout: Sidebar + Product Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 pt-7">
-          {/* Desktop Filters Sidebar (Royal Silk Cream & 24K Gold Card) */}
+          {/* Desktop Filters Sidebar */}
           <aside className="hidden lg:block space-y-6">
-            <div className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF0DD] to-[#F3E0C0] rounded-2xl border-2 border-[#D4AF37]/75 p-5 space-y-5 shadow-[0_14px_34px_rgba(56,7,37,0.08)]">
-              <div className="absolute inset-[4px] rounded-[12px] border border-[#D4AF37]/30 pointer-events-none" />
-              <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#B88228] pointer-events-none" />
-              <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-[#B88228] pointer-events-none" />
-
-              <div className="relative z-10 flex items-center justify-between pb-3 border-b border-[#D4AF37]/35">
-                <h3 className="font-serif font-bold text-sm text-[#280619] flex items-center gap-2">
-                  <Filter className="w-4 h-4 text-[#8C5818]" />
-                  <span>Filter Collections</span>
+            <div className="bg-white rounded-2xl border border-[#EAE2F0] p-5 space-y-5 shadow-subtle">
+              <div className="flex items-center justify-between pb-3 border-b border-[#F2ECF7]">
+                <h3 className="font-serif font-semibold text-base text-[#1E1326] flex items-center gap-2">
+                  <Filter className="w-4 h-4 text-[#720156]" />
+                  <span>Filters</span>
                 </h3>
                 {activeFiltersCount > 0 && (
                   <button
                     onClick={clearAllFilters}
-                    className="text-xs text-[#5B0E3D] hover:text-[#280619] underline font-bold cursor-pointer"
+                    className="text-xs text-[#720156] hover:underline font-semibold cursor-pointer"
                   >
                     Reset All
                   </button>
@@ -446,80 +439,79 @@ function ShopContent() {
               </div>
 
               {/* Category Filter */}
-              <div className="relative z-10 space-y-2">
-                <h4 className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#8C5818]">
+              <div className="space-y-2">
+                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
                   Categories
                 </h4>
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <button
                     onClick={() => handleCategorySelect('')}
-                    className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                       !selectedCategory
-                        ? 'bg-gradient-to-r from-[#760159] via-[#5B0E3D] to-[#760159] text-[#FFE59E] border border-[#D4AF37] shadow-sm'
-                        : 'text-[#2C1810] hover:bg-[#FFFDF9] border border-transparent hover:border-[#D4AF37]/50'
+                        ? 'bg-[#720156] text-[#F7EED7] font-semibold'
+                        : 'text-[#2E203B] hover:bg-[#F7F3FA]'
                     }`}
                   >
-                    All Sarees & Attire
+                    All Collections
                   </button>
                   {categories.map((c) => (
                     <button
                       key={c._id}
                       onClick={() => handleCategorySelect(c.slug)}
-                      className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-between cursor-pointer ${
+                      className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${
                         selectedCategory === c.slug
-                          ? 'bg-gradient-to-r from-[#760159] via-[#5B0E3D] to-[#760159] text-[#FFE59E] border border-[#D4AF37] shadow-sm'
-                          : 'text-[#2C1810] hover:bg-[#FFFDF9] border border-transparent hover:border-[#D4AF37]/50'
+                          ? 'bg-[#720156] text-[#F7EED7] font-semibold'
+                          : 'text-[#2E203B] hover:bg-[#F7F3FA]'
                       }`}
                     >
                       <span>{c.name}</span>
-                      {selectedCategory === c.slug && <span className="text-[#FFE59E] text-[10px]">✦</span>}
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Price Filter Presets */}
-              <div className="relative z-10 space-y-2.5 pt-3 border-t border-[#D4AF37]/35">
-                <h4 className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#8C5818]">
+              <div className="space-y-2.5 pt-4 border-t border-[#F2ECF7]">
+                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
                   Shop by Price
                 </h4>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <button
                     onClick={() => handlePricePreset('', '799')}
-                    className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`p-2 rounded-xl border text-center transition-colors cursor-pointer ${
                       maxPrice === '799' && !minPrice
-                        ? 'border-[#D4AF37] bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] font-bold shadow-xs'
-                        : 'border-[#D4AF37]/50 bg-[#FFFDF9] text-[#2C1810] hover:border-[#D4AF37]'
+                        ? 'border-[#720156] bg-[#720156] text-[#F7EED7] font-semibold'
+                        : 'border-[#E5DBEE] bg-white text-[#2E203B] hover:border-[#720156]'
                     }`}
                   >
                     Under ₹799
                   </button>
                   <button
                     onClick={() => handlePricePreset('800', '1499')}
-                    className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`p-2 rounded-xl border text-center transition-colors cursor-pointer ${
                       minPrice === '800' && maxPrice === '1499'
-                        ? 'border-[#D4AF37] bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] font-bold shadow-xs'
-                        : 'border-[#D4AF37]/50 bg-[#FFFDF9] text-[#2C1810] hover:border-[#D4AF37]'
+                        ? 'border-[#720156] bg-[#720156] text-[#F7EED7] font-semibold'
+                        : 'border-[#E5DBEE] bg-white text-[#2E203B] hover:border-[#720156]'
                     }`}
                   >
                     ₹800 – ₹1,499
                   </button>
                   <button
                     onClick={() => handlePricePreset('1500', '2999')}
-                    className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`p-2 rounded-xl border text-center transition-colors cursor-pointer ${
                       minPrice === '1500' && maxPrice === '2999'
-                        ? 'border-[#D4AF37] bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] font-bold shadow-xs'
-                        : 'border-[#D4AF37]/50 bg-[#FFFDF9] text-[#2C1810] hover:border-[#D4AF37]'
+                        ? 'border-[#720156] bg-[#720156] text-[#F7EED7] font-semibold'
+                        : 'border-[#E5DBEE] bg-white text-[#2E203B] hover:border-[#720156]'
                     }`}
                   >
                     ₹1,500 – ₹2,999
                   </button>
                   <button
                     onClick={() => handlePricePreset('3000', '')}
-                    className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`p-2 rounded-xl border text-center transition-colors cursor-pointer ${
                       minPrice === '3000' && !maxPrice
-                        ? 'border-[#D4AF37] bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] font-bold shadow-xs'
-                        : 'border-[#D4AF37]/50 bg-[#FFFDF9] text-[#2C1810] hover:border-[#D4AF37]'
+                        ? 'border-[#720156] bg-[#720156] text-[#F7EED7] font-semibold'
+                        : 'border-[#E5DBEE] bg-white text-[#2E203B] hover:border-[#720156]'
                     }`}
                   >
                     ₹3,000+
@@ -527,27 +519,27 @@ function ShopContent() {
                 </div>
               </div>
 
-              {/* Additional Options: In Stock & Discounts */}
-              <div className="relative z-10 space-y-2.5 pt-3 border-t border-[#D4AF37]/35">
-                <h4 className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#8C5818]">
-                  Availability & Offers
+              {/* Additional Options */}
+              <div className="space-y-2.5 pt-4 border-t border-[#F2ECF7]">
+                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
+                  Availability
                 </h4>
                 <div className="space-y-2 text-xs">
-                  <label className="flex items-center gap-2.5 cursor-pointer text-[#2C1810] font-medium">
+                  <label className="flex items-center gap-2.5 cursor-pointer text-[#2E203B] font-medium">
                     <input
                       type="checkbox"
                       checked={inStock}
                       onChange={(e) => setInStock(e.target.checked)}
-                      className="rounded text-[#760159] focus:ring-[#D4AF37] w-4 h-4 accent-[#760159]"
+                      className="rounded w-4 h-4 accent-[#720156]"
                     />
                     <span>In Stock Only</span>
                   </label>
-                  <label className="flex items-center gap-2.5 cursor-pointer text-[#2C1810] font-medium">
+                  <label className="flex items-center gap-2.5 cursor-pointer text-[#2E203B] font-medium">
                     <input
                       type="checkbox"
                       checked={hasDiscount}
                       onChange={(e) => setHasDiscount(e.target.checked)}
-                      className="rounded text-[#760159] focus:ring-[#D4AF37] w-4 h-4 accent-[#760159]"
+                      className="rounded w-4 h-4 accent-[#720156]"
                     />
                     <span>Special Offers & Discounts</span>
                   </label>
@@ -563,12 +555,12 @@ function ShopContent() {
                 {[...Array(6)].map((_, i) => (
                   <div
                     key={i}
-                    className="bg-gradient-to-b from-[#FFFDF9] to-[#FAF0DD] rounded-2xl border-2 border-[#D4AF37]/40 p-3 space-y-3 animate-pulse"
+                    className="bg-white rounded-2xl border border-[#EAE2F0] p-3 space-y-3 animate-pulse"
                   >
-                    <div className="aspect-[3/4] bg-[#EED9BA] rounded-xl" />
-                    <div className="h-4 bg-[#EED9BA] rounded w-3/4" />
-                    <div className="h-3 bg-[#EED9BA] rounded w-1/2" />
-                    <div className="h-8 bg-[#EED9BA] rounded-full" />
+                    <div className="aspect-[3/4] bg-[#F3EDF8] rounded-xl" />
+                    <div className="h-4 bg-[#F3EDF8] rounded w-3/4" />
+                    <div className="h-3 bg-[#F3EDF8] rounded w-1/2" />
+                    <div className="h-8 bg-[#F3EDF8] rounded-full" />
                   </div>
                 ))}
               </div>
@@ -576,7 +568,7 @@ function ShopContent() {
               <div
                 className={
                   viewMode === 'grid'
-                    ? 'grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6'
+                    ? 'grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6'
                     : 'space-y-4'
                 }
               >
@@ -585,19 +577,19 @@ function ShopContent() {
                 ))}
               </div>
             ) : (
-              <div className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF0DD] to-[#F3E0C0] rounded-3xl border-2 border-[#D4AF37]/75 p-12 text-center space-y-4 shadow-[0_14px_34px_rgba(56,7,37,0.08)]">
-                <div className="mx-auto w-14 h-14 rounded-full bg-gradient-to-b from-[#760159] to-[#280619] border border-[#D4AF37] flex items-center justify-center shadow-md">
-                  <LotusIcon className="w-7 h-6 text-[#FFE59E]" />
+              <div className="bg-white rounded-3xl border border-[#EAE2F0] p-12 text-center space-y-4 shadow-subtle">
+                <div className="mx-auto w-14 h-14 rounded-full bg-[#F7F3FA] border border-[#EAE2F0] flex items-center justify-center">
+                  <LotusIcon className="w-6 h-6 text-[#720156]" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-[#280619]">
-                  No Couture Ensembles Found
+                <h3 className="font-serif text-xl font-semibold text-[#1E1326]">
+                  No Matching Pieces Found
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5C3D1E] max-w-sm mx-auto font-normal">
-                  We could not find any products matching your selected filters. Try clearing your filters or exploring our other collections.
+                <p className="text-sm text-[#5B4E66] max-w-sm mx-auto">
+                  Try clearing your filters or exploring our other curated collections.
                 </p>
                 <button
                   onClick={clearAllFilters}
-                  className="px-7 py-2.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D4AF37] text-[#280619] border border-[#FFFDF9] text-xs font-extrabold uppercase tracking-[0.18em] shadow-[0_8px_22px_rgba(212,175,55,0.4)] cursor-pointer"
+                  className="px-7 py-2.5 rounded-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] text-xs font-semibold tracking-wide transition-colors cursor-pointer"
                 >
                   Clear All Filters
                 </button>
@@ -606,7 +598,7 @@ function ShopContent() {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2.5 pt-10">
+              <div className="flex items-center justify-center gap-2 pt-10">
                 {[...Array(totalPages)].map((_, idx) => {
                   const pNum = idx + 1;
                   return (
@@ -618,10 +610,10 @@ function ShopContent() {
                         params.set('page', pNum.toString());
                         router.push(`/shop?${params.toString()}`);
                       }}
-                      className={`w-9 h-9 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
+                      className={`w-9 h-9 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                         page === pNum
-                          ? 'bg-gradient-to-r from-[#760159] via-[#5B0E3D] to-[#760159] text-[#FFE59E] border-2 border-[#D4AF37] shadow-md scale-105'
-                          : 'bg-[#FFFDF9] border border-[#D4AF37]/50 text-[#2C1810] hover:border-[#D4AF37]'
+                          ? 'bg-[#720156] text-[#F7EED7]'
+                          : 'bg-white border border-[#E5DBEE] text-[#2E203B] hover:border-[#720156]'
                       }`}
                     >
                       {pNum}
@@ -638,29 +630,25 @@ function ShopContent() {
       {isMobileFilterOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-[#1A0310]/75 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#1B072A]/45 backdrop-blur-xs"
             onClick={() => setIsMobileFilterOpen(false)}
           />
-          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-[#FDF6EC] border-l-2 border-[#D4AF37] p-6 shadow-2xl overflow-y-auto flex flex-col justify-between">
+          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-white border-l border-[#EAE2F0] p-6 shadow-2xl overflow-y-auto flex flex-col justify-between">
             <div className="space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-[#D4AF37]/40">
-                <div className="flex items-center gap-2">
-                  <NalmaraEmblem className="w-6 h-6" />
-                  <h3 className="font-serif font-bold text-base text-[#280619]">
-                    Filter Collections
-                  </h3>
-                </div>
+              <div className="flex items-center justify-between pb-4 border-b border-[#F2ECF7]">
+                <h3 className="font-serif font-semibold text-lg text-[#1E1326]">
+                  Filters
+                </h3>
                 <button
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="p-1.5 rounded-full bg-[#760159] text-[#FFE59E] border border-[#D4AF37]/75"
+                  className="p-1.5 rounded-full bg-[#F7F3FA] text-[#720156]"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Categories */}
               <div className="space-y-2">
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#8C5818]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
                   Categories
                 </span>
                 <div className="space-y-1.5">
@@ -669,13 +657,13 @@ function ShopContent() {
                       handleCategorySelect('');
                       setIsMobileFilterOpen(false);
                     }}
-                    className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold ${
+                    className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium ${
                       !selectedCategory
-                        ? 'bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] border border-[#D4AF37] font-bold'
-                        : 'text-[#2C1810] bg-[#FFFDF9] border border-[#D4AF37]/40'
+                        ? 'bg-[#720156] text-[#F7EED7] font-semibold'
+                        : 'text-[#2E203B] bg-[#F7F3FA]'
                     }`}
                   >
-                    All Sarees & Attire
+                    All Collections
                   </button>
                   {categories.map((c) => (
                     <button
@@ -684,10 +672,10 @@ function ShopContent() {
                         handleCategorySelect(c.slug);
                         setIsMobileFilterOpen(false);
                       }}
-                      className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold ${
+                      className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium ${
                         selectedCategory === c.slug
-                          ? 'bg-gradient-to-r from-[#760159] to-[#5B0E3D] text-[#FFE59E] border border-[#D4AF37] font-bold'
-                          : 'text-[#2C1810] bg-[#FFFDF9] border border-[#D4AF37]/40'
+                          ? 'bg-[#720156] text-[#F7EED7] font-semibold'
+                          : 'text-[#2E203B] bg-[#F7F3FA]'
                       }`}
                     >
                       {c.name}
@@ -696,9 +684,8 @@ function ShopContent() {
                 </div>
               </div>
 
-              {/* Price Presets */}
-              <div className="space-y-2 pt-4 border-t border-[#D4AF37]/40">
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#8C5818]">
+              <div className="space-y-2 pt-4 border-t border-[#F2ECF7]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
                   Price Range
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -707,7 +694,7 @@ function ShopContent() {
                       handlePricePreset('', '799');
                       setIsMobileFilterOpen(false);
                     }}
-                    className="p-2 rounded-xl border border-[#D4AF37]/50 bg-[#FFFDF9] text-[#280619] font-semibold text-center"
+                    className="p-2 rounded-xl border border-[#E5DBEE] bg-white text-[#1E1326] font-medium text-center"
                   >
                     Under ₹799
                   </button>
@@ -716,7 +703,7 @@ function ShopContent() {
                       handlePricePreset('800', '1499');
                       setIsMobileFilterOpen(false);
                     }}
-                    className="p-2 rounded-xl border border-[#D4AF37]/50 bg-[#FFFDF9] text-[#280619] font-semibold text-center"
+                    className="p-2 rounded-xl border border-[#E5DBEE] bg-white text-[#1E1326] font-medium text-center"
                   >
                     ₹800 – ₹1,499
                   </button>
@@ -725,7 +712,7 @@ function ShopContent() {
                       handlePricePreset('1500', '2999');
                       setIsMobileFilterOpen(false);
                     }}
-                    className="p-2 rounded-xl border border-[#D4AF37]/50 bg-[#FFFDF9] text-[#280619] font-semibold text-center"
+                    className="p-2 rounded-xl border border-[#E5DBEE] bg-white text-[#1E1326] font-medium text-center"
                   >
                     ₹1,500 – ₹2,999
                   </button>
@@ -734,7 +721,7 @@ function ShopContent() {
                       handlePricePreset('3000', '');
                       setIsMobileFilterOpen(false);
                     }}
-                    className="p-2 rounded-xl border border-[#D4AF37]/50 bg-[#FFFDF9] text-[#280619] font-semibold text-center"
+                    className="p-2 rounded-xl border border-[#E5DBEE] bg-white text-[#1E1326] font-medium text-center"
                   >
                     ₹3,000+
                   </button>
@@ -742,19 +729,19 @@ function ShopContent() {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[#D4AF37]/40 flex gap-3">
+            <div className="pt-6 border-t border-[#F2ECF7] flex gap-3">
               <button
                 onClick={() => {
                   clearAllFilters();
                   setIsMobileFilterOpen(false);
                 }}
-                className="flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-full border border-[#D4AF37] bg-[#FFFDF9] text-[#280619]"
+                className="flex-1 py-2.5 text-xs font-semibold rounded-full border border-[#DFD2EA] bg-white text-[#2E203B]"
               >
                 Reset
               </button>
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="flex-1 py-2.5 text-xs font-extrabold uppercase tracking-wider rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D4AF37] text-[#280619] shadow-md"
+                className="flex-1 py-2.5 text-xs font-semibold rounded-full bg-[#720156] text-[#F7EED7]"
               >
                 Apply
               </button>
@@ -770,10 +757,10 @@ export default function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FDF6EC] flex items-center justify-center">
+        <div className="min-h-screen bg-[#FCFBFD] flex items-center justify-center">
           <div className="text-center space-y-3">
-            <LotusIcon className="w-10 h-8 mx-auto text-[#D4AF37] animate-pulse" />
-            <p className="text-xs font-serif text-[#280619]">Loading Collections...</p>
+            <LotusIcon className="w-8 h-8 mx-auto text-[#720156] animate-pulse" />
+            <p className="text-sm font-sans text-[#5B4E66]">Loading Collections...</p>
           </div>
         </div>
       }

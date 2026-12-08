@@ -56,7 +56,6 @@ export const ProductGallery = ({ images, productName, activeImageIndex }: Produc
 
   return (
     <div className="flex flex-col-reverse md:flex-row gap-4">
-      {/* Thumbnails (Horizontal on mobile, vertical on desktop) */}
       {galleryImages.length > 1 && (
         <div className="flex md:flex-col gap-3 overflow-x-auto md:overflow-y-auto max-h-[600px] scrollbar-none py-1">
           {galleryImages.map((img, idx) => (
@@ -65,8 +64,8 @@ export const ProductGallery = ({ images, productName, activeImageIndex }: Produc
               onClick={() => setSelectedIndex(idx)}
               className={`relative w-16 h-20 md:w-20 md:h-24 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all cursor-pointer ${
                 selectedIndex === idx
-                  ? 'border-[#D4AF37] ring-2 ring-[#760159] shadow-lg scale-105'
-                  : 'border-[#D4AF37]/35 opacity-70 hover:opacity-100'
+                  ? 'border-[#720156] ring-2 ring-[#D6B676]/60'
+                  : 'border-[#EAE2F0] opacity-75 hover:opacity-100'
               }`}
             >
               <Image
@@ -81,16 +80,10 @@ export const ProductGallery = ({ images, productName, activeImageIndex }: Produc
         </div>
       )}
 
-      {/* Main Image Display with 24K Gold Bezel & Corner Brackets */}
-      <div className="relative flex-1 aspect-[3/4] md:max-h-[600px] bg-gradient-to-b from-[#760159] to-[#240415] rounded-3xl overflow-hidden border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(40,6,25,0.28)] p-1.5">
-        {/* Corner Filigree Brackets */}
-        <div className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#FFE59E] z-20 pointer-events-none" />
-        <div className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-[#FFE59E] z-20 pointer-events-none" />
-        <div className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-[#FFE59E] z-20 pointer-events-none" />
-        <div className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-[#FFE59E] z-20 pointer-events-none" />
-
+      {/* Clean Framed Main Image */}
+      <div className="relative flex-1 aspect-[3/4] md:max-h-[600px] bg-[#F7F3FA] rounded-3xl overflow-hidden border border-[#EAE2F0] shadow-card">
         <div
-          className="relative w-full h-full cursor-crosshair overflow-hidden rounded-[20px] border border-[#D4AF37]/50"
+          className="relative w-full h-full cursor-crosshair overflow-hidden"
           onMouseEnter={() => setIsZoomed(true)}
           onMouseLeave={() => setIsZoomed(false)}
           onMouseMove={handleMouseMove}
@@ -115,19 +108,18 @@ export const ProductGallery = ({ images, productName, activeImageIndex }: Produc
           />
         </div>
 
-        {/* Previous / Next buttons */}
         {galleryImages.length > 1 && (
           <>
             <button
               onClick={handlePrev}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-[#280619]/90 border border-[#D4AF37] text-[#FFE59E] hover:bg-[#760159] shadow-lg transition-all cursor-pointer"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white/90 hover:bg-[#720156] text-[#720156] hover:text-[#F7EED7] border border-[#EAE2F0] shadow-md transition-colors cursor-pointer"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={handleNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-[#280619]/90 border border-[#D4AF37] text-[#FFE59E] hover:bg-[#760159] shadow-lg transition-all cursor-pointer"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white/90 hover:bg-[#720156] text-[#720156] hover:text-[#F7EED7] border border-[#EAE2F0] shadow-md transition-colors cursor-pointer"
               aria-label="Next image"
             >
               <ChevronRight className="w-5 h-5" />
@@ -135,28 +127,27 @@ export const ProductGallery = ({ images, productName, activeImageIndex }: Produc
           </>
         )}
 
-        {/* Fullscreen Trigger */}
         <button
           onClick={() => setIsFullscreen(true)}
-          className="absolute bottom-5 right-5 z-20 p-2.5 rounded-full bg-[#280619]/90 border border-[#D4AF37] text-[#FFE59E] hover:bg-[#760159] shadow-lg transition-colors cursor-pointer"
+          className="absolute bottom-4 right-4 z-20 p-2.5 rounded-full bg-white/90 hover:bg-[#720156] text-[#720156] hover:text-[#F7EED7] border border-[#EAE2F0] shadow-md transition-colors cursor-pointer"
           aria-label="View fullscreen"
         >
           <Maximize2 className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Fullscreen Gallery Lightbox Modal */}
+      {/* Fullscreen Lightbox */}
       {isFullscreen && (
-        <div className="fixed inset-0 z-50 bg-[#1C0411]/95 backdrop-blur-lg flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#180627]/95 backdrop-blur-md flex items-center justify-center p-4">
           <button
             onClick={() => setIsFullscreen(false)}
-            className="absolute top-6 right-6 p-3 rounded-full bg-[#760159] border border-[#D4AF37] text-[#FFE59E] hover:bg-[#5B0E3D] transition-colors cursor-pointer"
+            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-[#EFE1BD] transition-colors cursor-pointer"
             aria-label="Close fullscreen view"
           >
             <X className="w-6 h-6" />
           </button>
 
-          <div className="relative w-full max-w-4xl h-[80vh] border border-[#D4AF37]/50 rounded-2xl overflow-hidden">
+          <div className="relative w-full max-w-4xl h-[80vh] rounded-2xl overflow-hidden">
             <Image
               src={currentImage.url}
               alt={currentImage.alt || productName}
@@ -170,13 +161,13 @@ export const ProductGallery = ({ images, productName, activeImageIndex }: Produc
             <>
               <button
                 onClick={handlePrev}
-                className="absolute left-6 top-1/2 -translate-y-1/2 p-4 rounded-full bg-[#760159] border border-[#D4AF37] text-[#FFE59E] hover:bg-[#5B0E3D] transition-colors cursor-pointer"
+                className="absolute left-6 top-1/2 -translate-y-1/2 p-3.5 rounded-full bg-white/10 hover:bg-white/20 text-[#EFE1BD] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
               <button
                 onClick={handleNext}
-                className="absolute right-6 top-1/2 -translate-y-1/2 p-4 rounded-full bg-[#760159] border border-[#D4AF37] text-[#FFE59E] hover:bg-[#5B0E3D] transition-colors cursor-pointer"
+                className="absolute right-6 top-1/2 -translate-y-1/2 p-3.5 rounded-full bg-white/10 hover:bg-white/20 text-[#EFE1BD] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>

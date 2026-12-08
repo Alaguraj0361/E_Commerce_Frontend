@@ -162,12 +162,12 @@ function TrackOrderContent() {
 
       {/* 2. TRACKING INPUT CARD */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 sm:p-8 border-2 border-[#D4AF37]/75 shadow-[0_20px_50px_rgba(14,11,9,0.12)] space-y-6">
-          <div className="absolute inset-[5px] rounded-[20px] border border-[#D4AF37]/25 pointer-events-none" />
+        <div className="relative bg-gradient-to-b from-[#FFFFFF] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 sm:p-8 border-2 border-[#D6B676]/75 shadow-[0_20px_50px_rgba(14,11,9,0.12)] space-y-6">
+          <div className="absolute inset-[5px] rounded-[20px] border border-[#D6B676]/25 pointer-events-none" />
           <form onSubmit={handleTrackSubmit} className="relative z-10 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0E0B09] mb-1.5">
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#1E1326] mb-1.5">
                   Order ID or Order Number <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
@@ -178,13 +178,13 @@ function TrackOrderContent() {
                     value={orderId}
                     onChange={(e) => setOrderId(e.target.value)}
                     placeholder="e.g. ORD-20260929-9377"
-                    className="w-full bg-[#FFFDF9] text-[#0E0B09] placeholder:text-[#8C7A65] text-xs px-4 py-3 pl-10 rounded-xl border border-[#D4AF37]/60 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                    className="w-full bg-[#FFFFFF] text-[#1E1326] placeholder:text-[#8C7A65] text-xs px-4 py-3 pl-10 rounded-xl border border-[#D6B676]/60 focus:outline-none focus:ring-2 focus:ring-[#D6B676]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0E0B09] mb-1.5">
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#1E1326] mb-1.5">
                   Email or Mobile (Optional)
                 </label>
                 <div className="relative">
@@ -194,7 +194,7 @@ function TrackOrderContent() {
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
                     placeholder="e.g. customer@example.com"
-                    className="w-full bg-[#FFFDF9] text-[#0E0B09] placeholder:text-[#8C7A65] text-xs px-4 py-3 pl-10 rounded-xl border border-[#D4AF37]/60 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                    className="w-full bg-[#FFFFFF] text-[#1E1326] placeholder:text-[#8C7A65] text-xs px-4 py-3 pl-10 rounded-xl border border-[#D6B676]/60 focus:outline-none focus:ring-2 focus:ring-[#D6B676]"
                   />
                 </div>
               </div>
@@ -203,16 +203,16 @@ function TrackOrderContent() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D4AF37] text-[#0E0B09] border border-[#FFFDF9] text-xs font-extrabold uppercase tracking-[0.2em] transition-all shadow-[0_12px_28px_rgba(212,175,55,0.45)] flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
+              className="w-full py-4 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#EFE1BD] to-[#D6B676] text-[#1E1326] border border-[#FFFFFF] text-xs font-extrabold uppercase tracking-[0.2em] transition-all shadow-[0_12px_28px_rgba(212,175,55,0.45)] flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#0E0B09]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#1E1326]" />
                   Locating Royal Shipment...
                 </>
               ) : (
                 <>
-                  <Search className="w-4 h-4 text-[#0E0B09]" />
+                  <Search className="w-4 h-4 text-[#1E1326]" />
                   Track Order Status
                 </>
               )}
@@ -220,7 +220,7 @@ function TrackOrderContent() {
           </form>
 
           {/* Quick Click-to-Track Section */}
-          <div className="relative z-10 pt-3 border-t border-[#D4AF37]/35 space-y-2">
+          <div className="relative z-10 pt-3 border-t border-[#D6B676]/35 space-y-2">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#8C6518] block">
               {userOrders.length > 0 ? 'Your Recent Orders (Click to track):' : 'Sample Orders (Click to preview live tracking):'}
             </span>
@@ -234,7 +234,7 @@ function TrackOrderContent() {
                         setOrderId(uo.orderNumber || uo._id);
                         performTrack(uo.orderNumber || uo._id);
                       }}
-                      className="px-3.5 py-1.5 rounded-full bg-[#0E0B09] text-[#FFE59E] border border-[#D4AF37] text-xs font-bold transition-all cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-[#1E1326] text-[#EFE1BD] border border-[#D6B676] text-xs font-bold transition-all cursor-pointer"
                     >
                       #{uo.orderNumber} ({uo.orderStatus})
                     </button>
@@ -251,16 +251,16 @@ function TrackOrderContent() {
                         setOrderId(sample.num);
                         performTrack(sample.num);
                       }}
-                      className="px-3.5 py-1.5 rounded-full bg-[#0E0B09] text-[#FFE59E] border border-[#D4AF37] text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-[#1E1326] text-[#EFE1BD] border border-[#D6B676] text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3 text-[#D4AF37]" />
+                      <Sparkles className="w-3 h-3 text-[#D6B676]" />
                       #{sample.num} ({sample.status})
                     </button>
                   ))}
             </div>
           </div>
 
-          <div className="relative z-10 text-center pt-2 border-t border-[#D4AF37]/35 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#5C4934]">
+          <div className="relative z-10 text-center pt-2 border-t border-[#D6B676]/35 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#5C4934]">
             <span>Where is my Order ID? Check your confirmation SMS or email invoice.</span>
             <Link href="/account/orders" className="text-[#8C6518] font-extrabold hover:underline">
               View All Account Orders →
@@ -272,7 +272,7 @@ function TrackOrderContent() {
       {/* 3. ERROR MESSAGE */}
       {error && (
         <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-          <div className="p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#D4AF37] text-[#0E0B09] text-xs flex items-start gap-3 shadow-sm">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border-2 border-[#D6B676] text-[#1E1326] text-xs flex items-start gap-3 shadow-sm">
             <AlertCircle className="w-5 h-5 text-[#8C6518] shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="font-bold">Unable to Locate Order</p>
@@ -297,13 +297,13 @@ function TrackOrderContent() {
       {/* 4. TRACKING RESULTS (If Found) */}
       {order && (
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-fade-in">
-          <div className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 sm:p-8 border-2 border-[#D4AF37]/75 shadow-lg space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D4AF37]/40 pb-6">
+          <div className="relative bg-gradient-to-b from-[#FFFFFF] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl p-6 sm:p-8 border-2 border-[#D6B676]/75 shadow-lg space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D6B676]/40 pb-6">
               <div>
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#8C6518] block">
                   ORDER PARTICULARS
                 </span>
-                <h3 className="font-serif text-2xl font-bold text-[#0E0B09] mt-0.5">
+                <h3 className="font-serif text-2xl font-bold text-[#1E1326] mt-0.5">
                   Order #{order.orderNumber || order._id.slice(-8).toUpperCase()}
                 </h3>
                 <p className="text-xs text-[#6B5740] mt-1">
@@ -312,10 +312,10 @@ function TrackOrderContent() {
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#0E0B09] text-[#FFE59E] border border-[#D4AF37]">
+                <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#1E1326] text-[#EFE1BD] border border-[#D6B676]">
                   {order.orderStatus}
                 </span>
-                <span className="text-base font-serif font-extrabold text-[#0E0B09]">
+                <span className="text-base font-serif font-extrabold text-[#1E1326]">
                   {formatCurrency(order.total || order.totalAmount || 0)}
                 </span>
               </div>
@@ -326,7 +326,7 @@ function TrackOrderContent() {
               <div className="relative">
                 <div className="hidden sm:block absolute top-5 left-8 right-8 h-1 bg-[#E8DEC8]">
                   <div
-                    className="h-full bg-gradient-to-r from-[#0E0B09] to-[#D4AF37] transition-all duration-700"
+                    className="h-full bg-gradient-to-r from-[#1E1326] to-[#D6B676] transition-all duration-700"
                     style={{
                       width: `${(currentStep / (TRACKING_STEPS.length - 1)) * 100}%`,
                     }}
@@ -345,12 +345,12 @@ function TrackOrderContent() {
                         <div
                           className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs transition-all shadow-md shrink-0 ${
                             isCompleted
-                              ? 'bg-[#0E0B09] text-[#FFE59E] border-2 border-[#D4AF37]'
-                              : 'bg-[#FFFDF9] text-[#8C7A65] border-2 border-[#D4AF37]/40'
-                          } ${isCurrent ? 'ring-4 ring-[#D4AF37]/30 scale-110' : ''}`}
+                              ? 'bg-[#1E1326] text-[#EFE1BD] border-2 border-[#D6B676]'
+                              : 'bg-[#FFFFFF] text-[#8C7A65] border-2 border-[#D6B676]/40'
+                          } ${isCurrent ? 'ring-4 ring-[#D6B676]/30 scale-110' : ''}`}
                         >
                           {isCompleted ? (
-                            <CheckCircle2 className="w-5 h-5 text-[#D4AF37]" />
+                            <CheckCircle2 className="w-5 h-5 text-[#D6B676]" />
                           ) : (
                             idx + 1
                           )}
@@ -359,7 +359,7 @@ function TrackOrderContent() {
                         <div>
                           <p
                             className={`text-xs font-serif font-bold ${
-                              isCompleted ? 'text-[#0E0B09]' : 'text-[#8C7A65]'
+                              isCompleted ? 'text-[#1E1326]' : 'text-[#8C7A65]'
                             }`}
                           >
                             {step.label}
@@ -377,15 +377,15 @@ function TrackOrderContent() {
 
             {/* Items in this Order */}
             {order.items && order.items.length > 0 && (
-              <div className="border-t border-[#D4AF37]/35 pt-6 space-y-4">
-                <h4 className="font-serif font-bold text-sm text-[#0E0B09] uppercase tracking-wider">
+              <div className="border-t border-[#D6B676]/35 pt-6 space-y-4">
+                <h4 className="font-serif font-bold text-sm text-[#1E1326] uppercase tracking-wider">
                   Garments in this Consignment ({order.items.length})
                 </h4>
-                <div className="divide-y divide-[#D4AF37]/30">
+                <div className="divide-y divide-[#D6B676]/30">
                   {order.items.map((item, i) => (
                     <div key={i} className="py-3 flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <div className="relative w-12 h-16 rounded-xl bg-[#0E0B09] overflow-hidden shrink-0 border border-[#D4AF37]">
+                        <div className="relative w-12 h-16 rounded-xl bg-[#1E1326] overflow-hidden shrink-0 border border-[#D6B676]">
                           {item.image ? (
                             <Image
                               src={item.image}
@@ -394,17 +394,17 @@ function TrackOrderContent() {
                               className="object-cover"
                             />
                           ) : (
-                            <Package className="w-6 h-6 text-[#FFE59E] m-auto mt-5" />
+                            <Package className="w-6 h-6 text-[#EFE1BD] m-auto mt-5" />
                           )}
                         </div>
                         <div>
-                          <p className="text-xs font-serif font-bold text-[#0E0B09]">{item.name}</p>
+                          <p className="text-xs font-serif font-bold text-[#1E1326]">{item.name}</p>
                           <p className="text-[11px] text-[#6B5740]">
                             Qty: {item.quantity} × {formatCurrency(item.price)}
                           </p>
                         </div>
                       </div>
-                      <span className="text-xs font-serif font-extrabold text-[#0E0B09]">
+                      <span className="text-xs font-serif font-extrabold text-[#1E1326]">
                         {formatCurrency(item.price * item.quantity)}
                       </span>
                     </div>
@@ -415,10 +415,10 @@ function TrackOrderContent() {
 
             {/* Delivery Destination */}
             {order.shippingAddress && (
-              <div className="border-t border-[#D4AF37]/35 pt-4 flex items-start gap-3 text-xs text-[#5C4934]">
+              <div className="border-t border-[#D6B676]/35 pt-4 flex items-start gap-3 text-xs text-[#5C4934]">
                 <MapPin className="w-4 h-4 text-[#8C6518] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#0E0B09]">Delivery Destination: </strong>
+                  <strong className="text-[#1E1326]">Delivery Destination: </strong>
                   {order.shippingAddress.fullName}, {order.shippingAddress.addressLine1},{' '}
                   {order.shippingAddress.city}, {order.shippingAddress.state} –{' '}
                   {order.shippingAddress.postalCode}
@@ -431,20 +431,20 @@ function TrackOrderContent() {
 
       {/* 5. LIVE SUPPORT CALLOUT */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="p-8 rounded-3xl bg-gradient-to-r from-[#0E0B09] via-[#17120D] to-[#0E0B09] text-white border-2 border-[#D4AF37] shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="p-8 rounded-3xl bg-gradient-to-r from-[#1E1326] via-[#17120D] to-[#1E1326] text-white border-2 border-[#D6B676] shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center sm:text-left">
-            <h4 className="font-serif text-xl font-bold text-[#FFE59E]">
+            <h4 className="font-serif text-xl font-bold text-[#EFE1BD]">
               Need Urgent Courier Support?
             </h4>
             <p className="text-xs text-[#EDE3D2]/85 font-light max-w-md leading-relaxed">
-              If your parcel has been in transit longer than expected, message our dispatch manager at <strong className="text-[#FFE59E]">6383163609 | 7871207631</strong> with your Order ID.
+              If your parcel has been in transit longer than expected, message our dispatch manager at <strong className="text-[#EFE1BD]">6383163609 | 7871207631</strong> with your Order ID.
             </p>
           </div>
           <a
             href="https://wa.me/916383163609"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D4AF37] text-[#0E0B09] border border-[#FFFDF9] text-xs font-extrabold uppercase tracking-wider shrink-0 transition-all shadow-md inline-flex items-center gap-2"
+            className="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#EFE1BD] to-[#D6B676] text-[#1E1326] border border-[#FFFFFF] text-xs font-extrabold uppercase tracking-wider shrink-0 transition-all shadow-md inline-flex items-center gap-2"
           >
             WhatsApp Support <ArrowRight className="w-4 h-4" />
           </a>
