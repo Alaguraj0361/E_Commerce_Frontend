@@ -153,48 +153,42 @@ const HERO_SHOWCASE_ITEMS = [
   },
 ];
 
-const STITCHING_SERVICES = [
+const STITCHING_SERVICE_GROUPS = [
   {
-    label: 'Saree Blouse Stitching',
-    subtitle: 'Princess cut with pure mulmul lining',
-    tag: '2–4 Days',
-    image: '/images/nalmara/hd/prod_blouse_piece_hd.jpg',
-    href: '/stitching-services/saree-blouse-stitching',
-  },
-  {
-    label: 'Bridal & Designer Blouses',
-    subtitle: 'Hand Aari, Zardozi & cutwork craft',
-    tag: 'Bridal Craft',
+    title: 'Blouse Varieties',
     image: '/images/nalmara/hd/stitching_blouse_hd.jpg',
-    href: '/stitching-services/bridal-designer-blouses',
+    href: '/stitching-services/saree-blouse-stitching',
+    items: [
+      'Normal Blouse',
+      'Trending Blouse',
+      'Bridal Blouse',
+      'Embroidery & Aariwork Blouse',
+    ],
   },
   {
-    label: "Girls' Frocks & Gowns",
-    subtitle: 'Birthday gowns & featherlight cancan',
-    tag: 'Kids Couture',
-    image: '/images/nalmara/hd/prod_kids_frock_hd.jpg',
-    href: '/stitching-services/girls-frocks-gowns',
-  },
-  {
-    label: 'Pavadai Sattai & Pattu Pavadai',
-    subtitle: 'Box-pleat pattu with extra growth tuck',
-    tag: 'Traditional',
-    image: '/images/nalmara/hd/cat_kidswear_hd.jpg',
-    href: '/stitching-services/pavadai-sattai-pattu-pavadai',
-  },
-  {
-    label: 'Lehenga Choli & Half Saree',
-    subtitle: '16-kali flare & traditional dhavani',
-    tag: 'Festive Flair',
-    image: '/images/nalmara/hd/cat_lehengas_hd.jpg',
+    title: 'Traditional & Party Wear',
+    image: '/images/nalmara/hd/prod_party_wear_gown_hd.jpg',
     href: '/stitching-services/lehenga-choli-half-saree',
+    items: [
+      'Long Top',
+      'Chudithar',
+      'Maxi',
+      'Gown',
+      'Lehenga',
+      'Saree Converted Long Top & Chudithar',
+      'Western Dress',
+    ],
   },
   {
-    label: 'Kurti & Salwar Stitching',
-    subtitle: 'Anarkali, straight suits & tailored pants',
-    tag: 'Custom Fit',
-    image: '/images/nalmara/hd/cat_kurti_sets_hd.jpg',
-    href: '/stitching-services/kurti-salwar-stitching',
+    title: "Children's Wear",
+    image: '/images/nalmara/hd/cat_kidswear_hd.jpg',
+    href: '/stitching-services/girls-frocks-gowns',
+    items: [
+      'Gown',
+      'Pattu Pavadai',
+      'Lehenga',
+      'Western Dress',
+    ],
   },
 ];
 
@@ -265,8 +259,43 @@ const FAQ_ITEMS = [
 ];
 
 // ============================================================================
-// CLEAN EDITORIAL CATEGORY CARD
+// LUXURY GOLD-RING CIRCULAR CATEGORY CARD WITH PURPLE ICON PILL
 // ============================================================================
+const CategorySilhouetteIcon = ({ name }: { name: string }) => {
+  const key = name.toLowerCase();
+  // Blouse silhouette
+  if (key.includes('blouse') || key.includes('aari')) {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+        <path d="M7.5 4L3 7.5L5.2 11.5L7.5 10.2V19H16.5V10.2L18.8 11.5L21 7.5L16.5 4C15.5 5.6 13.9 6.6 12 6.6C10.1 6.6 8.5 5.6 7.5 4Z" />
+      </svg>
+    );
+  }
+  // Saree silhouette
+  if (key.includes('saree') || key.includes('silk')) {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+        <path d="M9 4.5C9 3.7 9.7 3 10.5 3H13.5C14.3 3 15 3.7 15 4.5L15.8 9.2L17.5 21H7.5L8.6 12.2L6.8 9.8L9 4.5Z" />
+        <path d="M9.5 4.5L15.2 11.5" stroke="#720156" strokeWidth="1.2" />
+      </svg>
+    );
+  }
+  // Kids / Frock flared dress silhouette
+  if (key.includes('child') || key.includes('kid') || key.includes('frock') || key.includes('pattu')) {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+        <path d="M9.5 3.5L12 5.2L14.5 3.5L15.8 5.8L14.2 10.2L19 19.5H5L9.8 10.2L8.2 5.8L9.5 3.5Z" />
+      </svg>
+    );
+  }
+  // Maxi / Gown / Long Top / Sudidar / Women's Wear silhouette
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+      <path d="M9.8 3.5L12 5.5L14.2 3.5L15.6 5.5L14.4 9.5L16.8 20.5H7.2L9.6 9.5L8.4 5.5L9.8 3.5Z" />
+    </svg>
+  );
+};
+
 const CategoryCard = ({ cat }: { cat: Category }) => {
   const primarySrc = getCategoryImage(cat);
   const fallbackSrc = getCategoryFallbackImage(`${cat.slug || ''} ${cat.name || ''}`);
@@ -276,33 +305,145 @@ const CategoryCard = ({ cat }: { cat: Category }) => {
     setImgSrc(getCategoryImage(cat));
   }, [cat]);
 
+  const safeId = String(cat._id || cat.slug || 'cat').replace(/[^a-zA-Z0-9_-]/g, '');
+
   return (
     <Link
       href={`/shop?category=${cat.slug}`}
-      className="group relative rounded-2xl overflow-hidden bg-white border border-[#EAE2F0] hover:border-[#D6B676] shadow-subtle card-royal-lift block"
+      className="group flex flex-col items-center text-center focus:outline-none"
     >
-      <div className="relative aspect-[4/5] w-full bg-[#F7F3FA] overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={imgSrc}
-          alt={cat.name}
-          onError={() => {
-            if (imgSrc !== fallbackSrc) setImgSrc(fallbackSrc);
-          }}
-          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#4D013A]/85 via-[#4D013A]/15 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
-          <div>
-            <h3 className="font-serif text-base sm:text-lg font-medium text-white leading-snug">
-              {cat.name}
-            </h3>
-            <span className="inline-flex items-center gap-1 text-[11px] font-sans font-medium text-[#EFE1BD] mt-0.5 group-hover:gap-1.5 transition-all">
-              <span>Explore</span>
-              <ArrowRight className="w-3 h-3" />
-            </span>
+      {/* Sculpted Luxury Circle Elementor Composition */}
+      <div className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-[214px] lg:h-[214px] xl:w-[232px] xl:h-[232px] shrink-0 transition-transform duration-300 group-hover:-translate-y-2">
+        {/* Back Sculptural SVG: Lush Lilac Halos, Bold #720156 Crescent Ribbon & Metallic Gold Botanical Sprig */}
+        <svg
+          viewBox="-16 -16 272 272"
+          fill="none"
+          className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={`catLeafGold-${safeId}`} x1="0" y1="20" x2="60" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FCE79D" />
+              <stop offset="50%" stopColor="#D4A43C" />
+              <stop offset="100%" stopColor="#A6761B" />
+            </linearGradient>
+            <linearGradient id={`catPurpleSwoosh-${safeId}`} x1="150" y1="30" x2="238" y2="215" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#A81384" />
+              <stop offset="55%" stopColor="#720156" />
+              <stop offset="100%" stopColor="#4A0138" />
+            </linearGradient>
+            <linearGradient id={`catLilacHalo-${safeId}`} x1="140" y1="10" x2="240" y2="225" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#E6C3F7" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#F4E2FC" stopOpacity="0.55" />
+            </linearGradient>
+          </defs>
+
+          {/* Soft Pastel Lilac Organic Halos Extending Boldly Top-Right & Right */}
+          <circle
+            cx="188"
+            cy="46"
+            r="30"
+            fill={`url(#catLilacHalo-${safeId})`}
+            className="transition-transform duration-500 origin-center group-hover:scale-105"
+          />
+          <circle
+            cx="216"
+            cy="88"
+            r="12"
+            fill="#E3BCF6"
+            fillOpacity="0.65"
+          />
+          <path
+            d="M174 20 C222 44 246 92 238 148 C232 194 202 226 150 238 C182 216 206 184 212 142 C218 98 206 54 174 20 Z"
+            fill={`url(#catLilacHalo-${safeId})`}
+          />
+
+          {/* Bold Sculpted #720156 Purple Crescent Swooshes Hugging Outer Right & Bottom-Right */}
+          <path
+            d="M182 40 C216 62 234 98 232 136 C224 106 208 74 182 50 Z"
+            fill={`url(#catPurpleSwoosh-${safeId})`}
+          />
+          <path
+            d="M224 150 C228 182 206 216 172 228 C190 208 202 184 206 158 C208 146 220 140 224 150 Z"
+            fill={`url(#catPurpleSwoosh-${safeId})`}
+          />
+
+          {/* Delicate Outer Champagne-Gold Orbital Hairline Arcs */}
+          <path
+            d="M42 204 C10 166 4 108 24 62"
+            stroke="#DFB85A"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeOpacity="0.75"
+          />
+          <path
+            d="M196 36 C228 68 240 116 230 162"
+            stroke="#E5C56F"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeOpacity="0.65"
+          />
+
+          {/* Graceful Hugging Top-Left Metallic Gold Botanical Leaf Sprig */}
+          <path
+            d="M24 114 C14 88 20 58 40 34"
+            stroke="#C99A3B"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          {/* Leaf 1 (Top Tip) */}
+          <path
+            d="M34 50 C28 34 32 22 42 18 C47 30 43 42 34 50 Z"
+            fill={`url(#catLeafGold-${safeId})`}
+          />
+          {/* Leaf 2 (Upper Outer) */}
+          <path
+            d="M22 72 C7 64 3 52 10 44 C20 50 25 60 22 72 Z"
+            fill={`url(#catLeafGold-${safeId})`}
+          />
+          {/* Leaf 3 (Mid Outer) */}
+          <path
+            d="M18 96 C4 92 -1 82 5 73 C14 77 20 86 18 96 Z"
+            fill={`url(#catLeafGold-${safeId})`}
+          />
+          {/* Leaf 4 (Inner Gold Accent Leaf) */}
+          <path
+            d="M29 66 C38 56 48 53 54 58 C47 67 38 69 29 66 Z"
+            fill="#F3D88B"
+          />
+          {/* Tiny Gold Sparkle Dot */}
+          <circle cx="14" cy="34" r="2.2" fill="#DFB85A" />
+        </svg>
+
+        {/* Crisp Multi-Tone Metallic Light-Gold Circular Bezel + Clean White Mat + Live Photo */}
+        <div className="relative z-10 w-full h-full p-[16px] sm:p-[18px]">
+          <div className="w-full h-full rounded-full p-[3.5px] bg-gradient-to-br from-[#FFF1BC] via-[#C9962C] via-60% to-[#F5DC8E] shadow-[0_14px_34px_rgba(114,1,86,0.16)] group-hover:shadow-[0_20px_44px_rgba(114,1,86,0.24)] transition-shadow duration-300">
+            <div className="w-full h-full rounded-full p-[3px] bg-white">
+              <div className="relative w-full h-full rounded-full overflow-hidden bg-[#F3E6FA] ring-1 ring-[#D6B676]/35">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imgSrc}
+                  alt={cat.name}
+                  onError={() => {
+                    if (imgSrc !== fallbackSrc) setImgSrc(fallbackSrc);
+                  }}
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.08]"
+                />
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+
+      {/* Clean, Crisp Luxury Category Name Pill */}
+      <div className="-mt-1 relative z-20 inline-flex items-center gap-2.5 pl-1.5 pr-4 sm:pr-5 py-1.5 rounded-full bg-white group-hover:bg-[#720156] border border-[#D6B676] group-hover:border-[#720156] shadow-[0_8px_22px_rgba(114,1,86,0.09)] group-hover:shadow-[0_12px_28px_rgba(114,1,86,0.24)] transition-all duration-300 max-w-full">
+        <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-[#940872] via-[#720156] to-[#52013E] group-hover:from-[#FFF4CC] group-hover:via-[#EFE1BD] group-hover:to-[#D6B676] text-white group-hover:text-[#720156] flex items-center justify-center shrink-0 shadow-[0_3px_10px_rgba(114,1,86,0.28)] transition-all duration-300">
+          <CategorySilhouetteIcon name={cat.name} />
+        </span>
+        <span className="font-sans font-semibold text-xs sm:text-[13.5px] tracking-[0.02em] text-[#2A0620] group-hover:text-[#FFFDF9] transition-colors whitespace-nowrap">
+          {cat.name}
+        </span>
+        <ChevronRight className="w-3.5 h-3.5 text-[#C99A3B] group-hover:text-[#EFE1BD] -ml-1 transition-transform duration-300 group-hover:translate-x-0.5 shrink-0" />
       </div>
     </Link>
   );
@@ -478,8 +619,8 @@ export default function HomePage() {
   };
 
   const visibleCategories =
-    categories.length > 6
-      ? Array.from({ length: 6 }, (_, i) => categories[(catStartIndex + i) % categories.length])
+    categories.length > 5
+      ? Array.from({ length: 5 }, (_, i) => categories[(catStartIndex + i) % categories.length])
       : categories;
 
   const newArrivalProducts = React.useMemo(() => {
@@ -856,53 +997,37 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================= */}
-      {/* 01B. CLEAN SERVICE ASSURANCE BAR                                  */}
+      {/* 02. SHOP BY CATEGORY (EXACT REFERENCE CIRCLE ELEMENTOR STYLE)     */}
       {/* ================================================================= */}
-      <section className="bg-white border-b border-[#EFE8F4]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {[
-              { icon: Truck, title: 'Free Delivery', sub: 'On orders above ₹2,999' },
-              { icon: Scissors, title: 'Custom Stitching', sub: 'Tailored to your exact fit' },
-              { icon: ShieldCheck, title: 'Quality Assured', sub: 'Hand-checked fabrics' },
-              { icon: MessageCircle, title: 'WhatsApp Stylist', sub: 'Personal order assistance' },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#F7F3FA] border border-[#EAE2F0] text-[#720156] flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-semibold text-[#1E1326] truncate">
-                      {item.title}
-                    </p>
-                    <p className="text-[11px] text-[#7A6D86] truncate">{item.sub}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* 02. SHOP BY CATEGORY                                              */}
-      {/* ================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
-          <div>
-            <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-[#A28142]">
-              Curated Collections
-            </p>
-            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1E1326] mt-1.5">
-              Shop by Category
+      <section className="relative w-full bg-white py-8 sm:py-11 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Centered Dual-Tone "Shop by Category" Heading */}
+          <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight leading-none">
+              <span className="text-[#26041E]">Shop by </span>
+              <span className="italic font-semibold text-[#720156]">Category</span>
             </h2>
+
+            {/* Graceful Gold Ribbon Flourish Under Heading */}
+            <svg
+              viewBox="0 0 240 16"
+              fill="none"
+              className="w-40 sm:w-52 h-3.5 mt-1.5"
+              aria-hidden="true"
+            >
+              <path
+                d="M8 11 C55 1, 95 14, 145 7 C180 2, 210 13, 234 9"
+                stroke="#D6B676"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            {categories.length > 6 && (
-              <div className="flex items-center gap-1.5">
+          {/* 5-Column Category Circles Row with Clean Side Arrows */}
+          <div className="relative px-1 md:px-10">
+            {categories.length > 5 && (
+              <>
                 <button
                   type="button"
                   onClick={() =>
@@ -911,7 +1036,7 @@ export default function HomePage() {
                     )
                   }
                   aria-label="Previous categories"
-                  className="w-9 h-9 rounded-full border border-[#E5DBEE] bg-white hover:border-[#720156] text-[#720156] flex items-center justify-center transition-colors cursor-pointer"
+                  className="hidden md:flex absolute left-0 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#720156] text-[#720156] hover:text-white border border-[#E5D4DF] shadow-sm items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -921,112 +1046,226 @@ export default function HomePage() {
                     setCatStartIndex((prev) => (prev + 1) % categories.length)
                   }
                   aria-label="Next categories"
-                  className="w-9 h-9 rounded-full border border-[#E5DBEE] bg-white hover:border-[#720156] text-[#720156] flex items-center justify-center transition-colors cursor-pointer"
+                  className="hidden md:flex absolute right-0 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#720156] text-[#720156] hover:text-white border border-[#E5D4DF] shadow-sm items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
+              </>
+            )}
+
+            {isCategoriesLoading ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-7 justify-items-center">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <div key={idx} className="flex flex-col items-center gap-3">
+                    <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-[185px] lg:h-[185px] rounded-full bg-[#F5EBF2] animate-pulse" />
+                    <div className="h-9 w-36 rounded-full bg-[#F5EBF2] animate-pulse" />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-8 gap-x-4 sm:gap-6 justify-items-center">
+                {visibleCategories.map((cat) => (
+                  <CategoryCard key={cat._id} cat={cat} />
+                ))}
               </div>
             )}
-            <Link
-              href="/shop"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#720156] hover:text-[#580142] transition-colors"
-            >
-              <span>View All</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
         </div>
-
-        {isCategoriesLoading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
-            {Array.from({ length: 6 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="aspect-[4/5] rounded-2xl bg-[#F3EDF8] animate-pulse"
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
-            {visibleCategories.map((cat) => (
-              <CategoryCard key={cat._id} cat={cat} />
-            ))}
-          </div>
-        )}
       </section>
 
       {/* ================================================================= */}
-      {/* 03. BESPOKE STITCHING ATELIER ("Our Craft, Your Style")           */}
+      {/* 03. OUR STITCHING SERVICES (EXACT REFERENCE ELEMENTOR LOOK)       */}
       {/* ================================================================= */}
-      <section className="bg-[#F7F3FA] border-y border-[#ECE4F3] py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="max-w-xl">
-              <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-[#A28142]">
-                Bespoke Tailoring
-              </p>
-              <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1E1326] mt-1.5">
-                Our Craft, <span className="italic font-normal text-[#720156]">Your Style</span>
-              </h2>
-              <p className="text-sm sm:text-base text-[#5B4E66] mt-2 leading-relaxed">
-                From bridal Aari blouses to kids&apos; pattu pavadai, every piece is tailored to your exact measurements with breathable mulmul lining.
-              </p>
-            </div>
+      <section
+        className="relative w-full py-9 sm:py-12 lg:py-14 overflow-hidden border-y border-[#E9D6B0]/70"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 44%, #FFFDF8 0%, #FEF5E6 48%, #FCECD4 100%)',
+        }}
+      >
+        {/* Subtle Ambient Warm Light-Gold Bokeh Glow */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 22% 18%, rgba(255,255,255,0.72) 0%, transparent 24%), radial-gradient(circle at 78% 22%, rgba(255,255,255,0.68) 0%, transparent 26%), radial-gradient(circle at 50% 90%, rgba(214,182,118,0.14) 0%, transparent 45%)',
+          }}
+        />
 
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/stitching-services"
-                className="px-6 py-2.5 rounded-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
-              >
-                <span>All Stitching Services</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href="https://wa.me/916383163609?text=Hi%20Nalmara%20Fashion%2C%20I%20would%20like%20to%20book%20a%20custom%20stitching%20service."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-full bg-white border border-[#DFD2EA] hover:border-[#720156] text-[#720156] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Tailor</span>
-              </a>
+        {/* 4 Photorealistic Tailoring Studio Corner Props (Exact Reference Framing) */}
+        {/* Top-Left: Draped Purple & Gold Mannequin */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/stitching_corner_tl.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute top-0 left-0 z-0 w-32 lg:w-44 xl:w-48 h-auto object-contain"
+        />
+        {/* Top-Right: Vintage Sewing Machine, Spools & Purple Silk */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/stitching_corner_tr.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute top-0 right-0 z-0 w-44 lg:w-56 xl:w-64 h-auto object-contain"
+        />
+        {/* Bottom-Left: Golden Measuring Tape */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/stitching_corner_bl.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute bottom-0 left-0 z-0 w-32 lg:w-44 xl:w-48 h-auto object-contain"
+        />
+        {/* Bottom-Right: Velvet Pincushion, Spools & Purple Silk */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/stitching_corner_br.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute bottom-0 right-0 z-0 w-44 lg:w-52 xl:w-64 h-auto object-contain"
+        />
+
+        <div className="relative z-10 max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-14">
+          {/* Centered Editorial Header */}
+          <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-9 sm:mb-11">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight leading-none">
+              <span className="text-[#38032B]">Our Stitching </span>
+              <span className="italic font-semibold text-[#720156]">Services</span>
+            </h2>
+
+            <p className="font-serif text-sm sm:text-base text-[#2A1422] mt-2 leading-relaxed max-w-xl">
+              Your design, our craft — custom-stitched to your exact measurements with pure premium finishing.
+            </p>
+
+            {/* Delicate Gold Diamond Divider */}
+            <div className="flex items-center justify-center gap-2 mt-2.5 w-full max-w-[200px]">
+              <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#C99A3B]" />
+              <span className="w-1 h-1 rounded-full bg-[#C99A3B]" />
+              <span className="w-2 h-2 rotate-45 bg-[#C99A3B]" />
+              <span className="w-1 h-1 rounded-full bg-[#C99A3B]" />
+              <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#C99A3B]" />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {STITCHING_SERVICES.map((service) => (
-              <Link
-                key={service.label}
-                href={service.href}
-                className="group bg-white rounded-2xl border border-[#EAE2F0] hover:border-[#D6B676] overflow-hidden shadow-subtle card-royal-lift flex flex-col"
+          {/* 3 Warm-Ivory Cards with Overlapping #720156 Pill Headers & Bottom-Left Purple/Gold Corner Swoosh */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-6 xl:gap-x-7 gap-y-10 items-stretch pt-1">
+            {STITCHING_SERVICE_GROUPS.map((group, groupIdx) => (
+              <div
+                key={group.title}
+                className="group relative rounded-[24px] bg-gradient-to-b from-[#FFFDF9] via-[#FFF9EE] to-[#FAF0DC] border-[1.5px] border-[#DFB966] ring-1 ring-inset ring-white/80 hover:border-[#720156]/60 shadow-[0_14px_34px_rgba(114,1,86,0.10)] hover:shadow-[0_22px_46px_rgba(114,1,86,0.16)] transition-all duration-300 pt-9 pb-4 px-4 sm:px-5 flex flex-col justify-between"
               >
-                <div className="relative aspect-[4/3] w-full bg-[#F3EDF8] overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={service.image}
-                    alt={service.label}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                {/* Overlapping Floating Royal #720156 Glossy Pill Header */}
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 z-20 w-[86%] rounded-full bg-gradient-to-b from-[#A00E7D] via-[#720156] to-[#4D013A] border-[1.5px] border-[#F0D384] shadow-[0_10px_24px_rgba(114,1,86,0.34),inset_0_1px_1px_rgba(255,255,255,0.35)] px-4 py-2.5 flex items-center justify-center gap-2.5">
+                  <span className="text-white shrink-0">
+                    {groupIdx === 0 ? (
+                      <svg viewBox="0 0 36 28" fill="none" className="w-6 h-5">
+                        <path d="M5 23H31V25.5H5V23Z" fill="currentColor" />
+                        <path d="M9 22V11C9 9 10.5 7.5 12.5 7.5H23.5C26 7.5 27.5 9.5 27.5 12V22H22V13.5H14.5V17.5H11.5V22H9Z" fill="currentColor" />
+                        <circle cx="29" cy="13.5" r="2.8" stroke="currentColor" strokeWidth="1.6" />
+                      </svg>
+                    ) : groupIdx === 1 ? (
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                        <path d="M9.8 2.5L12 4.6L14.2 2.5L15.8 4.8L14.4 9.2L17.4 21.5H6.6L9.6 9.2L8.2 4.8L9.8 2.5Z" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                        <path d="M9.5 3L12 5L14.5 3L16 5.5L14.3 10L19.2 20.5H4.8L9.7 10L8 5.5L9.5 3Z" />
+                      </svg>
+                    )}
+                  </span>
+                  <span className="h-5 w-[1px] bg-[#EFE1BD]/45 shrink-0" />
+                  <h3 className="font-serif text-[15px] sm:text-[17px] font-semibold text-white tracking-wide truncate">
+                    {group.title}
+                  </h3>
+                </div>
+
+                {/* Signature Bottom-Left #720156 + Gold Curved Ribbon Accent */}
+                <svg
+                  viewBox="0 0 180 70"
+                  fill="none"
+                  className="pointer-events-none absolute bottom-0 left-0 w-40 h-16 z-0 rounded-bl-[22px] overflow-hidden"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0 12 C28 42, 74 56, 152 68 L0 68 Z"
+                    fill={`url(#stitchCornerPurple-${groupIdx})`}
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/92 text-[#720156] text-[10px] font-semibold tracking-wide">
-                    {service.tag}
-                  </span>
-                </div>
-                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2">
-                  <div>
-                    <h3 className="font-serif text-sm sm:text-lg font-semibold text-[#1E1326] group-hover:text-[#720156] transition-colors">
-                      {service.label}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#685A75] mt-1 line-clamp-2">
-                      {service.subtitle}
-                    </p>
+                  <path
+                    d="M0 10 C30 40, 76 55, 156 68"
+                    stroke="#E6C265"
+                    strokeWidth="2.8"
+                    fill="none"
+                  />
+                  <defs>
+                    <linearGradient id={`stitchCornerPurple-${groupIdx}`} x1="0" y1="12" x2="140" y2="68" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#9A0C78" />
+                      <stop offset="100%" stopColor="#580142" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                {/* Card Body: Left Framed Portrait + Right Clean Checkmark List */}
+                <div className="relative z-10 grid grid-cols-12 gap-3.5 items-center flex-1">
+                  <div className="col-span-5">
+                    <div className="relative aspect-[3/4] w-full rounded-[16px] overflow-hidden bg-[#F7EFF5] border border-[#E2C274]/80 shadow-sm">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={group.image}
+                        alt={group.title}
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#720156] pt-1 group-hover:gap-2 transition-all">
-                    <span>Explore Service</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+
+                  <ul className="col-span-7 space-y-2">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-xs sm:text-[13px] font-sans font-medium text-[#2A0E22] leading-snug"
+                      >
+                        <span className="w-4 h-4 rounded-full bg-[#720156] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                          <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </Link>
+
+                {/* Bottom-Right "Book Now →" Cream Gold-Bordered Pill */}
+                <div className="relative z-10 mt-3.5 flex justify-end">
+                  <Link
+                    href={group.href}
+                    className="inline-flex items-center gap-1.5 px-5 py-1.5 rounded-full bg-gradient-to-b from-[#FFFDF8] to-[#FBF0DA] hover:from-[#8C086C] hover:to-[#63014B] text-[#720156] hover:text-white border border-[#D8B460] hover:border-[#720156] text-xs font-sans font-semibold shadow-sm transition-all"
+                  >
+                    <span>Book Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
             ))}
+          </div>
+
+          {/* Bottom Centered Dual Pill CTAs (Exact Reference Style) */}
+          <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              href="/stitching-services"
+              className="group px-7 py-3 rounded-full bg-gradient-to-b from-[#9A0C78] via-[#720156] to-[#52013E] hover:from-[#A60F82] hover:to-[#450133] border-[1.5px] border-[#E8CA78] text-white text-xs sm:text-sm font-sans font-semibold inline-flex items-center gap-2.5 shadow-[0_12px_28px_rgba(114,1,86,0.34),inset_0_1px_1px_rgba(255,255,255,0.3)] transition-all hover:-translate-y-0.5"
+            >
+              <span>Explore All Stitching Services</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+
+            <a
+              href="https://wa.me/916383163609?text=Hi%20Nalmara%20Fashion%2C%20I%20would%20like%20to%20book%20a%20custom%20stitching%20service."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 rounded-full bg-gradient-to-b from-[#FFFDF8] to-[#FBF0DA] hover:from-[#8C086C] hover:to-[#63014B] border-[1.5px] border-[#D6B676] hover:border-[#720156] text-[#580142] hover:text-white text-xs sm:text-sm font-sans font-semibold inline-flex items-center gap-2 shadow-sm transition-all hover:-translate-y-0.5"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Chat with Tailor</span>
+            </a>
           </div>
         </div>
       </section>
