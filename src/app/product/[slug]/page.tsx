@@ -18,6 +18,9 @@ import {
   Ruler,
   Scissors,
   Sparkles,
+  Share2,
+  MessageCircle,
+  AlertCircle,
 } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { Product, ProductVariant } from '../../../types';
@@ -27,7 +30,12 @@ import { ProductCard } from '../../../components/product/ProductCard';
 import { SizeChartModal } from '../../../components/product/SizeChartModal';
 import { useCartStore } from '../../../store/cartStore';
 import { useWishlistStore } from '../../../store/wishlistStore';
-import { formatCurrency, getDiscountPercentage } from '../../../lib/utils';
+import {
+  formatCurrency,
+  getDiscountPercentage,
+  buildWhatsAppEnquiryUrl,
+  shareProductLink,
+} from '../../../lib/utils';
 import { NalmaraEmblem, LotusIcon } from '../../../components/ui/BrandLogo';
 import {
   findShowcaseProductBySlug,
@@ -450,10 +458,34 @@ export default function ProductDetailPage() {
   };
 
   const handleBuyNow = () => {
+    if (currentStock <= 0) return;
     handleAddToCart();
     setIsCartOpen(false);
     router.push('/checkout');
   };
+
+  const handleShareProduct = async () => {
+    const result = await shareProductLink({
+      name: product.name,
+      slug: product.slug,
+      price: currentPrice,
+    });
+    if (result === 'copied') {
+      toast.success('Product link copied! Ready to share.');
+    } else if (result === 'failed') {
+      toast.error('Could not copy link. Please copy from address bar.');
+    }
+  };
+
+  const isOutOfStock = (Number(currentStock) || 0) <= 0;
+  const selectedVariantLabel = [selectedColor, selectedSize].filter(Boolean).join(' / ');
+  const whatsappEnquiryUrl = buildWhatsAppEnquiryUrl({
+    name: product.name,
+    slug: product.slug,
+    price: currentPrice,
+    sku: currentSku,
+    variantLabel: selectedVariantLabel || undefined,
+  });
 
   return (
     <div className="min-h-screen bg-[#FCFBFD]">
@@ -818,42 +850,63 @@ export default function ProductDetailPage() {
 
             {/* 7. QUANTITY & ROYAL CTA BUTTONS */}
             <div className="space-y-3 pt-2">
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-4">
-                {/* Quantity Selector */}
-                <div className="flex items-center border-2 border-[#D6B676]/75 rounded-full bg-[#FFFFFF] p-1 shadow-xs">
-                  <button
-                    type="button"
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="p-2 rounded-full hover:bg-[#F7F3FA] text-[#4D013A] disabled:opacity-30 cursor-pointer"
-                    disabled={quantity <= 1}
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="px-3 text-xs font-extrabold text-[#4D013A]">
-                    {quantity}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQuantity(quantity + 1)}
-                    className="p-2 rounded-full hover:bg-[#F7F3FA] text-[#4D013A] cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
+              {isOutOfStock && (
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>Currently Out of Stock — Enquire on WhatsApp for restock or custom stitching</span>
                 </div>
+              )}
 
-                {/* Add to Cart CTA (Imperial Royal Plum & 24K Gold) */}
-                <button
-                  type="button"
-                  onClick={handleAddToCart}
-                  className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#720156] via-[#8E016B] to-[#720156] border-2 border-[#D6B676] text-[#EFE1BD] font-sans font-extrabold py-3.5 px-4 sm:px-6 rounded-full text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] transition-all shadow-[0_10px_24px_rgba(118,1,89,0.35)] hover:shadow-[0_12px_28px_rgba(212,175,55,0.35)] hover:from-[#8E016B] hover:to-[#5E0147] active:scale-95 cursor-pointer"
-                >
-                  <ShoppingBag className="w-4 h-4 text-[#EFE1BD] shrink-0" /> ADD TO BAG
-                </button>
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3">
+                {/* Quantity Selector (only when in stock) */}
+                {!isOutOfStock && (
+                  <div className="flex items-center border-2 border-[#D6B676]/75 rounded-full bg-[#FFFFFF] p-1 shadow-xs">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                      className="p-2 rounded-full hover:bg-[#F7F3FA] text-[#4D013A] disabled:opacity-30 cursor-pointer"
+                      disabled={quantity <= 1}
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="px-3 text-xs font-extrabold text-[#4D013A]">
+                      {quantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(quantity + 1)}
+                      className="p-2 rounded-full hover:bg-[#F7F3FA] text-[#4D013A] cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+
+                {/* Primary CTA: Enquiry on WhatsApp when Out of Stock, Add to Bag otherwise */}
+                {isOutOfStock ? (
+                  <a
+                    href={whatsappEnquiryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#15803D] via-[#1FA34F] to-[#15803D] hover:from-[#126B33] hover:to-[#188B42] border-2 border-[#A7F3D0]/70 text-white font-sans font-extrabold py-3.5 px-5 sm:px-6 rounded-full text-xs uppercase tracking-[0.15em] transition-all shadow-[0_10px_24px_rgba(21,128,61,0.32)] active:scale-95"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-current shrink-0" /> ENQUIRY ON WHATSAPP
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleAddToCart}
+                    className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#720156] via-[#8E016B] to-[#720156] border-2 border-[#D6B676] text-[#EFE1BD] font-sans font-extrabold py-3.5 px-4 sm:px-6 rounded-full text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] transition-all shadow-[0_10px_24px_rgba(118,1,89,0.35)] hover:shadow-[0_12px_28px_rgba(212,175,55,0.35)] hover:from-[#8E016B] hover:to-[#5E0147] active:scale-95 cursor-pointer"
+                  >
+                    <ShoppingBag className="w-4 h-4 text-[#EFE1BD] shrink-0" /> ADD TO BAG
+                  </button>
+                )}
 
                 {/* Wishlist Button */}
                 <button
                   type="button"
                   onClick={() => toggleWishlist(product)}
+                  title={isLiked ? 'Remove from Wishlist' : 'Add to Wishlist'}
                   className={`p-3.5 rounded-full border-2 transition-colors shadow-xs cursor-pointer shrink-0 ${
                     isLiked
                       ? 'border-[#D6B676] bg-[#720156] text-[#EFE1BD]'
@@ -863,16 +916,29 @@ export default function ProductDetailPage() {
                 >
                   <Heart className={`w-4 h-4 ${isLiked ? 'fill-[#EFE1BD] text-[#EFE1BD]' : ''}`} />
                 </button>
+
+                {/* Share Product Button */}
+                <button
+                  type="button"
+                  onClick={handleShareProduct}
+                  title="Share Product"
+                  className="p-3.5 rounded-full border-2 border-[#D6B676]/70 text-[#4D013A] hover:bg-[#720156] hover:text-[#EFE1BD] hover:border-[#D6B676] bg-[#FFFFFF] transition-colors shadow-xs cursor-pointer shrink-0"
+                  aria-label="Share product"
+                >
+                  <Share2 className="w-4 h-4" />
+                </button>
               </div>
 
-              {/* Direct Buy Now CTA (3D Liquid 24K Gold Foil) */}
-              <button
-                type="button"
-                onClick={handleBuyNow}
-                className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#FFF6D6] via-[#EFE1BD] to-[#D6B676] hover:opacity-95 text-[#4D013A] border border-[#FFFFFF] font-sans font-extrabold py-4 px-4 sm:px-6 rounded-full text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] transition-all shadow-[0_12px_30px_rgba(212,175,55,0.45)] active:scale-95 cursor-pointer"
-              >
-                <Zap className="w-4 h-4 text-[#4D013A] fill-current shrink-0" /> BUY IT NOW — FAST DELIVERY
-              </button>
+              {/* Direct Buy Now CTA (Only shown when in stock) */}
+              {!isOutOfStock && (
+                <button
+                  type="button"
+                  onClick={handleBuyNow}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#FFF6D6] via-[#EFE1BD] to-[#D6B676] hover:opacity-95 text-[#4D013A] border border-[#FFFFFF] font-sans font-extrabold py-4 px-4 sm:px-6 rounded-full text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] transition-all shadow-[0_12px_30px_rgba(212,175,55,0.45)] active:scale-95 cursor-pointer"
+                >
+                  <Zap className="w-4 h-4 text-[#4D013A] fill-current shrink-0" /> BUY IT NOW — FAST DELIVERY
+                </button>
+              )}
             </div>
 
             {/* 8. TRUST HIGHLIGHTS STRIP */}

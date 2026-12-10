@@ -158,6 +158,215 @@
   border-color: rgba(214, 182, 118, 0.65);
 }
 
+/* ================================================================= */
+/* LATEST-TREND TAILORING ATELIER ELEMENTOR ANIMATIONS               */
+/* ================================================================= */
+@keyframes atelierMannequinSway {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(0px, -11px, 0) rotate(1.6deg);
+  }
+}
+
+@keyframes atelierMachineHum {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0px, -5px, 0) rotate(-0.7deg);
+  }
+  50% {
+    transform: translate3d(0px, -9px, 0) rotate(0.8deg);
+  }
+  75% {
+    transform: translate3d(0px, -4px, 0) rotate(-0.4deg);
+  }
+}
+
+@keyframes atelierTapeGlide {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-4.5deg);
+  }
+  50% {
+    transform: translate3d(6px, -10px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes atelierCushionFloat {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(0px, -10px, 0) rotate(-1.8deg);
+  }
+}
+
+@keyframes atelierStitchRun {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes atelierTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22) rotate(28deg);
+  }
+}
+
+@keyframes atelierNeedlePulse {
+  0%, 100% {
+    transform: translateY(0px) scale(0.85);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(5px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes atelierAmbientOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+/* Smooth 3D Mouse Parallax Wrappers (Zero React Re-Renders) */
+.atelier-parallax-tl {
+  transform: translate3d(calc(var(--mx, 0) * -20px), calc(var(--my, 0) * -14px), 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-parallax-tr {
+  transform: translate3d(calc(var(--mx, 0) * 24px), calc(var(--my, 0) * -16px), 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-parallax-bl {
+  transform: translate3d(calc(var(--mx, 0) * -24px), calc(var(--my, 0) * 16px), 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-parallax-br {
+  transform: translate3d(calc(var(--mx, 0) * 20px), calc(var(--my, 0) * 14px), 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Latest-Trend Spring Blur-to-Sharp Scroll Reveal */
+.atelier-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.975);
+  filter: blur(6px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-in-view .atelier-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+/* Liquid Gold Foil Sheen Sweep Across Couture Cards on Hover */
+.atelier-card-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 246, 224, 0.55) 46%,
+    rgba(232, 198, 120, 0.28) 52%,
+    transparent 70%
+  );
+  transform: translateX(-135%) skewX(-18deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 25;
+}
+
+.atelier-card-sheen:hover::after {
+  transform: translateX(145%) skewX(-18deg);
+}
+
+.animate-atelier-mannequin {
+  animation: atelierMannequinSway 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-atelier-machine {
+  animation: atelierMachineHum 6.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-atelier-tape {
+  animation: atelierTapeGlide 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-atelier-cushion {
+  animation: atelierCushionFloat 5.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-atelier-stitch {
+  stroke-dasharray: 6 6;
+  animation: atelierStitchRun 2.8s linear infinite;
+}
+
+.animate-atelier-twinkle {
+  animation: atelierTwinkle 3.2s ease-in-out infinite;
+}
+
+.animate-atelier-needle {
+  animation: atelierNeedlePulse 1.15s ease-in-out infinite;
+}
+
+.animate-atelier-orb {
+  animation: atelierAmbientOrb 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-atelier-mannequin,
+  .animate-atelier-machine,
+  .animate-atelier-tape,
+  .animate-atelier-cushion,
+  .animate-atelier-stitch,
+  .animate-atelier-twinkle,
+  .animate-atelier-needle,
+  .animate-atelier-orb {
+    animation: none !important;
+  }
+  .atelier-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .atelier-parallax-tl,
+  .atelier-parallax-tr,
+  .atelier-parallax-bl,
+  .atelier-parallax-br {
+    transform: none !important;
+  }
+}
+
 /* Delicate Hairline Gold Divider */
 .gold-divider {
   height: 1px;

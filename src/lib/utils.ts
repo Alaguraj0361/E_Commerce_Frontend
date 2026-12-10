@@ -55,3 +55,97 @@ export function resolveMediaUrl(rawUrl?: string, fallback: string = '/images/nal
   return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
 }
 
+export const NALMARA_WHATSAPP_NUMBER = '916383163609';
+
+export function getProductEffectiveStock(product: {
+  stock?: number;
+  variants?: Array<{ stock?: number }>;
+}): number {
+  if (Array.isArray(product.variants) && product.variants.length > 0) {
+    return product.variants.reduce((sum, v) => sum + (Number(v.stock) || 0), 0);
+  }
+  return Number(product.stock) || 0;
+}
+
+export function isProductOutOfStock(product: {
+  stock?: number;
+  variants?: Array<{ stock?: number }>;
+}): boolean {
+  return getProductEffectiveStock(product) <= 0;
+}
+
+export function buildProductShareUrl(slug: string): string {
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return `${window.location.origin}/product/${slug}`;
+  }
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://nalmarafashion.vercel.app';
+  return `${siteUrl.replace(/\/$/, '')}/product/${slug}`;
+}
+
+export function buildWhatsAppEnquiryUrl(params: {
+  name: string;
+  slug: string;
+  price: number;
+  sku?: string;
+  variantLabel?: string;
+}): string {
+  const productUrl = buildProductShareUrl(params.slug);
+  const lines = [
+    'Hi Nalmara Fashion! I would like to enquire about this out-of-stock product:',
+    `• Product: ${params.name}`,
+    params.sku ? `• SKU: ${params.sku}` : '',
+    params.variantLabel ? `• Selected Option: ${params.variantLabel}` : '',
+    `• Price: ${formatCurrency(params.price)}`,
+    `• Link: ${productUrl}`,
+    'Please let me know about restock availability or custom order options.',
+  ].filter(Boolean);
+
+  return `https://wa.me/${NALMARA_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    lines.join('\n')
+  )}`;
+}
+
+export async function shareProductLink(params: {
+  name: string;
+  slug: string;
+  price: number;
+}): Promise<'shared' | 'copied' | 'cancelled' | 'failed'> {
+  const url = buildProductShareUrl(params.slug);
+  const shareText = `Check out "${params.name}" (${formatCurrency(params.price)}) at Nalmara Fashion`;
+
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share({
+        title: `${params.name} | Nalmara Fashion`,
+        text: shareText,
+        url,
+      });
+      return 'shared';
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return 'cancelled';
+    }
+  }
+
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+      return 'copied';
+    }
+    if (typeof document !== 'undefined') {
+      const textarea = document.createElement('textarea');
+      textarea.value = url;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return 'copied';
+    }
+  } catch {
+    return 'failed';
+  }
+  return 'failed';
+}
+
