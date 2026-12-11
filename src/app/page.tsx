@@ -327,31 +327,98 @@ function StitchingItemMiniIcon({ icon }: { icon: string }) {
 
 const WHY_CHOOSE_ITEMS = [
   {
-    icon: Sparkles,
-    title: 'Handpicked Styles',
-    desc: 'Curated ethnic and contemporary pieces selected for timeless elegance.',
+    key: 'quality' as const,
+    title: 'Premium Quality',
+    desc: 'High-quality fabrics for your perfect look.',
   },
   {
-    icon: Gem,
-    title: 'Premium Fabrics',
-    desc: '100% quality-checked silks, cottons, and breathable linings built for comfort.',
+    key: 'trendy' as const,
+    title: 'Trendy Designs',
+    desc: 'Stay stylish with our latest designs.',
   },
   {
-    icon: Scissors,
-    title: 'Master Tailoring',
-    desc: 'Precision boutique stitching by experienced artisans for a flattering fit.',
+    key: 'stitching' as const,
+    title: 'Expert Stitching',
+    desc: 'Perfect fit with expert craftsmanship.',
   },
   {
-    icon: Headphones,
-    title: 'Personal Stylist Care',
-    desc: 'Friendly WhatsApp and in-store guidance for sizing, fabrics, and custom orders.',
+    key: 'collections' as const,
+    title: 'Wide Collections',
+    desc: 'Sarees, Dresses & More for Everyone.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Honest Value',
-    desc: 'Direct boutique craftsmanship with transparent pricing and safe delivery.',
+    key: 'support' as const,
+    title: 'Customer Support',
+    desc: 'Always here to serve you better.',
   },
 ];
+
+function WhyChooseMedallionIcon({ iconKey }: { iconKey: string }) {
+  switch (iconKey) {
+    case 'quality':
+      // Tailoring Mannequin / Dress Form Silhouette
+      return (
+        <svg viewBox="0 0 40 40" fill="currentColor" className="w-9 h-9">
+          <path d="M18.4 6.5H21.6V9.2C24.5 9.8 26.8 11.4 27 13.8C27.2 16 25.4 18.2 24.4 20.6C24.1 21.3 24.3 22 24.9 22.6C26.7 24.6 28.4 27.6 29.2 31.8C26.4 33.2 23.4 33.8 20 33.8C16.6 33.8 13.6 33.2 10.8 31.8C11.6 27.6 13.3 24.6 15.1 22.6C15.7 22 15.9 21.3 15.6 20.6C14.6 18.2 12.8 16 13 13.8C13.2 11.4 15.5 9.8 18.4 9.2V6.5Z" />
+          <path d="M14.8 21.8H25.2" stroke="#6B0652" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'trendy':
+      // Faceted Brilliant Diamond
+      return (
+        <svg viewBox="0 0 40 40" fill="none" className="w-9 h-9">
+          <path
+            d="M12 10H28L34 17.5L20 33L6 17.5L12 10Z"
+            fill="currentColor"
+          />
+          <path
+            d="M6.8 17.5H33.2M12 10L15.5 17.5L20 32.2M28 10L24.5 17.5L20 32.2M15.5 17.5L20 10L24.5 17.5"
+            stroke="#6B0652"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 'stitching':
+      // Vintage Boutique Sewing Machine
+      return (
+        <svg viewBox="0 0 40 40" fill="currentColor" className="w-9 h-9">
+          <rect x="6" y="29" width="28" height="3.2" rx="1.5" />
+          <path d="M9.5 29V15.5C9.5 12.6 11.8 10.5 14.8 10.5H27C29.4 10.5 31.2 12.3 31.2 14.6V29H25.2V16.8H16.2V21.5H13.5V29H9.5Z" />
+          <rect x="19" y="7" width="3.5" height="3.8" rx="1" />
+          <circle cx="33" cy="16.5" r="2.2" />
+          <rect x="14.2" y="21.5" width="1.6" height="5.2" rx="0.8" />
+          <circle cx="28.2" cy="14.5" r="1.2" fill="#6B0652" />
+        </svg>
+      );
+    case 'collections':
+      // Sleek Boutique Clothes Hanger
+      return (
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="w-9 h-9">
+          <path d="M17.2 13.2C17.2 11.2 18.6 9.8 20.4 9.8C22.2 9.8 23.5 11.1 23.5 12.8C23.5 14.4 22.3 15.3 20 16.5V18.5" />
+          <path d="M20 18.5L33.5 27.2C34.4 27.8 34 29.2 32.8 29.2H7.2C6 29.2 5.6 27.8 6.5 27.2L20 18.5Z" />
+        </svg>
+      );
+    default:
+      // Friendly Customer Support Headset Advisor
+      return (
+        <svg viewBox="0 0 40 40" fill="currentColor" className="w-9 h-9">
+          <path
+            d="M11.5 19.5V18C11.5 13.1 15.3 9.2 20 9.2C24.7 9.2 28.5 13.1 28.5 18V19.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <rect x="9" y="17.5" width="3.5" height="6.8" rx="1.75" />
+          <rect x="27.5" y="17.5" width="3.5" height="6.8" rx="1.75" />
+          <circle cx="20" cy="18.2" r="5.6" />
+          <path d="M29 23.5C28.5 26 26.2 27.2 23 27.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M10.5 32.5C11.5 27.8 15.2 25.5 20 25.5C24.8 25.5 28.5 27.8 29.5 32.5H10.5Z" />
+        </svg>
+      );
+  }
+}
 
 const FAQ_ITEMS = [
   {
@@ -2479,38 +2546,211 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================= */}
-      {/* 07. WHY CHOOSE NALMARA FASHION                                    */}
+      {/* 07. WHY CHOOSE NALMARA FASHION (ROYAL SCULPTED MEDALLION CARDS)   */}
       {/* ================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-[#A28142]">
-            The Nalmara Promise
-          </p>
-          <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1E1326] mt-1.5">
-            Why Choose Nalmara Fashion
-          </h2>
-        </div>
+      <section className="relative w-full bg-white py-14 sm:py-16 lg:py-20 overflow-hidden">
+        {/* Top-Left Purple & Gold Corner Botanical Sprig */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute -top-2 -left-2 z-0 w-36 lg:w-44 xl:w-52 h-auto object-contain scale-y-[-1] opacity-95"
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
-          {WHY_CHOOSE_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
+        {/* Bottom-Right Purple & Gold Corner Botanical Sprig */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute -bottom-2 -right-2 z-0 w-36 lg:w-44 xl:w-52 h-auto object-contain scale-x-[-1] opacity-95"
+        />
+
+        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Royal Centered Editorial Header */}
+          <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            {/* Metallic Gold Crown Emblem */}
+            <svg
+              viewBox="0 0 60 36"
+              fill="none"
+              className="w-9 sm:w-10 h-auto mb-1.5 drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="whyChooseCrownGold" x1="30" y1="3" x2="30" y2="33" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFF0B8" />
+                  <stop offset="50%" stopColor="#DFA93C" />
+                  <stop offset="100%" stopColor="#B07A18" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M11 27L6.5 11.5L18.5 19L24 8.5L30 17.5L36 8.5L41.5 19L53.5 11.5L49 27H11Z"
+                fill="url(#whyChooseCrownGold)"
+                stroke="#A87416"
+                strokeWidth="0.8"
+                strokeLinejoin="round"
+              />
+              <rect x="11.5" y="28.5" width="37" height="3.5" rx="1.75" fill="url(#whyChooseCrownGold)" />
+              <circle cx="6.5" cy="9.5" r="1.9" fill="#E8BF5B" />
+              <circle cx="24" cy="6.8" r="2" fill="#F2CE72" />
+              <circle cx="30" cy="5.5" r="2.3" fill="#FAE296" />
+              <circle cx="36" cy="6.8" r="2" fill="#F2CE72" />
+              <circle cx="53.5" cy="9.5" r="1.9" fill="#E8BF5B" />
+            </svg>
+
+            {/* Eyebrow Flanked by Gold Hairlines & Dots */}
+            <div className="flex items-center justify-center gap-3 w-full max-w-[660px]">
+              <div className="hidden sm:flex items-center flex-1 gap-2.5">
+                <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D8AC4C] to-[#C8942D]" />
+                <span className="w-1 h-1 rounded-full bg-[#CFA03F]" />
+              </div>
+              <p className="font-sans text-[11.5px] sm:text-[13.5px] font-bold uppercase tracking-[0.26em] text-[#5B0847] whitespace-nowrap">
+                The Nalmara Promise
+              </p>
+              <div className="hidden sm:flex items-center flex-1 gap-2.5">
+                <span className="w-1 h-1 rounded-full bg-[#CFA03F]" />
+                <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#D8AC4C] to-[#C8942D]" />
+              </div>
+            </div>
+
+            {/* Dual-Font Display Heading: Playfair Bold "Why Choose" + Script "Nalmara Fashion" */}
+            <h2 className="mt-2 sm:mt-2.5 flex flex-wrap items-baseline justify-center leading-none">
+              <span className="font-serif font-bold text-3xl sm:text-5xl lg:text-[52px] text-[#5B0847] tracking-[-0.015em]">
+                Why Choose
+              </span>
+              <span className="font-signature font-normal text-[44px] sm:text-[64px] lg:text-[74px] text-[#6A0852] ml-2 sm:ml-3 leading-[0.82] translate-y-1">
+                Nalmara Fashion
+              </span>
+            </h2>
+
+            {/* Heart-Centered Symmetrical Golden Swirl Divider */}
+            <svg
+              viewBox="0 0 380 34"
+              fill="none"
+              className="w-64 sm:w-80 lg:w-[360px] h-auto mt-1.5"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="whyHeartSwirlL" x1="10" y1="18" x2="176" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="transparent" />
+                  <stop offset="40%" stopColor="#D7A43E" />
+                  <stop offset="100%" stopColor="#B8801C" />
+                </linearGradient>
+                <linearGradient id="whyHeartSwirlR" x1="370" y1="18" x2="204" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="transparent" />
+                  <stop offset="40%" stopColor="#D7A43E" />
+                  <stop offset="100%" stopColor="#B8801C" />
+                </linearGradient>
+              </defs>
+              {/* Sweeping Left Gold Ribbon */}
+              <path
+                d="M18 14 C64 26, 128 8, 174 22 C140 16, 86 30, 18 14 Z"
+                fill="url(#whyHeartSwirlL)"
+              />
+              {/* Sweeping Right Gold Ribbon */}
+              <path
+                d="M362 14 C316 26, 252 8, 206 22 C240 16, 294 30, 362 14 Z"
+                fill="url(#whyHeartSwirlR)"
+              />
+              {/* Central Metallic Gold Open Heart */}
+              <path
+                d="M190 27.5 C190 27.5 178.5 19.6 178.5 12.2 C178.5 8.6 181.3 6 184.7 6 C187.1 6 189 7.3 190 9.1 C191 7.3 192.9 6 195.3 6 C198.7 6 201.5 8.6 201.5 12.2 C201.5 19.6 190 27.5 190 27.5 Z"
+                stroke="#B8821D"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="#FFFDF8"
+              />
+            </svg>
+          </div>
+
+          {/* 5 Sculpted Royal Medallion Promise Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-14 lg:gap-5 xl:gap-6 pt-6">
+            {WHY_CHOOSE_ITEMS.map((item, idx) => (
               <div
                 key={item.title}
-                className="bg-white rounded-2xl border border-[#EAE2F0] hover:border-[#D6B676] p-6 text-center flex flex-col items-center shadow-subtle transition-all"
+                className="group relative flex flex-col pt-7"
               >
-                <div className="w-12 h-12 rounded-2xl bg-[#F7F3FA] border border-[#E7DCF0] text-[#720156] flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5" />
+                {/* Soft Pearlescent Blush-Lilac Arch Halo Behind Floating Medallion */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[118px] h-[56px] rounded-t-full bg-gradient-to-b from-[#F4DFEC]/90 via-[#FAF0F6]/75 to-transparent z-0"
+                />
+                {/* Tiny Flanking Gold Sparkle Accents */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-4 left-4 text-[10px] text-[#E0B553] opacity-80"
+                >
+                  ✦
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-4 right-4 text-[10px] text-[#E0B553] opacity-80"
+                >
+                  ✦
+                </span>
+
+                {/* Floating Royal Purple-Magenta Circular Medallion with 24K Gold Bezel */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-[78px] h-[78px] sm:w-[82px] sm:h-[82px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#A3137F_0%,#6B0652_58%,#3D022E_100%)] border-[3px] border-[#E7C065] ring-[2.5px] ring-white shadow-[0_10px_24px_rgba(94,8,74,0.30)] flex items-center justify-center text-white group-hover:scale-105 transition-transform duration-300">
+                  <WhyChooseMedallionIcon iconKey={item.key} />
                 </div>
-                <h3 className="font-serif text-base font-semibold text-[#1E1326]">
-                  {item.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#685A75] mt-2 leading-relaxed">
-                  {item.desc}
-                </p>
+
+                {/* Sculpted White Gold-Bordered Card with Bottom Royal Purple & Gold Wave */}
+                <div className="relative z-10 flex-1 bg-white rounded-[22px] border-[1.4px] border-[#DFBC6D] hover:border-[#C5902A] shadow-[0_12px_30px_-6px_rgba(128,88,32,0.14)] group-hover:shadow-[0_20px_42px_-8px_rgba(114,1,86,0.20)] group-hover:-translate-y-1.5 transition-all duration-300 pt-14 pb-11 px-4 text-center flex flex-col items-center overflow-hidden">
+                  {/* Card Title */}
+                  <h3 className="font-serif font-bold text-[17px] xl:text-[18.5px] text-[#4E073E] leading-snug tracking-[-0.01em]">
+                    {item.title}
+                  </h3>
+
+                  {/* Mini Centered Gold Diamond Divider */}
+                  <div className="flex items-center justify-center gap-2 my-2.5 w-full max-w-[110px]">
+                    <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D6A43D]" />
+                    <span className="w-2 h-2 rotate-45 bg-gradient-to-br from-[#F7DE8C] via-[#D8A238] to-[#B07A18]" />
+                    <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D6A43D]" />
+                  </div>
+
+                  {/* Description */}
+                  <p className="font-sans text-[13px] xl:text-[13.5px] font-medium text-[#3A1E30] leading-[1.48] max-w-[190px]">
+                    {item.desc}
+                  </p>
+
+                  {/* Signature Bottom Sculpted Royal Purple & 24K Gold Ribbon Wave */}
+                  <svg
+                    viewBox="0 0 260 36"
+                    preserveAspectRatio="none"
+                    fill="none"
+                    className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-[26px]"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id={`whyWavePurple-${idx}`} x1="0" y1="18" x2="260" y2="18" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#4A0238" />
+                        <stop offset="48%" stopColor="#7A095F" />
+                        <stop offset="100%" stopColor="#4A0238" />
+                      </linearGradient>
+                      <linearGradient id={`whyWaveGold-${idx}`} x1="0" y1="10" x2="260" y2="26" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#C48B22" />
+                        <stop offset="35%" stopColor="#FCE79D" />
+                        <stop offset="68%" stopColor="#D69F35" />
+                        <stop offset="100%" stopColor="#F5DA87" />
+                      </linearGradient>
+                    </defs>
+                    {/* Deep Royal Purple Satin Wave Base */}
+                    <path
+                      d="M 0 18 C 52 30, 92 4, 154 14 C 204 22, 234 26, 260 16 L 260 36 L 0 36 Z"
+                      fill={`url(#whyWavePurple-${idx})`}
+                    />
+                    {/* Sweeping Gleaming Gold Ribbon Crest */}
+                    <path
+                      d="M 0 10 C 48 26, 94 2, 156 13 C 206 22, 236 27, 260 17 L 260 22 C 234 32, 202 28, 154 19 C 94 9, 50 32, 0 19 Z"
+                      fill={`url(#whyWaveGold-${idx})`}
+                    />
+                  </svg>
+                </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
 
