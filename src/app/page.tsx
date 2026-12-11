@@ -1858,124 +1858,414 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================= */}
-      {/* 05. ROYAL GOLDEN FESTIVE COLLECTION BANNER                        */}
+      {/* 05. ROYAL GOLDEN FESTIVE COLLECTION BANNER (450PX + ELEMENTOR BG) */}
       {/* ================================================================= */}
-      <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20">
+      <section
+        className="relative w-full py-10 sm:py-14 lg:py-16 px-3 sm:px-6 lg:px-8 overflow-hidden border-y border-[#D8A844]/45"
+        style={{
+          background:
+            'linear-gradient(108deg, #430133 0%, #74065A 24%, #52023E 52%, #820965 78%, #3D012E 100%)',
+        }}
+      >
+        {/* Top & Bottom Delicate Gold Scallop-Diamond Lace Trim */}
         <div
-          className="group relative rounded-[22px] sm:rounded-[26px] overflow-hidden border border-[#E7C880] shadow-[0_18px_48px_-12px_rgba(148,104,32,0.22)] min-h-[340px] sm:min-h-[390px] lg:min-h-[420px] flex items-center"
-          style={{
-            background:
-              'linear-gradient(105deg, #FCEBBF 0%, #FFF7E0 34%, #FDECC2 62%, #F6D896 100%)',
-          }}
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-[#F5DC8E]/80 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-[#F5DC8E]/80 to-transparent"
+        />
+
+        {/* Festive Luxury Elementor Decorations on Outer Royal Purple Backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 overflow-hidden"
         >
-          {/* Seamless Panoramic Golden Palace & Emerald Saree Model Backdrop */}
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/nalmara/festive_golden_banner_bg.jpg"
-              alt="Nalmara Festive Collection"
-              fill
-              unoptimized
-              className="object-cover object-[78%_14%] sm:object-[80%_14%] lg:object-[76%_14%] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          {/* Ambient Magenta & Warm Candlelight Bokeh Glows */}
+          <span className="absolute -top-16 -left-12 w-72 h-72 rounded-full bg-[#C9269D]/40 blur-3xl animate-atelier-orb" />
+          <span
+            className="absolute -bottom-20 left-[18%] w-80 h-80 rounded-full bg-[#B51789]/35 blur-3xl animate-atelier-orb"
+            style={{ animationDelay: '2.5s' }}
+          />
+          <span className="absolute -top-14 left-[48%] w-80 h-44 rounded-full bg-[#F5C56B]/18 blur-3xl" />
+          <span className="absolute -top-12 -right-12 w-72 h-72 rounded-full bg-[#D12EA4]/40 blur-3xl animate-atelier-orb" />
+          <span className="absolute -bottom-16 right-[10%] w-72 h-64 rounded-full bg-[#A1127C]/40 blur-3xl" />
+
+          {/* Elementor 1: Ornate Heritage Gold Mandala Chakra (Top-Left Outer Corner) */}
+          <svg
+            viewBox="0 0 260 260"
+            fill="none"
+            className="absolute -top-20 -left-20 w-56 sm:w-72 lg:w-80 h-auto opacity-[0.22] animate-atelier-mannequin"
+          >
+            <defs>
+              <linearGradient id="festiveMandalaGoldL" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFF0B8" />
+                <stop offset="50%" stopColor="#DDA83F" />
+                <stop offset="100%" stopColor="#9C6A14" />
+              </linearGradient>
+            </defs>
+            <circle cx="130" cy="130" r="118" stroke="url(#festiveMandalaGoldL)" strokeWidth="1.2" strokeDasharray="4 6" />
+            <circle cx="130" cy="130" r="96" stroke="url(#festiveMandalaGoldL)" strokeWidth="1.4" />
+            <circle cx="130" cy="130" r="68" stroke="url(#festiveMandalaGoldL)" strokeWidth="1" strokeDasharray="2 5" />
+            <circle cx="130" cy="130" r="40" stroke="url(#festiveMandalaGoldL)" strokeWidth="1.3" />
+            {Array.from({ length: 12 }).map((_, i) => (
+              <g key={i} transform={`rotate(${i * 30} 130 130)`}>
+                <path
+                  d="M130 34 C140 56 142 74 130 92 C118 74 120 56 130 34 Z"
+                  stroke="url(#festiveMandalaGoldL)"
+                  strokeWidth="1.2"
+                  fill="#F5DC8E"
+                  fillOpacity="0.12"
+                />
+                <circle cx="130" cy="22" r="2.6" fill="#FBE5A2" />
+              </g>
+            ))}
+          </svg>
+
+          {/* Elementor 2: Ornate Heritage Gold Mandala Chakra (Bottom-Right Outer Corner) */}
+          <svg
+            viewBox="0 0 260 260"
+            fill="none"
+            className="absolute -bottom-24 -right-20 w-56 sm:w-72 lg:w-80 h-auto opacity-[0.22] animate-atelier-cushion"
+          >
+            <defs>
+              <linearGradient id="festiveMandalaGoldR" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFF0B8" />
+                <stop offset="50%" stopColor="#DDA83F" />
+                <stop offset="100%" stopColor="#9C6A14" />
+              </linearGradient>
+            </defs>
+            <circle cx="130" cy="130" r="118" stroke="url(#festiveMandalaGoldR)" strokeWidth="1.2" strokeDasharray="4 6" />
+            <circle cx="130" cy="130" r="96" stroke="url(#festiveMandalaGoldR)" strokeWidth="1.4" />
+            <circle cx="130" cy="130" r="68" stroke="url(#festiveMandalaGoldR)" strokeWidth="1" strokeDasharray="2 5" />
+            <circle cx="130" cy="130" r="40" stroke="url(#festiveMandalaGoldR)" strokeWidth="1.3" />
+            {Array.from({ length: 12 }).map((_, i) => (
+              <g key={i} transform={`rotate(${i * 30} 130 130)`}>
+                <path
+                  d="M130 34 C140 56 142 74 130 92 C118 74 120 56 130 34 Z"
+                  stroke="url(#festiveMandalaGoldR)"
+                  strokeWidth="1.2"
+                  fill="#F5DC8E"
+                  fillOpacity="0.12"
+                />
+                <circle cx="130" cy="22" r="2.6" fill="#FBE5A2" />
+              </g>
+            ))}
+          </svg>
+
+          {/* Elementor 3: Hanging Golden Festive Toran & Glowing Lantern Drops (Top-Left) */}
+          <svg
+            viewBox="0 0 220 130"
+            fill="none"
+            className="hidden md:block absolute top-0 left-3 xl:left-8 w-44 xl:w-56 h-auto opacity-85"
+          >
+            <defs>
+              <linearGradient id="toranGoldL" x1="0" y1="0" x2="220" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FCE79C" />
+                <stop offset="55%" stopColor="#D7A13B" />
+                <stop offset="100%" stopColor="#F8DE8B" />
+              </linearGradient>
+            </defs>
+            {/* Swag Chain Curve */}
+            <path
+              d="M 4 0 Q 55 34, 110 10 Q 165 34, 216 0"
+              stroke="url(#toranGoldL)"
+              strokeWidth="1.3"
+              strokeDasharray="3 3"
             />
-            {/* Soft Champagne-Gold Blend Veil for Crisp Left Typography Across All Screen Sizes */}
+            {/* Hanging Lantern 1 */}
+            <line x1="34" y1="16" x2="34" y2="66" stroke="#E9C265" strokeWidth="1.1" />
+            <path d="M26 70 Q34 58 42 70 Q34 86 26 70 Z" fill="#FBE399" stroke="#C9922B" strokeWidth="1" />
+            <circle cx="34" cy="70" r="9" fill="#FFE8A3" fillOpacity="0.28" className="animate-atelier-twinkle" />
+            <circle cx="34" cy="91" r="2" fill="#F5D57C" />
+            {/* Hanging Lantern 2 */}
+            <line x1="110" y1="10" x2="110" y2="44" stroke="#E9C265" strokeWidth="1.1" />
+            <path d="M104 48 L110 40 L116 48 L110 56 Z" fill="#F8DE8B" />
+            {/* Hanging Lantern 3 */}
+            <line x1="176" y1="18" x2="176" y2="56" stroke="#E9C265" strokeWidth="1.1" />
+            <path d="M169 60 Q176 50 183 60 Q176 74 169 60 Z" fill="#FBE399" stroke="#C9922B" strokeWidth="1" />
+            <circle cx="176" cy="60" r="8" fill="#FFE8A3" fillOpacity="0.25" className="animate-atelier-twinkle" />
+          </svg>
+
+          {/* Elementor 4: Hanging Golden Festive Toran & Glowing Lantern Drops (Top-Right) */}
+          <svg
+            viewBox="0 0 220 130"
+            fill="none"
+            className="hidden md:block absolute top-0 right-3 xl:right-8 w-44 xl:w-56 h-auto opacity-85 scale-x-[-1]"
+          >
+            <path
+              d="M 4 0 Q 55 34, 110 10 Q 165 34, 216 0"
+              stroke="#E9C265"
+              strokeWidth="1.3"
+              strokeDasharray="3 3"
+            />
+            <line x1="34" y1="16" x2="34" y2="66" stroke="#E9C265" strokeWidth="1.1" />
+            <path d="M26 70 Q34 58 42 70 Q34 86 26 70 Z" fill="#FBE399" stroke="#C9922B" strokeWidth="1" />
+            <circle cx="34" cy="70" r="9" fill="#FFE8A3" fillOpacity="0.28" className="animate-atelier-twinkle" />
+            <circle cx="34" cy="91" r="2" fill="#F5D57C" />
+            <line x1="110" y1="10" x2="110" y2="44" stroke="#E9C265" strokeWidth="1.1" />
+            <path d="M104 48 L110 40 L116 48 L110 56 Z" fill="#F8DE8B" />
+            <line x1="176" y1="18" x2="176" y2="56" stroke="#E9C265" strokeWidth="1.1" />
+            <path d="M169 60 Q176 50 183 60 Q176 74 169 60 Z" fill="#FBE399" stroke="#C9922B" strokeWidth="1" />
+            <circle cx="176" cy="60" r="8" fill="#FFE8A3" fillOpacity="0.25" className="animate-atelier-twinkle" />
+          </svg>
+
+          {/* Elementor 5: Glowing Golden Diya Emblem (Bottom-Left Outer Frame) */}
+          <svg
+            viewBox="0 0 90 70"
+            fill="none"
+            className="hidden lg:block absolute bottom-3 left-5 xl:left-10 w-16 xl:w-20 h-auto opacity-85 animate-atelier-tape"
+          >
+            <circle cx="45" cy="22" r="18" fill="#FFD97D" fillOpacity="0.22" className="animate-atelier-twinkle" />
+            <path d="M45 8 C50 16, 52 24, 45 30 C38 24, 40 16, 45 8 Z" fill="#FFE79A" />
+            <path d="M45 14 C48 19, 48 24, 45 27 C42 24, 42 19, 45 14 Z" fill="#FFFFFF" fillOpacity="0.85" />
+            <path
+              d="M16 36 C20 50, 32 56, 45 56 C58 56, 70 50, 74 36 C64 40, 54 41, 45 41 C36 41, 26 40, 16 36 Z"
+              fill="#DDA83F"
+              stroke="#FCE79C"
+              strokeWidth="1.2"
+            />
+            <ellipse cx="45" cy="58" rx="18" ry="3" fill="#B57E1A" fillOpacity="0.7" />
+          </svg>
+
+          {/* Elementor 6: Delicate Flowing Gold Silk Ribbon & Twinkling Stars */}
+          <svg
+            viewBox="0 0 1440 560"
+            fill="none"
+            preserveAspectRatio="none"
+            className="hidden lg:block absolute inset-0 w-full h-full opacity-35"
+          >
+            <path
+              d="M -20 420 C 260 490, 520 520, 760 490 C 1020 460, 1240 500, 1460 410"
+              stroke="#E9C265"
+              strokeWidth="1.2"
+              className="animate-atelier-stitch"
+            />
+          </svg>
+
+          {/* Twinkling 4-Point Festive Gold Starlights */}
+          <svg viewBox="0 0 24 24" fill="none" className="absolute top-6 left-[24%] w-4 h-4 text-[#FCE69B] animate-atelier-twinkle">
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute top-5 right-[26%] w-3.5 h-3.5 text-[#FFF0B8] animate-atelier-twinkle"
+            style={{ animationDelay: '1.1s' }}
+          >
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute bottom-5 left-[44%] w-3.5 h-3.5 text-[#FCE69B] animate-atelier-twinkle"
+            style={{ animationDelay: '1.8s' }}
+          >
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute bottom-6 right-[22%] w-4 h-4 text-[#FFF0B8] animate-atelier-twinkle"
+            style={{ animationDelay: '0.6s' }}
+          >
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+
+          {/* Crisp Floating Bokeh Light Circles Around Outer Edges */}
+          <span className="absolute top-12 left-6 w-6 h-6 rounded-full bg-[#F8A5DF]/40 blur-[2px]" />
+          <span className="absolute top-28 left-3 w-3.5 h-3.5 rounded-full bg-[#FCE09B]/55 blur-[1px]" />
+          <span className="absolute bottom-14 left-4 w-5 h-5 rounded-full bg-[#F598D8]/35 blur-[2px]" />
+          <span className="absolute top-14 right-6 w-7 h-7 rounded-full bg-[#F8A5DF]/40 blur-[2px]" />
+          <span className="absolute bottom-16 right-4 w-5 h-5 rounded-full bg-[#FCD589]/45 blur-[2px]" />
+        </div>
+
+        {/* Metallic 24K Gold Rounded Frame Wrapper */}
+        <div className="relative z-10 max-w-[1360px] mx-auto">
+          <div className="relative p-[3px] sm:p-[3.5px] rounded-[30px] sm:rounded-[38px] bg-gradient-to-r from-[#C68D27] via-[#FFF4C2] via-45% to-[#D99F34] shadow-[0_0_40px_rgba(247,214,126,0.38),0_26px_60px_rgba(28,1,21,0.52)]">
+            {/* Golden Rim Specular Sparkle Glints */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-[3.5px] left-[48%] -translate-x-1/2 w-32 h-[8px] rounded-full bg-[radial-gradient(ellipse_at_center,#FFFFFF_0%,#FDE99E_45%,transparent_80%)] opacity-95 blur-[1px]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-[3.5px] left-[35%] -translate-x-1/2 w-32 h-[8px] rounded-full bg-[radial-gradient(ellipse_at_center,#FFFFFF_0%,#FDE99E_45%,transparent_80%)] opacity-95 blur-[1px]"
+            />
+
+            {/* Inner Rounded Golden Banner Card — Exact 450px Height */}
             <div
-              className="pointer-events-none absolute inset-0"
+              className="group relative rounded-[27px] sm:rounded-[34.5px] overflow-hidden min-h-[450px] lg:h-[450px] flex items-center"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(253,241,208,0.94) 0%, rgba(255,247,225,0.88) 38%, rgba(254,239,198,0.45) 54%, rgba(254,239,198,0) 68%)',
+                  'linear-gradient(105deg, #FCEBBF 0%, #FFF8E6 34%, #FDEBC0 62%, #F5D692 100%)',
               }}
-            />
-          </div>
-
-          {/* Bottom-Left Ornate Gold Botanical Filigree */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/nalmara/festive_gold_filigree_bl.png"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute bottom-0 left-0 z-[2] w-32 sm:w-44 lg:w-52 h-auto object-contain opacity-95 drop-shadow-[0_4px_10px_rgba(168,120,30,0.22)]"
-          />
-
-          {/* Bottom-Center Subtle Mirrored Gold Botanical Accent */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/nalmara/festive_gold_filigree_bl.png"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none select-none hidden lg:block absolute -bottom-2 left-[47%] -translate-x-1/2 z-[2] w-36 h-auto object-contain scale-x-[-1] opacity-75 drop-shadow-[0_4px_10px_rgba(168,120,30,0.18)]"
-          />
-
-          {/* Left Editorial Content Block */}
-          <div className="relative z-10 w-full max-w-[600px] lg:max-w-[650px] pl-7 sm:pl-14 lg:pl-20 pr-6 py-10 sm:py-12 lg:py-14">
-            {/* Top Eyebrow: Mini Gold Crown + TRENDING STYLES + Delicate Gold Hairlines */}
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <span className="h-[1px] w-4 sm:w-5 bg-[#CFA03F] shrink-0" />
-              <svg
-                viewBox="0 0 36 22"
-                fill="none"
-                className="w-5 sm:w-6 h-auto shrink-0"
+            >
+              {/* Delicate Double-Bezel Inset Gold Hairline Border */}
+              <div
                 aria-hidden="true"
-              >
-                <path
-                  d="M6 17.5L3.5 6.5L11.5 11.5L18 3.5L24.5 11.5L32.5 6.5L30 17.5H6Z"
-                  stroke="#C9962D"
-                  strokeWidth="1.5"
-                  fill="#F7DF94"
-                  fillOpacity="0.65"
-                  strokeLinejoin="round"
+                className="pointer-events-none absolute inset-[10px] sm:inset-[12px] rounded-[20px] sm:rounded-[26px] border border-[#D8AA46]/45 z-[3]"
+              />
+
+              {/* Seamless Panoramic Golden Palace & Emerald Saree Model Backdrop */}
+              <div className="absolute inset-0 z-0">
+                <Image
+                  src="/images/nalmara/festive_golden_banner_bg.jpg"
+                  alt="Nalmara Festive Collection"
+                  fill
+                  unoptimized
+                  className="object-cover object-[76%_12%] sm:object-[78%_12%] lg:object-[75%_12%] transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
                 />
-                <path d="M6.5 19.5H29.5" stroke="#C9962D" strokeWidth="1.4" strokeLinecap="round" />
-              </svg>
-              <span className="font-sans text-[10.5px] sm:text-[12.5px] font-semibold uppercase tracking-[0.26em] text-[#5C0848] whitespace-nowrap">
-                Trending Styles
-              </span>
-              <div className="hidden sm:flex flex-col gap-1 flex-1 max-w-[200px] ml-2">
-                <span className="h-[1px] w-full bg-gradient-to-r from-[#CFA03F] via-[#DFB75B] to-transparent" />
-                <span className="h-[1px] w-3/4 ml-auto bg-gradient-to-r from-transparent via-[#DFB75B]/75 to-transparent" />
-              </div>
-            </div>
-
-            {/* Signature Dual-Font Title: Playfair Bold "Festive" + Script "Collection" */}
-            <h2 className="mt-2.5 sm:mt-3 flex flex-wrap items-baseline leading-none text-[#5B0847]">
-              <span className="font-serif font-bold text-5xl sm:text-6xl lg:text-[66px] tracking-[-0.02em]">
-                Festive
-              </span>
-              <span className="font-signature font-normal text-[54px] sm:text-[68px] lg:text-[82px] ml-2 sm:ml-3 leading-[0.82] translate-y-1 text-[#5E0A4B]">
-                Collection
-              </span>
-            </h2>
-
-            {/* Two-Line Editorial Subtitle */}
-            <p className="font-sans text-[13.5px] sm:text-[15.5px] lg:text-[17px] font-medium text-[#3D162D] leading-[1.55] mt-3 sm:mt-4 max-w-[440px]">
-              A perfect collection for your festive occasions.
-              <br />
-              Adorn yourself with elegance and tradition.
-            </p>
-
-            {/* Glossy Royal Plum "SHOP NOW >" Pill Button Flanked by Gold Diamond Lines */}
-            <div className="mt-6 sm:mt-7 flex items-center gap-3">
-              <div className="hidden sm:flex items-center gap-1.5">
-                <span className="h-[1px] w-6 bg-gradient-to-r from-transparent to-[#CFA03F]" />
-                <svg viewBox="0 0 12 12" fill="none" className="w-2.5 h-2.5 text-[#D4A03C]" aria-hidden="true">
-                  <path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5L6 0Z" fill="currentColor" />
-                </svg>
+                {/* Luminous Champagne-Ivory Blend Veil for Crisp Left Typography */}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, rgba(254,243,212,0.96) 0%, rgba(255,249,232,0.91) 39%, rgba(254,239,198,0.52) 53%, rgba(254,239,198,0) 67%)',
+                  }}
+                />
               </div>
 
-              <Link
-                href="/shop"
-                className="group/festive inline-flex items-center gap-3 px-7 sm:px-8 py-3 rounded-full bg-gradient-to-b from-[#7C0B5E] via-[#5E0547] to-[#3D022E] hover:from-[#8F0E6E] hover:via-[#6E0754] hover:to-[#4C033A] text-white border border-[#E7C26B]/65 font-sans text-xs sm:text-[13.5px] font-semibold uppercase tracking-[0.14em] shadow-[0_10px_24px_rgba(92,8,72,0.38),inset_0_1px_1px_rgba(255,255,255,0.28)] hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <span>Shop Now</span>
-                <span className="w-5 h-5 rounded-full border border-white/85 flex items-center justify-center group-hover/festive:translate-x-0.5 transition-transform">
-                  <ChevronRight className="w-3 h-3 stroke-[2.4]" />
+              {/* Bottom-Left Royal Purple & Gold Botanical Corner Filigree */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -bottom-1 -left-1 z-[2] w-36 sm:w-48 lg:w-56 h-auto object-contain drop-shadow-[0_8px_16px_rgba(92,8,72,0.24)]"
+              />
+
+              {/* Bottom-Center Mirrored Purple & Gold Filigree Accent */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none hidden lg:block absolute -bottom-1 left-[49%] -translate-x-1/2 z-[2] w-36 xl:w-40 h-auto object-contain scale-x-[-1] opacity-95 drop-shadow-[0_6px_14px_rgba(92,8,72,0.20)]"
+              />
+
+              {/* Floating Frosted Lookbook Editorial Tag (Bottom-Right) */}
+              <div className="hidden lg:flex items-center gap-3 absolute bottom-6 right-7 z-20 px-4 py-2 rounded-2xl bg-[#FFFDF8]/88 backdrop-blur-md border border-[#DFB85A]/80 shadow-[0_12px_28px_rgba(58,8,44,0.18)]">
+                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0F6E42] via-[#0B5533] to-[#073B23] border-[1.5px] border-[#E7C26B] flex items-center justify-center shrink-0 shadow-inner">
+                  <Sparkles className="w-3.5 h-3.5 text-[#FBE39B]" />
                 </span>
-              </Link>
+                <div className="leading-tight">
+                  <p className="font-serif text-[13px] font-bold text-[#480B3D]">
+                    Pure Kanchipuram Silk
+                  </p>
+                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9A7125] mt-0.5">
+                    Handwoven Zari Edition
+                  </p>
+                </div>
+              </div>
 
-              <div className="hidden sm:flex items-center gap-1.5">
-                <svg viewBox="0 0 12 12" fill="none" className="w-2.5 h-2.5 text-[#D4A03C]" aria-hidden="true">
-                  <path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5L6 0Z" fill="currentColor" />
-                </svg>
-                <span className="h-[1px] w-14 bg-gradient-to-r from-[#CFA03F] to-transparent" />
+              {/* Left Editorial Content Block (Balanced to Fit 450px Card Height Cleanly) */}
+              <div className="relative z-10 w-full max-w-[640px] lg:max-w-[690px] pl-9 sm:pl-16 lg:pl-24 pr-6 py-8 sm:py-9 lg:py-8">
+                {/* Luxury Eyebrow Pill with Mini Gold Crown + Tapered Hairlines */}
+                <div className="flex items-center gap-3">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/65 backdrop-blur-sm border border-[#DFB85C]/80 shadow-[0_2px_10px_rgba(186,136,36,0.12)]">
+                    <svg
+                      viewBox="0 0 36 22"
+                      fill="none"
+                      className="w-4 sm:w-5 h-auto shrink-0"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M6 17.5L3.5 6.5L11.5 11.5L18 3.5L24.5 11.5L32.5 6.5L30 17.5H6Z"
+                        stroke="#C48D23"
+                        strokeWidth="1.6"
+                        fill="#F8DF92"
+                        fillOpacity="0.9"
+                        strokeLinejoin="round"
+                      />
+                      <path d="M6.5 19.5H29.5" stroke="#C48D23" strokeWidth="1.4" strokeLinecap="round" />
+                    </svg>
+                    <span className="font-sans text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.24em] text-[#5C0848] whitespace-nowrap">
+                      Trending Styles
+                    </span>
+                  </div>
+                  <span className="hidden sm:block h-[1px] flex-1 max-w-[160px] bg-gradient-to-r from-[#CFA03F] via-[#DFB75B] to-transparent" />
+                </div>
+
+                {/* Dual-Font Title: Playfair Bold "Festive" + Sweeping Script "Collection" */}
+                <h2 className="mt-2.5 sm:mt-3 flex flex-wrap items-baseline leading-none text-[#5B0847] drop-shadow-[0_2px_12px_rgba(255,250,235,0.85)]">
+                  <span className="font-serif font-bold text-4xl sm:text-5xl lg:text-[64px] xl:text-[70px] tracking-[-0.02em]">
+                    Festive
+                  </span>
+                  <span className="font-signature font-normal text-[52px] sm:text-[68px] lg:text-[82px] xl:text-[90px] ml-2.5 sm:ml-3 leading-[0.8] translate-y-1 text-[#5E0A4B]">
+                    Collection
+                  </span>
+                </h2>
+
+                {/* Two-Line Editorial Subtitle */}
+                <p className="font-sans text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#3D162D] leading-[1.52] mt-2.5 sm:mt-3 max-w-[470px]">
+                  A perfect collection for your festive occasions.
+                  <br />
+                  Adorn yourself with elegance and tradition.
+                </p>
+
+                {/* Curated Festive Quick-Jump Chips */}
+                <div className="mt-3.5 sm:mt-4 flex flex-wrap items-center gap-2">
+                  {[
+                    { label: 'Kanchipuram Silks', href: '/shop?category=sarees' },
+                    { label: 'Bridal Lehengas', href: '/shop?category=lehengas' },
+                    { label: 'Aari Work Blouses', href: '/stitching-services/bridal-designer-blouses' },
+                  ].map((tag) => (
+                    <Link
+                      key={tag.label}
+                      href={tag.href}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 hover:bg-[#5E0547] border border-[#E2C278] hover:border-[#5E0547] text-[11px] sm:text-[12px] font-sans font-semibold text-[#560A44] hover:text-[#FFF8E6] shadow-[0_2px_8px_rgba(166,118,28,0.1)] transition-all duration-200"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#CFA03F]" />
+                      <span>{tag.label}</span>
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Primary & Secondary CTA Row with Gold Diamond Accents */}
+                <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-3">
+                  <div className="hidden sm:flex items-center gap-1.5">
+                    <span className="h-[1px] w-7 bg-gradient-to-r from-transparent to-[#CFA03F]" />
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#D4A03C]" />
+                  </div>
+
+                  <Link
+                    href="/shop"
+                    className="group/festive inline-flex items-center gap-3 px-7 sm:px-9 py-3 rounded-full bg-gradient-to-b from-[#8A0D6B] via-[#66054E] to-[#3E022F] hover:from-[#9E107C] hover:via-[#78075C] hover:to-[#4D033B] text-white border-[1.5px] border-[#F5DC8E] font-sans text-xs sm:text-[13.5px] font-semibold uppercase tracking-[0.14em] shadow-[0_10px_26px_rgba(92,8,72,0.42),0_0_18px_rgba(245,212,118,0.55),inset_0_1px_1px_rgba(255,255,255,0.34)] hover:-translate-y-0.5 transition-all duration-300"
+                  >
+                    <span>Shop Now</span>
+                    <span className="w-5 h-5 rounded-full border border-white/90 flex items-center justify-center group-hover/festive:translate-x-0.5 transition-transform">
+                      <ChevronRight className="w-3 h-3 stroke-[2.4]" />
+                    </span>
+                  </Link>
+
+                  <Link
+                    href="/stitching-services"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/75 hover:bg-white border border-[#D4A441] text-[#5B0847] font-sans text-xs sm:text-[13px] font-semibold tracking-[0.04em] shadow-[0_4px_14px_rgba(166,118,28,0.14)] hover:-translate-y-0.5 transition-all duration-300"
+                  >
+                    <Scissors className="w-3.5 h-3.5 text-[#9E6E19]" />
+                    <span>Bespoke Stitching</span>
+                  </Link>
+                </div>
+
+                {/* Subtle Royal Heritage Micro-Highlights Strip */}
+                <div className="mt-4 sm:mt-5 pt-3 border-t border-[#DFB963]/45 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] sm:text-[12px] font-sans font-semibold text-[#5A2049]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Gem className="w-3.5 h-3.5 text-[#C48D23]" />
+                    <span>Pure Handloom Quality</span>
+                  </span>
+                  <span className="hidden sm:inline text-[#D6A541]">•</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Truck className="w-3.5 h-3.5 text-[#C48D23]" />
+                    <span>Express Pan-India Delivery</span>
+                  </span>
+                  <span className="hidden sm:inline text-[#D6A541]">•</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#C48D23]" />
+                    <span>Boutique Quality Checked</span>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -1983,21 +2273,151 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================= */}
-      {/* 06. BEST SELLERS                                                  */}
+      {/* 06. BEST SELLERS (MATCHED STITCHING SERVICES IVORY-CHAMPAGNE BG)  */}
       {/* ================================================================= */}
-      <section className="bg-[#F7F3FA] border-y border-[#ECE4F3] py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
-            <div>
-              <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-[#A28142]">
-                Customer Favorites
-              </p>
-              <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1E1326] mt-1.5">
-                Best Sellers
-              </h2>
+      <section
+        className="relative w-full py-12 sm:py-16 lg:py-[72px] overflow-hidden border-y border-[#E9D5AC]"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+        }}
+      >
+        {/* Warm Golden Atelier Ambient Bokeh Glows (Matched to Stitching Services) */}
+        <div
+          className="pointer-events-none absolute -top-16 left-[10%] w-96 h-96 rounded-full blur-3xl opacity-80"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,250,235,0.95) 0%, rgba(244,218,162,0.28) 55%, transparent 100%)',
+          }}
+        />
+        <div
+          className="pointer-events-none absolute -bottom-20 right-[8%] w-96 h-96 rounded-full blur-3xl opacity-70"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(242,213,158,0.34) 0%, rgba(164,45,134,0.08) 60%, transparent 100%)',
+          }}
+        />
+
+        {/* Top-Left Purple & Gold Botanical Corner Vine */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute -top-2 -left-2 z-[2] w-40 lg:w-52 xl:w-60 h-auto object-contain scale-y-[-1] drop-shadow-[0_6px_14px_rgba(148,104,28,0.18)]"
+        />
+
+        {/* Bottom-Right Purple & Gold Botanical Corner Vine */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute -bottom-2 -right-2 z-[2] w-40 lg:w-52 xl:w-60 h-auto object-contain scale-x-[-1] drop-shadow-[0_6px_14px_rgba(148,104,28,0.18)]"
+        />
+
+        {/* Subtle Twinkling Golden Sparkle Dust */}
+        <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 z-[1]">
+          <span className="absolute top-12 left-[22%] w-2 h-2 rounded-full bg-white/90 blur-[1px] animate-atelier-twinkle" />
+          <span
+            className="absolute top-16 right-[24%] w-2.5 h-2.5 rounded-full bg-[#FFF7D6] blur-[1px] animate-atelier-twinkle"
+            style={{ animationDelay: '1.2s' }}
+          />
+          <span
+            className="absolute bottom-14 left-[18%] w-2 h-2 rounded-full bg-[#FFF3C4] blur-[1px] animate-atelier-twinkle"
+            style={{ animationDelay: '2.1s' }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Centered Royal Crown Header with Right-Aligned Outlined "View All →" Pill */}
+          <div className="relative flex flex-col items-center text-center mb-8 sm:mb-10">
+            {/* Gold Crown Emblem with Delicate Flanking Hairlines */}
+            <div className="flex items-center justify-center gap-3 w-full max-w-[260px] mb-1">
+              <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#CFA03F] to-[#B88424]" />
+              <svg
+                viewBox="0 0 60 36"
+                fill="none"
+                className="w-8 sm:w-9 h-auto shrink-0 drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="bestSellerCrownGold" x1="30" y1="3" x2="30" y2="33" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#FFF0B8" />
+                    <stop offset="50%" stopColor="#DFA93C" />
+                    <stop offset="100%" stopColor="#B07A18" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M11 27L6.5 11.5L18.5 19L24 8.5L30 17.5L36 8.5L41.5 19L53.5 11.5L49 27H11Z"
+                  fill="url(#bestSellerCrownGold)"
+                  stroke="#A87416"
+                  strokeWidth="0.8"
+                  strokeLinejoin="round"
+                />
+                <rect x="11.5" y="28.5" width="37" height="3.5" rx="1.75" fill="url(#bestSellerCrownGold)" />
+                <circle cx="6.5" cy="9.5" r="1.9" fill="#E8BF5B" />
+                <circle cx="24" cy="6.8" r="2" fill="#F2CE72" />
+                <circle cx="30" cy="5.5" r="2.3" fill="#FAE296" />
+                <circle cx="36" cy="6.8" r="2" fill="#F2CE72" />
+                <circle cx="53.5" cy="9.5" r="1.9" fill="#E8BF5B" />
+              </svg>
+              <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#CFA03F] to-[#B88424]" />
             </div>
 
-            <div className="flex items-center gap-2.5">
+            {/* Eyebrow Flanked by Long Gold Hairlines & Tiny Dots */}
+            <div className="flex items-center justify-center gap-3 w-full max-w-[540px]">
+              <div className="hidden sm:flex items-center flex-1 gap-1.5">
+                <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D1A03D] to-[#C28D28]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8932E]" />
+              </div>
+              <p className="font-sans text-[11.5px] sm:text-[13.5px] font-bold uppercase tracking-[0.22em] text-[#5B0847] whitespace-nowrap">
+                Customer Favorites
+              </p>
+              <div className="hidden sm:flex items-center flex-1 gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8932E]" />
+                <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#D1A03D] to-[#C28D28]" />
+              </div>
+            </div>
+
+            {/* Calligraphic Italic Display Title */}
+            <h2 className="font-serif italic font-bold text-4xl sm:text-5xl lg:text-[58px] text-[#5E0A4C] leading-[1.06] tracking-[-0.01em] mt-1">
+              Best Sellers
+            </h2>
+
+            {/* Ornate Golden Swirl Underline Flourish */}
+            <svg
+              viewBox="0 0 320 22"
+              fill="none"
+              className="w-56 sm:w-72 lg:w-80 h-auto mt-1"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="bestSellerSwirlGold" x1="0" y1="11" x2="320" y2="11" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="transparent" />
+                  <stop offset="18%" stopColor="#CFA03F" />
+                  <stop offset="50%" stopColor="#E6B954" />
+                  <stop offset="82%" stopColor="#CFA03F" />
+                  <stop offset="100%" stopColor="transparent" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M14 10 C75 18, 130 2, 160 11 C190 2, 245 18, 306 10"
+                stroke="url(#bestSellerSwirlGold)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <path
+                d="M148 11 C153 16, 158 18, 160 19 C162 18, 167 16, 172 11"
+                stroke="#C9942D"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+              />
+              <circle cx="160" cy="11" r="2.2" fill="#D4A03C" />
+            </svg>
+
+            {/* Right-Aligned Actions: Optional Carousel Arrows + Outlined "View All →" Pill */}
+            <div className="mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[52%] lg:-translate-y-1/2 flex items-center gap-2">
               {bestSellerProducts.length > 4 && (
                 <div className="flex items-center gap-1.5">
                   <button
@@ -2010,7 +2430,7 @@ export default function HomePage() {
                       )
                     }
                     aria-label="Previous best sellers"
-                    className="w-9 h-9 rounded-full border border-[#E5DBEE] bg-white hover:border-[#720156] text-[#720156] flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-9 h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -2022,35 +2442,36 @@ export default function HomePage() {
                       )
                     }
                     aria-label="Next best sellers"
-                    className="w-9 h-9 rounded-full border border-[#E5DBEE] bg-white hover:border-[#720156] text-[#720156] flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-9 h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
               )}
+
               <Link
-                href="/shop"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#720156] hover:text-[#580142] transition-colors"
+                href="/shop?filter=best-sellers"
+                className="group/view inline-flex items-center gap-2 px-5 sm:px-6 py-2 rounded-full border-[1.4px] border-[#6A0850] bg-white/45 hover:bg-[#6A0850] text-[#5B0847] hover:text-white text-[13px] sm:text-[13.5px] font-sans font-semibold tracking-[0.01em] backdrop-blur-xs transition-all duration-200"
               >
                 <span>View All</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
               </Link>
             </div>
           </div>
 
           {isProductsLoading ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6">
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="aspect-[3/4] rounded-2xl bg-white/80 animate-pulse"
+                  className="aspect-[10/16] rounded-[22px] bg-white/85 border border-[#E7CFA0] animate-pulse"
                 />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6">
               {visibleBestSellers.map((prod) => (
-                <ProductCard key={prod._id} product={prod} />
+                <ProductCard key={prod._id} product={prod} variant="bestseller" />
               ))}
             </div>
           )}

@@ -29,7 +29,7 @@ import { toast } from 'sonner';
 interface ProductCardProps {
   product: Product;
   viewMode?: 'grid' | 'list';
-  variant?: 'default' | 'royal';
+  variant?: 'default' | 'royal' | 'bestseller';
 }
 
 export const ProductCard = ({
@@ -432,6 +432,162 @@ export const ProductCard = ({
                   <span className="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-white/75 flex items-center justify-center group-hover/cart:translate-x-0.5 transition-transform">
                     <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.2]" />
                   </span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <ProductQuickViewModal
+          product={product}
+          isOpen={isQuickViewOpen}
+          onClose={() => setIsQuickViewOpen(false)}
+        />
+      </>
+    );
+  }
+
+  // =========================================================================
+  // BEST SELLER RIBBON-CROWN GOLD-FRAMED GRID CARD
+  // =========================================================================
+  if (variant === 'bestseller') {
+    return (
+      <>
+        <div className="group bg-white rounded-[22px] border-[1.4px] border-[#E4C276] hover:border-[#C8962E] shadow-[0_12px_30px_-6px_rgba(148,104,28,0.18)] hover:shadow-[0_20px_42px_-8px_rgba(98,10,76,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden">
+          {/* Framed Portrait Product Photo with Crisp White Mat */}
+          <div className="p-[5px] sm:p-[6px] pb-0">
+            <Link
+              href={`/product/${product.slug}`}
+              className="relative aspect-[10/11] w-full rounded-[17px] rounded-b-[4px] bg-[#FAF4EB] overflow-hidden block"
+            >
+              <Image
+                src={mainImage}
+                alt={product.name}
+                fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className={`object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 ${
+                  outOfStock ? 'opacity-80' : ''
+                }`}
+                unoptimized
+              />
+
+              {/* Signature Top-Left Hanging Royal Plum Crown Ribbon Badge */}
+              <div className="absolute top-0 left-2.5 sm:left-3 z-10">
+                {outOfStock ? (
+                  <div className="flex flex-col items-center justify-center min-w-[52px] sm:min-w-[56px] px-2 pt-2 pb-2.5 rounded-b-full bg-gradient-to-b from-[#49253C] to-[#2B1222] border border-t-0 border-[#D8B460]/70 text-white shadow-[0_6px_14px_rgba(38,4,30,0.34)]">
+                    <span className="text-[9.5px] sm:text-[10.5px] font-sans font-bold leading-[1.1] text-center">
+                      Out of
+                      <br />
+                      Stock
+                    </span>
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center justify-center min-w-[50px] sm:min-w-[56px] px-2 pt-1.5 pb-2.5 rounded-b-full bg-gradient-to-b from-[#8F0E70] via-[#6C0653] to-[#4A0238] border border-t-0 border-[#F0CD78]/85 text-white shadow-[0_6px_16px_rgba(88,4,66,0.38)]">
+                    <svg
+                      viewBox="0 0 28 18"
+                      fill="none"
+                      className="w-5 h-3.5 mb-0.5 shrink-0"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 14.5L2 5.5L8.5 9.5L14 2.5L19.5 9.5L26 5.5L24 14.5H4Z"
+                        fill="#FCE494"
+                        stroke="#C9922B"
+                        strokeWidth="0.9"
+                        strokeLinejoin="round"
+                      />
+                      <rect x="4.5" y="15.5" width="19" height="1.8" rx="0.9" fill="#F4CE6D" />
+                    </svg>
+                    <span className="text-[10px] sm:text-[11px] font-sans font-bold leading-[1.08] text-center tracking-[0.01em]">
+                      Best
+                      <br />
+                      Seller
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* Top-Right Floating White Circular Action Stack: Wishlist, Share & Quick View */}
+              <div className="absolute top-2.5 right-2.5 z-10 flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleLike}
+                  title={isLiked ? 'Remove from Wishlist' : 'Add to Wishlist'}
+                  aria-label={isLiked ? 'Remove from wishlist' : 'Add to wishlist'}
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-[#FFF9FB] text-[#5B0847] flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-transform hover:scale-105 cursor-pointer"
+                >
+                  <Heart
+                    className={`w-4 h-4 sm:w-[17px] sm:h-[17px] ${
+                      isLiked ? 'fill-[#B81458] text-[#B81458]' : 'stroke-[1.9]'
+                    }`}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  title="Share Product"
+                  aria-label="Share product"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-[#720156] text-[#5B0847] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.9]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleQuickView}
+                  title="Quick View"
+                  aria-label="Quick view product"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-[#720156] text-[#5B0847] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
+                >
+                  <Eye className="w-4 h-4 sm:w-[17px] sm:h-[17px] stroke-[1.9]" />
+                </button>
+              </div>
+            </Link>
+          </div>
+
+          {/* Left-Aligned Luxury Product Details */}
+          <div className="px-3.5 sm:px-4 pt-3 pb-4 flex flex-col flex-1 justify-between text-left">
+            <div>
+              <p className="text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-[0.08em] text-[#7A0D5E] truncate">
+                {brandName || 'NALMARA FASHION'}
+              </p>
+              <Link href={`/product/${product.slug}`} className="block mt-0.5">
+                <h3 className="font-serif font-semibold text-[14px] sm:text-[16px] xl:text-[16.5px] text-[#22121D] group-hover:text-[#720156] transition-colors line-clamp-1 leading-snug">
+                  {product.name}
+                </h3>
+              </Link>
+            </div>
+
+            <div className="mt-2">
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span className="font-sans font-extrabold text-[18px] sm:text-[21px] text-[#5E084A] tracking-tight leading-none">
+                  {formatCurrency(product.price)}
+                </span>
+                {product.compareAtPrice && product.compareAtPrice > product.price && (
+                  <span className="font-sans font-medium text-[12px] sm:text-[13.5px] text-[#9A8F99] line-through leading-none">
+                    {formatCurrency(product.compareAtPrice)}
+                  </span>
+                )}
+              </div>
+
+              {outOfStock ? (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-full mt-3 py-2.5 px-3 rounded-full bg-gradient-to-r from-[#147A3A] via-[#1FA14E] to-[#147A3A] hover:from-[#116731] hover:to-[#188B42] text-white text-[11.5px] sm:text-[13px] font-sans font-semibold tracking-[0.01em] shadow-[0_6px_16px_rgba(21,128,61,0.28)] flex items-center justify-center gap-1.5 sm:gap-2 transition-all active:scale-[0.98]"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
+                  <span className="truncate">Enquiry on WhatsApp</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleQuickAdd}
+                  className="w-full mt-3 py-2.5 px-4 rounded-full bg-gradient-to-r from-[#5B0446] via-[#75075B] to-[#5B0446] hover:from-[#6D0654] hover:via-[#8A0B6C] hover:to-[#6D0654] text-white text-[12px] sm:text-[13.5px] font-sans font-semibold tracking-[0.015em] shadow-[0_6px_16px_rgba(94,8,74,0.30),inset_0_1px_1px_rgba(255,255,255,0.22)] flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.9] shrink-0" />
+                  <span>Add to Cart</span>
                 </button>
               )}
             </div>
