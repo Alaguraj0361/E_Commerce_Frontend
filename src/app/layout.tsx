@@ -66,7 +66,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${playfair.variable} ${plusJakarta.variable} ${alexBrush.variable}`}>
-      <body className="font-sans min-h-screen flex flex-col bg-[#FCFBFD] text-[#1E1326] selection:bg-[#720156] selection:text-[#F7EED7] w-full max-w-full overflow-x-hidden relative antialiased">
+      <body className="font-sans min-h-screen flex flex-col bg-[#FCFBFD] text-[#1E1326] selection:bg-[#720156] selection:text-[#F7EED7] w-full max-w-full overflow-x-clip relative antialiased">
         <ToastProvider />
         <Navbar />
         <CartDrawer />

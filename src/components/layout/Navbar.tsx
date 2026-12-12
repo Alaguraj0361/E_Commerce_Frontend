@@ -129,8 +129,8 @@ export const Navbar = () => {
 
   return (
     <>
-      {/* 01. Top Marquee Announcement Bar — Brand Purple #720156 */}
-      <div className="w-full bg-[#720156] text-white text-[11px] sm:text-xs py-2 overflow-hidden select-none">
+      {/* 01. Top Marquee Announcement Bar — Desktop Only */}
+      <div className="hidden lg:block w-full bg-[#720156] text-white text-[11px] sm:text-xs py-2 overflow-hidden select-none">
         <div className="animate-marquee flex items-center">
           {[...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((text, idx) => (
             <div
@@ -144,12 +144,12 @@ export const Navbar = () => {
         </div>
       </div>
 
-      {/* 02. Clean Minimal Editorial Header */}
+      {/* 02. Sticky Desktop Editorial Header (Hidden on Mobile) */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 bg-[#FFFDFB]/95 backdrop-blur-md border-b ${
+        className={`hidden lg:block sticky top-0 z-50 w-full transition-all duration-300 bg-[#FFFDFB]/95 backdrop-blur-md border-b ${
           isScrolled
-            ? 'border-[#EFE4EB] shadow-[0_6px_24px_rgba(114,1,86,0.08)] py-2.5'
-            : 'border-[#F3E9EF] py-3 sm:py-3.5'
+            ? 'border-[#EFE4EB] shadow-[0_8px_28px_rgba(114,1,86,0.10)] py-2.5'
+            : 'border-[#F3E9EF] py-3.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
+  ArrowLeft,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -20,6 +21,7 @@ import {
   Scissors,
   Truck,
   MessageCircle,
+  Phone,
   Check,
   Gift,
 } from 'lucide-react';
@@ -1005,36 +1007,36 @@ export default function HomePage() {
     () => [
       {
         id: 'curated-trending-sarees',
-        title: 'Trending Sarees',
-        image: '/images/nalmara/hd/style_photo_1_trending_hd.png',
+        title: 'Trending Saree',
+        image: '/images/nalmara/hd/inspire_1_hd.jpg',
         href: '/shop?category=sarees',
         external: false,
       },
       {
-        id: 'curated-kanchi-cotton',
-        title: 'Kanchi Cotton',
-        image: '/images/nalmara/hd/style_photo_2_kanchi_hd.png',
-        href: '/shop?category=sarees',
+        id: 'curated-latest-deals',
+        title: 'Latest Deals',
+        image: '/images/nalmara/festive_folded_saree.jpg',
+        href: '/shop?filter=offers',
         external: false,
       },
       {
         id: 'curated-party-wear',
         title: 'Party Wear Dresses',
-        image: '/images/nalmara/hd/style_photo_3_party_hd.png',
+        image: '/images/nalmara/hd/cat_blouses_hd.jpg',
         href: '/shop?category=dresses',
         external: false,
       },
       {
-        id: 'curated-fancy-sarees',
-        title: 'Fancy Sarees',
-        image: '/images/nalmara/hd/style_photo_4_fancy_hd.png',
+        id: 'curated-trendy-sarees',
+        title: 'Trendy Saree',
+        image: '/images/nalmara/hd/inspire_5_hd.jpg',
         href: '/shop?category=sarees',
         external: false,
       },
       {
         id: 'curated-kids-fashion',
         title: 'Kids Fashion',
-        image: '/images/nalmara/hd/style_photo_5_kids_hd.png',
+        image: '/images/nalmara/stitching_card_kids.jpg',
         href: '/shop?category=kids-wear',
         external: false,
       },
@@ -1242,9 +1244,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Dual-Tone "Shop by Category" Heading */}
           <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight leading-none">
-              <span className="text-[#26041E]">Shop by </span>
-              <span className="italic font-semibold text-[#720156]">Category</span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
+              <span>Shop by </span>
+              <span className="italic font-semibold text-[#5E0E4F]">Category</span>
             </h2>
 
             {/* Graceful Gold Ribbon Flourish Under Heading */}
@@ -1836,11 +1838,12 @@ export default function HomePage() {
               Fresh Arrivals
             </p>
 
-            <h2 className="font-serif italic font-bold text-4xl sm:text-5xl lg:text-[54px] text-[#68074D] leading-[1.08] tracking-[-0.01em] mt-1">
-              New Arrivals
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-1">
+              <span>New </span>
+              <span className="italic font-semibold text-[#5E0E4F]">Arrivals</span>
             </h2>
 
-            <p className="font-serif text-[13.5px] sm:text-[15.5px] text-[#3B2635] mt-1.5">
+            <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] mt-2 leading-[1.45]">
               Step into elegance with our latest collection
             </p>
 
@@ -1851,45 +1854,35 @@ export default function HomePage() {
               <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#DFBE76] to-[#D19E38]" />
             </div>
 
-            {/* Right-Aligned Actions: Optional Carousel Arrows + Outlined "View All →" Pill */}
-            <div className="mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[56%] lg:-translate-y-1/2 flex items-center gap-2">
-              {newArrivalProducts.length > 4 && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setProdStartIndex(
-                        (prev) =>
-                          (prev - 1 + newArrivalProducts.length) %
-                          newArrivalProducts.length
-                      )
-                    }
-                    aria-label="Previous new arrivals"
-                    className="w-9 h-9 rounded-full border border-[#DFBE76] bg-white hover:bg-[#720156] hover:border-[#720156] text-[#68074D] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setProdStartIndex((prev) => (prev + 1) % newArrivalProducts.length)
-                    }
-                    aria-label="Next new arrivals"
-                    className="w-9 h-9 rounded-full border border-[#DFBE76] bg-white hover:bg-[#720156] hover:border-[#720156] text-[#68074D] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
-
-              <Link
-                href="/shop?sort=newest"
-                className="group/view inline-flex items-center gap-2 px-5 py-2 rounded-full border-[1.5px] border-[#720156] bg-white hover:bg-[#720156] text-[#68074D] hover:text-white text-[13px] sm:text-[13.5px] font-sans font-semibold tracking-[0.01em] transition-all duration-200"
-              >
-                <span>View All</span>
-                <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
-              </Link>
-            </div>
+            {/* Right-Aligned Optional Carousel Arrows */}
+            {newArrivalProducts.length > 4 && (
+              <div className="mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[56%] lg:-translate-y-1/2 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setProdStartIndex(
+                      (prev) =>
+                        (prev - 1 + newArrivalProducts.length) %
+                        newArrivalProducts.length
+                    )
+                  }
+                  aria-label="Previous new arrivals"
+                  className="w-9 h-9 rounded-full border border-[#DFBE76] bg-white hover:bg-[#720156] hover:border-[#720156] text-[#68074D] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setProdStartIndex((prev) => (prev + 1) % newArrivalProducts.length)
+                  }
+                  aria-label="Next new arrivals"
+                  className="w-9 h-9 rounded-full border border-[#DFBE76] bg-white hover:bg-[#720156] hover:border-[#720156] text-[#68074D] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
 
           {isProductsLoading ? (
@@ -1918,6 +1911,18 @@ export default function HomePage() {
               >
                 <span>Browse Shop</span>
                 <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          )}
+
+          {!isProductsLoading && visibleNewArrivals.length > 0 && (
+            <div className="mt-8 sm:mt-10 flex justify-center">
+              <Link
+                href="/shop?sort=newest"
+                className="group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#720156] bg-white hover:bg-[#720156] text-[#68074D] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] shadow-sm transition-all duration-200"
+              >
+                <span>View All</span>
+                <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
               </Link>
             </div>
           )}
@@ -2256,17 +2261,13 @@ export default function HomePage() {
                 </div>
 
                 {/* Dual-Font Title: Playfair Bold "Festive" + Sweeping Script "Collection" */}
-                <h2 className="mt-2.5 sm:mt-3 flex flex-wrap items-baseline leading-none text-[#5B0847] drop-shadow-[0_2px_12px_rgba(255,250,235,0.85)]">
-                  <span className="font-serif font-bold text-4xl sm:text-5xl lg:text-[64px] xl:text-[70px] tracking-[-0.02em]">
-                    Festive
-                  </span>
-                  <span className="font-signature font-normal text-[52px] sm:text-[68px] lg:text-[82px] xl:text-[90px] ml-2.5 sm:ml-3 leading-[0.8] translate-y-1 text-[#5E0A4B]">
-                    Collection
-                  </span>
+                <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-2.5 sm:mt-3 drop-shadow-[0_2px_12px_rgba(255,250,235,0.85)]">
+                  <span>Festive </span>
+                  <span className="italic font-semibold text-[#5E0E4F]">Collection</span>
                 </h2>
 
                 {/* Two-Line Editorial Subtitle */}
-                <p className="font-sans text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#3D162D] leading-[1.52] mt-2.5 sm:mt-3 max-w-[470px]">
+                <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] leading-[1.45] mt-2.5 sm:mt-3 max-w-[500px]">
                   A perfect collection for your festive occasions.
                   <br />
                   Adorn yourself with elegance and tradition.
@@ -2448,8 +2449,9 @@ export default function HomePage() {
             </div>
 
             {/* Calligraphic Italic Display Title */}
-            <h2 className="font-serif italic font-bold text-4xl sm:text-5xl lg:text-[58px] text-[#5E0A4C] leading-[1.06] tracking-[-0.01em] mt-1">
-              Best Sellers
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-1">
+              <span>Best </span>
+              <span className="italic font-semibold text-[#5E0E4F]">Sellers</span>
             </h2>
 
             {/* Ornate Golden Swirl Underline Flourish */}
@@ -2483,47 +2485,37 @@ export default function HomePage() {
               <circle cx="160" cy="11" r="2.2" fill="#D4A03C" />
             </svg>
 
-            {/* Right-Aligned Actions: Optional Carousel Arrows + Outlined "View All →" Pill */}
-            <div className="mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[52%] lg:-translate-y-1/2 flex items-center gap-2">
-              {bestSellerProducts.length > 4 && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setBestSellerStartIndex(
-                        (prev) =>
-                          (prev - 1 + bestSellerProducts.length) %
-                          bestSellerProducts.length
-                      )
-                    }
-                    aria-label="Previous best sellers"
-                    className="w-9 h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setBestSellerStartIndex(
-                        (prev) => (prev + 1) % bestSellerProducts.length
-                      )
-                    }
-                    aria-label="Next best sellers"
-                    className="w-9 h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
-
-              <Link
-                href="/shop?filter=best-sellers"
-                className="group/view inline-flex items-center gap-2 px-5 sm:px-6 py-2 rounded-full border-[1.4px] border-[#6A0850] bg-white/45 hover:bg-[#6A0850] text-[#5B0847] hover:text-white text-[13px] sm:text-[13.5px] font-sans font-semibold tracking-[0.01em] backdrop-blur-xs transition-all duration-200"
-              >
-                <span>View All</span>
-                <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
-              </Link>
-            </div>
+            {/* Right-Aligned Optional Carousel Arrows */}
+            {bestSellerProducts.length > 4 && (
+              <div className="mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[52%] lg:-translate-y-1/2 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setBestSellerStartIndex(
+                      (prev) =>
+                        (prev - 1 + bestSellerProducts.length) %
+                        bestSellerProducts.length
+                    )
+                  }
+                  aria-label="Previous best sellers"
+                  className="w-9 h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setBestSellerStartIndex(
+                      (prev) => (prev + 1) % bestSellerProducts.length
+                    )
+                  }
+                  aria-label="Next best sellers"
+                  className="w-9 h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
 
           {isProductsLoading ? (
@@ -2542,6 +2534,16 @@ export default function HomePage() {
               ))}
             </div>
           )}
+
+          <div className="mt-8 sm:mt-10 flex justify-center">
+            <Link
+              href="/shop?filter=best-sellers"
+              className="group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#6A0850] bg-white/70 hover:bg-[#6A0850] text-[#5B0847] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] backdrop-blur-xs shadow-sm transition-all duration-200"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -2614,14 +2616,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Dual-Font Display Heading: Playfair Bold "Why Choose" + Script "Nalmara Fashion" */}
-            <h2 className="mt-2 sm:mt-2.5 flex flex-wrap items-baseline justify-center leading-none">
-              <span className="font-serif font-bold text-3xl sm:text-5xl lg:text-[52px] text-[#5B0847] tracking-[-0.015em]">
-                Why Choose
-              </span>
-              <span className="font-signature font-normal text-[44px] sm:text-[64px] lg:text-[74px] text-[#6A0852] ml-2 sm:ml-3 leading-[0.82] translate-y-1">
-                Nalmara Fashion
-              </span>
+            {/* Dual-Font Display Heading: Playfair Bold "Why Choose" + Script "Us" */}
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-2 sm:mt-2.5">
+              <span>Why Choose </span>
+              <span className="italic font-semibold text-[#5E0E4F]">Us</span>
             </h2>
 
             {/* Heart-Centered Symmetrical Golden Swirl Divider */}
@@ -2755,386 +2753,1382 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================= */}
-      {/* 08. STYLE INSPIRATION (@nalmarafashion)                           */}
+      {/* 08. STYLE INSPIRATION (MUGHAL ARCHES + ANIMATED LOOKBOOK ELEMENTOR)*/}
       {/* ================================================================= */}
       {visibleStyleInspiration.length > 0 && (
-        <section className="bg-[#F7F3FA] border-y border-[#ECE4F3] py-14 sm:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
-              <div>
-                <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-[#A28142]">
-                  Lookbook & Community
-                </p>
-                <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1E1326] mt-1.5">
-                  Style <span className="italic font-normal text-[#720156]">Inspiration</span>
-                </h2>
+        <section
+          className="relative w-full py-14 sm:py-16 lg:py-20 overflow-hidden border-y border-[#E9D5AC]"
+          style={{
+            background:
+              'radial-gradient(ellipse 82% 72% at 50% 44%, #FFFDF8 0%, #FDF5E5 56%, #F6E4C2 100%)',
+          }}
+        >
+          {/* Warm Golden Atelier Ambient Bokeh Glows */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+          >
+            <span
+              className="absolute -top-16 left-[12%] w-96 h-96 rounded-full blur-3xl opacity-80 animate-atelier-orb"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255,250,235,0.95) 0%, rgba(244,218,162,0.30) 55%, transparent 100%)',
+              }}
+            />
+            <span
+              className="absolute -bottom-20 right-[10%] w-96 h-96 rounded-full blur-3xl opacity-75 animate-atelier-orb"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(242,213,158,0.36) 0%, rgba(164,45,134,0.08) 60%, transparent 100%)',
+                animationDelay: '3s',
+              }}
+            />
+            <span className="absolute top-12 left-[6%] w-5 h-5 rounded-full bg-[#FCE5A6]/65 blur-[2px]" />
+            <span className="absolute top-24 right-[8%] w-6 h-6 rounded-full bg-[#FFF2C9]/70 blur-[2px]" />
+            <span className="absolute top-14 right-[14%] w-3 h-3 rounded-full bg-[#F7D783]/60 blur-[1px]" />
+          </div>
+
+          {/* Background Sweeping Gold Running-Stitch Curve */}
+          <svg
+            viewBox="0 0 1440 520"
+            fill="none"
+            preserveAspectRatio="none"
+            className="pointer-events-none select-none hidden lg:block absolute inset-0 w-full h-full z-0 opacity-40"
+            aria-hidden="true"
+          >
+            <path
+              d="M 60 120 C 310 35, 530 135, 720 75 C 920 15, 1140 120, 1380 80"
+              stroke="#CFA043"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              className="animate-atelier-stitch"
+            />
+          </svg>
+
+          {/* Top-Left Fashion Elementor: Swinging 24K Gold Couture Hanger with Draped Plum-Gold Silk Scarf */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden lg:block absolute top-8 left-4 xl:left-10 z-[2] w-24 xl:w-28"
+          >
+            <svg viewBox="0 0 120 120" fill="none" className="w-full h-auto overflow-visible animate-lookbook-hanger">
+              <defs>
+                <linearGradient id="lookbookHangerGold" x1="15" y1="15" x2="105" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFF2BA" />
+                  <stop offset="45%" stopColor="#DDA63A" />
+                  <stop offset="100%" stopColor="#9C6A14" />
+                </linearGradient>
+                <linearGradient id="lookbookScarfPlum" x1="30" y1="45" x2="90" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#8E0E6F" />
+                  <stop offset="60%" stopColor="#5E0548" />
+                  <stop offset="100%" stopColor="#3B022D" />
+                </linearGradient>
+              </defs>
+              {/* Hanging Hook */}
+              <path
+                d="M60 8 C54 8 51 14 55 18 C59 22 64 23 64 29 V34"
+                stroke="url(#lookbookHangerGold)"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+              />
+              {/* Hanger Shoulders */}
+              <path
+                d="M60 34 L106 58 C109 59.5 108.5 64 105 64 H15 C11.5 64 11 59.5 14 58 L60 34 Z"
+                stroke="url(#lookbookHangerGold)"
+                strokeWidth="2.6"
+                strokeLinejoin="round"
+                fill="#FFF8E6"
+                fillOpacity="0.25"
+              />
+              {/* Draped Silk Scarf Ribbon */}
+              <path
+                d="M38 64 C38 82 44 98 52 108 C57 96 60 82 60 64 Z"
+                fill="url(#lookbookScarfPlum)"
+                stroke="#E7C065"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M60 64 C63 82 69 94 78 102 C82 88 83 76 80 64 Z"
+                fill="url(#lookbookScarfPlum)"
+                stroke="#E7C065"
+                strokeWidth="1.2"
+              />
+              <circle cx="60" cy="34" r="3.2" fill="#FCE79D" stroke="#9C6A14" strokeWidth="1" />
+              <path d="M96 28 L98 34 L104 36 L98 38 L96 44 L94 38 L88 36 L94 34 Z" fill="#E8BF5B" className="animate-atelier-twinkle" />
+            </svg>
+          </div>
+
+          {/* Top-Right Lookbook Elementor: Floating Royal Camera / Instagram Frame Emblem with Pulsing Lens Flash */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden lg:block absolute top-8 right-4 xl:right-10 z-[2] w-24 xl:w-28"
+          >
+            <svg viewBox="0 0 120 120" fill="none" className="w-full h-auto overflow-visible animate-atelier-cushion">
+              <defs>
+                <linearGradient id="lookbookCamGold" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFF2BA" />
+                  <stop offset="50%" stopColor="#DDA63A" />
+                  <stop offset="100%" stopColor="#9C6A14" />
+                </linearGradient>
+                <linearGradient id="lookbookCamPlum" x1="25" y1="30" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#8E0E6F" />
+                  <stop offset="60%" stopColor="#5D0548" />
+                  <stop offset="100%" stopColor="#340127" />
+                </linearGradient>
+              </defs>
+              {/* Rising Mini Hearts */}
+              <path
+                d="M84 20 C84 17 88 15 90 18 C92 15 96 17 96 20 C96 24 90 28 90 28 C90 28 84 24 84 20 Z"
+                fill="#720156"
+                fillOpacity="0.6"
+                className="animate-lookbook-drift"
+              />
+              <path
+                d="M24 28 C24 26 27 24.5 28.5 26.5 C30 24.5 33 26 33 28 C33 31 28.5 34 28.5 34 C28.5 34 24 31 24 28 Z"
+                fill="#D4A03C"
+                fillOpacity="0.75"
+                className="animate-lookbook-drift"
+                style={{ animationDelay: '1.8s' }}
+              />
+              {/* Pulsing Golden Shutter Flash Halo */}
+              <circle
+                cx="60"
+                cy="66"
+                r="26"
+                fill="#FFE596"
+                fillOpacity="0.32"
+                className="animate-lookbook-shutter"
+              />
+              {/* Camera / Frame Outer Body */}
+              <rect
+                x="24"
+                y="38"
+                width="72"
+                height="56"
+                rx="16"
+                fill="url(#lookbookCamPlum)"
+                stroke="url(#lookbookCamGold)"
+                strokeWidth="2.8"
+              />
+              <rect
+                x="30"
+                y="44"
+                width="60"
+                height="44"
+                rx="11"
+                stroke="#FCE79D"
+                strokeOpacity="0.55"
+                strokeWidth="1"
+              />
+              {/* Shutter Lens */}
+              <circle cx="60" cy="66" r="15" stroke="url(#lookbookCamGold)" strokeWidth="2.6" fill="#440233" />
+              <circle cx="60" cy="66" r="8" stroke="#FCE79D" strokeWidth="1.4" strokeDasharray="3 3" />
+              <circle cx="60" cy="66" r="3" fill="#FFF4CC" />
+              {/* Top Flash Gem */}
+              <circle cx="79" cy="51" r="2.6" fill="#FCE79D" className="animate-atelier-twinkle" />
+            </svg>
+          </div>
+
+          {/* Floating 4-Point Gold Starlights & Delicate Outlined Hearts in Outer Margins */}
+          <div aria-hidden="true" className="pointer-events-none select-none hidden md:block absolute inset-0 z-[1]">
+            <svg viewBox="0 0 24 24" fill="none" className="absolute top-28 left-[14%] w-4 h-4 text-[#DFB24E] animate-atelier-twinkle">
+              <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="absolute top-20 right-[16%] w-3.5 h-3.5 text-[#E8C15A] animate-atelier-twinkle"
+              style={{ animationDelay: '0.9s' }}
+            >
+              <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="absolute bottom-24 left-[8%] w-3.5 h-3.5 text-[#D8A540] animate-atelier-twinkle"
+              style={{ animationDelay: '1.7s' }}
+            >
+              <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="absolute bottom-28 right-[8%] w-4 h-4 text-[#DFB24E] animate-atelier-twinkle"
+              style={{ animationDelay: '2.4s' }}
+            >
+              <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="absolute top-[52%] left-3 xl:left-7 w-5 h-5 text-[#9C2D84]/45 animate-lookbook-drift"
+            >
+              <path
+                d="M12 20.5 C12 20.5 4 14.5 4 8.8 C4 6.1 6.1 4 8.7 4 C10.3 4 11.4 4.8 12 5.9 C12.6 4.8 13.7 4 15.3 4 C17.9 4 20 6.1 20 8.8 C20 14.5 12 20.5 12 20.5 Z"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="absolute top-[48%] right-3 xl:right-7 w-5 h-5 text-[#C8922E]/55 animate-lookbook-drift"
+              style={{ animationDelay: '1.4s' }}
+            >
+              <path
+                d="M12 20.5 C12 20.5 4 14.5 4 8.8 C4 6.1 6.1 4 8.7 4 C10.3 4 11.4 4.8 12 5.9 C12.6 4.8 13.7 4 15.3 4 C17.9 4 20 6.1 20 8.8 C20 14.5 12 20.5 12 20.5 Z"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              />
+            </svg>
+          </div>
+
+          {/* Bottom-Left & Bottom-Right Soft Corner Floral Accents with Gentle Sway */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden sm:block absolute -bottom-2 -left-2 z-[1] w-28 sm:w-36 lg:w-44 animate-atelier-tape"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/nalmara/stitching_bottom_left_floral.png"
+              alt=""
+              className="w-full h-auto object-contain opacity-90"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden sm:block absolute -bottom-2 -right-2 z-[1] w-28 sm:w-36 lg:w-44 animate-atelier-cushion"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/nalmara/stitching_bottom_right_floral.png"
+              alt=""
+              className="w-full h-auto object-contain opacity-90"
+            />
+          </div>
+
+          {/* Shared SVG Mughal Ogee Arch ClipPath Definition */}
+          <svg width="0" height="0" className="absolute" aria-hidden="true">
+            <defs>
+              <clipPath id="mughalArchClip" clipPathUnits="objectBoundingBox">
+                <path d="M 0.032 0.968 L 0.032 0.25 C 0.032 0.148 0.145 0.118 0.26 0.095 C 0.37 0.072 0.45 0.045 0.5 0.016 C 0.55 0.045 0.63 0.072 0.74 0.095 C 0.855 0.118 0.968 0.148 0.968 0.25 L 0.968 0.968 Q 0.968 0.988 0.945 0.988 L 0.055 0.988 Q 0.032 0.988 0.032 0.968 Z" />
+              </clipPath>
+            </defs>
+          </svg>
+
+          <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Symmetrical Centered Royal Header (Clean — Without NM Crest Shield) */}
+            <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
+              {/* Top Crown & @NALMARAFASHION Pill Row */}
+              <div className="flex items-center justify-center gap-3 w-full max-w-[680px] mb-3">
+                <span className="hidden sm:block h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D8AC4C] to-[#C8942D]" />
                 <a
                   href="https://www.instagram.com/nalmarafashion"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#5B4E66] hover:text-[#720156] mt-1.5 transition-colors"
+                  className="inline-flex items-center gap-2 bg-white/75 backdrop-blur-sm border border-[#DFBC6D] px-4 py-1.5 rounded-full shadow-[0_3px_12px_rgba(176,123,26,0.12)] hover:border-[#720156] transition-colors"
                 >
-                  <Instagram className="w-4 h-4 text-[#720156]" />
-                  <span>@nalmarafashion</span>
-                </a>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setInstaStartIndex(
-                      (prev) =>
-                        (prev - 1 + Math.max(1, styleInspirationList.length)) %
-                        Math.max(1, styleInspirationList.length)
-                    )
-                  }
-                  aria-label="Previous lookbook photo"
-                  className="w-9 h-9 rounded-full border border-[#E5DBEE] bg-white hover:border-[#720156] text-[#720156] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setInstaStartIndex(
-                      (prev) => (prev + 1) % Math.max(1, styleInspirationList.length)
-                    )
-                  }
-                  aria-label="Next lookbook photo"
-                  className="w-9 h-9 rounded-full border border-[#E5DBEE] bg-white hover:border-[#720156] text-[#720156] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
-              {visibleStyleInspiration.map((item) => {
-                const isLiked = !!likedInspire[item.id];
-                return (
-                  <div
-                    key={item.id}
-                    className="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-[#EAE2F0] shadow-subtle"
+                  <svg
+                    viewBox="0 0 36 22"
+                    fill="none"
+                    className="w-4 h-3 shrink-0"
+                    aria-hidden="true"
                   >
-                    {item.external ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block w-full h-full"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </a>
-                    ) : (
-                      <Link href={item.href} className="block w-full h-full">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </Link>
-                    )}
+                    <defs>
+                      <linearGradient id="stylePillCrownGold" x1="18" y1="2" x2="18" y2="20" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#FFF0B8" />
+                        <stop offset="50%" stopColor="#DDA63A" />
+                        <stop offset="100%" stopColor="#A67115" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M5 17.5L2.5 6.5L11 11.5L18 3L25 11.5L33.5 6.5L31 17.5H5Z"
+                      fill="url(#stylePillCrownGold)"
+                      stroke="#9C6814"
+                      strokeWidth="0.9"
+                      strokeLinejoin="round"
+                    />
+                    <rect x="5.5" y="18.5" width="25" height="2.2" rx="1.1" fill="url(#stylePillCrownGold)" />
+                  </svg>
+                  <Instagram className="w-3.5 h-3.5 text-[#720156] shrink-0" />
+                  <span className="font-sans text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.22em] text-[#5B0847] whitespace-nowrap">
+                    NALMARA FASHION BOUTIQUE
+                  </span>
+                </a>
+                <span className="hidden sm:block h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#D8AC4C] to-[#C8942D]" />
+              </div>
 
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#580142]/80 to-transparent" />
+              {/* Commanding Dual-Font Title: Playfair Display Bold "Style" + Script "Inspiration" */}
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
+                <span>Style </span>
+                <span className="italic font-semibold text-[#5E0E4F]">Inspiration</span>
+              </h2>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLikedInspire((prev) => ({
-                          ...prev,
-                          [item.id]: !prev[item.id],
-                        }))
-                      }
-                      aria-label="Like lookbook style"
-                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#720156] flex items-center justify-center shadow-xs hover:scale-105 transition-transform cursor-pointer"
-                    >
-                      <Heart
-                        className={`w-4 h-4 ${
-                          isLiked ? 'fill-rose-500 text-rose-500' : ''
-                        }`}
-                      />
-                    </button>
+              {/* Italic Editorial Subtitle */}
+              <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] mt-2 leading-[1.45] max-w-[600px]">
+                Follow @nalmarafashion for daily sarees, bridal drops &amp; latest boutique styles
+              </p>
 
-                    <div className="pointer-events-none absolute bottom-3 inset-x-3">
-                      <p className="font-serif text-sm font-medium text-white truncate">
-                        {item.title}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+              {/* Triple-Diamond Gold Divider */}
+              <div className="flex items-center justify-center gap-2 mt-3 w-full max-w-[260px]">
+                <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D4A43F]" />
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#CFA03F]" />
+                <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#FFF0B8] via-[#DDA63A] to-[#A67115]" />
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#CFA03F]" />
+                <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D4A43F]" />
+              </div>
             </div>
 
-            {/* Bottom CTA Bar: Follow Us button only on mobile; clean subtle perks on md+ */}
-            <div className="mt-8 sm:mt-10 flex items-center justify-center gap-5 lg:gap-7 text-xs sm:text-sm text-[#720156]">
-              <span className="hidden md:inline-flex items-center gap-1.5 font-medium text-[#5B4E66]">
-                <Sparkles className="w-4 h-4 text-[#A28142]" />
-                Trendy Collections
-              </span>
-              <span className="hidden md:block h-4 w-[1px] bg-[#DFD2EA]" />
-              <span className="hidden md:inline-flex items-center gap-1.5 font-medium text-[#5B4E66]">
-                <Gem className="w-4 h-4 text-[#A28142]" />
-                Premium Quality
-              </span>
-              <span className="hidden md:block h-4 w-[1px] bg-[#DFD2EA]" />
+            {/* 5 Pointed Mughal Ogee-Arch Lookbook Cards (Restored Previous Card Style) */}
+            <div className="relative">
+              {styleInspirationList.length > 5 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInstaStartIndex(
+                        (prev) =>
+                          (prev - 1 + Math.max(1, styleInspirationList.length)) %
+                          Math.max(1, styleInspirationList.length)
+                      )
+                    }
+                    aria-label="Previous lookbook style"
+                    className="hidden xl:flex absolute -left-5 top-[46%] -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/95 hover:bg-[#5E0A4C] text-[#5E0A4C] hover:text-white border border-[#DFBC6D] shadow-md items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInstaStartIndex(
+                        (prev) => (prev + 1) % Math.max(1, styleInspirationList.length)
+                      )
+                    }
+                    aria-label="Next lookbook style"
+                    className="hidden xl:flex absolute -right-5 top-[46%] -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/95 hover:bg-[#5E0A4C] text-[#5E0A4C] hover:text-white border border-[#DFBC6D] shadow-md items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
 
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 xl:gap-6 items-stretch">
+                {visibleStyleInspiration.map((item, idx) => {
+                  const isLiked = !!likedInspire[item.id];
+                  const imgEl = (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  );
+
+                  return (
+                    <div
+                      key={`${item.id}-${idx}`}
+                      className="group relative flex flex-col items-center hover:-translate-y-1.5 transition-transform duration-300"
+                    >
+                      {/* Mughal Pointed-Arch Photo Frame */}
+                      <div className="relative w-full aspect-[240/310] drop-shadow-[0_12px_24px_rgba(128,86,28,0.18)]">
+                        <div
+                          className="absolute inset-0 bg-[#F9EFDF] overflow-hidden"
+                          style={{ clipPath: 'url(#mughalArchClip)' }}
+                        >
+                          {item.external ? (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block w-full h-full"
+                            >
+                              {imgEl}
+                            </a>
+                          ) : (
+                            <Link href={item.href} className="block w-full h-full">
+                              {imgEl}
+                            </Link>
+                          )}
+                        </div>
+
+                        {/* Crisp Metallic 24K Gold Mughal Arch Double-Bezel & Top Pinnacle Finial */}
+                        <svg
+                          viewBox="0 0 240 310"
+                          fill="none"
+                          preserveAspectRatio="none"
+                          className="pointer-events-none absolute inset-0 w-full h-full z-10 overflow-visible"
+                          aria-hidden="true"
+                        >
+                          <defs>
+                            <linearGradient id={`mughalGoldFrame-${idx}`} x1="0" y1="0" x2="240" y2="310" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stopColor="#C48B22" />
+                              <stop offset="28%" stopColor="#FCE79D" />
+                              <stop offset="54%" stopColor="#D69F35" />
+                              <stop offset="80%" stopColor="#F8DF8C" />
+                              <stop offset="100%" stopColor="#B07A18" />
+                            </linearGradient>
+                          </defs>
+                          <path
+                            d="M 7.5 300 L 7.5 77.5 C 7.5 45.8 34.8 36.6 62.4 29.4 C 88.8 22.3 108 14 120 5 C 132 14 151.2 22.3 177.6 29.4 C 205.2 36.6 232.5 45.8 232.5 77.5 L 232.5 300 Q 232.5 306.2 226.8 306.2 L 13.2 306.2 Q 7.5 306.2 7.5 300 Z"
+                            stroke={`url(#mughalGoldFrame-${idx})`}
+                            strokeWidth="4.2"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M 12.5 296 L 12.5 79.5 C 12.5 50.8 38.2 41.8 64.5 34.8 C 89.5 28 108 19.5 120 11 C 132 19.5 150.5 28 175.5 34.8 C 201.8 41.8 227.5 50.8 227.5 79.5 L 227.5 296"
+                            stroke="#FFF4CC"
+                            strokeOpacity="0.65"
+                            strokeWidth="1.2"
+                          />
+                          <path
+                            d="M120 -6 L124.5 2.5 L131 1 L126.5 8.5 H113.5 L109 1 L115.5 2.5 Z"
+                            fill={`url(#mughalGoldFrame-${idx})`}
+                            stroke="#9A6612"
+                            strokeWidth="0.8"
+                            strokeLinejoin="round"
+                          />
+                          <circle cx="120" cy="4.5" r="1.8" fill="#FFF7D6" />
+                        </svg>
+
+                        {/* Subtle Floating Like Button */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLikedInspire((prev) => ({
+                              ...prev,
+                              [item.id]: !prev[item.id],
+                            }))
+                          }
+                          aria-label="Like lookbook style"
+                          className={`absolute top-12 right-4 z-20 w-7 h-7 rounded-full bg-white/92 text-[#720156] flex items-center justify-center shadow-sm transition-all cursor-pointer ${
+                            isLiked
+                              ? 'opacity-100 scale-100'
+                              : 'opacity-0 group-hover:opacity-100 hover:scale-105'
+                          }`}
+                        >
+                          <Heart
+                            className={`w-3.5 h-3.5 ${
+                              isLiked ? 'fill-rose-500 text-rose-500' : ''
+                            }`}
+                          />
+                        </button>
+                      </div>
+
+                      {/* Ornate Scalloped Deep Royal Plum Bottom Label Plaque with Gold Rim */}
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="-mt-6 relative z-20 w-[92%] px-3 py-2 rounded-full bg-gradient-to-b from-[#6F0956] via-[#4E043C] to-[#300124] hover:from-[#850C68] hover:to-[#420231] border-[1.8px] border-[#E7C065] ring-1 ring-inset ring-[#FCE8A6]/45 shadow-[0_8px_18px_rgba(68,4,52,0.34)] text-center transition-all"
+                        >
+                          <span className="block font-serif font-semibold text-[12px] sm:text-[13px] xl:text-[14px] text-[#FFFDF8] tracking-[0.01em] truncate">
+                            {item.title}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#FCE8A6] via-[#D8A238] to-[#A67115] border border-[#8C5B0E]"
+                          />
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="-mt-6 relative z-20 w-[92%] px-3 py-2 rounded-full bg-gradient-to-b from-[#6F0956] via-[#4E043C] to-[#300124] hover:from-[#850C68] hover:to-[#420231] border-[1.8px] border-[#E7C065] ring-1 ring-inset ring-[#FCE8A6]/45 shadow-[0_8px_18px_rgba(68,4,52,0.34)] text-center transition-all"
+                        >
+                          <span className="block font-serif font-semibold text-[12px] sm:text-[13px] xl:text-[14px] text-[#FFFDF8] tracking-[0.01em] truncate">
+                            {item.title}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#FCE8A6] via-[#D8A238] to-[#A67115] border border-[#8C5B0E]"
+                          />
+                        </Link>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Compact Mobile Carousel Controls when Live IG Feed Extends Beyond 5 Items */}
+              {styleInspirationList.length > 5 && (
+                <div className="flex xl:hidden items-center justify-center gap-2.5 mt-6">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInstaStartIndex(
+                        (prev) =>
+                          (prev - 1 + Math.max(1, styleInspirationList.length)) %
+                          Math.max(1, styleInspirationList.length)
+                      )
+                    }
+                    aria-label="Previous lookbook style"
+                    className="w-9 h-9 rounded-full bg-white/95 hover:bg-[#5E0A4C] text-[#5E0A4C] hover:text-white border border-[#DFBC6D] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInstaStartIndex(
+                        (prev) => (prev + 1) % Math.max(1, styleInspirationList.length)
+                      )
+                    }
+                    aria-label="Next lookbook style"
+                    className="w-9 h-9 rounded-full bg-white/95 hover:bg-[#5E0A4C] text-[#5E0A4C] hover:text-white border border-[#DFBC6D] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Bottom Dual-CTA Row */}
+            <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <a
                 href="https://www.instagram.com/nalmarafashion"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] text-xs sm:text-sm font-semibold tracking-wide shadow-royal transition-all"
+                className="group/follow inline-flex items-center gap-2.5 px-7 sm:px-9 py-3 rounded-full bg-gradient-to-b from-[#820C64] via-[#5C0446] to-[#360129] hover:from-[#960E73] hover:via-[#6E0654] hover:to-[#450234] border-[1.8px] border-[#E8C166] text-white font-sans font-bold text-xs sm:text-[14.5px] tracking-[0.02em] shadow-[0_10px_26px_rgba(88,4,66,0.38),0_0_18px_rgba(232,193,102,0.48),inset_0_1px_1px_rgba(255,255,255,0.34)] hover:-translate-y-0.5 transition-all duration-300"
               >
-                <Instagram className="w-4 h-4 text-[#EFE1BD]" />
-                <span>Follow Us</span>
-                <ArrowRight className="w-4 h-4 text-[#EFE1BD] group-hover:translate-x-0.5 transition-transform" />
+                <Instagram className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                <span>Follow @nalmarafashion</span>
+                <ArrowRight className="w-4 h-4 group-hover/follow:translate-x-1 transition-transform shrink-0" />
               </a>
 
-              <span className="hidden md:block h-4 w-[1px] bg-[#DFD2EA]" />
-              <span className="hidden md:inline-flex items-center gap-1.5 font-medium text-[#5B4E66]">
-                <Gift className="w-4 h-4 text-[#A28142]" />
-                Stylish Choices
-              </span>
-              <span className="hidden md:block h-4 w-[1px] bg-[#DFD2EA]" />
-              <span className="hidden md:inline-flex items-center gap-1.5 font-medium text-[#5B4E66]">
-                <Heart className="w-4 h-4 text-[#A28142]" />
-                For Every You
-              </span>
+              <Link
+                href="/shop"
+                className="group/looks inline-flex items-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-white/80 hover:bg-white border border-[#DFBC6D] text-[#5B0847] font-sans font-bold text-xs sm:text-[14px] tracking-[0.02em] shadow-[0_6px_16px_rgba(176,123,26,0.14)] hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <Sparkles className="w-4 h-4 text-[#C48D23] shrink-0" />
+                <span>Shop All Looks</span>
+                <ArrowRight className="w-4 h-4 group-hover/looks:translate-x-1 transition-transform shrink-0" />
+              </Link>
             </div>
           </div>
         </section>
       )}
 
       {/* ================================================================= */}
-      {/* 09. HAPPY CUSTOMERS & GOOGLE VERIFIED REVIEWS                     */}
+      {/* 09. HAPPY CUSTOMERS & GOOGLE VERIFIED REVIEWS (ROYAL BOUTIQUE UI) */}
       {/* ================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-[#A28142]">
-              Verified Reviews
-            </p>
-            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1E1326] mt-1.5">
-              Loved by Our Customers
-            </h2>
-            <div className="inline-flex items-center gap-2 mt-3 px-3.5 py-1.5 rounded-full bg-[#F7F3FA] border border-[#EAE2F0] text-xs font-semibold text-[#1E1326]">
-              <div className="flex items-center gap-0.5 text-[#D6B676]">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                ))}
-              </div>
-              <span>{googleMeta.overallRating.toFixed(1)} on Google</span>
-              <span className="text-[#84788F] font-normal">
-                ({googleMeta.totalReviews}+ Reviews)
+      <section className="w-full bg-white py-14 sm:py-16 lg:py-20">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Centered Royal Header + Right-Aligned Controls */}
+          <div className="relative flex flex-col items-center text-center mb-10 sm:mb-12">
+            {/* Row 1: Eyebrow Capsule Flanked by Gold 4-Point Sparkles */}
+            <div className="flex items-center justify-center gap-2 sm:gap-2.5">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="w-4 h-4 text-[#E6B84C] shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="w-2.5 h-2.5 text-[#F0CC6E] shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z"
+                  fill="currentColor"
+                />
+              </svg>
+
+              <span className="px-6 py-1.5 rounded-full bg-white border-[1.8px] border-[#DFB55B] shadow-[0_3px_14px_rgba(218,170,68,0.22)] font-serif font-bold text-[11.5px] sm:text-[13.5px] uppercase tracking-[0.14em] text-[#4C073D] whitespace-nowrap">
+                OUR HAPPY CUSTOMERS
               </span>
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="w-2.5 h-2.5 text-[#F0CC6E] shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="w-4 h-4 text-[#E6B84C] shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </div>
+
+            {/* Row 2: Headline + Sweeping Royal Purple Heart & Gold Ribbon Tail */}
+            <div className="mt-3 flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
+                <span>Loved by Our </span>
+                <span className="italic font-semibold text-[#5E0E4F]">Customers</span>
+              </h2>
+              <svg
+                viewBox="0 0 88 54"
+                fill="none"
+                className="w-12 sm:w-16 lg:w-[74px] h-auto -mt-2 shrink-0"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="happyHeartTailGold" x1="20" y1="36" x2="86" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#6A0752" />
+                    <stop offset="32%" stopColor="#D69F35" />
+                    <stop offset="72%" stopColor="#F5DA87" />
+                    <stop offset="100%" stopColor="#C48B22" />
+                  </linearGradient>
+                </defs>
+                {/* Open Hand-Drawn Royal Plum Heart */}
+                <path
+                  d="M32 39 C20 31, 9 22, 11 12 C13 4.5, 22 3.5, 27 10 C30 14, 31.5 17, 32 19 C33.5 14, 38 6, 46 6.5 C53 7, 57 14, 53 22 C49 30, 38 35, 32 39"
+                  stroke="#6A0752"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {/* Sweeping Tapered Metallic Gold Ribbon Tail */}
+                <path
+                  d="M28 41 C46 43, 62 35, 84 46"
+                  stroke="url(#happyHeartTailGold)"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+
+            {/* Subtle Sweeping Metallic Gold Underline Arc */}
+            <svg
+              viewBox="0 0 380 14"
+              fill="none"
+              className="w-64 sm:w-80 lg:w-[380px] h-3 -mt-1"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="happyTitleArcGold" x1="0" y1="7" x2="380" y2="7" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="transparent" />
+                  <stop offset="25%" stopColor="#DFB75B" />
+                  <stop offset="50%" stopColor="#F5DA87" />
+                  <stop offset="75%" stopColor="#D69F35" />
+                  <stop offset="100%" stopColor="transparent" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M12 10 C120 2, 260 2, 368 10"
+                stroke="url(#happyTitleArcGold)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Row 3: Subtitle Flanked by Long Gold Hairlines */}
+            <div className="flex items-center justify-center gap-3 sm:gap-4 mt-1 w-full max-w-[540px]">
+              <span className="h-[1.2px] flex-1 bg-gradient-to-r from-transparent via-[#DFB75B] to-[#C8942D]" />
+              <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] leading-[1.45] whitespace-nowrap">
+                Real People. Real Reviews.
+              </p>
+              <span className="h-[1.2px] flex-1 bg-gradient-to-l from-transparent via-[#DFB75B] to-[#C8942D]" />
+            </div>
+
+            {/* Right-Aligned Carousel Controls */}
+            <div className="mt-5 lg:mt-0 lg:absolute lg:right-0 lg:bottom-0 flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() =>
+                  setReviewStartIndex(
+                    (prev) =>
+                      (prev - 1 + allHappyReviews.length) % allHappyReviews.length
+                  )
+                }
+                aria-label="Previous review"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-[1.4px] border-[#DFB963] bg-white hover:bg-[#6A0752] hover:border-[#6A0752] text-[#3B0C31] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setReviewStartIndex((prev) => (prev + 1) % allHappyReviews.length)
+                }
+                aria-label="Next review"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-[1.4px] border-[#DFB963] bg-white hover:bg-[#6A0752] hover:border-[#6A0752] text-[#3B0C31] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() =>
-                setReviewStartIndex(
-                  (prev) =>
-                    (prev - 1 + allHappyReviews.length) % allHappyReviews.length
-                )
+          {/* 3 Luxury Customer Review Cards */}
+          <div
+            className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"
+            onTouchStart={(e) => setReviewTouchStartX(e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (reviewTouchStartX === null) return;
+              const delta = e.changedTouches[0].clientX - reviewTouchStartX;
+              if (Math.abs(delta) > 40) {
+                setReviewStartIndex((prev) =>
+                  delta < 0
+                    ? (prev + 1) % allHappyReviews.length
+                    : (prev - 1 + allHappyReviews.length) % allHappyReviews.length
+                );
               }
-              aria-label="Previous review"
-              className="w-9 h-9 rounded-full border border-[#E5DBEE] bg-white hover:border-[#720156] text-[#720156] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setReviewStartIndex((prev) => (prev + 1) % allHappyReviews.length)
-              }
-              aria-label="Next review"
-              className="w-9 h-9 rounded-full border border-[#E5DBEE] bg-white hover:border-[#720156] text-[#720156] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
+              setReviewTouchStartX(null);
+            }}
+          >
+            {displayHappyReviews.map((rev, idx) => {
+              const FALLBACK_REVIEW_AVATARS = [
+                '/images/nalmara/hd/avatar_vidhya_hd.jpg',
+                '/images/nalmara/hd/avatar_kalai_hd.jpg',
+                '/images/nalmara/hd/avatar_priya_hd.jpg',
+              ];
+              const fullName = `${rev.user?.firstName || 'Customer'} ${
+                rev.user?.lastName || ''
+              }`.trim();
+              const avatarSrc =
+                rev.user?.avatar ||
+                FALLBACK_REVIEW_AVATARS[
+                  (reviewStartIndex + idx) % FALLBACK_REVIEW_AVATARS.length
+                ];
+              const starCount = Math.max(1, Math.min(5, Math.round(rev.rating || 5)));
+
+              return (
+                <div
+                  key={`${rev._id}-${idx}`}
+                  className="relative bg-white rounded-[22px] border-[1.5px] border-[#E2BF71] hover:border-[#C8942D] shadow-[0_12px_30px_-6px_rgba(128,88,32,0.14)] hover:shadow-[0_20px_42px_-8px_rgba(98,10,76,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                >
+                  {/* Card Top Row: Gold-Rimmed Avatar + 5 Stars + Name + Verified Badge */}
+                  <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-3 flex items-center gap-4">
+                    <div className="w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] rounded-full p-[2.5px] bg-gradient-to-br from-[#FCE79D] via-[#D8A33A] to-[#B07A18] shadow-[0_4px_12px_rgba(176,123,26,0.22)] shrink-0">
+                      <div className="w-full h-full rounded-full overflow-hidden bg-[#FAF1E6]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={avatarSrc}
+                          alt={fullName}
+                          className="w-full h-full object-cover object-top rounded-full"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-0.5 text-[#F4B829]">
+                        {Array.from({ length: starCount }).map((_, s) => (
+                          <Star
+                            key={s}
+                            className="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current"
+                          />
+                        ))}
+                      </div>
+                      <p className="font-serif font-bold text-[18px] sm:text-[20px] text-[#22121D] leading-tight truncate mt-1">
+                        {fullName}
+                      </p>
+                      <div className="flex items-center gap-1.5 mt-0.5">
+                        <span className="text-[13px] font-sans font-medium text-[#4A3243] truncate">
+                          Happy Customer
+                        </span>
+                        {/* Scalloped Royal Purple Verified-Check Badge */}
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          className="w-4 h-4 shrink-0"
+                          aria-label="Verified Customer"
+                        >
+                          <path
+                            d="M12 2L14.6 4.1L17.9 3.7L18.9 6.9L21.8 8.5L20.8 11.7L22.3 14.7L19.7 16.8L19.4 20.1L16.1 20.4L13.9 22.9L12 21.1L10.1 22.9L7.9 20.4L4.6 20.1L4.3 16.8L1.7 14.7L3.2 11.7L2.2 8.5L5.1 6.9L6.1 3.7L9.4 4.1L12 2Z"
+                            fill="#7A095F"
+                          />
+                          <path
+                            d="M8.5 12.2L10.9 14.6L15.7 9.6"
+                            stroke="#FFFFFF"
+                            strokeWidth="2.1"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card Quote Body */}
+                  <div className="px-5 sm:px-6 pt-1 pb-11 flex items-start gap-2.5 flex-1">
+                    {/* Bold Deep Royal Purple Opening Double-Quotation Mark */}
+                    <svg
+                      viewBox="0 0 32 26"
+                      fill="currentColor"
+                      className="w-7 h-6 text-[#6D0854] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M13.5 2.5C7.4 4.8 3.2 9.8 2.5 16.6C2.1 20.5 4.9 23.5 8.6 23.5C11.9 23.5 14.3 21.1 14.3 17.9C14.3 14.9 12.2 12.6 9.3 12.4C8.9 12.4 8.5 12.4 8.1 12.5C8.9 9.5 11.2 7.2 14.6 5.7L13.5 2.5ZM29.2 2.5C23.1 4.8 18.9 9.8 18.2 16.6C17.8 20.5 20.6 23.5 24.3 23.5C27.6 23.5 30 21.1 30 17.9C30 14.9 27.9 12.6 25 12.4C24.6 12.4 24.2 12.4 23.8 12.5C24.6 9.5 26.9 7.2 30.3 5.7L29.2 2.5Z" />
+                    </svg>
+                    <p className="font-serif text-[14.5px] sm:text-[15.5px] text-[#261421] leading-[1.6] line-clamp-4">
+                      {rev.comment}
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="inline-block w-3.5 h-3.5 text-[#7E0B63] ml-1.5 -mt-0.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" />
+                      </svg>
+                    </p>
+                  </div>
+
+                  {/* Bottom Sculpted Royal Purple & 24K Gold S-Wave */}
+                  <svg
+                    viewBox="0 0 360 38"
+                    preserveAspectRatio="none"
+                    fill="none"
+                    className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-[30px]"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id={`reviewWavePurple-${idx}`} x1="0" y1="18" x2="360" y2="18" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#6E0754" />
+                        <stop offset="50%" stopColor="#8F0E70" />
+                        <stop offset="100%" stopColor="#560341" />
+                      </linearGradient>
+                      <linearGradient id={`reviewWaveGold-${idx}`} x1="0" y1="10" x2="360" y2="24" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#C48B22" />
+                        <stop offset="35%" stopColor="#FCE79D" />
+                        <stop offset="68%" stopColor="#D69F35" />
+                        <stop offset="100%" stopColor="#F5DA87" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M 0 18 C 68 8, 126 32, 206 24 C 270 18, 318 6, 360 12 L 360 38 L 0 38 Z"
+                      fill={`url(#reviewWavePurple-${idx})`}
+                    />
+                    <path
+                      d="M 0 13 C 68 4, 126 28, 206 20 C 270 14, 318 2, 360 8 L 360 13 C 318 7, 270 19, 206 25 C 126 33, 68 9, 0 18 Z"
+                      fill={`url(#reviewWaveGold-${idx})`}
+                    />
+                  </svg>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 sm:mt-10 flex justify-center">
             <a
               href={googleMeta.googleReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full border border-[#DFD2EA] hover:border-[#720156] text-xs font-semibold text-[#720156] transition-colors"
+              className="group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_6px_16px_rgba(88,4,66,0.3)] transition-all"
             >
-              Write a Review
+              <span>View All Reviews</span>
+              <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
             </a>
           </div>
-        </div>
-
-        <div
-          className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"
-          onTouchStart={(e) => setReviewTouchStartX(e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (reviewTouchStartX === null) return;
-            const delta = e.changedTouches[0].clientX - reviewTouchStartX;
-            if (Math.abs(delta) > 40) {
-              setReviewStartIndex((prev) =>
-                delta < 0
-                  ? (prev + 1) % allHappyReviews.length
-                  : (prev - 1 + allHappyReviews.length) % allHappyReviews.length
-              );
-            }
-            setReviewTouchStartX(null);
-          }}
-        >
-          {displayHappyReviews.map((rev, idx) => {
-            const fullName = `${rev.user?.firstName || 'Customer'} ${
-              rev.user?.lastName || ''
-            }`.trim();
-            const initials = fullName
-              .split(' ')
-              .map((w) => w[0])
-              .join('')
-              .slice(0, 2)
-              .toUpperCase();
-
-            return (
-              <div
-                key={`${rev._id}-${idx}`}
-                className="bg-white rounded-2xl border border-[#EAE2F0] p-6 shadow-subtle flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-0.5 text-[#D6B676]">
-                      {Array.from({ length: Math.round(rev.rating || 5) }).map((_, s) => (
-                        <Star key={s} className="w-4 h-4 fill-current" />
-                      ))}
-                    </div>
-                    <span className="text-[11px] text-[#84788F]">{rev.relativeTime}</span>
-                  </div>
-                  <p className="text-sm text-[#3E2F4C] leading-relaxed line-clamp-5">
-                    &ldquo;{rev.comment}&rdquo;
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3 pt-4 border-t border-[#F3EDF8]">
-                  <div className="w-10 h-10 rounded-full bg-[#F3EDF8] border border-[#E5DBEE] text-[#720156] font-semibold text-xs flex items-center justify-center shrink-0 overflow-hidden">
-                    {rev.user?.avatar ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={rev.user.avatar}
-                        alt={fullName}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      initials
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#1E1326] truncate">
-                      {fullName}
-                    </p>
-                    <p className="text-[11px] text-[#84788F] truncate">
-                      {rev.authorBadge || 'Verified Customer'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
         </div>
       </section>
 
       {/* ================================================================= */}
-      {/* 10. FREQUENTLY ASKED QUESTIONS (CLEAN 2-COLUMN ACCORDION)         */}
+      {/* 10. FREQUENTLY ASKED QUESTIONS (EXACT ROYAL GOLD & PLUM UI)      */}
       {/* ================================================================= */}
-      <section className="bg-[#F7F3FA] border-t border-[#ECE4F3] py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Intro */}
-            <div className="lg:col-span-4 space-y-4">
-              <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-[#A28142]">
-                Help & Support
-              </p>
-              <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#1E1326] leading-tight">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-sm text-[#5B4E66] leading-relaxed">
-                Everything you need to know about our custom tailoring, saree finishing, and pan-India delivery.
-              </p>
-              <div className="flex flex-wrap gap-2.5 pt-2">
-                <Link
-                  href="/contact"
-                  className="px-5 py-2.5 rounded-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Contact Us</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <a
-                  href="https://wa.me/916383163609"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-full bg-white border border-[#DFD2EA] hover:border-[#720156] text-[#720156] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>WhatsApp</span>
-                </a>
+      <section
+        className="relative overflow-hidden border-t border-[#E9D5AC] pt-14 sm:pt-20 pb-20 sm:pb-24 lg:pb-32 xl:pb-36"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+        }}
+      >
+        {/* Warm Golden Atelier Ambient Bokeh Glows (Matched to Best Sellers) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -top-16 left-[10%] w-96 h-96 rounded-full blur-3xl opacity-80"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,250,235,0.95) 0%, rgba(244,218,162,0.28) 55%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -bottom-20 right-[8%] w-96 h-96 rounded-full blur-3xl opacity-70"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(242,213,158,0.34) 0%, rgba(164,45,134,0.08) 60%, transparent 100%)',
+          }}
+        />
+
+        {/* Top-Left Purple & Gold Botanical Corner Vine */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute -top-3 -left-3 z-[3] w-40 lg:w-52 xl:w-56 h-auto object-contain scale-y-[-1] drop-shadow-[0_6px_14px_rgba(92,8,72,0.22)]"
+        />
+
+        {/* Top-Right Two Hanging Golden Ornate Lanterns */}
+        <svg
+          viewBox="0 0 150 185"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute top-0 right-4 lg:right-8 xl:right-12 z-[3] w-28 lg:w-36 h-auto drop-shadow-[0_6px_14px_rgba(148,104,28,0.24)]"
+        >
+          <defs>
+            <linearGradient id="faqLanternGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF0B8" />
+              <stop offset="45%" stopColor="#DDA538" />
+              <stop offset="100%" stopColor="#9D6A12" />
+            </linearGradient>
+            <radialGradient id="faqLanternGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FFF8D6" stopOpacity="0.95" />
+              <stop offset="55%" stopColor="#F9CA5A" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#F4B738" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* Left Higher Hanging Lantern */}
+          <g>
+            <line x1="44" y1="0" x2="44" y2="28" stroke="#C58E25" strokeWidth="1.6" strokeDasharray="3 2" />
+            <circle cx="44" cy="31" r="3" stroke="#C58E25" strokeWidth="1.5" fill="#FFF3C4" />
+            {/* Warm Flame Glow Halo */}
+            <circle cx="44" cy="70" r="24" fill="url(#faqLanternGlow)" className="animate-atelier-twinkle" />
+            {/* Ribbed Gold Dome */}
+            <path d="M31 46 C33 35, 55 35, 57 46 Z" fill="url(#faqLanternGold)" stroke="#9A6814" strokeWidth="1" />
+            <rect x="28" y="46" width="32" height="4" rx="2" fill="url(#faqLanternGold)" />
+            {/* Lantern Glass Frame */}
+            <path d="M30 50 L58 50 L55 86 L33 86 Z" fill="#FFF7DC" fillOpacity="0.82" stroke="#B67E1C" strokeWidth="1.5" />
+            <line x1="38" y1="50" x2="39" y2="86" stroke="#C58E25" strokeWidth="1.2" />
+            <line x1="50" y1="50" x2="49" y2="86" stroke="#C58E25" strokeWidth="1.2" />
+            <path d="M36 58 Q44 52 52 58" stroke="#C58E25" strokeWidth="1.1" fill="none" />
+            {/* Inner Flame */}
+            <path d="M44 60 C47 65, 48 72, 44 76 C40 72, 41 65, 44 60 Z" fill="#FDB833" />
+            <path d="M44 64 C45.8 67, 46 71, 44 74 C42 71, 42.2 67, 44 64 Z" fill="#FFFDF5" />
+            {/* Bottom Base & Finial Drop */}
+            <path d="M31 86 L57 86 L51 94 L37 94 Z" fill="url(#faqLanternGold)" stroke="#9A6814" strokeWidth="1" />
+            <path d="M44 94 L46.5 101 L44 106 L41.5 101 Z" fill="url(#faqLanternGold)" />
+          </g>
+
+          {/* Right Lower Hanging Lantern */}
+          <g>
+            <line x1="106" y1="0" x2="106" y2="62" stroke="#C58E25" strokeWidth="1.6" strokeDasharray="3 2" />
+            <circle cx="106" cy="65" r="3" stroke="#C58E25" strokeWidth="1.5" fill="#FFF3C4" />
+            {/* Warm Flame Glow Halo */}
+            <circle
+              cx="106"
+              cy="106"
+              r="26"
+              fill="url(#faqLanternGlow)"
+              className="animate-atelier-twinkle"
+              style={{ animationDelay: '0.9s' }}
+            />
+            {/* Ribbed Gold Dome */}
+            <path d="M92 81 C94 69, 118 69, 120 81 Z" fill="url(#faqLanternGold)" stroke="#9A6814" strokeWidth="1" />
+            <rect x="89" y="81" width="34" height="4.2" rx="2" fill="url(#faqLanternGold)" />
+            {/* Lantern Glass Frame */}
+            <path d="M91 85 L121 85 L118 123 L94 123 Z" fill="#FFF7DC" fillOpacity="0.82" stroke="#B67E1C" strokeWidth="1.5" />
+            <line x1="100" y1="85" x2="101" y2="123" stroke="#C58E25" strokeWidth="1.2" />
+            <line x1="112" y1="85" x2="111" y2="123" stroke="#C58E25" strokeWidth="1.2" />
+            <path d="M98 94 Q106 87 114 94" stroke="#C58E25" strokeWidth="1.1" fill="none" />
+            {/* Inner Flame */}
+            <path d="M106 96 C109.5 101, 110.5 108, 106 113 C101.5 108, 102.5 101, 106 96 Z" fill="#FDB833" />
+            <path d="M106 100 C108 103.5, 108.2 108, 106 111 C103.8 108, 104 103.5, 106 100 Z" fill="#FFFDF5" />
+            {/* Bottom Base & Finial Drop */}
+            <path d="M92 123 L120 123 L114 132 L98 132 Z" fill="url(#faqLanternGold)" stroke="#9A6814" strokeWidth="1" />
+            <path d="M106 132 L108.8 139.5 L106 145 L103.2 139.5 Z" fill="url(#faqLanternGold)" />
+          </g>
+        </svg>
+
+        {/* Bottom-Right Purple & Gold Botanical Corner Vine */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block lg:hidden absolute -bottom-3 -right-3 z-[3] w-40 lg:w-52 xl:w-56 h-auto object-contain scale-x-[-1] drop-shadow-[0_6px_14px_rgba(92,8,72,0.22)]"
+        />
+
+        {/* Subtle Twinkling Golden Sparkle Dust */}
+        <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 z-[1]">
+          <span className="absolute top-12 left-[22%] w-2 h-2 rounded-full bg-white/95 blur-[1px] animate-atelier-twinkle" />
+          <span
+            className="absolute top-20 right-[24%] w-2.5 h-2.5 rounded-full bg-[#FFF7D6] blur-[1px] animate-atelier-twinkle"
+            style={{ animationDelay: '1.1s' }}
+          />
+          <span
+            className="absolute bottom-20 left-[40%] w-2 h-2 rounded-full bg-[#FFF3C4] blur-[1px] animate-atelier-twinkle"
+            style={{ animationDelay: '1.8s' }}
+          />
+        </div>
+
+        {/* Bottom Full-Width Sculpted Purple & 24K Gold Double-Wave + Center Gold Lotus Filigree */}
+        <svg
+          viewBox="0 0 1440 76"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none select-none lg:hidden absolute bottom-0 inset-x-0 z-[2] w-full h-[46px] sm:h-[62px]"
+        >
+          <defs>
+            <linearGradient id="faqSectionWavePurple" x1="0" y1="40" x2="1440" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#6C0654" />
+              <stop offset="22%" stopColor="#860C69" />
+              <stop offset="50%" stopColor="#4A0238" />
+              <stop offset="78%" stopColor="#860C69" />
+              <stop offset="100%" stopColor="#6C0654" />
+            </linearGradient>
+            <linearGradient id="faqSectionWaveGold" x1="0" y1="36" x2="1440" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#C88E24" />
+              <stop offset="25%" stopColor="#FCE9A3" />
+              <stop offset="50%" stopColor="#DDA63A" />
+              <stop offset="75%" stopColor="#FCE9A3" />
+              <stop offset="100%" stopColor="#C88E24" />
+            </linearGradient>
+          </defs>
+          {/* Sweeping Purple Base Wave */}
+          <path
+            d="M 0 32 C 180 6, 360 56, 720 60 C 1080 56, 1260 6, 1440 32 L 1440 76 L 0 76 Z"
+            fill="url(#faqSectionWavePurple)"
+          />
+          {/* Gleaming 24K Gold Upper Ribbon Edge */}
+          <path
+            d="M 0 26 C 180 0, 360 50, 720 55 C 1080 50, 1260 0, 1440 26 L 1440 34 C 1260 8, 1080 57, 720 62 C 360 57, 180 8, 0 34 Z"
+            fill="url(#faqSectionWaveGold)"
+          />
+          {/* Secondary Soft Gold Filigree Hairline */}
+          <path
+            d="M 0 21 C 190 -4, 380 46, 720 51 C 1060 46, 1250 -4, 1440 21"
+            stroke="#DFB352"
+            strokeWidth="1.2"
+            strokeOpacity="0.65"
+          />
+          {/* Centered Symmetrical Golden Lotus / Fleur-de-lis Ornament */}
+          <g transform="translate(720, 48)">
+            <path
+              d="M 0 -22 C 4 -12, 4 -4, 0 2 C -4 -4, -4 -12, 0 -22 Z"
+              fill="#E5B652"
+              stroke="#B57E1A"
+              strokeWidth="0.9"
+            />
+            <path
+              d="M -2 0 C -11 -14, -22 -14, -20 -2 C -17 4, -8 4, -2 2 Z"
+              fill="#F3D078"
+              stroke="#B57E1A"
+              strokeWidth="0.8"
+            />
+            <path
+              d="M 2 0 C 11 -14, 22 -14, 20 -2 C 17 4, 8 4, 2 2 Z"
+              fill="#F3D078"
+              stroke="#B57E1A"
+              strokeWidth="0.8"
+            />
+            <path
+              d="M -6 3 C -19 1, -30 -5, -38 2 C -29 6, -16 6, -6 4 Z"
+              fill="#DFA93C"
+            />
+            <path
+              d="M 6 3 C 19 1, 30 -5, 38 2 C 29 6, 16 6, 6 4 Z"
+              fill="#DFA93C"
+            />
+            <circle cx="-44" cy="3" r="2" fill="#E5B652" />
+            <circle cx="44" cy="3" r="2" fill="#E5B652" />
+          </g>
+        </svg>
+
+        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Centered Royal Header */}
+          <div className="relative z-10 flex flex-col items-center text-center">
+            {/* Miniature 24K Gold Crown Perched Right Above HELP & SUPPORT Capsule */}
+            <svg
+              viewBox="0 0 60 34"
+              fill="none"
+              className="w-7 sm:w-8 h-auto -mb-1 drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="faqCrownGold" x1="30" y1="3" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFF0B8" />
+                  <stop offset="50%" stopColor="#DFA93C" />
+                  <stop offset="100%" stopColor="#A97518" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M11 26L6.5 11.5L18.5 18.5L24 8.5L30 17L36 8.5L41.5 18.5L53.5 11.5L49 26H11Z"
+                fill="url(#faqCrownGold)"
+                stroke="#A87416"
+                strokeWidth="0.8"
+                strokeLinejoin="round"
+              />
+              <rect x="11.5" y="27.5" width="37" height="3.2" rx="1.6" fill="url(#faqCrownGold)" />
+              <circle cx="6.5" cy="9.5" r="1.9" fill="#E8BF5B" />
+              <circle cx="24" cy="6.8" r="2" fill="#F2CE72" />
+              <circle cx="30" cy="5.5" r="2.3" fill="#FAE296" />
+              <circle cx="36" cy="6.8" r="2" fill="#F2CE72" />
+              <circle cx="53.5" cy="9.5" r="1.9" fill="#E8BF5B" />
+            </svg>
+
+            {/* Top Row: HELP & SUPPORT Capsule Flanked by Tapering Gold Hairlines, Diamonds & Dots */}
+            <div className="flex items-center justify-center gap-2 sm:gap-2.5 w-full max-w-[780px]">
+              <div className="hidden sm:flex items-center flex-1 gap-1.5">
+                <span className="h-[1.2px] flex-1 bg-gradient-to-r from-transparent via-[#DFB557] to-[#C8922A]" />
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#E0B14B] shrink-0" />
+                <span className="w-2.5 h-2.5 rotate-45 bg-[#D49B2F] shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8922A] shrink-0" />
+              </div>
+
+              <span className="px-6 py-1 rounded-full bg-white/95 border-[1.5px] border-[#DFB557] text-[#4E0740] text-[12px] sm:text-[13px] font-sans font-bold uppercase tracking-[0.16em] shadow-[0_3px_10px_rgba(184,132,36,0.12)] whitespace-nowrap">
+                HELP &amp; SUPPORT
+              </span>
+
+              <div className="hidden sm:flex items-center flex-1 gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8922A] shrink-0" />
+                <span className="w-2.5 h-2.5 rotate-45 bg-[#D49B2F] shrink-0" />
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#E0B14B] shrink-0" />
+                <span className="h-[1.2px] flex-1 bg-gradient-to-l from-transparent via-[#DFB557] to-[#C8922A]" />
               </div>
             </div>
 
-            {/* Right Clean Accordion */}
-            <div className="lg:col-span-8 space-y-3">
-              {FAQ_ITEMS.map((item) => {
-                const isOpen = openFaq === item.id;
-                return (
-                  <div
-                    key={item.id}
-                    className={`rounded-2xl bg-white border transition-colors ${
-                      isOpen
-                        ? 'border-[#720156]/45 shadow-subtle'
-                        : 'border-[#EAE2F0] hover:border-[#D6B676]/60'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : item.id)}
-                      className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                    >
-                      <span className="font-serif text-base sm:text-lg font-medium text-[#1E1326]">
-                        {item.question}
-                      </span>
-                      <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                          isOpen
-                            ? 'bg-[#720156] text-[#F7EED7]'
-                            : 'bg-[#F7F3FA] text-[#720156]'
-                        }`}
-                      >
-                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                      </span>
-                    </button>
+            {/* Dual-Font Main Heading */}
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-2.5">
+              <span>Frequently Asked </span>
+              <span className="italic font-semibold text-[#5E0E4F]">Questions</span>
+            </h2>
 
-                    {isOpen && (
-                      <div className="px-5 sm:px-6 pb-5 pt-0 space-y-3 border-t border-[#F3EDF8]">
-                        <p className="text-sm text-[#5B4E66] leading-relaxed pt-3.5">
+            {/* Subtitle Row Flanked by Gold Hairlines Ending in Diamonds */}
+            <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 mt-2 w-full max-w-[660px]">
+              <div className="hidden sm:flex items-center flex-1 gap-1.5">
+                <span className="h-[1.2px] flex-1 bg-gradient-to-r from-transparent via-[#DFB75B] to-[#C8942D]" />
+                <span className="w-2 h-2 rotate-45 bg-[#D8A338] shrink-0" />
+              </div>
+              <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] leading-[1.45]">
+                Custom tailoring, saree finishing &amp; premium fashion delivery.
+              </p>
+              <div className="hidden sm:flex items-center flex-1 gap-1.5">
+                <span className="w-2 h-2 rotate-45 bg-[#D8A338] shrink-0" />
+                <span className="h-[1.2px] flex-1 bg-gradient-to-l from-transparent via-[#DFB75B] to-[#C8942D]" />
+              </div>
+            </div>
+          </div>
+
+          {/* 2-Column Grid: Concierge Card + Gold-Bordered Accordion */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start mt-8 sm:mt-10">
+            {/* Left Column: Sculpted Concierge Support Card */}
+            <div className="lg:col-span-4 relative pt-10">
+              {/* Floating Centered Circular Medallion with Flanking 3-Ray Spark Fans */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2">
+                {/* Left 3-Ray Golden Spark Fan */}
+                <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#D9A234]" aria-hidden="true">
+                  <path d="M26 20 L8 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M25 14 L2 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                  <path d="M26 21 L12 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                </svg>
+
+                {/* Metallic 24K Gold-Rimmed Royal Purple Speech-Bubble '?' Medallion */}
+                <div className="w-[76px] h-[76px] rounded-full p-[3.5px] bg-gradient-to-br from-[#FFF1BA] via-[#DFA83B] to-[#9E6B12] shadow-[0_8px_22px_rgba(92,8,72,0.34)]">
+                  <div className="w-full h-full rounded-full bg-gradient-to-b from-[#7E0B63] via-[#5B0446] to-[#3B012D] flex items-center justify-center">
+                    <svg viewBox="0 0 36 36" fill="none" className="w-9 h-9 text-white" aria-hidden="true">
+                      <path
+                        d="M18 5.5C11.1 5.5 5.5 10.6 5.5 16.9C5.5 19.7 6.6 22.3 8.5 24.3L6.8 30.2L13 27.9C14.6 28.4 16.3 28.6 18 28.6C24.9 28.6 30.5 23.4 30.5 17C30.5 10.6 24.9 5.5 18 5.5Z"
+                        stroke="currentColor"
+                        strokeWidth="2.1"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M14.8 14C14.8 12.2 16.2 10.9 18 10.9C19.8 10.9 21.2 12.1 21.2 13.7C21.2 15.1 20.3 15.9 19 16.6C18.2 17 17.9 17.5 17.9 18.6V19.3"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                      />
+                      <circle cx="18" cy="22.8" r="1.4" fill="currentColor" />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Right 3-Ray Golden Spark Fan */}
+                <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#D9A234] scale-x-[-1]" aria-hidden="true">
+                  <path d="M26 20 L8 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M25 14 L2 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                  <path d="M26 21 L12 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                </svg>
+              </div>
+
+              {/* Card Body */}
+              <div className="relative bg-[#FFFDF9] rounded-[22px] border-[1.5px] border-[#DDA83E] shadow-[0_14px_34px_-6px_rgba(128,88,32,0.18)] overflow-hidden text-center">
+                <div className="px-5 sm:px-6 pt-12 pb-12 space-y-4">
+                  <h3 className="font-serif font-bold text-[21px] sm:text-[23px] text-[#4B083F] leading-[1.22]">
+                    Need Personal Styling or
+                    <br />
+                    Stitching Advice?
+                  </h3>
+
+                  <p className="text-[13px] sm:text-[13.5px] text-[#351B2E] leading-[1.55]">
+                    Everything you need to know about our custom tailoring, saree finishing, and premium clothing. Speak with our fashion experts today!
+                  </p>
+
+                  {/* 3 Gold-Check Trust Bullets */}
+                  <ul className="mx-auto w-fit text-left space-y-2 pt-0.5">
+                    {[
+                      'Variety of Designs & Premium Quality',
+                      'Tailoring with Perfect Fit',
+                      'Fast & Reliable Delivery',
+                    ].map((point) => (
+                      <li key={point} className="flex items-center gap-2.5 text-[13px] font-medium text-[#2C1425]">
+                        <span className="w-5 h-5 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#B9821E] text-[#2C0823] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
+                          <Check className="w-3 h-3 stroke-[3]" />
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Side-by-Side Pill CTAs */}
+                  <div className="grid grid-cols-2 gap-2.5 pt-1.5">
+                    <Link
+                      href="/contact"
+                      className="px-3.5 py-2.5 rounded-full bg-gradient-to-b from-[#7D0A62] via-[#590345] to-[#39012B] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E4BA5E] text-white text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_6px_14px_rgba(88,4,66,0.28)] transition-all whitespace-nowrap"
+                    >
+                      <Phone className="w-3.5 h-3.5 shrink-0" />
+                      <span>Contact Us</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
+
+                    <a
+                      href="https://wa.me/916383163609"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-2.5 rounded-full bg-[#FFFDF8] border-[1.5px] border-[#DFB352] hover:bg-[#FDF3DC] text-[#2E1327] text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 text-[#3B0C31] shrink-0" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Bottom Symmetrical Double-Wing Purple & Gold Wave SVG */}
+                <svg
+                  viewBox="0 0 360 36"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-[32px]"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="faqConciergeWavePurple" x1="0" y1="18" x2="360" y2="18" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#5C0447" />
+                      <stop offset="50%" stopColor="#7C0A60" />
+                      <stop offset="100%" stopColor="#5C0447" />
+                    </linearGradient>
+                    <linearGradient id="faqConciergeWaveGold" x1="0" y1="16" x2="360" y2="16" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#C48B22" />
+                      <stop offset="28%" stopColor="#FCE79D" />
+                      <stop offset="50%" stopColor="#DDA63A" />
+                      <stop offset="72%" stopColor="#FCE79D" />
+                      <stop offset="100%" stopColor="#C48B22" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M 0 10 C 78 2, 128 32, 180 30 C 232 32, 282 2, 360 10 L 360 36 L 0 36 Z"
+                    fill="url(#faqConciergeWavePurple)"
+                  />
+                  <path
+                    d="M 0 6 C 78 -2, 128 27, 180 25 C 232 27, 282 -2, 360 6 L 360 11 C 282 3, 232 32, 180 30 C 128 32, 78 3, 0 11 Z"
+                    fill="url(#faqConciergeWaveGold)"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            {/* Right Column: Royal Gold-Bordered Accordion */}
+            <div className="lg:col-span-8 space-y-3 lg:pt-10">
+              {FAQ_ITEMS.map((item, index) => {
+                const isOpen = openFaq === item.id;
+                const badgeLabel = `Q${index + 1}`;
+
+                if (isOpen) {
+                  return (
+                    <div
+                      key={item.id}
+                      className="rounded-[22px] bg-white border-[1.5px] border-[#DFAF4B] shadow-[0_14px_30px_-6px_rgba(128,88,32,0.18)] overflow-hidden transition-all duration-300"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={true}
+                        onClick={() => setOpenFaq(null)}
+                        className="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer bg-gradient-to-r from-[#580344] via-[#7A095F] to-[#4A0238] rounded-b-[18px] shadow-[0_4px_12px_rgba(74,2,56,0.22)]"
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <span className="w-9 h-9 rounded-full bg-white text-[#4A053A] font-sans font-extrabold text-[13px] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.18)]">
+                            {badgeLabel}
+                          </span>
+                          <span className="font-serif font-semibold text-[15.5px] sm:text-[18.5px] text-white leading-snug">
+                            {item.question}
+                          </span>
+                        </div>
+
+                        <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_3px_8px_rgba(0,0,0,0.2)]">
+                          <Minus className="w-4 h-4 stroke-[2.8]" />
+                        </span>
+                      </button>
+
+                      <div className="px-5 sm:pl-[68px] sm:pr-6 pt-4 pb-5 space-y-3.5 bg-white">
+                        <p className="text-[13.5px] sm:text-[14.5px] text-[#2B1726] leading-[1.65]">
                           {item.answer}
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {item.highlights.map((tag) => (
                             <span
                               key={tag}
-                              className="px-2.5 py-1 rounded-full bg-[#F7F3FA] text-[#720156] text-[11px] font-medium"
+                              className="px-3.5 py-1 rounded-full bg-[#F6E9F2] border border-[#EAD4E4]/70 text-[#5B0847] text-[12px] font-sans font-semibold inline-flex items-center gap-1.5"
                             >
-                              {tag}
+                              <Check className="w-3.5 h-3.5 stroke-[2.7] text-[#6B0754] shrink-0" />
+                              <span>{tag}</span>
                             </span>
                           ))}
                         </div>
                       </div>
-                    )}
+                    </div>
+                  );
+                }
+
+                return (
+                  <div
+                    key={item.id}
+                    className="rounded-[28px] bg-gradient-to-r from-[#FFFDF7] via-[#FDF5E3] to-[#F9EBC9] border-[1.5px] border-[#DFB150] hover:border-[#B9821E] shadow-[0_6px_16px_-4px_rgba(148,104,28,0.14)] hover:shadow-[0_10px_22px_-4px_rgba(110,12,86,0.16)] overflow-hidden transition-all duration-300"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={false}
+                      onClick={() => setOpenFaq(item.id)}
+                      className="w-full px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <span className="flex items-center pr-3.5 border-r border-[#E4BE6A]/75 shrink-0">
+                          <span className="w-9 h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] font-sans font-extrabold text-[13px] flex items-center justify-center shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
+                            {badgeLabel}
+                          </span>
+                        </span>
+                        <span className="font-serif font-semibold text-[15.5px] sm:text-[18.5px] text-[#46073A] group-hover:text-[#6E0754] leading-snug transition-colors">
+                          {item.question}
+                        </span>
+                      </div>
+
+                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
+                        <Plus className="w-4 h-4 stroke-[2.8]" />
+                      </span>
+                    </button>
                   </div>
                 );
               })}
             </div>
+          </div>
+
+          <div className="mt-8 sm:mt-10 flex justify-center">
+            <Link
+              href="/faq"
+              className="group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_6px_16px_rgba(88,4,66,0.28)] transition-all"
+            >
+              <span>View All FAQs</span>
+              <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>

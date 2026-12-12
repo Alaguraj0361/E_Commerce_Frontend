@@ -53,7 +53,7 @@
 
   html {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
     background-color: #FCFBFD;
   }
@@ -62,7 +62,7 @@
     @apply bg-[#FCFBFD] text-[#1E1326] antialiased selection:bg-[#720156] selection:text-[#F7EED7];
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
     width: 100%;
   }
@@ -342,6 +342,52 @@
   animation: atelierAmbientOrb 9s ease-in-out infinite;
 }
 
+@keyframes lookbookHangerSwing {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes lookbookShutterPulse {
+  0%, 100% {
+    transform: scale(0.88);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.85;
+  }
+}
+
+@keyframes lookbookPetalDrift {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(3deg);
+  }
+}
+
+.animate-lookbook-hanger {
+  transform-origin: 50% 6%;
+  animation: lookbookHangerSwing 5.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-lookbook-shutter {
+  transform-origin: center;
+  animation: lookbookShutterPulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-lookbook-drift {
+  animation: lookbookPetalDrift 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-atelier-mannequin,
   .animate-atelier-machine,
@@ -350,7 +396,10 @@
   .animate-atelier-stitch,
   .animate-atelier-twinkle,
   .animate-atelier-needle,
-  .animate-atelier-orb {
+  .animate-atelier-orb,
+  .animate-lookbook-hanger,
+  .animate-lookbook-shutter,
+  .animate-lookbook-drift {
     animation: none !important;
   }
   .atelier-reveal {
