@@ -7,6 +7,8 @@ import { CartDrawer } from '../components/cart/CartDrawer';
 import { ToastProvider } from '../components/ui/ToastProvider';
 import { WhatsAppButton } from '../components/ui/WhatsAppButton';
 import { BottomNav } from '../components/layout/BottomNav';
+import { SmoothScrollProvider } from '../components/layout/SmoothScrollProvider';
+import { BoutiqueCursor } from '../components/layout/BoutiqueCursor';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -67,10 +69,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${plusJakarta.variable} ${alexBrush.variable}`}>
       <body className="font-sans min-h-screen flex flex-col bg-[#FCFBFD] text-[#1E1326] selection:bg-[#720156] selection:text-[#F7EED7] w-full max-w-full overflow-x-clip relative antialiased">
+        <SmoothScrollProvider />
+        <BoutiqueCursor />
         <ToastProvider />
         <Navbar />
         <CartDrawer />
-        <main className="flex-1 w-full max-w-full overflow-x-hidden pb-16 lg:pb-0">{children}</main>
+        <main className="flex-1 w-full max-w-full overflow-x-clip pb-16 lg:pb-0">{children}</main>
         <WhatsAppButton />
         <BottomNav />
         <Footer />

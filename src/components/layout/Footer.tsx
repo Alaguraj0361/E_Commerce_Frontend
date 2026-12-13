@@ -101,7 +101,10 @@ const ABOUT_LINKS = [
 
 export const Footer = () => {
   return (
-    <footer className="hidden lg:block relative z-20 -mt-[56px] xl:-mt-[68px] w-full overflow-hidden text-[#F3ECF8]">
+    <footer
+      data-royal-section
+      className="hidden lg:block relative z-20 -mt-[56px] xl:-mt-[68px] w-full overflow-x-clip overflow-y-visible text-[#F3ECF8]"
+    >
       {/* Top Sweeping 24K Gold Double-Crest Wave Cap */}
       <div className="relative w-full h-[56px] xl:h-[68px]">
         <svg
@@ -140,24 +143,6 @@ export const Footer = () => {
             strokeWidth="1"
           />
         </svg>
-
-        {/* Top-Left Golden Botanical Sprig */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nalmara/festive_gold_filigree_bl.png"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-2 -left-3 z-20 w-24 xl:w-28 h-auto object-contain scale-y-[-1] drop-shadow-[0_4px_10px_rgba(0,0,0,0.3)]"
-        />
-
-        {/* Top-Right Purple Blossom & Golden Leaves */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-3 -right-2 z-20 w-36 xl:w-44 h-auto object-contain scale-x-[-1] scale-y-[-1] drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
-        />
       </div>
 
       {/* Main Imperial Plum Velvet Body */}
@@ -226,16 +211,20 @@ export const Footer = () => {
         </svg>
 
         {/* Bottom-Right Golden Leaves Accent */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nalmara/festive_gold_filigree_bl.png"
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -bottom-2 -right-2 z-[2] w-24 xl:w-28 h-auto object-contain scale-x-[-1] opacity-95"
-        />
+          className="pointer-events-none select-none absolute bottom-0 right-0 z-[2] w-24 xl:w-28 origin-bottom-right animate-royal-corner opacity-95"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-x-[-1]"
+          />
+        </div>
 
         {/* 5-Column Grid with Vertical Gold Sparkle Dividers */}
-        <div className="relative z-10 max-w-[1360px] mx-auto px-6 xl:px-10 pt-5 pb-11">
+        <div className="royal-reveal relative z-10 max-w-[1360px] mx-auto px-6 xl:px-10 pt-5 pb-11">
           <div className="grid grid-cols-[1.42fr_auto_0.92fr_auto_1.08fr_auto_0.86fr_auto_1.18fr] gap-x-5 xl:gap-x-7 items-stretch">
             {/* Col 1: Brand Identity */}
             <div className="space-y-4">

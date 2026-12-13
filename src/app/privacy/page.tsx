@@ -48,8 +48,14 @@ const SECTIONS = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#0E0B09]">
-      {/* 1. ROYAL HERO BANNER (Height: 450px) */}
+    <div
+      className="min-h-screen text-[#2B1726]"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+      }}
+    >
+      {/* 1. ROYAL HERO BANNER */}
       <InnerPageBanner
         title="Privacy"
         titleHighlight="Policy"
@@ -60,21 +66,20 @@ export default function PrivacyPolicyPage() {
       />
 
       {/* Content */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-6">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16 pb-20 lg:pb-24 space-y-6">
         {SECTIONS.map((sec) => {
           const Icon = sec.icon;
           return (
             <div
               key={sec.title}
-              className="relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6]/90 to-[#F5E9D3]/75 rounded-2xl border-2 border-[#D6B676]/55 p-6 md:p-8 shadow-[0_14px_35px_-12px_rgba(14,11,9,0.12)]"
+              className="atelier-card-sheen relative bg-white rounded-[22px] border-[1.5px] border-[#E2BF71] hover:border-[#C8942D] p-6 md:p-8 shadow-[0_12px_30px_-6px_rgba(128,88,32,0.12)] transition-all overflow-hidden"
             >
-              <div className="pointer-events-none absolute inset-[4px] rounded-[12px] border border-[#D6B676]/20" />
               <div className="relative z-10">
                 <div className="flex items-center gap-3.5 mb-4">
-                  <div className="w-11 h-11 rounded-full bg-gradient-to-b from-[#0E0B09] to-[#1F1811] border border-[#D6B676] flex items-center justify-center text-[#FFE59E] shrink-0 shadow-md">
-                    <Icon className="w-4 h-4 text-[#D6B676]" />
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border-[1.5px] border-[#E7C065] flex items-center justify-center text-[#FFF3CC] shrink-0 shadow-md">
+                    <Icon className="w-4 h-4" />
                   </div>
-                  <h2 className="text-lg md:text-xl font-serif font-semibold text-[#0E0B09]">
+                  <h2 className="text-lg md:text-xl font-serif font-bold text-[#4A0D3F]">
                     {sec.title}
                   </h2>
                 </div>
@@ -82,9 +87,9 @@ export default function PrivacyPolicyPage() {
                   {sec.content.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 text-sm text-[#4A3B2C] leading-relaxed font-medium"
+                      className="flex items-start gap-3 text-sm text-[#351B2E] leading-relaxed"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D6B676] mt-2 shrink-0" />
+                      <span className="w-2 h-2 rotate-45 bg-[#D49C32] mt-2 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -95,31 +100,30 @@ export default function PrivacyPolicyPage() {
         })}
 
         {/* Privacy Officer Contact */}
-        <div className="relative bg-gradient-to-r from-[#0E0B09] via-[#17120D] to-[#0E0B09] text-[#FFFDF9] rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 border-2 border-[#D6B676]/75 shadow-[0_24px_60px_rgba(14,11,9,0.3)] overflow-hidden">
-          <div className="pointer-events-none absolute inset-[5px] rounded-[12px] border border-[#D6B676]/20" />
+        <div className="relative bg-gradient-to-r from-[#4D013A] via-[#680651] to-[#3B012C] text-white rounded-[24px] p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 border-[1.5px] border-[#E7C065] shadow-[0_20px_50px_rgba(74,2,56,0.28)] overflow-hidden">
           <div className="space-y-2 text-center md:text-left relative z-10">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#D6B676] font-bold">
-              Privacy & Compliance Desk
+            <p className="text-[10px] uppercase tracking-[0.24em] text-[#FCE8A8] font-bold">
+              Privacy &amp; Compliance Desk
             </p>
-            <h3 className="text-xl md:text-2xl font-serif font-normal text-[#FFFDF9]">
-              Questions Regarding Your{" "}
-              <span className="font-script italic text-[#FFE59E] text-2xl md:text-3xl">
+            <h3 className="text-xl md:text-2xl font-serif font-bold text-white">
+              Questions Regarding Your{' '}
+              <span className="italic font-semibold text-[#F6D782]">
                 Data?
               </span>
             </h3>
-            <p className="text-xs text-[#FAF7F2]/75 max-w-md leading-relaxed">
-              Reach out to our Data Protection Officer at{" "}
-              <span className="text-[#FFE59E] font-semibold">
+            <p className="text-xs sm:text-sm text-[#EFE1BD] max-w-md leading-relaxed">
+              Reach out to our Data Protection Officer at{' '}
+              <span className="text-white font-semibold">
                 privacy@nalmarafashion.com
-              </span>{" "}
+              </span>{' '}
               or contact our concierge team.
             </p>
           </div>
           <Link
             href="/contact"
-            className="relative z-10 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D6B676] text-[#0E0B09] border border-[#FFFDF9] text-xs font-extrabold uppercase tracking-[0.22em] hover:brightness-105 transition-all shrink-0 shadow-[0_10px_25px_rgba(212,175,55,0.35)]"
+            className="relative z-10 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-b from-[#FCE69B] via-[#E2AE42] to-[#BE851E] text-[#2B0021] border border-[#FFF4C4] text-xs font-extrabold uppercase tracking-[0.18em] hover:brightness-105 transition-all shrink-0 shadow-lg"
           >
-            <Mail className="w-3.5 h-3.5" /> Contact Officer{" "}
+            <Mail className="w-3.5 h-3.5" /> Contact Officer{' '}
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

@@ -50,8 +50,14 @@ const ARTICLES = [
 
 export default function BlogPage() {
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-zinc-900">
-      {/* 1. ROYAL HERO BANNER (Height: 450px) */}
+    <div
+      className="min-h-screen text-[#2B1726]"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+      }}
+    >
+      {/* 1. ROYAL HERO BANNER */}
       <InnerPageBanner
         title="Saree Style &"
         titleHighlight="Care Guide"
@@ -62,23 +68,23 @@ export default function BlogPage() {
       />
 
       {/* 2. ARTICLES GRID */}
-      <section className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-16 sm:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-16 sm:py-20 pb-20 lg:pb-24">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9">
           {ARTICLES.map((article) => (
             <article
               key={article.slug}
-              className="bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6] to-[#F5E9D3] rounded-3xl border-2 border-[#D6B676]/65 overflow-hidden shadow-[0_14px_34px_rgba(14,11,9,0.08)] hover:border-[#D6B676] transition-all duration-300 flex flex-col justify-between group p-2.5"
+              className="atelier-card-sheen relative bg-white rounded-[24px] border-[1.5px] border-[#E2BF71] hover:border-[#C8942D] overflow-hidden shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)] hover:shadow-[0_20px_42px_-8px_rgba(98,10,76,0.18)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group p-2.5"
             >
               {/* Image banner */}
-              <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden bg-[#0E0B09] border border-[#D6B676]/50">
+              <div className="relative h-64 sm:h-72 w-full rounded-[18px] overflow-hidden bg-[#4A0D3F] border border-[#E6C57B]/75">
                 <Image
                   src={article.image}
                   alt={article.title}
                   fill
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09]/70 via-transparent to-transparent" />
-                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#0E0B09]/90 text-[#FFE59E] text-[10px] font-extrabold uppercase tracking-wider border border-[#D6B676]">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#3D0231]/70 via-transparent to-transparent" />
+                <span className="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] text-[10px] font-extrabold uppercase tracking-wider border border-[#E7C065]">
                   {article.category}
                 </span>
               </div>
@@ -86,33 +92,34 @@ export default function BlogPage() {
               {/* Content */}
               <div className="p-5 sm:p-6 space-y-3 flex-1 flex flex-col justify-between">
                 <div className="space-y-2.5">
-                  <div className="flex items-center gap-4 text-[11px] text-[#6B5740] font-semibold">
+                  <div className="flex items-center gap-3 text-[11px] text-[#7A556E] font-semibold">
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#8C6518]" />
+                      <Calendar className="w-3.5 h-3.5 text-[#C8942D]" />
                       {article.date}
                     </span>
-                    <span>•</span>
+                    <span className="text-[#DFBE76]">•</span>
                     <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#8C6518]" />
+                      <Clock className="w-3.5 h-3.5 text-[#C8942D]" />
                       {article.readTime}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-xl font-bold text-[#0E0B09] group-hover:text-[#8C6518] transition-colors leading-snug">
+                  <h3 className="font-serif text-xl font-bold text-[#4A0D3F] group-hover:text-[#720156] transition-colors leading-snug">
                     {article.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#5C4934] font-light leading-relaxed line-clamp-3">
+                  <p className="text-xs sm:text-sm text-[#4A3243] font-normal leading-relaxed line-clamp-3">
                     {article.excerpt}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#D6B676]/35 flex items-center justify-between text-xs">
+                <div className="pt-4 border-t border-[#E6C574]/45 flex items-center justify-between text-xs">
                   <Link
                     href="/shop"
-                    className="font-extrabold text-[#0E0B09] flex items-center gap-1.5 group-hover:text-[#8C6518] transition-colors uppercase tracking-wider"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-white font-bold uppercase tracking-wider text-[11px] shadow-sm hover:brightness-110 transition-all"
                   >
-                    Explore Handlooms <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    <span>Explore Handlooms</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </div>

@@ -14,6 +14,8 @@ import {
   Truck,
   RotateCcw,
   Sparkle,
+  Plus,
+  Minus,
 } from 'lucide-react';
 import { LotusIcon, NalmaraEmblem } from '@/components/ui/BrandLogo';
 import { InnerPageBanner } from '@/components/layout/InnerPageBanner';
@@ -129,8 +131,14 @@ export default function FAQPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-zinc-900">
-      {/* 1. ROYAL HERO BANNER (Height: 450px) */}
+    <div
+      className="min-h-screen text-[#2B1726] relative overflow-hidden"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+      }}
+    >
+      {/* 1. ROYAL HERO BANNER */}
       <InnerPageBanner
         title="Frequently Asked"
         titleHighlight="Questions"
@@ -142,13 +150,13 @@ export default function FAQPage() {
         {/* Search Box in Hero */}
         <div className="max-w-md mx-auto pt-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#8C6518] absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#720156] absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions (e.g. delivery, blouse, return)..."
-              className="w-full bg-[#FFFFFF] text-[#1E1326] placeholder:text-[#7A6651] text-xs px-4 py-3 pl-11 rounded-full focus:outline-none focus:ring-2 focus:ring-[#D6B676] border-2 border-[#D6B676]/80 shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
+              className="w-full bg-white text-[#2B1726] placeholder:text-[#7E6878] text-xs px-4 py-3 pl-11 rounded-full focus:outline-none focus:ring-2 focus:ring-[#E7C065] border-[1.5px] border-[#DFB658] shadow-[0_8px_24px_rgba(43,0,33,0.28)]"
             />
           </div>
         </div>
@@ -161,10 +169,10 @@ export default function FAQPage() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider whitespace-nowrap transition-all shadow-md cursor-pointer ${
+              className={`px-4 py-2 rounded-full text-xs font-sans font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-md cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#1E1326] text-[#EFE1BD] border-2 border-[#D6B676]'
-                  : 'bg-[#FFFFFF] text-[#2C2117] hover:border-[#D6B676] border border-[#D6B676]/50'
+                  ? 'bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] text-white border-[1.5px] border-[#E7C065]'
+                  : 'bg-white text-[#4A0D3F] hover:border-[#C9942D] border-[1.5px] border-[#DFB658]'
               }`}
             >
               {cat}
@@ -174,14 +182,14 @@ export default function FAQPage() {
       </section>
 
       {/* 3. ACCORDION LIST */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-4">
+      <section className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-3.5">
         {filteredFaqs.length === 0 ? (
-          <div className="text-center py-16 bg-gradient-to-b from-[#FFFFFF] to-[#FAF3E6] rounded-3xl border-2 border-[#D6B676]/60 p-8 space-y-3">
-            <HelpCircle className="w-10 h-10 text-[#8C6518] mx-auto" />
-            <h3 className="font-serif text-lg font-bold text-[#1E1326]">
+          <div className="text-center py-16 bg-white rounded-[24px] border-[1.5px] border-[#E2BF71] p-8 space-y-3 shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)]">
+            <HelpCircle className="w-10 h-10 text-[#720156] mx-auto" />
+            <h3 className="font-serif text-lg font-bold text-[#4A0D3F]">
               No matching questions found
             </h3>
-            <p className="text-xs text-[#5C4934]">
+            <p className="text-xs text-[#4A3243]">
               Try another search word or message our Thoothukudi support team on WhatsApp.
             </p>
             <button
@@ -189,7 +197,7 @@ export default function FAQPage() {
                 setSearchQuery('');
                 setSelectedCategory('All');
               }}
-              className="text-xs font-extrabold text-[#8C6518] underline"
+              className="px-5 py-2 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-white text-xs font-bold cursor-pointer"
             >
               Show All Questions
             </button>
@@ -197,62 +205,88 @@ export default function FAQPage() {
         ) : (
           filteredFaqs.map((faq, index) => {
             const isOpen = openIndex === index;
-            const Icon = faq.icon;
+            const badgeLabel = `Q${index + 1}`;
+            if (isOpen) {
+              return (
+                <div
+                  key={index}
+                  className="rounded-[22px] bg-white border-[1.5px] border-[#DFAF4B] shadow-[0_14px_30px_-6px_rgba(128,88,32,0.18)] overflow-hidden transition-all duration-300"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleAccordion(index)}
+                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer bg-gradient-to-r from-[#580344] via-[#7A095F] to-[#4A0238] rounded-b-[18px] shadow-[0_4px_12px_rgba(74,2,56,0.22)]"
+                    aria-expanded={true}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <span className="w-9 h-9 rounded-full bg-white text-[#4A053A] font-sans font-extrabold text-[13px] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.18)]">
+                        {badgeLabel}
+                      </span>
+                      <span className="font-serif text-[15.5px] sm:text-lg font-semibold text-white leading-snug">
+                        {faq.question}
+                      </span>
+                    </div>
+                    <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_3px_8px_rgba(0,0,0,0.2)]">
+                      <Minus className="w-4 h-4 stroke-[2.8]" />
+                    </span>
+                  </button>
+
+                  <div className="px-5 sm:pl-[68px] sm:pr-6 pt-4 pb-5 text-xs sm:text-sm text-[#351B2E] font-normal leading-relaxed bg-white">
+                    {faq.answer}
+                  </div>
+                </div>
+              );
+            }
+
             return (
               <div
                 key={index}
-                className="bg-gradient-to-b from-[#FFFFFF] to-[#FAF3E6] rounded-2xl border-2 border-[#D6B676]/55 shadow-sm overflow-hidden transition-all duration-200 hover:border-[#D6B676]"
+                className="rounded-[26px] bg-gradient-to-r from-[#FFFDF7] via-[#FDF5E3] to-[#F9EBC9] border-[1.5px] border-[#DFB150] hover:border-[#B9821E] shadow-[0_6px_16px_-4px_rgba(148,104,28,0.14)] overflow-hidden transition-all duration-300"
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(index)}
-                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
-                  aria-expanded={isOpen}
+                  className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 sm:gap-4 text-left focus:outline-none cursor-pointer group"
+                  aria-expanded={false}
                 >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-9 h-9 rounded-full bg-[#1E1326] border border-[#D6B676] flex items-center justify-center text-[#EFE1BD] shrink-0">
-                      <Icon className="w-4 h-4 text-[#D6B676]" />
-                    </div>
-                    <span className="font-serif text-sm sm:text-base font-bold text-[#1E1326]">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className="flex items-center pr-3.5 border-r border-[#E4BE6A]/75 shrink-0">
+                      <span className="w-9 h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] font-sans font-extrabold text-[13px] flex items-center justify-center shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
+                        {badgeLabel}
+                      </span>
+                    </span>
+                    <span className="font-serif text-[15.5px] sm:text-lg font-semibold text-[#46073A] group-hover:text-[#6E0754] leading-snug transition-colors">
                       {faq.question}
                     </span>
                   </div>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[#8C6518] shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180 text-[#1E1326]' : ''
-                    }`}
-                  />
+                  <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
+                    <Plus className="w-4 h-4 stroke-[2.8]" />
+                  </span>
                 </button>
-
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-3 text-xs sm:text-sm text-[#3F3122] font-normal leading-relaxed border-t border-[#D6B676]/30 bg-[#FFFFFF] animate-fade-in pl-16">
-                    {faq.answer}
-                  </div>
-                )}
               </div>
             );
           })
         )}
       </section>
 
-      {/* 4. HELP DESK FOOTER CARD (Obsidian #1E1326 & 24K Gold) */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="p-8 rounded-3xl bg-gradient-to-r from-[#1E1326] via-[#17120D] to-[#1E1326] text-white border-2 border-[#D6B676] shadow-2xl relative overflow-hidden">
-          <div className="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
-            <LotusIcon className="w-64 h-64 text-[#D6B676]" />
+      {/* 4. HELP DESK FOOTER CARD (Imperial Plum & 24K Gold) */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 lg:pb-24">
+        <div className="p-8 rounded-[26px] bg-gradient-to-r from-[#4D013A] via-[#680651] to-[#3B012C] text-white border-[1.5px] border-[#E7C065] shadow-[0_20px_50px_rgba(74,2,56,0.28)] relative overflow-hidden">
+          <div className="absolute -right-10 -bottom-10 opacity-12 pointer-events-none">
+            <LotusIcon className="w-64 h-64 text-[#F3CF7B]" />
           </div>
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-3">
-              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#EFE1BD] px-3 py-1 rounded-full bg-[#1E1326] border border-[#D6B676]">
+              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-[#FCE8A8] px-3.5 py-1 rounded-full bg-white/10 border border-[#DFBE76]/75">
                 Thoothukudi Customer Support
               </span>
-              <h3 className="font-serif text-2xl font-bold text-[#FFFFFF]">
-                Still Have a Question?
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+                Still Have a <span className="italic font-semibold text-[#F6D782]">Question?</span>
               </h3>
-              <p className="text-xs text-[#EDE3D2]/85 font-normal leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#EFE1BD] font-normal leading-relaxed">
                 Call or WhatsApp our shop team directly at{' '}
-                <span className="text-[#EFE1BD] font-bold">6383163609 &nbsp;|&nbsp; 7871207631</span> for quick help.
+                <span className="text-white font-bold">6383163609 &nbsp;|&nbsp; 7871207631</span> for quick help.
               </p>
             </div>
 
@@ -261,14 +295,14 @@ export default function FAQPage() {
                 href="https://wa.me/916383163609"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#EFE1BD] to-[#D6B676] text-[#1E1326] border border-[#FFFFFF] text-xs font-extrabold uppercase tracking-wider shadow-lg"
+                className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-b from-[#FCE69B] via-[#E2AE42] to-[#BE851E] text-[#2B0021] border border-[#FFF4C4] text-xs font-extrabold uppercase tracking-wider shadow-lg hover:brightness-105 transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
                 Chat on WhatsApp
               </a>
               <Link
                 href="/contact"
-                className="flex items-center justify-center gap-2.5 px-6 py-3 rounded-full border border-[#D6B676] text-[#EFE1BD] hover:bg-[#1F1811] text-xs font-extrabold uppercase tracking-wider transition-all"
+                className="flex items-center justify-center gap-2.5 px-6 py-3 rounded-full border-[1.5px] border-[#DFBE76] text-[#FCE8A8] hover:bg-white/10 text-xs font-extrabold uppercase tracking-wider transition-all"
               >
                 <Mail className="w-4 h-4" />
                 Contact Our Store

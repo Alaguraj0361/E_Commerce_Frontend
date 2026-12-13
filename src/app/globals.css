@@ -54,7 +54,7 @@
   html {
     max-width: 100%;
     overflow-x: clip;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     background-color: #FCFBFD;
   }
 
@@ -388,6 +388,230 @@
   will-change: transform;
 }
 
+/* ================================================================= */
+/* UNIFIED HOMEPAGE & INNER-PAGE ROYAL ELEMENTOR MOTION              */
+/* ================================================================= */
+@keyframes royalElementorFloat {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0px, -9px, 0) rotate(1.4deg);
+  }
+}
+
+@keyframes royalElementorFloatSlow {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0px, 8px, 0) rotate(-1.4deg);
+  }
+}
+
+@keyframes royalHaloPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes royalFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes royalCornerBreathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+.animate-royal-corner {
+  animation: royalCornerBreathe 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-royal-corner-slow {
+  animation: royalCornerBreathe 8.4s ease-in-out infinite;
+  animation-delay: 1.6s;
+  will-change: transform;
+}
+
+.animate-royal-float {
+  animation: royalElementorFloat 6.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-royal-float-slow {
+  animation: royalElementorFloatSlow 8.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-royal-halo {
+  animation: royalHaloPulse 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-royal-fade-up {
+  animation: royalFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Luxury Micro-Animations & Directional Scroll Reveals */
+@keyframes crownFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes heartSoftPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+}
+
+.animate-crown-float {
+  animation: crownFloat 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-heart-beat {
+  animation: heartSoftPulse 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Primary Royal CTA Satin Sheen Sweep on Hover */
+.royal-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.royal-btn-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 248, 224, 0.36) 46%,
+    rgba(255, 238, 175, 0.22) 54%,
+    transparent 74%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.royal-btn-shine:hover::before {
+  transform: translateX(150%) skewX(-18deg);
+}
+
+/* Section Scroll Reveal Variants Across Homepage & Footer */
+.royal-reveal,
+.royal-reveal-left,
+.royal-reveal-right,
+.royal-reveal-zoom {
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.royal-reveal {
+  transform: translate3d(0, 30px, 0) scale(0.975);
+}
+
+.royal-reveal-left {
+  transform: translate3d(-32px, 0, 0) scale(0.98);
+}
+
+.royal-reveal-right {
+  transform: translate3d(32px, 0, 0) scale(0.98);
+}
+
+.royal-reveal-zoom {
+  transform: translate3d(0, 14px, 0) scale(0.92);
+  filter: blur(5px);
+}
+
+.royal-in-view .royal-reveal,
+.royal-in-view .royal-reveal-left,
+.royal-in-view .royal-reveal-right,
+.royal-in-view .royal-reveal-zoom {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+/* Boutique Cursor Elementor Trail Sparkle, Ripple & Orbit Spin */
+@keyframes boutiqueSparkleFade {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(0.55) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(0, -6px, 0) scale(1.1) rotate(35deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.25) rotate(75deg);
+  }
+}
+
+@keyframes boutiqueClickRipple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes boutiqueOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.boutique-sparkle-pop {
+  animation: boutiqueSparkleFade 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.boutique-ripple-pop {
+  animation: boutiqueClickRipple 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-boutique-orbit {
+  animation: boutiqueOrbitSpin 8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-atelier-mannequin,
   .animate-atelier-machine,
@@ -399,10 +623,25 @@
   .animate-atelier-orb,
   .animate-lookbook-hanger,
   .animate-lookbook-shutter,
-  .animate-lookbook-drift {
+  .animate-lookbook-drift,
+  .animate-royal-float,
+  .animate-royal-float-slow,
+  .animate-royal-corner,
+  .animate-royal-corner-slow,
+  .animate-royal-halo,
+  .animate-royal-fade-up,
+  .animate-crown-float,
+  .animate-heart-beat,
+  .animate-boutique-orbit,
+  .boutique-sparkle-pop,
+  .boutique-ripple-pop {
     animation: none !important;
   }
-  .atelier-reveal {
+  .atelier-reveal,
+  .royal-reveal,
+  .royal-reveal-left,
+  .royal-reveal-right,
+  .royal-reveal-zoom {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;

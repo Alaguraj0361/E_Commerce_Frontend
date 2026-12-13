@@ -710,6 +710,31 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-royal-section]'));
+    if (sections.length === 0) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      sections.forEach((sec) => sec.classList.add('royal-in-view'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('royal-in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, [categories.length, igPosts.length]);
+
   const handleStitchingMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const el = stitchingSectionRef.current;
     if (!el) return;
@@ -1068,7 +1093,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="bg-[#FCFBFD] text-[#1E1326] w-full max-w-full overflow-x-hidden font-sans">
+    <div className="bg-[#FCFBFD] text-[#1E1326] w-full max-w-full overflow-x-clip font-sans">
       {/* ================================================================= */}
       {/* 01. FULL-BLEED ROYAL HERO BANNER — #720156 & LIGHT GOLD           */}
       {/* ================================================================= */}
@@ -1112,7 +1137,7 @@ export default function HomePage() {
               <svg
                 viewBox="0 0 64 40"
                 fill="none"
-                className="w-7 sm:w-10 md:w-12 lg:w-14 h-auto shrink-0 drop-shadow-[0_2px_6px_rgba(180,130,30,0.28)]"
+                className="w-7 sm:w-10 md:w-12 lg:w-14 h-auto shrink-0 animate-crown-float drop-shadow-[0_2px_6px_rgba(180,130,30,0.28)]"
                 aria-hidden="true"
               >
                 <defs>
@@ -1171,7 +1196,7 @@ export default function HomePage() {
             <div className="mt-3 sm:mt-5 md:mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-3 md:gap-4">
               <Link
                 href="/shop"
-                className="group px-3.5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3.5 rounded-full bg-gradient-to-b from-[#8A0269] via-[#720156] to-[#52013D] hover:from-[#9A0375] hover:to-[#450133] text-white text-[10px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1.5 md:gap-2.5 shadow-[0_8px_20px_rgba(114,1,86,0.32)] transition-all hover:-translate-y-0.5"
+                className="royal-btn-shine group px-3.5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3.5 rounded-full bg-gradient-to-b from-[#8A0269] via-[#720156] to-[#52013D] hover:from-[#9A0375] hover:to-[#450133] text-white text-[10px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1.5 md:gap-2.5 shadow-[0_8px_20px_rgba(114,1,86,0.32)] transition-all hover:-translate-y-0.5"
               >
                 <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" />
                 <span>Shop Collection</span>
@@ -1240,10 +1265,72 @@ export default function HomePage() {
       {/* ================================================================= */}
       {/* 02. SHOP BY CATEGORY (EXACT REFERENCE CIRCLE ELEMENTOR STYLE)     */}
       {/* ================================================================= */}
-      <section className="relative w-full bg-white py-8 sm:py-11 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section
+        data-royal-section
+        className="relative w-full bg-white py-10 sm:py-14 overflow-hidden"
+      >
+        {/* Flush Top-Left & Bottom-Right Golden Botanical Corner Filigree */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute top-0 left-0 z-0 w-36 lg:w-44 xl:w-48 origin-top-left animate-royal-corner opacity-90"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-y-[-1]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute bottom-0 right-0 z-0 w-36 lg:w-44 xl:w-48 origin-bottom-right animate-royal-corner-slow opacity-90"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-x-[-1]"
+          />
+        </div>
+
+        {/* Twinkling 4-Point Gold Starlight Accents */}
+        <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 z-0">
+          <svg viewBox="0 0 24 24" fill="none" className="absolute top-10 left-[24%] w-3.5 h-3.5 text-[#E8BC54] animate-atelier-twinkle">
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute top-12 right-[24%] w-3 h-3 text-[#F2CD72] animate-atelier-twinkle"
+            style={{ animationDelay: '1.1s' }}
+          >
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Dual-Tone "Shop by Category" Heading */}
-          <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
+          <div className="royal-reveal flex flex-col items-center text-center mb-7 sm:mb-9">
+            {/* Miniature 24K Gold Crown Flanked by Gold Hairlines */}
+            <div className="flex items-center justify-center gap-3 w-full max-w-[210px] mb-1.5">
+              <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE76] to-[#C8922E]" />
+              <svg viewBox="0 0 60 34" fill="none" className="w-7 h-auto shrink-0 animate-crown-float" aria-hidden="true">
+                <defs>
+                  <linearGradient id="catCrownGold" x1="30" y1="3" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#FFF0B8" />
+                    <stop offset="50%" stopColor="#DFA93C" />
+                    <stop offset="100%" stopColor="#A97518" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M11 26L6.5 11.5L18.5 18.5L24 8.5L30 17L36 8.5L41.5 18.5L53.5 11.5L49 26H11Z"
+                  fill="url(#catCrownGold)"
+                />
+                <rect x="11.5" y="27.5" width="37" height="3.2" rx="1.6" fill="url(#catCrownGold)" />
+              </svg>
+              <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#DFBE76] to-[#C8922E]" />
+            </div>
+
             <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
               <span>Shop by </span>
               <span className="italic font-semibold text-[#5E0E4F]">Category</span>
@@ -1305,11 +1392,27 @@ export default function HomePage() {
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-8 gap-x-4 sm:gap-6 justify-items-center">
-                {visibleCategories.map((cat) => (
-                  <CategoryCard key={cat._id} cat={cat} />
+                {visibleCategories.map((cat, idx) => (
+                  <div
+                    key={cat._id}
+                    className="royal-reveal-zoom"
+                    style={{ transitionDelay: `${70 + idx * 85}ms` }}
+                  >
+                    <CategoryCard cat={cat} />
+                  </div>
                 ))}
               </div>
             )}
+          </div>
+
+          <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
+            <Link
+              href="/shop"
+              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#720156] bg-white hover:bg-[#720156] text-[#68074D] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] shadow-sm transition-all duration-200"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>
@@ -1429,7 +1532,7 @@ export default function HomePage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D9A744] shrink-0" />
                 <span className="h-[1.2px] flex-1 bg-gradient-to-r from-[#D9A744] via-[#E5BE67] to-[#C8922E]" />
               </div>
-              <svg viewBox="0 0 64 40" fill="none" className="w-10 sm:w-11 h-auto shrink-0 drop-shadow-[0_2px_4px_rgba(168,116,24,0.3)]" aria-hidden="true">
+              <svg viewBox="0 0 64 40" fill="none" className="w-10 sm:w-11 h-auto shrink-0 animate-crown-float drop-shadow-[0_2px_4px_rgba(168,116,24,0.3)]" aria-hidden="true">
                 <defs>
                   <linearGradient id="stitchRoyalCrown" x1="32" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#FFF0B8" />
@@ -1797,17 +1900,77 @@ export default function HomePage() {
       {/* ================================================================= */}
       {/* 04. NEW ARRIVALS (ROYAL BOUTIQUE SHOWCASE)                        */}
       {/* ================================================================= */}
-      <section className="w-full bg-white py-12 sm:py-16">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Centered Royal Editorial Header with Right-Aligned Outlined "View All →" Pill */}
-          <div className="relative flex flex-col items-center text-center mb-8 sm:mb-10">
+      <section
+        data-royal-section
+        className="relative w-full bg-white py-12 sm:py-16 overflow-hidden"
+      >
+        {/* Subtle Warm Ivory-Gold Ambient Corner Glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -top-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-45"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(244,218,162,0.5) 0%, rgba(164,45,134,0.06) 60%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full blur-3xl opacity-45"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(244,218,162,0.45) 0%, rgba(164,45,134,0.06) 60%, transparent 100%)',
+          }}
+        />
+
+        {/* Flush Top-Right & Bottom-Left Golden Botanical Corner Filigree */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute top-0 right-0 z-0 w-36 lg:w-44 xl:w-52 origin-top-right animate-royal-corner opacity-90"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-x-[-1] scale-y-[-1]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute bottom-0 left-0 z-0 w-36 lg:w-44 xl:w-52 origin-bottom-left animate-royal-corner-slow opacity-90"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain"
+          />
+        </div>
+
+        {/* Twinkling Golden Sparkles */}
+        <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 z-0">
+          <svg viewBox="0 0 24 24" fill="none" className="absolute top-12 left-[22%] w-3.5 h-3.5 text-[#E8BC54] animate-atelier-twinkle">
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute top-14 right-[22%] w-3 h-3 text-[#F2CD72] animate-atelier-twinkle"
+            style={{ animationDelay: '1.2s' }}
+          >
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Centered Royal Editorial Header with Optional Carousel Arrows */}
+          <div className="royal-reveal relative flex flex-col items-center text-center mb-8 sm:mb-10">
             {/* Gold Crown Flanked by Warm Gold Hairlines */}
             <div className="flex items-center justify-center gap-3 w-full max-w-[260px] mb-1.5">
               <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE76] to-[#D19E38]" />
               <svg
                 viewBox="0 0 60 36"
                 fill="none"
-                className="w-8 sm:w-9 h-auto shrink-0"
+                className="w-8 sm:w-9 h-auto shrink-0 animate-crown-float"
                 aria-hidden="true"
               >
                 <defs>
@@ -1896,8 +2059,14 @@ export default function HomePage() {
             </div>
           ) : visibleNewArrivals.length > 0 ? (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6">
-              {visibleNewArrivals.map((prod) => (
-                <ProductCard key={prod._id} product={prod} variant="royal" />
+              {visibleNewArrivals.map((prod, idx) => (
+                <div
+                  key={prod._id}
+                  className="royal-reveal atelier-card-sheen relative rounded-[22px] overflow-hidden"
+                  style={{ transitionDelay: `${80 + idx * 95}ms` }}
+                >
+                  <ProductCard product={prod} variant="royal" />
+                </div>
               ))}
             </div>
           ) : (
@@ -1916,10 +2085,10 @@ export default function HomePage() {
           )}
 
           {!isProductsLoading && visibleNewArrivals.length > 0 && (
-            <div className="mt-8 sm:mt-10 flex justify-center">
+            <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
               <Link
                 href="/shop?sort=newest"
-                className="group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#720156] bg-white hover:bg-[#720156] text-[#68074D] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] shadow-sm transition-all duration-200"
+                className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#720156] bg-white hover:bg-[#720156] text-[#68074D] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] shadow-sm transition-all duration-200"
               >
                 <span>View All</span>
                 <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
@@ -1933,6 +2102,7 @@ export default function HomePage() {
       {/* 05. ROYAL GOLDEN FESTIVE COLLECTION BANNER (450PX + ELEMENTOR BG) */}
       {/* ================================================================= */}
       <section
+        data-royal-section
         className="relative w-full py-10 sm:py-14 lg:py-16 px-3 sm:px-6 lg:px-8 overflow-hidden border-y border-[#D8A844]/45"
         style={{
           background:
@@ -2030,7 +2200,7 @@ export default function HomePage() {
           <svg
             viewBox="0 0 220 130"
             fill="none"
-            className="hidden md:block absolute top-0 left-3 xl:left-8 w-44 xl:w-56 h-auto opacity-85"
+            className="hidden md:block absolute top-0 left-3 xl:left-8 w-44 xl:w-56 h-auto opacity-85 animate-lookbook-hanger"
           >
             <defs>
               <linearGradient id="toranGoldL" x1="0" y1="0" x2="220" y2="120" gradientUnits="userSpaceOnUse">
@@ -2061,27 +2231,30 @@ export default function HomePage() {
           </svg>
 
           {/* Elementor 4: Hanging Golden Festive Toran & Glowing Lantern Drops (Top-Right) */}
-          <svg
-            viewBox="0 0 220 130"
-            fill="none"
-            className="hidden md:block absolute top-0 right-3 xl:right-8 w-44 xl:w-56 h-auto opacity-85 scale-x-[-1]"
-          >
-            <path
-              d="M 4 0 Q 55 34, 110 10 Q 165 34, 216 0"
-              stroke="#E9C265"
-              strokeWidth="1.3"
-              strokeDasharray="3 3"
-            />
-            <line x1="34" y1="16" x2="34" y2="66" stroke="#E9C265" strokeWidth="1.1" />
-            <path d="M26 70 Q34 58 42 70 Q34 86 26 70 Z" fill="#FBE399" stroke="#C9922B" strokeWidth="1" />
-            <circle cx="34" cy="70" r="9" fill="#FFE8A3" fillOpacity="0.28" className="animate-atelier-twinkle" />
-            <circle cx="34" cy="91" r="2" fill="#F5D57C" />
-            <line x1="110" y1="10" x2="110" y2="44" stroke="#E9C265" strokeWidth="1.1" />
-            <path d="M104 48 L110 40 L116 48 L110 56 Z" fill="#F8DE8B" />
-            <line x1="176" y1="18" x2="176" y2="56" stroke="#E9C265" strokeWidth="1.1" />
-            <path d="M169 60 Q176 50 183 60 Q176 74 169 60 Z" fill="#FBE399" stroke="#C9922B" strokeWidth="1" />
-            <circle cx="176" cy="60" r="8" fill="#FFE8A3" fillOpacity="0.25" className="animate-atelier-twinkle" />
-          </svg>
+          <div className="hidden md:block absolute top-0 right-3 xl:right-8 w-44 xl:w-56 scale-x-[-1]">
+            <svg
+              viewBox="0 0 220 130"
+              fill="none"
+              className="w-full h-auto opacity-85 animate-lookbook-hanger"
+              style={{ animationDelay: '1.2s' }}
+            >
+              <path
+                d="M 4 0 Q 55 34, 110 10 Q 165 34, 216 0"
+                stroke="#E9C265"
+                strokeWidth="1.3"
+                strokeDasharray="3 3"
+              />
+              <line x1="34" y1="16" x2="34" y2="66" stroke="#E9C265" strokeWidth="1.1" />
+              <path d="M26 70 Q34 58 42 70 Q34 86 26 70 Z" fill="#FBE399" stroke="#C9922B" strokeWidth="1" />
+              <circle cx="34" cy="70" r="9" fill="#FFE8A3" fillOpacity="0.28" className="animate-atelier-twinkle" />
+              <circle cx="34" cy="91" r="2" fill="#F5D57C" />
+              <line x1="110" y1="10" x2="110" y2="44" stroke="#E9C265" strokeWidth="1.1" />
+              <path d="M104 48 L110 40 L116 48 L110 56 Z" fill="#F8DE8B" />
+              <line x1="176" y1="18" x2="176" y2="56" stroke="#E9C265" strokeWidth="1.1" />
+              <path d="M169 60 Q176 50 183 60 Q176 74 169 60 Z" fill="#FBE399" stroke="#C9922B" strokeWidth="1" />
+              <circle cx="176" cy="60" r="8" fill="#FFE8A3" fillOpacity="0.25" className="animate-atelier-twinkle" />
+            </svg>
+          </div>
 
           {/* Elementor 5: Glowing Golden Diya Emblem (Bottom-Left Outer Frame) */}
           <svg
@@ -2154,7 +2327,7 @@ export default function HomePage() {
         </div>
 
         {/* Metallic 24K Gold Rounded Frame Wrapper */}
-        <div className="relative z-10 max-w-[1360px] mx-auto">
+        <div className="royal-reveal-zoom relative z-10 max-w-[1360px] mx-auto">
           <div className="relative p-[3px] sm:p-[3.5px] rounded-[30px] sm:rounded-[38px] bg-gradient-to-r from-[#C68D27] via-[#FFF4C2] via-45% to-[#D99F34] shadow-[0_0_40px_rgba(247,214,126,0.38),0_26px_60px_rgba(28,1,21,0.52)]">
             {/* Golden Rim Specular Sparkle Glints */}
             <span
@@ -2233,7 +2406,10 @@ export default function HomePage() {
               </div>
 
               {/* Left Editorial Content Block (Balanced to Fit 450px Card Height Cleanly) */}
-              <div className="relative z-10 w-full max-w-[640px] lg:max-w-[690px] pl-9 sm:pl-16 lg:pl-24 pr-6 py-8 sm:py-9 lg:py-8">
+              <div
+                className="royal-reveal-left relative z-10 w-full max-w-[640px] lg:max-w-[690px] pl-9 sm:pl-16 lg:pl-24 pr-6 py-8 sm:py-9 lg:py-8"
+                style={{ transitionDelay: '120ms' }}
+              >
                 {/* Luxury Eyebrow Pill with Mini Gold Crown + Tapered Hairlines */}
                 <div className="flex items-center gap-3">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/65 backdrop-blur-sm border border-[#DFB85C]/80 shadow-[0_2px_10px_rgba(186,136,36,0.12)]">
@@ -2300,7 +2476,7 @@ export default function HomePage() {
 
                   <Link
                     href="/shop"
-                    className="group/festive inline-flex items-center gap-3 px-7 sm:px-9 py-3 rounded-full bg-gradient-to-b from-[#8A0D6B] via-[#66054E] to-[#3E022F] hover:from-[#9E107C] hover:via-[#78075C] hover:to-[#4D033B] text-white border-[1.5px] border-[#F5DC8E] font-sans text-xs sm:text-[13.5px] font-semibold uppercase tracking-[0.14em] shadow-[0_10px_26px_rgba(92,8,72,0.42),0_0_18px_rgba(245,212,118,0.55),inset_0_1px_1px_rgba(255,255,255,0.34)] hover:-translate-y-0.5 transition-all duration-300"
+                    className="royal-btn-shine group/festive inline-flex items-center gap-3 px-7 sm:px-9 py-3 rounded-full bg-gradient-to-b from-[#8A0D6B] via-[#66054E] to-[#3E022F] hover:from-[#9E107C] hover:via-[#78075C] hover:to-[#4D033B] text-white border-[1.5px] border-[#F5DC8E] font-sans text-xs sm:text-[13.5px] font-semibold uppercase tracking-[0.14em] shadow-[0_10px_26px_rgba(92,8,72,0.42),0_0_18px_rgba(245,212,118,0.55),inset_0_1px_1px_rgba(255,255,255,0.34)] hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <span>Shop Now</span>
                     <span className="w-5 h-5 rounded-full border border-white/90 flex items-center justify-center group-hover/festive:translate-x-0.5 transition-transform">
@@ -2344,6 +2520,7 @@ export default function HomePage() {
       {/* 06. BEST SELLERS (MATCHED STITCHING SERVICES IVORY-CHAMPAGNE BG)  */}
       {/* ================================================================= */}
       <section
+        data-royal-section
         className="relative w-full py-12 sm:py-16 lg:py-[72px] overflow-hidden border-y border-[#E9D5AC]"
         style={{
           background:
@@ -2367,22 +2544,30 @@ export default function HomePage() {
         />
 
         {/* Top-Left Purple & Gold Botanical Corner Vine */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute -top-2 -left-2 z-[2] w-40 lg:w-52 xl:w-60 h-auto object-contain scale-y-[-1] drop-shadow-[0_6px_14px_rgba(148,104,28,0.18)]"
-        />
+          className="pointer-events-none select-none hidden md:block absolute top-0 left-0 z-[2] w-40 lg:w-52 xl:w-56 origin-top-left animate-royal-corner"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-y-[-1] drop-shadow-[0_6px_14px_rgba(148,104,28,0.18)]"
+          />
+        </div>
 
         {/* Bottom-Right Purple & Gold Botanical Corner Vine */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute -bottom-2 -right-2 z-[2] w-40 lg:w-52 xl:w-60 h-auto object-contain scale-x-[-1] drop-shadow-[0_6px_14px_rgba(148,104,28,0.18)]"
-        />
+          className="pointer-events-none select-none hidden md:block absolute bottom-0 right-0 z-[2] w-40 lg:w-52 xl:w-56 origin-bottom-right animate-royal-corner-slow"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-x-[-1] drop-shadow-[0_6px_14px_rgba(148,104,28,0.18)]"
+          />
+        </div>
 
         {/* Subtle Twinkling Golden Sparkle Dust */}
         <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 z-[1]">
@@ -2406,7 +2591,7 @@ export default function HomePage() {
               <svg
                 viewBox="0 0 60 36"
                 fill="none"
-                className="w-8 sm:w-9 h-auto shrink-0 drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+                className="w-8 sm:w-9 h-auto shrink-0 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
                 aria-hidden="true"
               >
                 <defs>
@@ -2529,16 +2714,22 @@ export default function HomePage() {
             </div>
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6">
-              {visibleBestSellers.map((prod) => (
-                <ProductCard key={prod._id} product={prod} variant="bestseller" />
+              {visibleBestSellers.map((prod, idx) => (
+                <div
+                  key={prod._id}
+                  className="royal-reveal atelier-card-sheen relative rounded-[22px] overflow-hidden"
+                  style={{ transitionDelay: `${70 + idx * 80}ms` }}
+                >
+                  <ProductCard product={prod} variant="bestseller" />
+                </div>
               ))}
             </div>
           )}
 
-          <div className="mt-8 sm:mt-10 flex justify-center">
+          <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
             <Link
               href="/shop?filter=best-sellers"
-              className="group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#6A0850] bg-white/70 hover:bg-[#6A0850] text-[#5B0847] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] backdrop-blur-xs shadow-sm transition-all duration-200"
+              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#6A0850] bg-white/70 hover:bg-[#6A0850] text-[#5B0847] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] backdrop-blur-xs shadow-sm transition-all duration-200"
             >
               <span>View All</span>
               <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
@@ -2550,33 +2741,59 @@ export default function HomePage() {
       {/* ================================================================= */}
       {/* 07. WHY CHOOSE NALMARA FASHION (ROYAL SCULPTED MEDALLION CARDS)   */}
       {/* ================================================================= */}
-      <section className="relative w-full bg-white py-14 sm:py-16 lg:py-20 overflow-hidden">
+      <section
+        data-royal-section
+        className="relative w-full bg-white py-14 sm:py-16 lg:py-20 overflow-hidden"
+      >
         {/* Top-Left Purple & Gold Corner Botanical Sprig */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute -top-2 -left-2 z-0 w-36 lg:w-44 xl:w-52 h-auto object-contain scale-y-[-1] opacity-95"
-        />
+          className="pointer-events-none select-none hidden md:block absolute top-0 left-0 z-0 w-36 lg:w-44 xl:w-52 origin-top-left animate-royal-corner opacity-95"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-y-[-1]"
+          />
+        </div>
 
         {/* Bottom-Right Purple & Gold Corner Botanical Sprig */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute -bottom-2 -right-2 z-0 w-36 lg:w-44 xl:w-52 h-auto object-contain scale-x-[-1] opacity-95"
-        />
+          className="pointer-events-none select-none hidden md:block absolute bottom-0 right-0 z-0 w-36 lg:w-44 xl:w-52 origin-bottom-right animate-royal-corner-slow opacity-95"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-x-[-1]"
+          />
+        </div>
+
+        {/* Twinkling Golden Sparkle Stars */}
+        <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 z-0">
+          <svg viewBox="0 0 24 24" fill="none" className="absolute top-12 left-[24%] w-3.5 h-3.5 text-[#E8BC54] animate-atelier-twinkle">
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute top-16 right-[25%] w-3 h-3 text-[#F2CD72] animate-atelier-twinkle"
+            style={{ animationDelay: '1.2s' }}
+          >
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" fill="currentColor" />
+          </svg>
+        </div>
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Royal Centered Editorial Header */}
-          <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div className="royal-reveal flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             {/* Metallic Gold Crown Emblem */}
             <svg
               viewBox="0 0 60 36"
               fill="none"
-              className="w-9 sm:w-10 h-auto mb-1.5 drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+              className="w-9 sm:w-10 h-auto mb-1.5 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
               aria-hidden="true"
             >
               <defs>
@@ -2668,12 +2885,13 @@ export default function HomePage() {
             {WHY_CHOOSE_ITEMS.map((item, idx) => (
               <div
                 key={item.title}
-                className="group relative flex flex-col pt-7"
+                className="royal-reveal group relative flex flex-col pt-7"
+                style={{ transitionDelay: `${70 + idx * 75}ms` }}
               >
                 {/* Soft Pearlescent Blush-Lilac Arch Halo Behind Floating Medallion */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[118px] h-[56px] rounded-t-full bg-gradient-to-b from-[#F4DFEC]/90 via-[#FAF0F6]/75 to-transparent z-0"
+                  className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[118px] h-[56px] rounded-t-full bg-gradient-to-b from-[#F4DFEC]/90 via-[#FAF0F6]/75 to-transparent z-0 animate-royal-halo"
                 />
                 {/* Tiny Flanking Gold Sparkle Accents */}
                 <span
@@ -2695,7 +2913,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Sculpted White Gold-Bordered Card with Bottom Royal Purple & Gold Wave */}
-                <div className="relative z-10 flex-1 bg-white rounded-[22px] border-[1.4px] border-[#DFBC6D] hover:border-[#C5902A] shadow-[0_12px_30px_-6px_rgba(128,88,32,0.14)] group-hover:shadow-[0_20px_42px_-8px_rgba(114,1,86,0.20)] group-hover:-translate-y-1.5 transition-all duration-300 pt-14 pb-11 px-4 text-center flex flex-col items-center overflow-hidden">
+                <div className="atelier-card-sheen relative z-10 flex-1 bg-white rounded-[22px] border-[1.4px] border-[#DFBC6D] hover:border-[#C5902A] shadow-[0_12px_30px_-6px_rgba(128,88,32,0.14)] group-hover:shadow-[0_20px_42px_-8px_rgba(114,1,86,0.20)] group-hover:-translate-y-1.5 transition-all duration-300 pt-14 pb-11 px-4 text-center flex flex-col items-center overflow-hidden">
                   {/* Card Title */}
                   <h3 className="font-serif font-bold text-[17px] xl:text-[18.5px] text-[#4E073E] leading-snug tracking-[-0.01em]">
                     {item.title}
@@ -2757,6 +2975,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       {visibleStyleInspiration.length > 0 && (
         <section
+          data-royal-section
           className="relative w-full py-14 sm:py-16 lg:py-20 overflow-hidden border-y border-[#E9D5AC]"
           style={{
             background:
@@ -3017,7 +3236,7 @@ export default function HomePage() {
 
           <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
             {/* Symmetrical Centered Royal Header (Clean — Without NM Crest Shield) */}
-            <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
+            <div className="royal-reveal flex flex-col items-center text-center mb-10 sm:mb-12">
               {/* Top Crown & @NALMARAFASHION Pill Row */}
               <div className="flex items-center justify-center gap-3 w-full max-w-[680px] mb-3">
                 <span className="hidden sm:block h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D8AC4C] to-[#C8942D]" />
@@ -3126,7 +3345,8 @@ export default function HomePage() {
                   return (
                     <div
                       key={`${item.id}-${idx}`}
-                      className="group relative flex flex-col items-center hover:-translate-y-1.5 transition-transform duration-300"
+                      className="royal-reveal-zoom group relative flex flex-col items-center hover:-translate-y-1.5 transition-transform duration-300"
+                      style={{ transitionDelay: `${70 + idx * 85}ms` }}
                     >
                       {/* Mughal Pointed-Arch Photo Frame */}
                       <div className="relative w-full aspect-[240/310] drop-shadow-[0_12px_24px_rgba(128,86,28,0.18)]">
@@ -3282,12 +3502,12 @@ export default function HomePage() {
             </div>
 
             {/* Bottom Dual-CTA Row */}
-            <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div className="royal-reveal mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4" style={{ transitionDelay: '220ms' }}>
               <a
                 href="https://www.instagram.com/nalmarafashion"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/follow inline-flex items-center gap-2.5 px-7 sm:px-9 py-3 rounded-full bg-gradient-to-b from-[#820C64] via-[#5C0446] to-[#360129] hover:from-[#960E73] hover:via-[#6E0654] hover:to-[#450234] border-[1.8px] border-[#E8C166] text-white font-sans font-bold text-xs sm:text-[14.5px] tracking-[0.02em] shadow-[0_10px_26px_rgba(88,4,66,0.38),0_0_18px_rgba(232,193,102,0.48),inset_0_1px_1px_rgba(255,255,255,0.34)] hover:-translate-y-0.5 transition-all duration-300"
+                className="royal-btn-shine group/follow inline-flex items-center gap-2.5 px-7 sm:px-9 py-3 rounded-full bg-gradient-to-b from-[#820C64] via-[#5C0446] to-[#360129] hover:from-[#960E73] hover:via-[#6E0654] hover:to-[#450234] border-[1.8px] border-[#E8C166] text-white font-sans font-bold text-xs sm:text-[14.5px] tracking-[0.02em] shadow-[0_10px_26px_rgba(88,4,66,0.38),0_0_18px_rgba(232,193,102,0.48),inset_0_1px_1px_rgba(255,255,255,0.34)] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <Instagram className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                 <span>Follow @nalmarafashion</span>
@@ -3310,10 +3530,55 @@ export default function HomePage() {
       {/* ================================================================= */}
       {/* 09. HAPPY CUSTOMERS & GOOGLE VERIFIED REVIEWS (ROYAL BOUTIQUE UI) */}
       {/* ================================================================= */}
-      <section className="w-full bg-white py-14 sm:py-16 lg:py-20">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+      <section
+        data-royal-section
+        className="relative w-full bg-white py-14 sm:py-16 lg:py-20 overflow-hidden"
+      >
+        {/* Subtle Warm Corner Ambient Glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -top-24 -left-24 w-80 h-80 rounded-full blur-3xl opacity-40"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(244,218,162,0.5) 0%, rgba(164,45,134,0.06) 60%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-40"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(244,218,162,0.5) 0%, rgba(164,45,134,0.06) 60%, transparent 100%)',
+          }}
+        />
+
+        {/* Flush Top-Right & Bottom-Left Golden Botanical Corner Filigree */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute top-0 right-0 z-0 w-36 lg:w-44 xl:w-52 origin-top-right animate-royal-corner opacity-90"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-x-[-1] scale-y-[-1]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute bottom-0 left-0 z-0 w-36 lg:w-44 xl:w-52 origin-bottom-left animate-royal-corner-slow opacity-90"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain"
+          />
+        </div>
+
+        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Royal Header + Right-Aligned Controls */}
-          <div className="relative flex flex-col items-center text-center mb-10 sm:mb-12">
+          <div className="royal-reveal relative flex flex-col items-center text-center mb-10 sm:mb-12">
             {/* Row 1: Eyebrow Capsule Flanked by Gold 4-Point Sparkles */}
             <div className="flex items-center justify-center gap-2 sm:gap-2.5">
               <svg
@@ -3376,7 +3641,7 @@ export default function HomePage() {
               <svg
                 viewBox="0 0 88 54"
                 fill="none"
-                className="w-12 sm:w-16 lg:w-[74px] h-auto -mt-2 shrink-0"
+                className="w-12 sm:w-16 lg:w-[74px] h-auto -mt-2 shrink-0 animate-heart-beat"
                 aria-hidden="true"
               >
                 <defs>
@@ -3502,7 +3767,8 @@ export default function HomePage() {
               return (
                 <div
                   key={`${rev._id}-${idx}`}
-                  className="relative bg-white rounded-[22px] border-[1.5px] border-[#E2BF71] hover:border-[#C8942D] shadow-[0_12px_30px_-6px_rgba(128,88,32,0.14)] hover:shadow-[0_20px_42px_-8px_rgba(98,10,76,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                  className="royal-reveal atelier-card-sheen relative bg-white rounded-[22px] border-[1.5px] border-[#E2BF71] hover:border-[#C8942D] shadow-[0_12px_30px_-6px_rgba(128,88,32,0.14)] hover:shadow-[0_20px_42px_-8px_rgba(98,10,76,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                  style={{ transitionDelay: `${70 + idx * 90}ms` }}
                 >
                   {/* Card Top Row: Gold-Rimmed Avatar + 5 Stars + Name + Verified Badge */}
                   <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-3 flex items-center gap-4">
@@ -3615,12 +3881,12 @@ export default function HomePage() {
             })}
           </div>
 
-          <div className="mt-8 sm:mt-10 flex justify-center">
+          <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
             <a
               href={googleMeta.googleReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_6px_16px_rgba(88,4,66,0.3)] transition-all"
+              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_6px_16px_rgba(88,4,66,0.3)] transition-all"
             >
               <span>View All Reviews</span>
               <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
@@ -3633,6 +3899,7 @@ export default function HomePage() {
       {/* 10. FREQUENTLY ASKED QUESTIONS (EXACT ROYAL GOLD & PLUM UI)      */}
       {/* ================================================================= */}
       <section
+        data-royal-section
         className="relative overflow-hidden border-t border-[#E9D5AC] pt-14 sm:pt-20 pb-20 sm:pb-24 lg:pb-32 xl:pb-36"
         style={{
           background:
@@ -3658,20 +3925,24 @@ export default function HomePage() {
         />
 
         {/* Top-Left Purple & Gold Botanical Corner Vine */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute -top-3 -left-3 z-[3] w-40 lg:w-52 xl:w-56 h-auto object-contain scale-y-[-1] drop-shadow-[0_6px_14px_rgba(92,8,72,0.22)]"
-        />
+          className="pointer-events-none select-none hidden md:block absolute top-0 left-0 z-[3] w-40 lg:w-52 xl:w-56 origin-top-left animate-royal-corner"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-y-[-1] drop-shadow-[0_6px_14px_rgba(92,8,72,0.22)]"
+          />
+        </div>
 
         {/* Top-Right Two Hanging Golden Ornate Lanterns */}
         <svg
           viewBox="0 0 150 185"
           fill="none"
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute top-0 right-4 lg:right-8 xl:right-12 z-[3] w-28 lg:w-36 h-auto drop-shadow-[0_6px_14px_rgba(148,104,28,0.24)]"
+          className="pointer-events-none select-none hidden md:block absolute top-0 right-4 lg:right-8 xl:right-12 z-[3] w-28 lg:w-36 h-auto animate-lookbook-hanger drop-shadow-[0_6px_14px_rgba(148,104,28,0.24)]"
         >
           <defs>
             <linearGradient id="faqLanternGold" x1="0" y1="0" x2="1" y2="1">
@@ -3739,13 +4010,17 @@ export default function HomePage() {
         </svg>
 
         {/* Bottom-Right Purple & Gold Botanical Corner Vine */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nalmara/festive_purple_gold_filigree_bl.png"
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block lg:hidden absolute -bottom-3 -right-3 z-[3] w-40 lg:w-52 xl:w-56 h-auto object-contain scale-x-[-1] drop-shadow-[0_6px_14px_rgba(92,8,72,0.22)]"
-        />
+          className="pointer-events-none select-none hidden md:block lg:hidden absolute bottom-0 right-0 z-[3] w-40 lg:w-52 xl:w-56 origin-bottom-right animate-royal-corner-slow"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/nalmara/festive_purple_gold_filigree_bl.png"
+            alt=""
+            className="w-full h-auto object-contain scale-x-[-1] drop-shadow-[0_6px_14px_rgba(92,8,72,0.22)]"
+          />
+        </div>
 
         {/* Subtle Twinkling Golden Sparkle Dust */}
         <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 z-[1]">
@@ -3836,12 +4111,12 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Royal Header */}
-          <div className="relative z-10 flex flex-col items-center text-center">
+          <div className="royal-reveal relative z-10 flex flex-col items-center text-center">
             {/* Miniature 24K Gold Crown Perched Right Above HELP & SUPPORT Capsule */}
             <svg
               viewBox="0 0 60 34"
               fill="none"
-              className="w-7 sm:w-8 h-auto -mb-1 drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+              className="w-7 sm:w-8 h-auto -mb-1 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
               aria-hidden="true"
             >
               <defs>
@@ -3912,9 +4187,13 @@ export default function HomePage() {
           {/* 2-Column Grid: Concierge Card + Gold-Bordered Accordion */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start mt-8 sm:mt-10">
             {/* Left Column: Sculpted Concierge Support Card */}
-            <div className="lg:col-span-4 relative pt-10">
+            <div className="royal-reveal-left lg:col-span-4 relative pt-10" style={{ transitionDelay: '80ms' }}>
               {/* Floating Centered Circular Medallion with Flanking 3-Ray Spark Fans */}
               <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-full bg-[#F5CF74]/35 blur-md animate-royal-halo"
+                />
                 {/* Left 3-Ray Golden Spark Fan */}
                 <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#D9A234]" aria-hidden="true">
                   <path d="M26 20 L8 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -3984,7 +4263,7 @@ export default function HomePage() {
                   <div className="grid grid-cols-2 gap-2.5 pt-1.5">
                     <Link
                       href="/contact"
-                      className="px-3.5 py-2.5 rounded-full bg-gradient-to-b from-[#7D0A62] via-[#590345] to-[#39012B] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E4BA5E] text-white text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_6px_14px_rgba(88,4,66,0.28)] transition-all whitespace-nowrap"
+                      className="royal-btn-shine px-3.5 py-2.5 rounded-full bg-gradient-to-b from-[#7D0A62] via-[#590345] to-[#39012B] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E4BA5E] text-white text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_6px_14px_rgba(88,4,66,0.28)] transition-all whitespace-nowrap"
                     >
                       <Phone className="w-3.5 h-3.5 shrink-0" />
                       <span>Contact Us</span>
@@ -4038,7 +4317,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Column: Royal Gold-Bordered Accordion */}
-            <div className="lg:col-span-8 space-y-3 lg:pt-10">
+            <div className="royal-reveal-right lg:col-span-8 space-y-3 lg:pt-10" style={{ transitionDelay: '160ms' }}>
               {FAQ_ITEMS.map((item, index) => {
                 const isOpen = openFaq === item.id;
                 const badgeLabel = `Q${index + 1}`;
@@ -4121,10 +4400,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 sm:mt-10 flex justify-center">
+          <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
             <Link
               href="/faq"
-              className="group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_6px_16px_rgba(88,4,66,0.28)] transition-all"
+              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_6px_16px_rgba(88,4,66,0.28)] transition-all"
             >
               <span>View All FAQs</span>
               <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
