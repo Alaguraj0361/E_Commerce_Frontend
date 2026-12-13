@@ -18,6 +18,7 @@ import { useCartStore } from '../../store/cartStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 import { useAuthStore } from '../../store/authStore';
 import { useCategoryStore } from '../../store/categoryStore';
+import { STITCHING_MENU_GROUPS } from '../../data/stitchingServicesData';
 
 const ANNOUNCEMENTS = [
   'Free Pan-India Delivery Above ₹2,999 • Express Tamil Nadu Shipping',
@@ -115,16 +116,6 @@ export const Navbar = () => {
       label: cat.name,
       href: `/shop?category=${cat.slug}`,
     })),
-  ];
-
-  const stitchingDropdownItems = [
-    { label: 'All Stitching Services', href: '/stitching-services' },
-    { label: 'Saree Blouse Stitching', href: '/stitching-services/saree-blouse-stitching' },
-    { label: 'Bridal & Designer Blouses', href: '/stitching-services/bridal-designer-blouses' },
-    { label: "Girls' Frocks & Gowns", href: '/stitching-services/girls-frocks-gowns' },
-    { label: 'Pavadai Sattai & Pattu Pavadai', href: '/stitching-services/pavadai-sattai-pattu-pavadai' },
-    { label: 'Lehenga Choli & Half Saree', href: '/stitching-services/lehenga-choli-half-saree' },
-    { label: 'Kurti & Salwar Stitching', href: '/stitching-services/kurti-salwar-stitching' },
   ];
 
   return (
@@ -227,7 +218,7 @@ export const Navbar = () => {
               </div>
             </div>
 
-            {/* Stitching Services Dropdown */}
+            {/* Stitching Services Grouped Mega Dropdown */}
             <div className="relative group py-1">
               <Link
                 href="/stitching-services"
@@ -240,24 +231,63 @@ export const Navbar = () => {
                 <span>Custom Stitching</span>
                 <ChevronDown className="w-3.5 h-3.5 text-[#8A7582] group-hover:text-[#720156] group-hover:rotate-180 transition-all" />
               </Link>
-              <div className="absolute left-0 top-full pt-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <div className="w-64 rounded-2xl bg-white border border-[#EFE4EB] shadow-[0_16px_40px_rgba(114,1,86,0.12)] py-2 px-1.5">
-                  {stitchingDropdownItems.map((item) => {
-                    const isItemActive = pathname === item.href;
-                    return (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        className={`block px-3.5 py-2 rounded-xl text-[13px] font-medium transition-colors ${
-                          isItemActive
-                            ? 'bg-[#720156] text-[#F7EED7]'
-                            : 'text-[#2A1B24] hover:bg-[#FAF5F8] hover:text-[#720156]'
-                        }`}
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="w-[690px] xl:w-[750px] rounded-[22px] bg-[#FFFDF8] border-[1.5px] border-[#E2BF71] shadow-[0_22px_50px_rgba(74,13,63,0.18)] overflow-hidden">
+                  {/* Top Overview Link Bar */}
+                  <Link
+                    href="/stitching-services"
+                    className="flex items-center justify-between px-5 py-3 bg-gradient-to-r from-[#4A0238] via-[#66044E] to-[#3D0231] border-b border-[#E7C065]/75 text-white hover:brightness-110 transition-all"
+                  >
+                    <span className="font-serif text-sm font-bold tracking-wide text-[#FCE8A8]">
+                      All Custom Stitching Studios (15 Bespoke Pages)
+                    </span>
+                    <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-white bg-white/10 border border-[#E7C065]/70 px-3 py-1 rounded-full">
+                      Explore All →
+                    </span>
+                  </Link>
+
+                  {/* 3-Column Section-Based Stitching Sub-Pages */}
+                  <div className="grid grid-cols-3 gap-4 p-4 xl:p-5">
+                    {STITCHING_MENU_GROUPS.map((grp) => (
+                      <div
+                        key={grp.groupId}
+                        className="rounded-2xl bg-white border border-[#E6C574]/65 p-3.5 space-y-2.5"
                       >
-                        {item.label}
-                      </Link>
-                    );
-                  })}
+                        <div className="pb-2 border-b border-[#E6C574]/45">
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-5 h-5 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[#FCE8A8] text-[9.5px] font-extrabold flex items-center justify-center shrink-0">
+                              {grp.badgeNum}
+                            </span>
+                            <span className="font-serif text-[13.5px] font-bold text-[#4A0D3F] leading-tight">
+                              {grp.title}
+                            </span>
+                          </div>
+                          <p className="text-[9.5px] font-sans font-bold tracking-[0.16em] text-[#9A7228] uppercase mt-1">
+                            {grp.subtitle}
+                          </p>
+                        </div>
+
+                        <div className="space-y-1">
+                          {grp.items.map((item) => {
+                            const isItemActive = pathname === item.href;
+                            return (
+                              <Link
+                                key={item.slug}
+                                href={item.href}
+                                className={`block px-2.5 py-1.5 rounded-lg text-[12px] font-medium transition-colors ${
+                                  isItemActive
+                                    ? 'bg-gradient-to-r from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold'
+                                    : 'text-[#2B1726] hover:bg-[#FAF3E6] hover:text-[#720156]'
+                                }`}
+                              >
+                                {item.label}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -509,16 +539,23 @@ export const Navbar = () => {
                 >
                   Custom Stitching
                 </Link>
-                <div className="pl-3 space-y-1 py-2 border-b border-[#F5EBF1]">
-                  {stitchingDropdownItems.slice(1).map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block text-xs font-medium text-[#5B4E66] hover:text-[#720156] py-1.5"
-                    >
-                      {item.label}
-                    </Link>
+                <div className="pl-3 space-y-2.5 py-2.5 border-b border-[#F5EBF1]">
+                  {STITCHING_MENU_GROUPS.map((grp) => (
+                    <div key={grp.groupId} className="space-y-1">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A7228]">
+                        {grp.badgeNum}. {grp.title}
+                      </p>
+                      {grp.items.map((item) => (
+                        <Link
+                          key={item.slug}
+                          href={item.href}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="block text-xs font-medium text-[#5B4E66] hover:text-[#720156] py-1 pl-2"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
                   ))}
                 </div>
                 <Link

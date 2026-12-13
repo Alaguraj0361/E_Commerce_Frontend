@@ -196,7 +196,7 @@ export default function WishlistPage() {
                     </div>
                   </Link>
 
-                  <div className="p-3.5 flex flex-col flex-1 justify-between space-y-3">
+                  <div className="p-3.5 flex flex-col flex-1 justify-between space-y-3 text-right">
                     <div>
                       <Link href={`/product/${product.slug}`}>
                         <h3 className="font-serif font-bold text-sm sm:text-base text-[#4A0D3F] hover:text-[#720156] transition-colors line-clamp-1">

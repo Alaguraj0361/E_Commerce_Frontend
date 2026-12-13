@@ -19,13 +19,30 @@ import {
   HeartHandshake,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { STITCHING_SERVICES_CONFIG } from '../../data/stitchingServicesData';
+import {
+  STITCHING_SERVICES_CONFIG,
+  STITCHING_MENU_GROUPS,
+  type StitchingGroupId,
+} from '../../data/stitchingServicesData';
 import { InnerPageBanner } from '../../components/layout/InnerPageBanner';
 
 function StitchingServicesContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const serviceParam = searchParams.get('service') || '';
+  const groupParam = searchParams.get('group') || '';
+
+  const [activeGroupFilter, setActiveGroupFilter] = useState<'all' | StitchingGroupId>('all');
+
+  useEffect(() => {
+    if (
+      groupParam === 'blouse-varieties' ||
+      groupParam === 'traditional-party-wear' ||
+      groupParam === 'childrens-wear'
+    ) {
+      setActiveGroupFilter(groupParam);
+    }
+  }, [groupParam]);
 
   // Redirect legacy ?service=... query links directly to their dedicated separate page
   useEffect(() => {
@@ -248,77 +265,113 @@ function StitchingServicesContent() {
       />
 
       {/* =================================================================== */}
-      {/* 02. ALL 6 STITCHING SERVICES CARDS (LINKS TO SEPARATE PAGES)        */}
+      {/* 02. ALL 15 SECTION-BASED STITCHING SUB-PAGES (GROUPED)             */}
       {/* =================================================================== */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-[#720156] via-[#720156] to-[#720156] border border-[#EFE1BD] text-[10px] font-bold uppercase tracking-[0.24em] text-[#EFE1BD] mb-2.5">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[10px] font-bold uppercase tracking-[0.24em] text-[#FCE8A8] mb-2.5">
             <Sparkles className="w-3 h-3" />
-            <span>6 DEDICATED TAILORING PAGES</span>
+            <span>15 DEDICATED TAILORING STUDIOS</span>
           </span>
-          <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-[#4D013A] tracking-wider uppercase">
-            Bespoke Tailoring Categories
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A0D3F]">
+            Bespoke Tailoring{' '}
+            <span className="italic font-semibold text-[#5E0E4F]">Sub-Pages</span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#5C3D1E] mt-1.5">
-            Select any service below to open its dedicated page with collection-specific form fields and measurements
+          <p className="font-serif italic text-sm text-[#4A3243] mt-1.5">
+            Select any category or outfit style below to open its dedicated page with custom options and measurements
           </p>
         </div>
 
+        {/* Section Group Filter Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+          <button
+            type="button"
+            onClick={() => setActiveGroupFilter('all')}
+            className={`px-5 py-2 rounded-full text-xs font-serif font-bold transition-all cursor-pointer border ${
+              activeGroupFilter === 'all'
+                ? 'bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] border-[#E7C065] shadow-md'
+                : 'bg-white text-[#4A0D3F] border-[#E2BF71] hover:border-[#720156]'
+            }`}
+          >
+            All Studios ({STITCHING_SERVICES_CONFIG.length})
+          </button>
+          {STITCHING_MENU_GROUPS.map((grp) => (
+            <button
+              key={grp.groupId}
+              type="button"
+              onClick={() => setActiveGroupFilter(grp.groupId)}
+              className={`px-5 py-2 rounded-full text-xs font-serif font-bold transition-all cursor-pointer border ${
+                activeGroupFilter === grp.groupId
+                  ? 'bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] border-[#E7C065] shadow-md'
+                  : 'bg-white text-[#4A0D3F] border-[#E2BF71] hover:border-[#720156]'
+              }`}
+            >
+              {grp.badgeNum}. {grp.title} ({grp.items.length})
+            </button>
+          ))}
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {STITCHING_SERVICES_CONFIG.map((srv, idx) => {
-            const isSelected = idx === currentIndex;
+          {STITCHING_SERVICES_CONFIG.filter(
+            (s) => activeGroupFilter === 'all' || s.groupId === activeGroupFilter
+          ).map((srv) => {
+            const actualIdx = STITCHING_SERVICES_CONFIG.findIndex(
+              (item) => item.slug === srv.slug
+            );
+            const isSelected = actualIdx === currentIndex;
             return (
               <Link
                 key={srv.slug}
                 href={`/stitching-services/${srv.slug}`}
-                className={`group rounded-2xl p-[2.5px] cursor-pointer card-royal-lift block ${
+                className={`atelier-card-sheen group rounded-[22px] border-[1.5px] bg-white p-4 cursor-pointer card-royal-lift flex flex-col justify-between transition-all ${
                   isSelected
-                    ? 'bg-gradient-to-b from-[#FFF4C2] via-[#D6B676] to-[#8C5818] shadow-[0_18px_40px_rgba(56,7,37,0.22)] -translate-y-1.5'
-                    : 'bg-gradient-to-b from-[#EFE1BD]/70 via-[#D6B676]/60 to-[#8C5818]/60 shadow-md'
+                    ? 'border-[#C8942D] shadow-[0_18px_40px_rgba(88,1,66,0.20)] -translate-y-1'
+                    : 'border-[#E2BF71] hover:border-[#C8942D] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)]'
                 }`}
               >
-                <div className="h-full rounded-[14px] bg-gradient-to-b from-[#FFFFFF] via-[#F7F3FA] to-[#EFE0C2] p-4 flex flex-col justify-between">
-                  <div>
-                    <div className="relative h-56 rounded-xl overflow-hidden bg-[#4D013A] border border-[#D6B676]/50 mb-4">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={srv.image}
-                        alt={srv.name}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-[#720156]/90 border border-[#EFE1BD]/80 text-[9.5px] font-bold uppercase tracking-wider text-[#EFE1BD]">
-                        {srv.turnaround}
+                <div>
+                  <div className="relative h-56 rounded-[16px] overflow-hidden bg-[#4A0D3F] border border-[#E6C57B]/75 mb-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={srv.image}
+                      alt={srv.name}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[9.5px] font-bold uppercase tracking-wider text-[#FCE8A8]">
+                      {srv.turnaround}
+                    </span>
+                    <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 border border-[#E2BF71] text-[9.5px] font-bold text-[#4A0D3F]">
+                      {srv.groupTitle}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#4A0D3F] group-hover:text-[#720156] transition-colors">
+                    {srv.name}
+                  </h3>
+                  <p className="text-xs text-[#4A3243] mt-1.5 leading-relaxed line-clamp-2">
+                    {srv.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {srv.popularStyles.map((st) => (
+                      <span
+                        key={st}
+                        className="px-2.5 py-0.5 rounded-full bg-[#FAF3E6] border border-[#E2BF71] text-[10px] font-semibold text-[#4A0D3F]"
+                      >
+                        {st}
                       </span>
-                    </div>
-
-                    <h3 className="font-serif text-lg sm:text-xl font-extrabold text-[#4D013A] tracking-wider uppercase group-hover:text-[#9E1946] transition-colors">
-                      {srv.name}
-                    </h3>
-                    <p className="text-xs text-[#5C3D1E] mt-1.5 leading-relaxed line-clamp-2">
-                      {srv.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 mt-3">
-                      {srv.popularStyles.map((st) => (
-                        <span
-                          key={st}
-                          className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#D6B676]/50 text-[10px] font-semibold text-[#4E3629]"
-                        >
-                          {st}
-                        </span>
-                      ))}
-                    </div>
+                    ))}
                   </div>
+                </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#D6B676]/30 flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C5818]">
-                      Dedicated Form &amp; Fit
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-serif font-bold text-[#720156] group-hover:translate-x-1 transition-transform">
-                      <span>Open {srv.shortName} Page</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
+                <div className="mt-4 pt-3 border-t border-[#E6C574]/45 flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#9A7228]">
+                    Dedicated Form &amp; Fit
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-serif font-bold text-[#720156] group-hover:translate-x-1 transition-transform">
+                    <span>Open {srv.shortName}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </Link>
             );

@@ -15,6 +15,7 @@ import {
 import { Product } from '../../types';
 import { useCartStore } from '../../store/cartStore';
 import { useWishlistStore } from '../../store/wishlistStore';
+import { useCategoryStore } from '../../store/categoryStore';
 import {
   formatCurrency,
   getDiscountPercentage,
@@ -39,6 +40,7 @@ export const ProductCard = ({
 }: ProductCardProps) => {
   const { addItem } = useCartStore();
   const { toggleWishlist, isInWishlist } = useWishlistStore();
+  const { categories } = useCategoryStore();
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
 
   const isLiked = isInWishlist(product._id);
@@ -57,10 +59,26 @@ export const ProductCard = ({
     '/images/nalmara/hd/cat_sarees_hd.jpg'
   );
 
-  const brandName =
-    typeof product.brand === 'object' && product.brand !== null
-      ? product.brand.name
-      : '';
+  const categoryName = React.useMemo(() => {
+    const rawCat = product.category;
+    if (typeof rawCat === 'object' && rawCat !== null && 'name' in rawCat && rawCat.name) {
+      return rawCat.name;
+    }
+    if (typeof rawCat === 'string' && rawCat.trim()) {
+      const val = rawCat.trim();
+      const matched = categories.find(
+        (c) =>
+          c._id === val ||
+          c.slug.toLowerCase() === val.toLowerCase() ||
+          c.name.toLowerCase() === val.toLowerCase()
+      );
+      if (matched?.name) return matched.name;
+      if (!/^[a-f\d]{24}$/i.test(val)) {
+        return val.replace(/-/g, ' ');
+      }
+    }
+    return 'Boutique Collection';
+  }, [product.category, categories]);
 
   const whatsappUrl = buildWhatsAppEnquiryUrl({
     name: product.name,
@@ -156,7 +174,7 @@ export const ProductCard = ({
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7A3E]">
-                  {brandName || 'Nalmara Couture'}
+                  {categoryName}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
@@ -221,9 +239,9 @@ export const ProductCard = ({
                 <span className="font-sans font-bold text-lg text-[#1E1326]">
                   {formatCurrency(product.price)}
                 </span>
-                {product.compareAtPrice && product.compareAtPrice > product.price && (
+                {Boolean(product.compareAtPrice && product.compareAtPrice > product.price) && (
                   <span className="text-xs text-[#84788F] line-through">
-                    {formatCurrency(product.compareAtPrice)}
+                    {formatCurrency(product.compareAtPrice!)}
                   </span>
                 )}
               </div>
@@ -376,11 +394,11 @@ export const ProductCard = ({
           {/* Centered Editorial Product Info */}
           <div className="px-3 sm:px-4 pt-3 pb-4 flex flex-col items-center text-center flex-1 justify-between">
             <div className="w-full">
-              {/* Brand Name Flanked by Gold Hairlines */}
+              {/* Category Name Flanked by Gold Hairlines */}
               <div className="flex items-center justify-center gap-2 w-full">
                 <span className="h-[1px] w-5 sm:w-8 bg-gradient-to-r from-transparent via-[#DFBE76] to-[#D4A646] shrink-0" />
-                <span className="text-[11px] sm:text-[12px] font-sans font-semibold text-[#7A0D5E] tracking-[0.01em] truncate">
-                  {brandName || 'Nalmara Fashion'}
+                <span className="text-[11px] sm:text-[12px] font-sans font-semibold text-[#7A0D5E] tracking-[0.01em] truncate capitalize">
+                  {categoryName}
                 </span>
                 <span className="h-[1px] w-5 sm:w-8 bg-gradient-to-l from-transparent via-[#DFBE76] to-[#D4A646] shrink-0" />
               </div>
@@ -399,9 +417,9 @@ export const ProductCard = ({
                 <span className="font-sans font-extrabold text-[18px] sm:text-[21px] text-[#6A0750] tracking-tight leading-none">
                   {formatCurrency(product.price)}
                 </span>
-                {product.compareAtPrice && product.compareAtPrice > product.price && (
+                {Boolean(product.compareAtPrice && product.compareAtPrice > product.price) && (
                   <span className="font-sans font-medium text-[12.5px] sm:text-[14.5px] text-[#9A8F99] line-through leading-none">
-                    {formatCurrency(product.compareAtPrice)}
+                    {formatCurrency(product.compareAtPrice!)}
                   </span>
                 )}
               </div>
@@ -544,11 +562,11 @@ export const ProductCard = ({
             </Link>
           </div>
 
-          {/* Left-Aligned Luxury Product Details */}
-          <div className="px-3.5 sm:px-4 pt-3 pb-4 flex flex-col flex-1 justify-between text-left">
+          {/* Right-Aligned Luxury Product Details */}
+          <div className="px-3.5 sm:px-4 pt-3 pb-4 flex flex-col flex-1 justify-between text-right">
             <div>
               <p className="text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-[0.08em] text-[#7A0D5E] truncate">
-                {brandName || 'NALMARA FASHION'}
+                {categoryName}
               </p>
               <Link href={`/product/${product.slug}`} className="block mt-0.5">
                 <h3 className="font-serif font-semibold text-[14px] sm:text-[16px] xl:text-[16.5px] text-[#22121D] group-hover:text-[#720156] transition-colors line-clamp-1 leading-snug">
@@ -558,13 +576,13 @@ export const ProductCard = ({
             </div>
 
             <div className="mt-2">
-              <div className="flex items-baseline gap-2 flex-wrap">
+              <div className="flex items-baseline justify-end gap-2 flex-wrap">
                 <span className="font-sans font-extrabold text-[18px] sm:text-[21px] text-[#5E084A] tracking-tight leading-none">
                   {formatCurrency(product.price)}
                 </span>
-                {product.compareAtPrice && product.compareAtPrice > product.price && (
+                {Boolean(product.compareAtPrice && product.compareAtPrice > product.price) && (
                   <span className="font-sans font-medium text-[12px] sm:text-[13.5px] text-[#9A8F99] line-through leading-none">
-                    {formatCurrency(product.compareAtPrice)}
+                    {formatCurrency(product.compareAtPrice!)}
                   </span>
                 )}
               </div>
@@ -691,10 +709,10 @@ export const ProductCard = ({
         </Link>
 
         {/* Product Details */}
-        <div className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between gap-3">
+        <div className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between gap-3 text-right">
           <div>
             <p className="text-[10px] uppercase tracking-[0.14em] text-[#9A7A3E] font-semibold truncate">
-              {brandName || 'Nalmara Fashion'}
+              {categoryName}
             </p>
             <Link href={`/product/${product.slug}`}>
               <h3 className="font-serif font-medium text-sm sm:text-[15px] text-[#1E1326] group-hover:text-[#720156] transition-colors line-clamp-1 mt-0.5">
@@ -704,13 +722,13 @@ export const ProductCard = ({
           </div>
 
           <div className="space-y-2.5">
-            <div className="flex items-baseline gap-2 flex-wrap">
+            <div className="flex items-baseline justify-end gap-2 flex-wrap">
               <span className="font-sans font-bold text-sm sm:text-base text-[#1E1326]">
                 {formatCurrency(product.price)}
               </span>
-              {product.compareAtPrice && product.compareAtPrice > product.price && (
+              {Boolean(product.compareAtPrice && product.compareAtPrice > product.price) && (
                 <span className="text-xs text-[#8E8299] line-through">
-                  {formatCurrency(product.compareAtPrice)}
+                  {formatCurrency(product.compareAtPrice!)}
                 </span>
               )}
             </div>

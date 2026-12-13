@@ -251,7 +251,7 @@ export default function IndividualStitchingServicePage() {
       }}
     >
       {/* =================================================================== */}
-      {/* 00. DEDICATED STITCHING SERVICE ROUTE BAR (SEPARATE PAGE LINKS)     */}
+      {/* 00. DEDICATED STITCHING SERVICE ROUTE BAR (SAME-GROUP SUB-PAGES)    */}
       {/* =================================================================== */}
       <div className="bg-gradient-to-r from-[#4A0238] via-[#66044E] to-[#3D0231] border-b border-[#E7C065]/65 py-2.5 px-4 sm:px-8">
         <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -260,20 +260,29 @@ export default function IndividualStitchingServicePage() {
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
-            <span className="text-[#D6B676]/60">/</span>
+            <span className="text-[#E7C065]/60">/</span>
             <Link
               href="/stitching-services"
               className="hover:text-white transition-colors"
             >
               Stitching Services
             </Link>
-            <span className="text-[#D6B676]/60">/</span>
-            <span className="font-bold text-[#FFF4C2]">{serviceConfig.name}</span>
+            <span className="text-[#E7C065]/60">/</span>
+            <Link
+              href={`/stitching-services?group=${serviceConfig.groupId}`}
+              className="hidden sm:inline hover:text-white transition-colors"
+            >
+              {serviceConfig.groupTitle}
+            </Link>
+            <span className="hidden sm:inline text-[#E7C065]/60">/</span>
+            <span className="font-bold text-[#FFF4C2]">{serviceConfig.shortName}</span>
           </div>
 
-          {/* Separate Page Quick Links */}
+          {/* Separate Sub-Page Quick Links for this Group */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-            {STITCHING_SERVICES_CONFIG.map((item) => {
+            {STITCHING_SERVICES_CONFIG.filter(
+              (item) => item.groupId === serviceConfig.groupId
+            ).map((item) => {
               const isCurrentPage = item.slug === serviceConfig.slug;
               return (
                 <Link
@@ -825,7 +834,16 @@ export default function IndividualStitchingServicePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {STITCHING_SERVICES_CONFIG.filter((s) => s.slug !== serviceConfig.slug).map(
+            {[
+              ...STITCHING_SERVICES_CONFIG.filter(
+                (s) => s.groupId === serviceConfig.groupId && s.slug !== serviceConfig.slug
+              ),
+              ...STITCHING_SERVICES_CONFIG.filter(
+                (s) => s.groupId !== serviceConfig.groupId
+              ),
+            ]
+              .slice(0, 5)
+              .map(
               (other) => (
                 <Link
                   key={other.slug}

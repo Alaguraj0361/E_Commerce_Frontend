@@ -272,7 +272,7 @@ export default function ContactPage() {
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="e.g. Lakshmi S."
+                        placeholder="Enter your name"
                         className="w-full text-sm px-4 py-3 rounded-xl border border-[#DFBE76]/80 bg-[#FFFDF8] text-[#2B1726] placeholder:text-[#8E7685] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                       />
                     </div>
@@ -286,7 +286,7 @@ export default function ContactPage() {
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="e.g. lakshmi@example.com"
+                        placeholder="Enter your email address"
                         className="w-full text-sm px-4 py-3 rounded-xl border border-[#DFBE76]/80 bg-[#FFFDF8] text-[#2B1726] placeholder:text-[#8E7685] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                       />
                     </div>
@@ -302,7 +302,7 @@ export default function ContactPage() {
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+91 98765 43210"
+                        placeholder="Enter your number"
                         className="w-full text-sm px-4 py-3 rounded-xl border border-[#DFBE76]/80 bg-[#FFFDF8] text-[#2B1726] placeholder:text-[#8E7685] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                       />
                     </div>
