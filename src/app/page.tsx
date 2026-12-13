@@ -684,16 +684,67 @@ export default function HomePage() {
     googleReviewUrl: 'https://g.page/r/CTOKP0LCfhhDEAE/review',
   });
   const [reviewStartIndex, setReviewStartIndex] = useState(0);
-  const [reviewTouchStartX, setReviewTouchStartX] = useState<number | null>(null);
 
   const [igPosts, setIgPosts] = useState<any[]>([]);
   const [likedInspire, setLikedInspire] = useState<Record<string, boolean>>({});
   const [instaStartIndex, setInstaStartIndex] = useState(0);
 
+  const touchSwipeStartsRef = useRef<Record<string, { x: number; y: number } | null>>({});
+  const [heroSwipeOffset, setHeroSwipeOffset] = useState(0);
+
   const stitchingSectionRef = useRef<HTMLElement | null>(null);
   const [isStitchingInView, setIsStitchingInView] = useState(false);
 
   const { addItem, setIsCartOpen } = useCartStore();
+
+  const makeSwipeHandlers = (
+    key: string,
+    onSwipeLeft: () => void,
+    onSwipeRight: () => void,
+    options?: { trackHeroDrag?: boolean }
+  ) => ({
+    onTouchStart: (e: React.TouchEvent) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      touchSwipeStartsRef.current[key] = { x: touch.clientX, y: touch.clientY };
+    },
+    onTouchMove: (e: React.TouchEvent) => {
+      if (!options?.trackHeroDrag) return;
+      const start = touchSwipeStartsRef.current[key];
+      const touch = e.touches[0];
+      if (!start || !touch) return;
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+        const clamped = Math.max(-48, Math.min(48, dx * 0.45));
+        setHeroSwipeOffset(clamped);
+      }
+    },
+    onTouchEnd: (e: React.TouchEvent) => {
+      const start = touchSwipeStartsRef.current[key];
+      touchSwipeStartsRef.current[key] = null;
+      if (options?.trackHeroDrag) {
+        setHeroSwipeOffset(0);
+      }
+      const touch = e.changedTouches[0];
+      if (!start || !touch) return;
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+        if (dx < 0) {
+          onSwipeLeft();
+        } else {
+          onSwipeRight();
+        }
+      }
+    },
+    onTouchCancel: () => {
+      touchSwipeStartsRef.current[key] = null;
+      if (options?.trackHeroDrag) {
+        setHeroSwipeOffset(0);
+      }
+    },
+  });
 
   useEffect(() => {
     const el = stitchingSectionRef.current;
@@ -856,13 +907,20 @@ export default function HomePage() {
     };
   }, []);
 
-  // Auto-advance hero showcase gently every 7s
+  // Auto-advance hero showcase gently every 7s (reset after manual swipe/dot click)
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentHeroSlide((prev) => (prev + 1) % HERO_SHOWCASE_ITEMS.length);
     }, 7000);
     return () => clearInterval(timer);
-  }, []);
+  }, [currentHeroSlide]);
+
+  const handleNextHeroSlide = () =>
+    setCurrentHeroSlide((prev) => (prev + 1) % HERO_SHOWCASE_ITEMS.length);
+  const handlePrevHeroSlide = () =>
+    setCurrentHeroSlide(
+      (prev) => (prev - 1 + HERO_SHOWCASE_ITEMS.length) % HERO_SHOWCASE_ITEMS.length
+    );
 
   const activeHeroItem = HERO_SHOWCASE_ITEMS[currentHeroSlide % HERO_SHOWCASE_ITEMS.length];
 
@@ -1101,7 +1159,12 @@ export default function HomePage() {
       {/* ================================================================= */}
       {/* 01. FULL-BLEED ROYAL HERO BANNER — #720156 & LIGHT GOLD           */}
       {/* ================================================================= */}
-      <section className="relative w-full h-[330px] sm:h-[420px] md:h-[600px] lg:h-[680px] xl:h-[740px] bg-[#FFF6DF] overflow-hidden border-b border-[#EFE4EB]">
+      <section
+        className="relative w-full h-[330px] sm:h-[420px] md:h-[600px] lg:h-[680px] xl:h-[740px] bg-[#FFF6DF] overflow-hidden border-b border-[#EFE4EB] touch-pan-y select-none"
+        {...makeSwipeHandlers('hero', handleNextHeroSlide, handlePrevHeroSlide, {
+          trackHeroDrag: true,
+        })}
+      >
         {/* Full-Bleed Hero Background Image (Model Right, Open Glowing Canvas Left on All Screens) */}
         <Image
           src="/images/nalmara/hero_imperial_bg.jpg"
@@ -1129,7 +1192,12 @@ export default function HomePage() {
         />
 
         {/* Left-Aligned Centered Editorial Content Overlay (Mobile + Tablet + Desktop) */}
-        <div className="relative z-10 max-w-7xl mx-auto h-full px-3.5 sm:px-8 lg:px-14 flex items-center">
+        <div
+          className="relative z-10 max-w-7xl mx-auto h-full px-3.5 sm:px-8 lg:px-14 flex items-center transition-transform duration-200"
+          style={{
+            transform: heroSwipeOffset ? `translateX(${heroSwipeOffset}px)` : undefined,
+          }}
+        >
           <div
             key={`hero-copy-${activeHeroItem.id}`}
             className="w-[58%] sm:w-[54%] md:w-[54%] lg:w-[50%] flex flex-col items-center text-center animate-hero-fade -mt-3 md:mt-0"
@@ -1395,7 +1463,24 @@ export default function HomePage() {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-8 gap-x-4 sm:gap-6 justify-items-center">
+              <div
+                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-8 gap-x-4 sm:gap-6 justify-items-center touch-pan-y"
+                {...makeSwipeHandlers(
+                  'categories',
+                  () => {
+                    if (categories.length > 5) {
+                      setCatStartIndex((prev) => (prev + 1) % categories.length);
+                    }
+                  },
+                  () => {
+                    if (categories.length > 5) {
+                      setCatStartIndex(
+                        (prev) => (prev - 1 + categories.length) % categories.length
+                      );
+                    }
+                  }
+                )}
+              >
                 {visibleCategories.map((cat, idx) => (
                   <div
                     key={cat._id}
@@ -2062,7 +2147,24 @@ export default function HomePage() {
               ))}
             </div>
           ) : visibleNewArrivals.length > 0 ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6">
+            <div
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6 touch-pan-y"
+              {...makeSwipeHandlers(
+                'new-arrivals',
+                () => {
+                  if (newArrivalProducts.length > 4) {
+                    setProdStartIndex((prev) => (prev + 1) % newArrivalProducts.length);
+                  }
+                },
+                () => {
+                  if (newArrivalProducts.length > 4) {
+                    setProdStartIndex(
+                      (prev) => (prev - 1 + newArrivalProducts.length) % newArrivalProducts.length
+                    );
+                  }
+                }
+              )}
+            >
               {visibleNewArrivals.map((prod, idx) => (
                 <div
                   key={prod._id}
@@ -2717,7 +2819,24 @@ export default function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6">
+            <div
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6 touch-pan-y"
+              {...makeSwipeHandlers(
+                'best-sellers',
+                () => {
+                  if (bestSellerProducts.length > 4) {
+                    setBestSellerStartIndex((prev) => (prev + 1) % bestSellerProducts.length);
+                  }
+                },
+                () => {
+                  if (bestSellerProducts.length > 4) {
+                    setBestSellerStartIndex(
+                      (prev) => (prev - 1 + bestSellerProducts.length) % bestSellerProducts.length
+                    );
+                  }
+                }
+              )}
+            >
               {visibleBestSellers.map((prod, idx) => (
                 <div
                   key={prod._id}
@@ -3334,7 +3453,25 @@ export default function HomePage() {
                 </>
               )}
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 xl:gap-6 items-stretch">
+              <div
+                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 xl:gap-6 items-stretch touch-pan-y"
+                {...makeSwipeHandlers(
+                  'style-inspiration',
+                  () => {
+                    if (styleInspirationList.length > 5) {
+                      setInstaStartIndex((prev) => (prev + 1) % styleInspirationList.length);
+                    }
+                  },
+                  () => {
+                    if (styleInspirationList.length > 5) {
+                      setInstaStartIndex(
+                        (prev) =>
+                          (prev - 1 + styleInspirationList.length) % styleInspirationList.length
+                      );
+                    }
+                  }
+                )}
+              >
                 {visibleStyleInspiration.map((item, idx) => {
                   const isLiked = !!likedInspire[item.id];
                   const imgEl = (
@@ -3737,20 +3874,15 @@ export default function HomePage() {
 
           {/* 3 Luxury Customer Review Cards */}
           <div
-            className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"
-            onTouchStart={(e) => setReviewTouchStartX(e.touches[0].clientX)}
-            onTouchEnd={(e) => {
-              if (reviewTouchStartX === null) return;
-              const delta = e.changedTouches[0].clientX - reviewTouchStartX;
-              if (Math.abs(delta) > 40) {
-                setReviewStartIndex((prev) =>
-                  delta < 0
-                    ? (prev + 1) % allHappyReviews.length
-                    : (prev - 1 + allHappyReviews.length) % allHappyReviews.length
-                );
-              }
-              setReviewTouchStartX(null);
-            }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 touch-pan-y"
+            {...makeSwipeHandlers(
+              'reviews',
+              () => setReviewStartIndex((prev) => (prev + 1) % allHappyReviews.length),
+              () =>
+                setReviewStartIndex(
+                  (prev) => (prev - 1 + allHappyReviews.length) % allHappyReviews.length
+                )
+            )}
           >
             {displayHappyReviews.map((rev, idx) => {
               const FALLBACK_REVIEW_AVATARS = [

@@ -19,6 +19,11 @@ import { api } from '../../lib/api';
 import { Order } from '../../types';
 import { formatCurrency } from '../../lib/utils';
 import { InnerPageBanner } from '../../components/layout/InnerPageBanner';
+import {
+  AuthPasswordField,
+  PasswordStrengthMeter,
+  AuthSubmitButton,
+} from '../../components/auth/RoyalAuthLayout';
 import { toast } from 'sonner';
 
 export default function AccountPage() {
@@ -311,59 +316,50 @@ export default function AccountPage() {
 
             {activeTab === 'password' && (
               <div className="atelier-card-sheen bg-white rounded-[24px] p-6 sm:p-8 border-[1.5px] border-[#E2BF71] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)] space-y-6">
-                <h3 className="font-serif text-xl font-bold text-[#4A0D3F] border-b border-[#E6C574]/50 pb-3">
-                  Change Password
-                </h3>
-                <form onSubmit={handleChangePassword} className="space-y-4 max-w-md">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#4A0D3F] mb-1.5">
-                      Current Password
-                    </label>
-                    <input
-                      type="password"
-                      required
-                      value={currentPassword}
-                      onChange={(e) => setCurrentPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-3 px-4 text-xs focus:outline-none focus:border-[#720156] text-[#2B1726]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#4A0D3F] mb-1.5">
-                      New Password
-                    </label>
-                    <input
-                      type="password"
-                      required
-                      minLength={6}
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="Minimum 6 characters"
-                      className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-3 px-4 text-xs focus:outline-none focus:border-[#720156] text-[#2B1726]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#4A0D3F] mb-1.5">
-                      Confirm New Password
-                    </label>
-                    <input
-                      type="password"
-                      required
-                      minLength={6}
-                      value={confirmNewPassword}
-                      onChange={(e) => setConfirmNewPassword(e.target.value)}
-                      placeholder="Repeat new password"
-                      className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-3 px-4 text-xs focus:outline-none focus:border-[#720156] text-[#2B1726]"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isChangingPassword}
-                    className="royal-btn-shine bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-white border border-[#E7C065] py-3.5 px-7 rounded-full text-xs font-bold uppercase tracking-[0.18em] shadow-md transition-all disabled:opacity-50 mt-2 cursor-pointer"
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6C574]/50 pb-3">
+                  <h3 className="font-serif text-xl font-bold text-[#4A0D3F]">
+                    Change Password
+                  </h3>
+                  <Link
+                    href="/change-password"
+                    className="text-xs font-bold text-[#720156] hover:underline"
                   >
-                    {isChangingPassword ? 'Updating...' : 'Update Password'}
-                  </button>
+                    Open Full-Screen View →
+                  </Link>
+                </div>
+                <form onSubmit={handleChangePassword} className="space-y-4 max-w-md">
+                  <AuthPasswordField
+                    label="Current Password"
+                    required
+                    minLength={1}
+                    value={currentPassword}
+                    onChange={setCurrentPassword}
+                    placeholder="Enter current password"
+                  />
+                  <AuthPasswordField
+                    label="New Password"
+                    required
+                    value={newPassword}
+                    onChange={setNewPassword}
+                    placeholder="Minimum 6 characters"
+                  />
+                  <AuthPasswordField
+                    label="Confirm New Password"
+                    required
+                    value={confirmNewPassword}
+                    onChange={setConfirmNewPassword}
+                    placeholder="Repeat new password"
+                  />
+                  <PasswordStrengthMeter password={newPassword} />
+
+                  <div className="pt-1">
+                    <AuthSubmitButton
+                      icon={<KeyRound className="w-4 h-4" />}
+                      label="Update Password"
+                      loadingLabel="Updating..."
+                      isLoading={isChangingPassword}
+                    />
+                  </div>
                 </form>
               </div>
             )}

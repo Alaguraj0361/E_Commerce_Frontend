@@ -3,10 +3,16 @@
 import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Lock, Mail, User, Phone, Loader2 } from 'lucide-react';
+import { Mail, User, Phone, UserPlus } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
-import { InnerPageBanner } from '../../components/layout/InnerPageBanner';
+import {
+  RoyalAuthLayout,
+  AuthField,
+  AuthPasswordField,
+  PasswordStrengthMeter,
+  AuthSubmitButton,
+} from '../../components/auth/RoyalAuthLayout';
 import { toast } from 'sonner';
 
 function SignupContent() {
@@ -52,153 +58,90 @@ function SignupContent() {
   };
 
   return (
-    <div
-      className="min-h-screen text-[#2B1726] overflow-x-clip"
-      style={{
-        background:
-          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
-      }}
+    <RoyalAuthLayout
+      cardTitle="Create Your Account"
+      headlineTop="Join the"
+      headlineAccent="Nalmara Family"
+      subtitle="Be the first to know about our latest collections, offers & more!"
     >
-      <InnerPageBanner
-        title="Create Your"
-        titleHighlight="Account"
-        badge="JOIN NALMARA FASHION • PATRON"
-        image="/images/nalmara/hd/hero_stage_clean_desktop.jpg"
-        subtitle="Save your delivery address, track orders, and enjoy early access to new collections."
-        breadcrumb={[{ label: 'Create Account' }]}
-      />
-
-      <div className="max-w-md mx-auto px-4 sm:px-6 py-12 sm:py-16 pb-24 lg:pb-32">
-        <div className="atelier-card-sheen bg-white rounded-[24px] border-[1.5px] border-[#E2BF71] shadow-[0_18px_40px_-10px_rgba(128,88,32,0.16)] p-6 sm:p-8 space-y-5">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-bold text-[#4A0D3F] mb-1.5">
-                  First Name
-                </label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-[#C8942D] absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    required
-                    value={formData.firstName}
-                    onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                    placeholder="First name"
-                    className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-2.5 pl-9 pr-3 text-sm focus:outline-none focus:border-[#720156] text-[#2B1726]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[#4A0D3F] mb-1.5">
-                  Last Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.lastName}
-                  onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                  placeholder="Last name"
-                  className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-2.5 px-3 text-sm focus:outline-none focus:border-[#720156] text-[#2B1726]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#4A0D3F] mb-1.5">
-                Email Address
-              </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-[#C8942D] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="Enter email address"
-                  className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-2.5 pl-10 pr-3 text-sm focus:outline-none focus:border-[#720156] text-[#2B1726]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#4A0D3F] mb-1.5">
-                Phone Number (Optional)
-              </label>
-              <div className="relative">
-                <Phone className="w-4 h-4 text-[#C8942D] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="Enter phone number"
-                  className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-2.5 pl-10 pr-3 text-sm focus:outline-none focus:border-[#720156] text-[#2B1726]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#4A0D3F] mb-1.5">
-                Password
-              </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#C8942D] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="password"
-                  required
-                  value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  placeholder="Minimum 6 characters"
-                  className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-2.5 pl-10 pr-3 text-sm focus:outline-none focus:border-[#720156] text-[#2B1726]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#4A0D3F] mb-1.5">
-                Confirm Password
-              </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#C8942D] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="password"
-                  required
-                  value={formData.confirmPassword}
-                  onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                  placeholder="Confirm password"
-                  className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-2.5 pl-10 pr-3 text-sm focus:outline-none focus:border-[#720156] text-[#2B1726]"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="royal-btn-shine w-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] hover:brightness-110 text-white py-3.5 rounded-full text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-[0_10px_24px_-6px_rgba(88,1,66,0.35)] disabled:opacity-50 mt-2 cursor-pointer"
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#F6D782]" />
-                  <span>Creating Account...</span>
-                </>
-              ) : (
-                'Create Account'
-              )}
-            </button>
-          </form>
-
-          <div className="text-center pt-4 border-t border-[#E6C574]/45 text-xs text-[#4A3243]">
-            Already have an account?{' '}
-            <Link
-              href={`/login?redirect=${redirectUrl}`}
-              className="font-bold text-[#720156] hover:underline"
-            >
-              Sign In
-            </Link>
-          </div>
+      <form onSubmit={handleSubmit} className="space-y-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <AuthField
+            icon={<User className="w-3.5 h-3.5" />}
+            label="First Name"
+            required
+            value={formData.firstName}
+            onChange={(val) => setFormData({ ...formData, firstName: val })}
+            placeholder="Enter first name"
+          />
+          <AuthField
+            icon={<User className="w-3.5 h-3.5" />}
+            label="Last Name"
+            required
+            value={formData.lastName}
+            onChange={(val) => setFormData({ ...formData, lastName: val })}
+            placeholder="Enter last name"
+          />
         </div>
+
+        <AuthField
+          icon={<Mail className="w-3.5 h-3.5" />}
+          label="Email Address"
+          required
+          type="email"
+          value={formData.email}
+          onChange={(val) => setFormData({ ...formData, email: val })}
+          placeholder="Enter email address"
+        />
+
+        <AuthField
+          icon={<Phone className="w-3.5 h-3.5" />}
+          label="Phone Number"
+          optionalTag="(Optional)"
+          type="tel"
+          value={formData.phone}
+          onChange={(val) => setFormData({ ...formData, phone: val })}
+          placeholder="Enter phone number"
+        />
+
+        <AuthPasswordField
+          label="Password"
+          required
+          value={formData.password}
+          onChange={(val) => setFormData({ ...formData, password: val })}
+          placeholder="Minimum 6 characters"
+        />
+
+        <AuthPasswordField
+          label="Confirm Password"
+          required
+          value={formData.confirmPassword}
+          onChange={(val) => setFormData({ ...formData, confirmPassword: val })}
+          placeholder="Confirm password"
+        />
+
+        <PasswordStrengthMeter password={formData.password} />
+
+        <div className="pt-1">
+          <AuthSubmitButton
+            icon={<UserPlus className="w-4 h-4" />}
+            label="Create Account"
+            loadingLabel="Creating Account..."
+            isLoading={isLoading}
+          />
+        </div>
+      </form>
+
+      <div className="text-center pt-1 text-xs font-medium text-[#3A1E30]">
+        Already have an account?{' '}
+        <Link
+          href={`/login?redirect=${encodeURIComponent(redirectUrl)}`}
+          className="font-bold text-[#720156] hover:underline"
+        >
+          Sign In &gt;
+        </Link>
       </div>
-    </div>
+    </RoyalAuthLayout>
   );
 }
 
@@ -210,7 +153,7 @@ export default function SignupPage() {
           className="min-h-screen flex items-center justify-center text-[#4A0D3F] text-sm font-serif"
           style={{
             background:
-              'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+              'radial-gradient(ellipse 85% 75% at 52% 45%, #FFFDF7 0%, #FAF0D7 55%, #F3E0B8 100%)',
           }}
         >
           Loading registration...
