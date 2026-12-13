@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Lock, Mail, Loader2, ShieldCheck } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
-import { BrandLogo } from '../../components/ui/BrandLogo';
+import { InnerPageBanner } from '../../components/layout/InnerPageBanner';
 import { toast } from 'sonner';
 
 function LoginContent() {
@@ -45,60 +45,63 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-[82vh] bg-[#FCFBFD] text-[#1E1326] py-14 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="max-w-md w-full space-y-6">
-        <div className="text-center space-y-3">
-          <div className="flex justify-center">
-            <BrandLogo size="md" theme="light" />
-          </div>
-          <h1 className="font-serif text-3xl font-semibold text-[#1E1326] pt-2">
-            Welcome <span className="italic font-normal text-[#720156]">Back</span>
-          </h1>
-          <p className="text-sm text-[#5B4E66] max-w-xs mx-auto">
-            Sign in to view your saved wishlist, delivery addresses, and order status.
-          </p>
-        </div>
+    <div
+      className="min-h-screen text-[#2B1726] overflow-x-clip"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+      }}
+    >
+      <InnerPageBanner
+        title="Welcome"
+        titleHighlight="Back"
+        badge="PATRON SIGN IN • NALMARA FASHION"
+        image="/images/nalmara/hd/hero_stage_clean_desktop.jpg"
+        subtitle="Sign in to view your saved wishlist, delivery addresses, and order status."
+        breadcrumb={[{ label: 'Sign In' }]}
+      />
 
-        <div className="bg-white rounded-3xl border border-[#EAE2F0] shadow-card p-6 sm:p-8 space-y-5">
+      <div className="max-w-md mx-auto px-4 sm:px-6 py-12 sm:py-16 pb-24 lg:pb-32">
+        <div className="atelier-card-sheen bg-white rounded-[24px] border-[1.5px] border-[#E2BF71] shadow-[0_18px_40px_-10px_rgba(128,88,32,0.16)] p-6 sm:p-8 space-y-5">
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-[#2E203B] mb-1.5">
+              <label className="block text-xs font-bold text-[#4A0D3F] mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#84788F] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[#C8942D] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="w-full bg-[#FCFBFD] border border-[#E5DBEE] rounded-xl py-3 pl-10 pr-4 text-sm focus:outline-none focus:border-[#720156] text-[#1E1326] placeholder:text-[#9A8FA6]"
+                  className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-3 pl-10 pr-4 text-sm focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35 text-[#2B1726] placeholder:text-[#8E7685]"
                 />
               </div>
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="block text-xs font-semibold text-[#2E203B]">
+                <label className="block text-xs font-bold text-[#4A0D3F]">
                   Password
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs text-[#720156] hover:underline font-medium"
+                  className="text-xs text-[#720156] hover:underline font-semibold"
                 >
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#84788F] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[#C8942D] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full bg-[#FCFBFD] border border-[#E5DBEE] rounded-xl py-3 pl-10 pr-4 text-sm focus:outline-none focus:border-[#720156] text-[#1E1326] placeholder:text-[#9A8FA6]"
+                  className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl py-3 pl-10 pr-4 text-sm focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35 text-[#2B1726] placeholder:text-[#8E7685]"
                 />
               </div>
             </div>
@@ -106,11 +109,11 @@ function LoginContent() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] py-3.5 rounded-full text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 mt-2 cursor-pointer"
+              className="royal-btn-shine w-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] hover:brightness-110 text-white py-3.5 rounded-full text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-[0_10px_24px_-6px_rgba(88,1,66,0.35)] disabled:opacity-50 mt-2 cursor-pointer"
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#F6D782]" />
                   <span>Signing In...</span>
                 </>
               ) : (
@@ -119,16 +122,16 @@ function LoginContent() {
             </button>
           </form>
 
-          <div className="flex items-center justify-center gap-1.5 text-xs text-[#7D6E8A]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#A28142]" />
+          <div className="flex items-center justify-center gap-1.5 text-xs text-[#6B4A60]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#C8942D]" />
             <span>Secure &amp; Encrypted Login</span>
           </div>
 
-          <div className="text-center pt-4 border-t border-[#F2ECF7] text-xs text-[#5B4E66]">
+          <div className="text-center pt-4 border-t border-[#E6C574]/45 text-xs text-[#4A3243]">
             Don&apos;t have an account yet?{' '}
             <Link
               href={`/signup?redirect=${redirectUrl}`}
-              className="font-semibold text-[#720156] hover:underline"
+              className="font-bold text-[#720156] hover:underline"
             >
               Create Account
             </Link>
@@ -143,7 +146,13 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-md mx-auto py-20 text-center text-[#5B4E66] text-sm">
+        <div
+          className="min-h-screen flex items-center justify-center text-[#4A0D3F] text-sm font-serif"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+          }}
+        >
           Loading sign-in...
         </div>
       }

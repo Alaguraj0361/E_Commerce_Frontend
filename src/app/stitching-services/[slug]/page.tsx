@@ -243,11 +243,17 @@ export default function IndividualStitchingServicePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFBFD] text-[#23120B] overflow-x-hidden select-none">
+    <div
+      className="min-h-screen text-[#2B1726] overflow-x-clip select-none"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+      }}
+    >
       {/* =================================================================== */}
       {/* 00. DEDICATED STITCHING SERVICE ROUTE BAR (SEPARATE PAGE LINKS)     */}
       {/* =================================================================== */}
-      <div className="bg-gradient-to-r from-[#4D013A] via-[#3E0829] to-[#4D013A] border-b border-[#D6B676]/50 py-2.5 px-4 sm:px-8">
+      <div className="bg-gradient-to-r from-[#4A0238] via-[#66044E] to-[#3D0231] border-b border-[#E7C065]/65 py-2.5 px-4 sm:px-8">
         <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-2">
           {/* Breadcrumb */}
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#EFE1BD]/90">
@@ -798,7 +804,7 @@ export default function IndividualStitchingServicePage() {
       {/* =================================================================== */}
       {/* 04. EXPLORE OTHER DEDICATED STITCHING SERVICE PAGES                 */}
       {/* =================================================================== */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pb-16">
+      <section className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pb-24 lg:pb-32">
         <div className="border-t border-[#D6B676]/45 pt-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
             <div>

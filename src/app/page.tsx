@@ -3882,15 +3882,13 @@ export default function HomePage() {
           </div>
 
           <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
-            <a
-              href={googleMeta.googleReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/reviews"
               className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_6px_16px_rgba(88,4,66,0.3)] transition-all"
             >
               <span>View All Reviews</span>
               <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

@@ -73,11 +73,18 @@ export default function WishlistPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFBFD] text-[#1E1326]">
+    <div
+      className="min-h-screen text-[#2B1726] overflow-x-clip"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+      }}
+    >
       <InnerPageBanner
         title="Saved"
         titleHighlight="Wishlist"
-        badge="NALMARA FASHION"
+        badge="NALMARA FASHION • FAVORITES"
+        image="/images/nalmara/hd/hero_stage_clean_desktop.jpg"
         subtitle={`Your saved sarees, kurtis, and couture picks ready whenever you are (${products.length} items).`}
         breadcrumb={[
           { label: 'Shop', href: '/shop' },
@@ -85,26 +92,26 @@ export default function WishlistPage() {
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-24 lg:pb-32">
         {products.length === 0 ? (
-          <div className="max-w-md mx-auto py-12 text-center space-y-5 bg-white rounded-3xl p-8 border border-[#EAE2F0] shadow-card">
-            <div className="w-16 h-16 rounded-full bg-[#F7F3FA] border border-[#EAE2F0] flex items-center justify-center mx-auto text-[#720156]">
+          <div className="atelier-card-sheen max-w-md mx-auto py-12 text-center space-y-5 bg-white rounded-[24px] p-8 border-[1.5px] border-[#E2BF71] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)]">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] flex items-center justify-center mx-auto text-[#FFF3CC] shadow-sm">
               <Heart className="w-7 h-7" />
             </div>
-            <h2 className="font-serif text-2xl font-semibold text-[#1E1326]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A0D3F]">
               Your Wishlist is{' '}
-              <span className="italic font-normal text-[#720156]">Empty</span>
+              <span className="italic font-semibold text-[#5E0E4F]">Empty</span>
             </h2>
-            <p className="text-sm text-[#5B4E66] max-w-xs mx-auto leading-relaxed">
+            <p className="text-sm text-[#4A3243] max-w-xs mx-auto leading-relaxed">
               Tap the heart icon on any piece you love to save it here for later.
             </p>
             <div className="pt-2">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 bg-[#720156] hover:bg-[#580142] text-[#F7EED7] px-7 py-3 rounded-full text-xs font-semibold tracking-wide transition-colors"
+                className="royal-btn-shine inline-flex items-center gap-2 bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] hover:brightness-110 text-white px-7 py-3 rounded-full text-xs font-semibold tracking-wide transition-all shadow-[0_10px_24px_-6px_rgba(88,1,66,0.35)]"
               >
                 <span>Explore Collections</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 text-[#F6D782]" />
               </Link>
             </div>
           </div>
@@ -128,11 +135,11 @@ export default function WishlistPage() {
               return (
                 <div
                   key={product._id}
-                  className="group bg-white rounded-2xl border border-[#EAE2F0] hover:border-[#D6B676] shadow-subtle card-royal-lift flex flex-col justify-between overflow-hidden"
+                  className="atelier-card-sheen group bg-white rounded-[22px] border-[1.5px] border-[#E2BF71] hover:border-[#C8942D] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)] card-royal-lift flex flex-col justify-between overflow-hidden p-2"
                 >
                   <Link
                     href={`/product/${product.slug}`}
-                    className="relative aspect-[3/4] w-full bg-[#F7F3FA] overflow-hidden block"
+                    className="relative aspect-[3/4] w-full bg-[#4A0D3F] rounded-[16px] border border-[#E6C57B]/70 overflow-hidden block"
                   >
                     <Image
                       src={img}
@@ -145,7 +152,7 @@ export default function WishlistPage() {
                     />
 
                     {outOfStock && (
-                      <span className="absolute top-3 left-3 bg-[#3A1E2F]/92 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide z-10">
+                      <span className="absolute top-3 left-3 bg-[#3A1E2F]/92 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide z-10 border border-[#E7C065]/60">
                         Out of Stock
                       </span>
                     )}
@@ -159,7 +166,7 @@ export default function WishlistPage() {
                           removeFromWishlist(product._id);
                         }}
                         title="Remove from Wishlist"
-                        className="w-8 h-8 rounded-full bg-white/95 hover:bg-white text-[#5B4E66] hover:text-rose-600 flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-white/95 hover:bg-white text-[#5B4E66] hover:text-rose-600 flex items-center justify-center transition-colors shadow-sm cursor-pointer border border-[#E2BF71]/60"
                         aria-label="Remove from wishlist"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -172,7 +179,7 @@ export default function WishlistPage() {
                           setQuickViewProduct(product);
                         }}
                         title="Quick View"
-                        className="w-8 h-8 rounded-full bg-white/95 hover:bg-[#720156] text-[#720156] hover:text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-white/95 hover:bg-[#720156] text-[#720156] hover:text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer border border-[#E2BF71]/60"
                         aria-label="Quick view product"
                       >
                         <Eye className="w-4 h-4" />
@@ -181,7 +188,7 @@ export default function WishlistPage() {
                         type="button"
                         onClick={(e) => handleShare(e, product)}
                         title="Share Product"
-                        className="w-8 h-8 rounded-full bg-white/95 hover:bg-[#720156] text-[#720156] hover:text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-white/95 hover:bg-[#720156] text-[#720156] hover:text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer border border-[#E2BF71]/60"
                         aria-label="Share product"
                       >
                         <Share2 className="w-3.5 h-3.5" />
@@ -189,14 +196,14 @@ export default function WishlistPage() {
                     </div>
                   </Link>
 
-                  <div className="p-4 flex flex-col flex-1 justify-between space-y-3">
+                  <div className="p-3.5 flex flex-col flex-1 justify-between space-y-3">
                     <div>
                       <Link href={`/product/${product.slug}`}>
-                        <h3 className="font-serif font-medium text-sm sm:text-base text-[#1E1326] hover:text-[#720156] transition-colors line-clamp-1">
+                        <h3 className="font-serif font-bold text-sm sm:text-base text-[#4A0D3F] hover:text-[#720156] transition-colors line-clamp-1">
                           {product.name}
                         </h3>
                       </Link>
-                      <p className="font-sans text-base font-bold text-[#1E1326] mt-1">
+                      <p className="font-sans text-base font-bold text-[#2B1726] mt-1">
                         {formatCurrency(product.price)}
                       </p>
                     </div>
@@ -215,9 +222,9 @@ export default function WishlistPage() {
                       <button
                         type="button"
                         onClick={() => handleMoveToCart(product)}
-                        className="w-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="royal-btn-shine w-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] hover:brightness-110 text-white py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                       >
-                        <ShoppingBag className="w-3.5 h-3.5" />
+                        <ShoppingBag className="w-3.5 h-3.5 text-[#F6D782]" />
                         <span>Move to Bag</span>
                       </button>
                     )}

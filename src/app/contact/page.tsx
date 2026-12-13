@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   Phone,
   Mail,
@@ -10,6 +11,8 @@ import {
   MessageSquare,
   CheckCircle2,
   AlertCircle,
+  Sparkles,
+  ArrowRight,
 } from 'lucide-react';
 import { InnerPageBanner } from '@/components/layout/InnerPageBanner';
 
@@ -66,11 +69,18 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFBFD] text-[#1E1326]">
+    <div
+      className="min-h-screen text-[#2B1726] overflow-x-clip"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+      }}
+    >
       <InnerPageBanner
         title="Get In"
         titleHighlight="Touch"
         badge="THOOTHUKUDI BOUTIQUE"
+        image="/images/nalmara/hd/hero_stage_clean_desktop.jpg"
         subtitle="Need live saree photos, custom blouse stitching guidance, bulk wedding orders, or order tracking? Connect directly with our team."
         breadcrumb={[{ label: 'Contact Us' }]}
       >
@@ -79,14 +89,14 @@ export default function ContactPage() {
             href="https://wa.me/916383163609?text=Hello%20NALMARA%20FASHION,%20I%20have%20an%20enquiry"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#EFE1BD] hover:bg-[#F7EED7] text-[#580142] font-semibold text-xs sm:text-sm transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#F3D480] to-[#DFB24D] hover:brightness-105 text-[#3D0231] border border-[#FFFDF8] font-bold text-xs sm:text-sm transition-all shadow-md"
           >
             <MessageSquare className="w-4 h-4 shrink-0" />
             <span>Chat on WhatsApp</span>
           </a>
           <a
             href="tel:+916383163609"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F7EED7] border border-[#D6B676]/45 font-semibold text-xs sm:text-sm transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-[#FCE8A8] border border-[#E7C065]/65 font-semibold text-xs sm:text-sm transition-colors"
           >
             <Phone className="w-3.5 h-3.5 shrink-0" />
             <span>Call +91 63831 63609</span>
@@ -94,36 +104,37 @@ export default function ContactPage() {
         </div>
       </InnerPageBanner>
 
-      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="py-14 sm:py-20 pb-24 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Contact Info */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A28142]">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white border border-[#E2BF71] text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156]">
                 Customer Support
-              </p>
-              <h2 className="font-serif text-3xl font-semibold text-[#1E1326]">
-                Happy to Help <span className="italic font-normal text-[#720156]">You</span>
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A0D3F]">
+                Happy to Help{' '}
+                <span className="italic font-semibold text-[#5E0E4F]">You</span>
               </h2>
-              <p className="text-sm text-[#5B4E66] leading-relaxed">
+              <p className="font-serif italic text-sm text-[#4A3243] leading-relaxed">
                 Message us on WhatsApp to see live saree photos, check stock, or discuss custom stitching measurements.
               </p>
             </div>
 
             <div className="space-y-3.5">
-              <div className="bg-white p-5 rounded-2xl border border-[#EAE2F0] shadow-subtle flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#F7F3FA] border border-[#E5DBEE] text-[#720156] flex items-center justify-center flex-shrink-0">
+              <div className="atelier-card-sheen bg-white p-5 rounded-[22px] border-[1.5px] border-[#E2BF71] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)] flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[#FFF3CC] flex items-center justify-center flex-shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7A3E] font-semibold">
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7228] font-bold">
                     Phone &amp; WhatsApp
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#1E1326]">
+                  <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#4A0D3F]">
                     <a href="tel:+916383163609" className="hover:text-[#720156] transition-colors">
                       +91 63831 63609
                     </a>
-                    <span className="text-[#D6B676]">|</span>
+                    <span className="text-[#E2BF71]">|</span>
                     <a href="tel:+917871207631" className="hover:text-[#720156] transition-colors">
                       +91 78712 07631
                     </a>
@@ -132,7 +143,7 @@ export default function ContactPage() {
                     href="https://wa.me/916383163609?text=Hello%20NALMARA%20FASHION,%20I%20would%20like%20to%20see%20your%20saree%20collections."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-semibold hover:underline pt-0.5"
+                    className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold hover:underline pt-0.5"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Chat on WhatsApp</span>
@@ -140,17 +151,17 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-[#EAE2F0] shadow-subtle flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#F7F3FA] border border-[#E5DBEE] text-[#720156] flex items-center justify-center flex-shrink-0">
+              <div className="atelier-card-sheen bg-white p-5 rounded-[22px] border-[1.5px] border-[#E2BF71] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)] flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[#FFF3CC] flex items-center justify-center flex-shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7A3E] font-semibold">
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7228] font-bold">
                     Email &amp; Social
                   </p>
                   <a
                     href="mailto:support@nalmarafashion.com"
-                    className="text-sm font-semibold text-[#1E1326] hover:text-[#720156] transition-colors block"
+                    className="text-sm font-bold text-[#4A0D3F] hover:text-[#720156] transition-colors block"
                   >
                     support@nalmarafashion.com
                   </a>
@@ -158,48 +169,48 @@ export default function ContactPage() {
                     href="https://www.instagram.com/nalmarafashion"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-xs text-[#720156] font-semibold hover:underline"
+                    className="inline-block text-xs text-[#720156] font-bold hover:underline"
                   >
                     Instagram: @nalmarafashion
                   </a>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-[#EAE2F0] shadow-subtle flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#F7F3FA] border border-[#E5DBEE] text-[#720156] flex items-center justify-center flex-shrink-0">
+              <div className="atelier-card-sheen bg-white p-5 rounded-[22px] border-[1.5px] border-[#E2BF71] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)] flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[#FFF3CC] flex items-center justify-center flex-shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7A3E] font-semibold">
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7228] font-bold">
                     Boutique Location
                   </p>
-                  <p className="text-sm text-[#1E1326] font-semibold">NALMARA FASHION</p>
-                  <p className="text-xs text-[#5B4E66] leading-relaxed">
+                  <p className="text-sm text-[#4A0D3F] font-bold">NALMARA FASHION</p>
+                  <p className="text-xs text-[#4A3243] leading-relaxed">
                     Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi, 628008
                   </p>
                   <a
                     href="https://www.google.com/maps/search/?api=1&query=Q4R8%2B3FC,+3rd+Mile,+Near+Bus+Stop,+Thoothukudi,+628008"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-xs text-[#720156] font-semibold hover:underline pt-1"
+                    className="inline-block text-xs text-[#720156] font-bold hover:underline pt-1"
                   >
                     Open in Google Maps →
                   </a>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-[#EAE2F0] shadow-subtle flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#F7F3FA] border border-[#E5DBEE] text-[#720156] flex items-center justify-center flex-shrink-0">
+              <div className="atelier-card-sheen bg-white p-5 rounded-[22px] border-[1.5px] border-[#E2BF71] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)] flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[#FFF3CC] flex items-center justify-center flex-shrink-0">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7A3E] font-semibold">
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7228] font-bold">
                     Store Hours
                   </p>
-                  <p className="text-sm text-[#1E1326] font-semibold">
+                  <p className="text-sm text-[#4A0D3F] font-bold">
                     Monday – Sunday: 9:30 AM – 9:00 PM IST
                   </p>
-                  <p className="text-xs text-[#5B4E66]">
+                  <p className="text-xs text-[#4A3243]">
                     Live WhatsApp Video Call Saree Selection Available Daily
                   </p>
                 </div>
@@ -209,35 +220,35 @@ export default function ContactPage() {
 
           {/* Right Column: Clean Enquiry Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl border border-[#EAE2F0] shadow-card p-6 sm:p-10">
-              <div className="space-y-1.5 pb-6 border-b border-[#F2ECF7]">
-                <p className="text-xs font-semibold text-[#A28142] uppercase tracking-[0.18em]">
+            <div className="atelier-card-sheen bg-white rounded-[24px] border-[1.5px] border-[#E2BF71] shadow-[0_18px_40px_-10px_rgba(128,88,32,0.16)] p-6 sm:p-10">
+              <div className="space-y-1.5 pb-6 border-b border-[#E6C574]/45">
+                <p className="text-xs font-bold text-[#9A7228] uppercase tracking-[0.18em]">
                   Send a Message
                 </p>
-                <h3 className="font-serif text-2xl font-semibold text-[#1E1326]">
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A0D3F]">
                   Quick Enquiry Form
                 </h3>
-                <p className="text-sm text-[#5B4E66]">
+                <p className="text-sm text-[#4A3243]">
                   Share your details below and our Thoothukudi boutique team will get back to you promptly.
                 </p>
               </div>
 
               {submitted ? (
                 <div className="py-12 text-center space-y-4 animate-fade-in">
-                  <div className="w-16 h-16 rounded-full bg-[#F7F3FA] border border-[#EAE2F0] text-[#720156] flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[#FFF3CC] flex items-center justify-center mx-auto shadow-md">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="font-serif text-xl font-semibold text-[#1E1326]">
+                    <h4 className="font-serif text-xl font-bold text-[#4A0D3F]">
                       Message Sent Successfully!
                     </h4>
-                    <p className="text-sm text-[#5B4E66] max-w-md mx-auto leading-relaxed">
+                    <p className="text-sm text-[#4A3243] max-w-md mx-auto leading-relaxed">
                       Thank you for contacting NALMARA FASHION. Our team will reach out to you shortly.
                     </p>
                   </div>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#720156] text-[#F7EED7] text-xs font-semibold cursor-pointer"
+                    className="royal-btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-white text-xs font-semibold cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -253,7 +264,7 @@ export default function ContactPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#2E203B]">
+                      <label className="text-xs font-bold text-[#4A0D3F]">
                         Your Name <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -262,12 +273,12 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Lakshmi S."
-                        className="w-full text-sm px-4 py-3 rounded-xl border border-[#E5DBEE] focus:outline-none focus:border-[#720156] bg-[#FCFBFD] text-[#1E1326]"
+                        className="w-full text-sm px-4 py-3 rounded-xl border border-[#DFBE76]/80 bg-[#FFFDF8] text-[#2B1726] placeholder:text-[#8E7685] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#2E203B]">
+                      <label className="text-xs font-bold text-[#4A0D3F]">
                         Email Address <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -276,14 +287,14 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. lakshmi@example.com"
-                        className="w-full text-sm px-4 py-3 rounded-xl border border-[#E5DBEE] focus:outline-none focus:border-[#720156] bg-[#FCFBFD] text-[#1E1326]"
+                        className="w-full text-sm px-4 py-3 rounded-xl border border-[#DFBE76]/80 bg-[#FFFDF8] text-[#2B1726] placeholder:text-[#8E7685] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#2E203B]">
+                      <label className="text-xs font-bold text-[#4A0D3F]">
                         Mobile / WhatsApp Number <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -292,18 +303,18 @@ export default function ContactPage() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full text-sm px-4 py-3 rounded-xl border border-[#E5DBEE] focus:outline-none focus:border-[#720156] bg-[#FCFBFD] text-[#1E1326]"
+                        className="w-full text-sm px-4 py-3 rounded-xl border border-[#DFBE76]/80 bg-[#FFFDF8] text-[#2B1726] placeholder:text-[#8E7685] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#2E203B]">
+                      <label className="text-xs font-bold text-[#4A0D3F]">
                         What Are You Looking For? <span className="text-rose-500">*</span>
                       </label>
                       <select
                         value={formData.enquiryType}
                         onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })}
-                        className="w-full text-sm px-4 py-3 rounded-xl border border-[#E5DBEE] focus:outline-none focus:border-[#720156] bg-[#FCFBFD] text-[#1E1326]"
+                        className="w-full text-sm px-4 py-3 rounded-xl border border-[#DFBE76]/80 bg-[#FFFDF8] text-[#2B1726] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                       >
                         <option value="Silk Sarees & Soft Silk">Silk Sarees &amp; Soft Silk</option>
                         <option value="Wedding & Function Bulk Order">Wedding &amp; Function Bulk Order</option>
@@ -316,7 +327,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-[#2E203B]">
+                    <label className="text-xs font-bold text-[#4A0D3F]">
                       Your Message <span className="text-rose-500">*</span>
                     </label>
                     <textarea
@@ -325,21 +336,21 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us the saree colour, budget, or order question you need help with..."
-                      className="w-full text-sm p-4 rounded-xl border border-[#E5DBEE] focus:outline-none focus:border-[#720156] bg-[#FCFBFD] text-[#1E1326]"
+                      className="w-full text-sm p-4 rounded-xl border border-[#DFBE76]/80 bg-[#FFFDF8] text-[#2B1726] placeholder:text-[#8E7685] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 px-6 rounded-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
+                    className="royal-btn-shine w-full py-3.5 px-6 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] hover:brightness-110 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-[0_10px_24px_-6px_rgba(88,1,66,0.35)] disabled:opacity-60 cursor-pointer"
                   >
                     {loading ? (
-                      <div className="w-4 h-4 border-2 border-[#F7EED7]/30 border-t-[#F7EED7] rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-[#FFF3CC]/30 border-t-[#FFF3CC] rounded-full animate-spin" />
                     ) : (
                       <>
                         <span>Send Message</span>
-                        <Send className="w-4 h-4" />
+                        <Send className="w-4 h-4 text-[#F6D782]" />
                       </>
                     )}
                   </button>
@@ -347,6 +358,32 @@ export default function ContactPage() {
               )}
             </div>
           </div>
+        </div>
+
+        {/* Careers Anchor Section */}
+        <div
+          id="careers"
+          className="rounded-[24px] bg-gradient-to-r from-[#4A0238] via-[#66044E] to-[#3D0231] border-[1.5px] border-[#E7C065] p-7 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_16px_38px_rgba(74,2,56,0.22)]"
+        >
+          <div className="space-y-1.5 text-center md:text-left">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#FCE8A8]">
+              <Sparkles className="w-4 h-4" />
+              <span>Atelier Careers</span>
+            </div>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold">
+              Craft With Us in Thoothukudi
+            </h3>
+            <p className="text-xs sm:text-sm text-[#EFE1BD] max-w-xl">
+              Passionate about Aari embroidery, master blouse cutting, or boutique saree styling? Explore open positions with our team.
+            </p>
+          </div>
+          <Link
+            href="/careers"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#F3D480] to-[#DFB24D] text-[#3D0231] border border-[#FFFDF8] text-xs sm:text-sm font-bold shrink-0 hover:brightness-105 transition-all"
+          >
+            <span>Explore Open Roles</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </div>

@@ -95,8 +95,9 @@ const CUSTOMER_CARE_LINKS = [
 const ABOUT_LINKS = [
   { name: 'Our Story', href: '/about' },
   { name: 'Why Nalmara', href: '/about#why-nalmara' },
+  { name: 'Customer Reviews', href: '/reviews' },
   { name: 'Blog', href: '/blog' },
-  { name: 'Careers', href: '/contact#careers' },
+  { name: 'Careers', href: '/careers' },
 ];
 
 export const Footer = () => {

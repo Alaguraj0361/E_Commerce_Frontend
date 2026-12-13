@@ -10,11 +10,12 @@ const DIRECTORY = [
     heading: "Saree & Ethnic Collections",
     links: [
       { label: "All Collections", href: "/shop" },
-      { label: "Silk & Soft Silk Sarees", href: "/shop?category=sarees" },
-      { label: "Bridal & Wedding Sarees", href: "/shop?category=wedding-silk" },
-      { label: "Festival & Party Wear", href: "/shop?category=festive-wear" },
-      { label: "Salwar Suits & Kurtis", href: "/shop?category=salwar-suits" },
-      { label: "Kids Traditional Wear", href: "/shop?category=kids-wear" },
+      { label: "Sarees & Silk Drapes", href: "/shop?category=saree" },
+      { label: "Children's Wear", href: "/shop?category=childrens-wear" },
+      { label: "Long Top & Kurtis", href: "/shop?category=long-top" },
+      { label: "Maxi & Party Gowns", href: "/shop?category=maxi" },
+      { label: "Sudidar & Salwar Sets", href: "/shop?category=sudidar" },
+      { label: "Custom Stitching Services", href: "/stitching-services" },
     ],
   },
   {
@@ -32,7 +33,9 @@ const DIRECTORY = [
     heading: "Nalmara Fashion & Customer Help",
     links: [
       { label: "About Our Thoothukudi Shop", href: "/about" },
+      { label: "Customer Reviews", href: "/reviews" },
       { label: "Saree & Style Blog", href: "/blog" },
+      { label: "Careers at Our Atelier", href: "/careers" },
       { label: "Track Your Order", href: "/track-order" },
       { label: "Shipping & Tamil Nadu Delivery", href: "/shipping" },
       { label: "Returns & Exchanges", href: "/returns" },

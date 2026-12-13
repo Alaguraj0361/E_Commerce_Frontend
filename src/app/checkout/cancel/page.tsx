@@ -2,69 +2,70 @@
 
 import Link from "next/link";
 import { XCircle, ArrowLeft, RefreshCcw, MessageCircle } from "lucide-react";
-import { NalmaraEmblem } from "@/components/ui/BrandLogo";
+import { InnerPageBanner } from "@/components/layout/InnerPageBanner";
 
 export default function CheckoutCancelPage() {
   return (
-    <div className="min-h-[82vh] bg-[#FAF7F2] flex items-center justify-center px-4 py-16 relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(212,175,55,0.14),transparent_65%)]" />
+    <div
+      className="min-h-screen text-[#2B1726] overflow-x-clip"
+      style={{
+        background:
+          "radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)",
+      }}
+    >
+      <InnerPageBanner
+        title="Payment"
+        titleHighlight="Not Completed"
+        badge="NALMARA FASHION • THOOTHUKUDI"
+        image="/images/nalmara/hd/hero_stage_clean_desktop.jpg"
+        subtitle="Your selected sarees and garments are still safely saved in your shopping bag."
+        breadcrumb={[
+          { label: "Checkout", href: "/checkout" },
+          { label: "Cancelled" },
+        ]}
+      />
 
-      <div className="max-w-lg w-full relative bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E6]/90 to-[#F5E9D3]/80 rounded-2xl p-8 md:p-12 border-2 border-[#D6B676]/70 shadow-[0_24px_60px_-15px_rgba(14,11,9,0.2)] text-center space-y-7 z-10">
-        <div className="pointer-events-none absolute inset-[5px] rounded-[12px] border border-[#D6B676]/25" />
-        <span className="pointer-events-none absolute top-2.5 left-2.5 h-4 w-4 border-t-2 border-l-2 border-[#D6B676]" />
-        <span className="pointer-events-none absolute top-2.5 right-2.5 h-4 w-4 border-t-2 border-r-2 border-[#D6B676]" />
-        <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-4 w-4 border-b-2 border-l-2 border-[#D6B676]" />
-        <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-4 w-4 border-b-2 border-r-2 border-[#D6B676]" />
-
-        <div className="relative z-10 space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E0B09] border border-[#D6B676]/65 text-[#FFE59E] shadow-md">
-            <NalmaraEmblem className="w-4 h-4" />
-            <span className="text-[10px] uppercase tracking-[0.28em] font-bold">
-              Nalmara Fashion • Thoothukudi
-            </span>
+      <div className="max-w-lg mx-auto px-4 py-14 sm:py-20 pb-24 lg:pb-32">
+        <div className="atelier-card-sheen bg-white rounded-[24px] p-8 md:p-10 border-[1.5px] border-[#E2BF71] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)] text-center space-y-6">
+          <div className="w-18 h-18 w-20 h-20 bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border-2 border-[#E7C065] rounded-full flex items-center justify-center mx-auto text-[#FFF3CC] shadow-md">
+            <XCircle className="w-10 h-10 text-[#F6D782]" />
           </div>
 
-          <div className="w-20 h-20 bg-gradient-to-b from-[#0E0B09] to-[#1F1811] border-2 border-[#D6B676] rounded-full flex items-center justify-center mx-auto text-[#FFE59E] shadow-[0_12px_30px_rgba(14,11,9,0.25)]">
-            <XCircle className="w-10 h-10 text-[#D6B676]" />
-          </div>
-
-          <div className="space-y-2.5">
-            <h1 className="text-3xl sm:text-4xl font-serif font-normal text-[#0E0B09] tracking-tight">
-              Payment{" "}
-              <span className="font-script italic font-normal text-[#8C6518] text-4xl sm:text-5xl">
-                Not Completed
-              </span>
-            </h1>
-            <p className="text-[#4A3B2C] font-medium leading-relaxed text-sm">
-              Your payment was not completed and no money was deducted. Your selected sarees and outfits are still safely saved in your shopping bag.
+          <div className="space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#4A0D3F]">
+              No Amount Was{" "}
+              <span className="italic font-semibold text-[#5E0E4F]">Deducted</span>
+            </h2>
+            <p className="text-[#4A3243] font-medium leading-relaxed text-sm">
+              Your payment was not completed and no money was deducted. You can retry checkout anytime or adjust items in your bag.
             </p>
           </div>
 
           <div className="pt-2 space-y-3">
             <Link
               href="/checkout"
-              className="w-full py-4 px-8 bg-gradient-to-r from-[#FFF6D6] via-[#FFE59E] to-[#D6B676] text-[#0E0B09] border border-[#FFFDF9] font-extrabold rounded-full flex items-center justify-center gap-2 hover:brightness-105 transition-all shadow-[0_12px_30px_rgba(212,175,55,0.35)] text-xs uppercase tracking-[0.22em]"
+              className="royal-btn-shine w-full py-3.5 px-8 bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-white border border-[#E7C065] font-bold rounded-full flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-[0_10px_24px_-6px_rgba(88,1,66,0.35)] text-xs uppercase tracking-[0.2em]"
             >
-              <RefreshCcw className="w-4 h-4" /> Try Checkout Again
+              <RefreshCcw className="w-4 h-4 text-[#F6D782]" /> Try Checkout Again
             </Link>
             <Link
               href="/cart"
-              className="w-full py-4 px-8 bg-gradient-to-r from-[#0E0B09] via-[#1F1811] to-[#0E0B09] border border-[#D6B676] text-[#FFE59E] font-bold rounded-full flex items-center justify-center gap-2 hover:brightness-110 transition-all text-xs uppercase tracking-[0.22em]"
+              className="w-full py-3.5 px-8 bg-gradient-to-r from-[#FFF6D6] via-[#F3D480] to-[#DFB24D] border border-[#E2BF71] text-[#3D0231] font-bold rounded-full flex items-center justify-center gap-2 hover:brightness-105 transition-all text-xs uppercase tracking-[0.2em]"
             >
-              <ArrowLeft className="w-4 h-4 text-[#D6B676]" /> Back to Shopping Bag
+              <ArrowLeft className="w-4 h-4" /> Back to Shopping Bag
             </Link>
           </div>
 
-          <div className="pt-4 border-t border-[#D6B676]/30 flex items-center justify-center gap-2 text-xs text-[#6B5A47]">
-            <MessageCircle className="w-3.5 h-3.5 text-[#8C6518]" />
+          <div className="pt-4 border-t border-[#E6C574]/45 flex items-center justify-center gap-2 text-xs text-[#6B4A60]">
+            <MessageCircle className="w-3.5 h-3.5 text-[#720156]" />
             <span>Need help? WhatsApp Support: </span>
             <a
               href="https://wa.me/916383163609"
               target="_blank"
               rel="noreferrer"
-              className="font-bold text-[#0E0B09] underline hover:text-[#8C6518]"
+              className="font-bold text-[#4A0D3F] underline hover:text-[#720156]"
             >
-              6383163609
+              +91 63831 63609
             </a>
           </div>
         </div>

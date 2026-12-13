@@ -305,7 +305,13 @@ function ShopContent() {
   const heroProfile = getCategoryHeroDetails(selectedCategory, categories);
 
   return (
-    <div className="min-h-screen bg-[#FCFBFD] text-[#1E1326]">
+    <div
+      className="min-h-screen text-[#2B1726] overflow-x-clip"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+      }}
+    >
       {/* 1. CLEAN EDITORIAL BANNER */}
       <InnerPageBanner
         title={heroProfile.line1 || 'Collections'}
@@ -328,8 +334,8 @@ function ShopContent() {
               onClick={() => handleCategorySelect('')}
               className={`px-4 py-2 rounded-full text-xs font-sans font-semibold whitespace-nowrap transition-all cursor-pointer border ${
                 !selectedCategory
-                  ? 'bg-[#720156] text-[#F7EED7] border-[#720156] shadow-xs'
-                  : 'bg-white text-[#2E203B] border-[#E5DBEE] hover:border-[#720156]'
+                  ? 'bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] border-[#E7C065] shadow-sm'
+                  : 'bg-white text-[#4A0D3F] border-[#E2BF71] hover:border-[#720156]'
               }`}
             >
               All Collections
@@ -343,8 +349,8 @@ function ShopContent() {
                   onClick={() => handleCategorySelect(cat.slug)}
                   className={`px-4 py-2 rounded-full text-xs font-sans font-semibold whitespace-nowrap transition-all cursor-pointer border ${
                     active
-                      ? 'bg-[#720156] text-[#F7EED7] border-[#720156] shadow-xs'
-                      : 'bg-white text-[#2E203B] border-[#E5DBEE] hover:border-[#720156]'
+                      ? 'bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] border-[#E7C065] shadow-sm'
+                      : 'bg-white text-[#4A0D3F] border-[#E2BF71] hover:border-[#720156]'
                   }`}
                 >
                   {cat.name}
@@ -356,21 +362,21 @@ function ShopContent() {
       )}
 
       {/* 2. MAIN SHOP CONTENT */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 lg:pb-32">
         {/* Clean Results Count & Sort Bar */}
-        <div className="rounded-2xl bg-white border border-[#EAE2F0] px-4 sm:px-6 py-3.5 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs sm:text-sm text-[#5B4E66]">
-            Showing <strong className="text-[#1E1326] font-semibold">{products.length}</strong> of{' '}
-            <strong className="text-[#1E1326] font-semibold">{totalProducts}</strong> pieces
+        <div className="rounded-[20px] bg-white border-[1.5px] border-[#E2BF71] px-4 sm:px-6 py-3.5 shadow-[0_10px_26px_-8px_rgba(128,88,32,0.12)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-xs sm:text-sm text-[#4A3243]">
+            Showing <strong className="text-[#4A0D3F] font-bold">{products.length}</strong> of{' '}
+            <strong className="text-[#4A0D3F] font-bold">{totalProducts}</strong> pieces
           </p>
 
           <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-3 w-full sm:w-auto">
             {/* Mobile Filter Toggle */}
             <button
               onClick={() => setIsMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-2 bg-[#720156] text-[#F7EED7] px-4 py-2 rounded-full text-xs font-semibold shrink-0 cursor-pointer"
+              className="lg:hidden flex items-center gap-2 bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-white px-4 py-2 rounded-full text-xs font-semibold shrink-0 cursor-pointer"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#F6D782]" />
               <span>Filters {activeFiltersCount > 0 && `(${activeFiltersCount})`}</span>
             </button>
 
@@ -379,7 +385,7 @@ function ShopContent() {
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="w-full appearance-none bg-[#FCFBFD] border border-[#E5DBEE] rounded-full px-4 py-2 pr-8 text-xs font-semibold text-[#1E1326] focus:outline-none focus:border-[#720156] cursor-pointer"
+                className="w-full appearance-none bg-[#FFFDF8] border border-[#DFBE76] rounded-full px-4 py-2 pr-8 text-xs font-semibold text-[#4A0D3F] focus:outline-none focus:border-[#720156] cursor-pointer"
               >
                 <option value="featured">Featured Collection</option>
                 <option value="newest">Newest Releases</option>
@@ -387,17 +393,17 @@ function ShopContent() {
                 <option value="price-desc">Price: High to Low</option>
                 <option value="rating">Customer Rating</option>
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-[#7D6E8A] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#9A7228] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
 
             {/* View Mode Switcher */}
-            <div className="hidden sm:flex items-center bg-[#F7F3FA] border border-[#EAE2F0] rounded-full p-1">
+            <div className="hidden sm:flex items-center bg-[#FAF3E6] border border-[#E2BF71] rounded-full p-1">
               <button
                 onClick={() => setViewMode('grid')}
                 className={`p-1.5 rounded-full transition-all cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-[#720156] text-[#F7EED7]'
-                    : 'text-[#6B5A7A] hover:text-[#1E1326]'
+                    ? 'bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8]'
+                    : 'text-[#6B4A60] hover:text-[#4A0D3F]'
                 }`}
                 aria-label="Grid view"
               >
@@ -407,8 +413,8 @@ function ShopContent() {
                 onClick={() => setViewMode('list')}
                 className={`p-1.5 rounded-full transition-all cursor-pointer ${
                   viewMode === 'list'
-                    ? 'bg-[#720156] text-[#F7EED7]'
-                    : 'text-[#6B5A7A] hover:text-[#1E1326]'
+                    ? 'bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8]'
+                    : 'text-[#6B4A60] hover:text-[#4A0D3F]'
                 }`}
                 aria-label="List view"
               >
@@ -422,16 +428,16 @@ function ShopContent() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 pt-7">
           {/* Desktop Filters Sidebar */}
           <aside className="hidden lg:block space-y-6">
-            <div className="bg-white rounded-2xl border border-[#EAE2F0] p-5 space-y-5 shadow-subtle">
-              <div className="flex items-center justify-between pb-3 border-b border-[#F2ECF7]">
-                <h3 className="font-serif font-semibold text-base text-[#1E1326] flex items-center gap-2">
+            <div className="atelier-card-sheen bg-white rounded-[22px] border-[1.5px] border-[#E2BF71] p-5 space-y-5 shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E6C574]/50">
+                <h3 className="font-serif font-bold text-base text-[#4A0D3F] flex items-center gap-2">
                   <Filter className="w-4 h-4 text-[#720156]" />
                   <span>Filters</span>
                 </h3>
                 {activeFiltersCount > 0 && (
                   <button
                     onClick={clearAllFilters}
-                    className="text-xs text-[#720156] hover:underline font-semibold cursor-pointer"
+                    className="text-xs text-[#720156] hover:underline font-bold cursor-pointer"
                   >
                     Reset All
                   </button>
@@ -440,7 +446,7 @@ function ShopContent() {
 
               {/* Category Filter */}
               <div className="space-y-2">
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
+                <h4 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A7228]">
                   Categories
                 </h4>
                 <div className="space-y-1">
@@ -448,8 +454,8 @@ function ShopContent() {
                     onClick={() => handleCategorySelect('')}
                     className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                       !selectedCategory
-                        ? 'bg-[#720156] text-[#F7EED7] font-semibold'
-                        : 'text-[#2E203B] hover:bg-[#F7F3FA]'
+                        ? 'bg-gradient-to-r from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold border border-[#E7C065]'
+                        : 'text-[#4A0D3F] hover:bg-[#FAF3E6]'
                     }`}
                   >
                     All Collections
@@ -460,8 +466,8 @@ function ShopContent() {
                       onClick={() => handleCategorySelect(c.slug)}
                       className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${
                         selectedCategory === c.slug
-                          ? 'bg-[#720156] text-[#F7EED7] font-semibold'
-                          : 'text-[#2E203B] hover:bg-[#F7F3FA]'
+                          ? 'bg-gradient-to-r from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold border border-[#E7C065]'
+                          : 'text-[#4A0D3F] hover:bg-[#FAF3E6]'
                       }`}
                     >
                       <span>{c.name}</span>
@@ -471,8 +477,8 @@ function ShopContent() {
               </div>
 
               {/* Price Filter Presets */}
-              <div className="space-y-2.5 pt-4 border-t border-[#F2ECF7]">
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
+              <div className="space-y-2.5 pt-4 border-t border-[#E6C574]/45">
+                <h4 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A7228]">
                   Shop by Price
                 </h4>
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -480,8 +486,8 @@ function ShopContent() {
                     onClick={() => handlePricePreset('', '799')}
                     className={`p-2 rounded-xl border text-center transition-colors cursor-pointer ${
                       maxPrice === '799' && !minPrice
-                        ? 'border-[#720156] bg-[#720156] text-[#F7EED7] font-semibold'
-                        : 'border-[#E5DBEE] bg-white text-[#2E203B] hover:border-[#720156]'
+                        ? 'border-[#E7C065] bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold'
+                        : 'border-[#DFBE76] bg-[#FFFDF8] text-[#4A0D3F] hover:border-[#720156]'
                     }`}
                   >
                     Under ₹799
@@ -490,8 +496,8 @@ function ShopContent() {
                     onClick={() => handlePricePreset('800', '1499')}
                     className={`p-2 rounded-xl border text-center transition-colors cursor-pointer ${
                       minPrice === '800' && maxPrice === '1499'
-                        ? 'border-[#720156] bg-[#720156] text-[#F7EED7] font-semibold'
-                        : 'border-[#E5DBEE] bg-white text-[#2E203B] hover:border-[#720156]'
+                        ? 'border-[#E7C065] bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold'
+                        : 'border-[#DFBE76] bg-[#FFFDF8] text-[#4A0D3F] hover:border-[#720156]'
                     }`}
                   >
                     ₹800 – ₹1,499
@@ -500,8 +506,8 @@ function ShopContent() {
                     onClick={() => handlePricePreset('1500', '2999')}
                     className={`p-2 rounded-xl border text-center transition-colors cursor-pointer ${
                       minPrice === '1500' && maxPrice === '2999'
-                        ? 'border-[#720156] bg-[#720156] text-[#F7EED7] font-semibold'
-                        : 'border-[#E5DBEE] bg-white text-[#2E203B] hover:border-[#720156]'
+                        ? 'border-[#E7C065] bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold'
+                        : 'border-[#DFBE76] bg-[#FFFDF8] text-[#4A0D3F] hover:border-[#720156]'
                     }`}
                   >
                     ₹1,500 – ₹2,999
@@ -510,8 +516,8 @@ function ShopContent() {
                     onClick={() => handlePricePreset('3000', '')}
                     className={`p-2 rounded-xl border text-center transition-colors cursor-pointer ${
                       minPrice === '3000' && !maxPrice
-                        ? 'border-[#720156] bg-[#720156] text-[#F7EED7] font-semibold'
-                        : 'border-[#E5DBEE] bg-white text-[#2E203B] hover:border-[#720156]'
+                        ? 'border-[#E7C065] bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold'
+                        : 'border-[#DFBE76] bg-[#FFFDF8] text-[#4A0D3F] hover:border-[#720156]'
                     }`}
                   >
                     ₹3,000+
@@ -520,12 +526,12 @@ function ShopContent() {
               </div>
 
               {/* Additional Options */}
-              <div className="space-y-2.5 pt-4 border-t border-[#F2ECF7]">
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
+              <div className="space-y-2.5 pt-4 border-t border-[#E6C574]/45">
+                <h4 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A7228]">
                   Availability
                 </h4>
                 <div className="space-y-2 text-xs">
-                  <label className="flex items-center gap-2.5 cursor-pointer text-[#2E203B] font-medium">
+                  <label className="flex items-center gap-2.5 cursor-pointer text-[#4A0D3F] font-semibold">
                     <input
                       type="checkbox"
                       checked={inStock}
@@ -534,7 +540,7 @@ function ShopContent() {
                     />
                     <span>In Stock Only</span>
                   </label>
-                  <label className="flex items-center gap-2.5 cursor-pointer text-[#2E203B] font-medium">
+                  <label className="flex items-center gap-2.5 cursor-pointer text-[#4A0D3F] font-semibold">
                     <input
                       type="checkbox"
                       checked={hasDiscount}
@@ -544,6 +550,24 @@ function ShopContent() {
                     <span>Special Offers & Discounts</span>
                   </label>
                 </div>
+              </div>
+
+              {/* Bespoke Stitching Quick Promo */}
+              <div className="pt-4 border-t border-[#E6C574]/45">
+                <Link
+                  href="/stitching-services"
+                  className="block rounded-2xl bg-gradient-to-b from-[#580142] to-[#3A012C] border border-[#E7C065] p-4 text-white space-y-2 hover:brightness-105 transition-all"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#FCE8A8]">
+                    <Scissors className="w-3.5 h-3.5" /> Custom Stitching
+                  </span>
+                  <p className="font-serif text-sm font-bold leading-snug">
+                    Need custom blouse or Aari tailoring with your saree?
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F6D782]">
+                    Explore 6 Studios <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
               </div>
             </div>
           </aside>
@@ -555,12 +579,12 @@ function ShopContent() {
                 {[...Array(6)].map((_, i) => (
                   <div
                     key={i}
-                    className="bg-white rounded-2xl border border-[#EAE2F0] p-3 space-y-3 animate-pulse"
+                    className="bg-white rounded-[22px] border-[1.5px] border-[#E2BF71]/60 p-3 space-y-3 animate-pulse"
                   >
-                    <div className="aspect-[3/4] bg-[#F3EDF8] rounded-xl" />
-                    <div className="h-4 bg-[#F3EDF8] rounded w-3/4" />
-                    <div className="h-3 bg-[#F3EDF8] rounded w-1/2" />
-                    <div className="h-8 bg-[#F3EDF8] rounded-full" />
+                    <div className="aspect-[3/4] bg-[#FAF3E6] rounded-xl" />
+                    <div className="h-4 bg-[#FAF3E6] rounded w-3/4" />
+                    <div className="h-3 bg-[#FAF3E6] rounded w-1/2" />
+                    <div className="h-8 bg-[#FAF3E6] rounded-full" />
                   </div>
                 ))}
               </div>
@@ -577,19 +601,19 @@ function ShopContent() {
                 ))}
               </div>
             ) : (
-              <div className="bg-white rounded-3xl border border-[#EAE2F0] p-12 text-center space-y-4 shadow-subtle">
-                <div className="mx-auto w-14 h-14 rounded-full bg-[#F7F3FA] border border-[#EAE2F0] flex items-center justify-center">
-                  <LotusIcon className="w-6 h-6 text-[#720156]" />
+              <div className="atelier-card-sheen bg-white rounded-[24px] border-[1.5px] border-[#E2BF71] p-12 text-center space-y-4 shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)]">
+                <div className="mx-auto w-14 h-14 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] flex items-center justify-center">
+                  <LotusIcon className="w-6 h-6 text-[#FFF3CC]" />
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-[#1E1326]">
+                <h3 className="font-serif text-xl font-bold text-[#4A0D3F]">
                   No Matching Pieces Found
                 </h3>
-                <p className="text-sm text-[#5B4E66] max-w-sm mx-auto">
+                <p className="text-sm text-[#4A3243] max-w-sm mx-auto">
                   Try clearing your filters or exploring our other curated collections.
                 </p>
                 <button
                   onClick={clearAllFilters}
-                  className="px-7 py-2.5 rounded-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+                  className="royal-btn-shine px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] hover:brightness-110 text-white text-xs font-semibold tracking-wide transition-all cursor-pointer"
                 >
                   Clear All Filters
                 </button>
@@ -610,10 +634,10 @@ function ShopContent() {
                         params.set('page', pNum.toString());
                         router.push(`/shop?${params.toString()}`);
                       }}
-                      className={`w-9 h-9 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`w-9 h-9 rounded-full text-xs font-bold transition-all cursor-pointer border ${
                         page === pNum
-                          ? 'bg-[#720156] text-[#F7EED7]'
-                          : 'bg-white border border-[#E5DBEE] text-[#2E203B] hover:border-[#720156]'
+                          ? 'bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border-[#E7C065] text-[#FCE8A8] shadow-sm'
+                          : 'bg-white border-[#E2BF71] text-[#4A0D3F] hover:border-[#720156]'
                       }`}
                     >
                       {pNum}
@@ -630,25 +654,25 @@ function ShopContent() {
       {isMobileFilterOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-[#1B072A]/45 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#2E0023]/45 backdrop-blur-xs"
             onClick={() => setIsMobileFilterOpen(false)}
           />
-          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-white border-l border-[#EAE2F0] p-6 shadow-2xl overflow-y-auto flex flex-col justify-between">
+          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-[#FFFDF8] border-l border-[#E2BF71] p-6 shadow-2xl overflow-y-auto flex flex-col justify-between">
             <div className="space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-[#F2ECF7]">
-                <h3 className="font-serif font-semibold text-lg text-[#1E1326]">
+              <div className="flex items-center justify-between pb-4 border-b border-[#E6C574]/50">
+                <h3 className="font-serif font-bold text-lg text-[#4A0D3F]">
                   Filters
                 </h3>
                 <button
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="p-1.5 rounded-full bg-[#F7F3FA] text-[#720156]"
+                  className="p-1.5 rounded-full bg-[#FAF3E6] border border-[#E2BF71] text-[#720156]"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="space-y-2">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A7228]">
                   Categories
                 </span>
                 <div className="space-y-1.5">
@@ -659,8 +683,8 @@ function ShopContent() {
                     }}
                     className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium ${
                       !selectedCategory
-                        ? 'bg-[#720156] text-[#F7EED7] font-semibold'
-                        : 'text-[#2E203B] bg-[#F7F3FA]'
+                        ? 'bg-gradient-to-r from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold'
+                        : 'text-[#4A0D3F] bg-white border border-[#E2BF71]/60'
                     }`}
                   >
                     All Collections
@@ -674,8 +698,8 @@ function ShopContent() {
                       }}
                       className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium ${
                         selectedCategory === c.slug
-                          ? 'bg-[#720156] text-[#F7EED7] font-semibold'
-                          : 'text-[#2E203B] bg-[#F7F3FA]'
+                          ? 'bg-gradient-to-r from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold'
+                          : 'text-[#4A0D3F] bg-white border border-[#E2BF71]/60'
                       }`}
                     >
                       {c.name}
@@ -684,8 +708,8 @@ function ShopContent() {
                 </div>
               </div>
 
-              <div className="space-y-2 pt-4 border-t border-[#F2ECF7]">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A7A3E]">
+              <div className="space-y-2 pt-4 border-t border-[#E6C574]/45">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A7228]">
                   Price Range
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -694,7 +718,7 @@ function ShopContent() {
                       handlePricePreset('', '799');
                       setIsMobileFilterOpen(false);
                     }}
-                    className="p-2 rounded-xl border border-[#E5DBEE] bg-white text-[#1E1326] font-medium text-center"
+                    className="p-2 rounded-xl border border-[#E2BF71] bg-white text-[#4A0D3F] font-semibold text-center"
                   >
                     Under ₹799
                   </button>
@@ -703,7 +727,7 @@ function ShopContent() {
                       handlePricePreset('800', '1499');
                       setIsMobileFilterOpen(false);
                     }}
-                    className="p-2 rounded-xl border border-[#E5DBEE] bg-white text-[#1E1326] font-medium text-center"
+                    className="p-2 rounded-xl border border-[#E2BF71] bg-white text-[#4A0D3F] font-semibold text-center"
                   >
                     ₹800 – ₹1,499
                   </button>
@@ -712,7 +736,7 @@ function ShopContent() {
                       handlePricePreset('1500', '2999');
                       setIsMobileFilterOpen(false);
                     }}
-                    className="p-2 rounded-xl border border-[#E5DBEE] bg-white text-[#1E1326] font-medium text-center"
+                    className="p-2 rounded-xl border border-[#E2BF71] bg-white text-[#4A0D3F] font-semibold text-center"
                   >
                     ₹1,500 – ₹2,999
                   </button>
@@ -721,7 +745,7 @@ function ShopContent() {
                       handlePricePreset('3000', '');
                       setIsMobileFilterOpen(false);
                     }}
-                    className="p-2 rounded-xl border border-[#E5DBEE] bg-white text-[#1E1326] font-medium text-center"
+                    className="p-2 rounded-xl border border-[#E2BF71] bg-white text-[#4A0D3F] font-semibold text-center"
                   >
                     ₹3,000+
                   </button>
@@ -729,19 +753,19 @@ function ShopContent() {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[#F2ECF7] flex gap-3">
+            <div className="pt-6 border-t border-[#E6C574]/45 flex gap-3">
               <button
                 onClick={() => {
                   clearAllFilters();
                   setIsMobileFilterOpen(false);
                 }}
-                className="flex-1 py-2.5 text-xs font-semibold rounded-full border border-[#DFD2EA] bg-white text-[#2E203B]"
+                className="flex-1 py-2.5 text-xs font-semibold rounded-full border border-[#E2BF71] bg-white text-[#4A0D3F]"
               >
                 Reset
               </button>
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="flex-1 py-2.5 text-xs font-semibold rounded-full bg-[#720156] text-[#F7EED7]"
+                className="flex-1 py-2.5 text-xs font-semibold rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-white"
               >
                 Apply
               </button>
@@ -757,10 +781,16 @@ export default function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FCFBFD] flex items-center justify-center">
+        <div
+          className="min-h-screen flex items-center justify-center"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+          }}
+        >
           <div className="text-center space-y-3">
             <LotusIcon className="w-8 h-8 mx-auto text-[#720156] animate-pulse" />
-            <p className="text-sm font-sans text-[#5B4E66]">Loading Collections...</p>
+            <p className="text-sm font-serif text-[#4A0D3F]">Loading Collections...</p>
           </div>
         </div>
       }

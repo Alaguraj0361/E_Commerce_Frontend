@@ -207,11 +207,17 @@ function StitchingServicesContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFBFD] text-[#23120B] overflow-x-hidden select-none">
+    <div
+      className="min-h-screen text-[#2B1726] overflow-x-clip select-none"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+      }}
+    >
       {/* =================================================================== */}
       {/* 00. DIRECT LINKS TO ALL 6 SEPARATE STITCHING SERVICE PAGES          */}
       {/* =================================================================== */}
-      <div className="bg-gradient-to-r from-[#4D013A] via-[#3E0829] to-[#4D013A] border-b border-[#D6B676]/50 py-2.5 px-4 sm:px-8">
+      <div className="bg-gradient-to-r from-[#4A0238] via-[#66044E] to-[#3D0231] border-b border-[#E7C065]/65 py-2.5 px-4 sm:px-8">
         <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#EFE1BD]">
             Dedicated Stitching Pages:
@@ -325,7 +331,7 @@ function StitchingServicesContent() {
       {/* =================================================================== */}
       <section
         id="custom-stitching-booking"
-        className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pb-16 sm:pb-24"
+        className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pb-24 lg:pb-32"
       >
         <div className="rounded-3xl p-[3px] bg-gradient-to-r from-[#B88228] via-[#FFF2B8] to-[#B88228] shadow-[0_22px_55px_rgba(40,6,25,0.18)]">
           <div className="rounded-[22px] bg-gradient-to-br from-[#FFFFFF] via-[#F7F3FA] to-[#F3E0C0] p-5 sm:p-9 lg:p-12">
@@ -727,7 +733,13 @@ export default function StitchingServicesPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FCFBFD] flex items-center justify-center">
+        <div
+          className="min-h-screen flex items-center justify-center"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
+          }}
+        >
           <div className="w-10 h-10 rounded-full border-2 border-[#720156] border-t-transparent animate-spin" />
         </div>
       }
