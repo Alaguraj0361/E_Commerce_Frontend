@@ -691,6 +691,7 @@ export default function HomePage() {
 
   const touchSwipeStartsRef = useRef<Record<string, { x: number; y: number } | null>>({});
   const [heroSwipeOffset, setHeroSwipeOffset] = useState(0);
+  const [reviewSwipeOffset, setReviewSwipeOffset] = useState(0);
 
   const stitchingSectionRef = useRef<HTMLElement | null>(null);
   const [isStitchingInView, setIsStitchingInView] = useState(false);
@@ -701,7 +702,7 @@ export default function HomePage() {
     key: string,
     onSwipeLeft: () => void,
     onSwipeRight: () => void,
-    options?: { trackHeroDrag?: boolean }
+    options?: { trackHeroDrag?: boolean; onDragOffset?: (offset: number) => void }
   ) => ({
     onTouchStart: (e: React.TouchEvent) => {
       const touch = e.touches[0];
@@ -709,7 +710,7 @@ export default function HomePage() {
       touchSwipeStartsRef.current[key] = { x: touch.clientX, y: touch.clientY };
     },
     onTouchMove: (e: React.TouchEvent) => {
-      if (!options?.trackHeroDrag) return;
+      if (!options?.trackHeroDrag && !options?.onDragOffset) return;
       const start = touchSwipeStartsRef.current[key];
       const touch = e.touches[0];
       if (!start || !touch) return;
@@ -717,7 +718,10 @@ export default function HomePage() {
       const dy = touch.clientY - start.y;
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
         const clamped = Math.max(-48, Math.min(48, dx * 0.45));
-        setHeroSwipeOffset(clamped);
+        if (options?.trackHeroDrag) {
+          setHeroSwipeOffset(clamped);
+        }
+        options?.onDragOffset?.(clamped);
       }
     },
     onTouchEnd: (e: React.TouchEvent) => {
@@ -726,6 +730,7 @@ export default function HomePage() {
       if (options?.trackHeroDrag) {
         setHeroSwipeOffset(0);
       }
+      options?.onDragOffset?.(0);
       const touch = e.changedTouches[0];
       if (!start || !touch) return;
       const dx = touch.clientX - start.x;
@@ -743,6 +748,7 @@ export default function HomePage() {
       if (options?.trackHeroDrag) {
         setHeroSwipeOffset(0);
       }
+      options?.onDragOffset?.(0);
     },
   });
 
@@ -2866,7 +2872,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative w-full bg-white py-14 sm:py-16 lg:py-20 overflow-hidden"
+        className="relative w-full bg-white py-9 sm:py-16 lg:py-20 overflow-hidden"
       >
         {/* Top-Left Purple & Gold Corner Botanical Sprig */}
         <div
@@ -2911,12 +2917,12 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Royal Centered Editorial Header */}
-          <div className="royal-reveal flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div className="royal-reveal flex flex-col items-center text-center max-w-3xl mx-auto mb-6 sm:mb-12">
             {/* Metallic Gold Crown Emblem */}
             <svg
               viewBox="0 0 60 36"
               fill="none"
-              className="w-9 sm:w-10 h-auto mb-1.5 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+              className="w-8 sm:w-10 h-auto mb-1.5 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
               aria-hidden="true"
             >
               <defs>
@@ -2966,7 +2972,7 @@ export default function HomePage() {
             <svg
               viewBox="0 0 380 34"
               fill="none"
-              className="w-64 sm:w-80 lg:w-[360px] h-auto mt-1.5"
+              className="w-52 sm:w-80 lg:w-[360px] h-auto mt-1.5"
               aria-hidden="true"
             >
               <defs>
@@ -3003,8 +3009,65 @@ export default function HomePage() {
             </svg>
           </div>
 
-          {/* 5 Sculpted Royal Medallion Promise Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-14 lg:gap-5 xl:gap-6 pt-6">
+          {/* Mobile Short & Sweet 2x2 + 1 Bento Promise Grid */}
+          <div className="grid grid-cols-2 gap-3 sm:hidden pt-1">
+            {WHY_CHOOSE_ITEMS.map((item, idx) =>
+              idx === WHY_CHOOSE_ITEMS.length - 1 ? (
+                <div
+                  key={`mobile-${item.title}`}
+                  className="col-span-2 atelier-card-sheen relative bg-gradient-to-r from-[#FFFDF8] via-white to-[#FAF3E6] rounded-[18px] border-[1.3px] border-[#DFBC6D] shadow-[0_8px_20px_-6px_rgba(128,88,32,0.14)] px-4 py-3 text-left flex items-center gap-3.5 overflow-hidden"
+                >
+                  <div className="w-11 h-11 rounded-full bg-[radial-gradient(circle_at_35%_28%,#A3137F_0%,#6B0652_58%,#3D022E_100%)] border-2 border-[#E7C065] shadow-[0_6px_14px_rgba(94,8,74,0.26)] flex items-center justify-center text-white shrink-0 [&>svg]:w-5 [&>svg]:h-5">
+                    <WhyChooseMedallionIcon iconKey={item.key} />
+                  </div>
+                  <div className="min-w-0 flex-1 pr-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-serif font-bold text-[14px] text-[#4E073E] leading-tight">
+                        {item.title}
+                      </h3>
+                      <span aria-hidden="true" className="text-[10px] text-[#D8A238] shrink-0">
+                        ✦
+                      </span>
+                    </div>
+                    <p className="font-sans text-[11px] font-medium text-[#4A2840] leading-[1.35] mt-0.5">
+                      {item.desc}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-0 inset-x-0 h-[4px] bg-gradient-to-r from-[#4A0238] via-[#E7C065] to-[#4A0238]"
+                  />
+                </div>
+              ) : (
+                <div
+                  key={`mobile-${item.title}`}
+                  className="atelier-card-sheen relative bg-gradient-to-b from-white to-[#FFFDF8] rounded-[18px] border-[1.3px] border-[#DFBC6D] shadow-[0_8px_20px_-6px_rgba(128,88,32,0.14)] px-3 pt-3.5 pb-4 text-center flex flex-col items-center overflow-hidden"
+                >
+                  <div className="w-11 h-11 rounded-full bg-[radial-gradient(circle_at_35%_28%,#A3137F_0%,#6B0652_58%,#3D022E_100%)] border-2 border-[#E7C065] shadow-[0_6px_14px_rgba(94,8,74,0.26)] flex items-center justify-center text-white mb-2 [&>svg]:w-5 [&>svg]:h-5">
+                    <WhyChooseMedallionIcon iconKey={item.key} />
+                  </div>
+                  <h3 className="font-serif font-bold text-[13.5px] text-[#4E073E] leading-tight">
+                    {item.title}
+                  </h3>
+                  <div className="flex items-center justify-center gap-1.5 my-1.5 w-full max-w-[74px]">
+                    <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D6A43D]" />
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#D8A238]" />
+                    <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D6A43D]" />
+                  </div>
+                  <p className="font-sans text-[11px] font-medium text-[#4A2840] leading-[1.35]">
+                    {item.desc}
+                  </p>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-0 inset-x-0 h-[4px] bg-gradient-to-r from-[#4A0238] via-[#E7C065] to-[#4A0238]"
+                  />
+                </div>
+              )
+            )}
+          </div>
+
+          {/* 5 Sculpted Royal Medallion Promise Cards (Tablet & Desktop) */}
+          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-14 lg:gap-5 xl:gap-6 pt-6">
             {WHY_CHOOSE_ITEMS.map((item, idx) => (
               <div
                 key={item.title}
@@ -3673,7 +3736,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative w-full bg-white py-14 sm:py-16 lg:py-20 overflow-hidden"
+        className="relative w-full bg-white py-9 sm:py-16 lg:py-20 overflow-hidden"
       >
         {/* Subtle Warm Corner Ambient Glows */}
         <div
@@ -3872,9 +3935,170 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 3 Luxury Customer Review Cards */}
+          {/* Mobile: 1-by-1 Smooth Swipeable Customer Review Slider */}
           <div
-            className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 touch-pan-y"
+            className="md:hidden overflow-hidden touch-pan-y"
+            {...makeSwipeHandlers(
+              'reviews-mobile',
+              () => setReviewStartIndex((prev) => (prev + 1) % allHappyReviews.length),
+              () =>
+                setReviewStartIndex(
+                  (prev) => (prev - 1 + allHappyReviews.length) % allHappyReviews.length
+                ),
+              { onDragOffset: setReviewSwipeOffset }
+            )}
+          >
+            <div
+              className={`flex ${
+                reviewSwipeOffset === 0 ? 'transition-transform duration-500 ease-out' : ''
+              }`}
+              style={{
+                transform: `translateX(calc(-${reviewStartIndex * 100}% + ${reviewSwipeOffset}px))`,
+              }}
+            >
+              {allHappyReviews.map((rev, idx) => {
+                const FALLBACK_REVIEW_AVATARS = [
+                  '/images/nalmara/hd/avatar_vidhya_hd.jpg',
+                  '/images/nalmara/hd/avatar_kalai_hd.jpg',
+                  '/images/nalmara/hd/avatar_priya_hd.jpg',
+                ];
+                const fullName = `${rev.user?.firstName || 'Customer'} ${
+                  rev.user?.lastName || ''
+                }`.trim();
+                const avatarSrc =
+                  rev.user?.avatar ||
+                  FALLBACK_REVIEW_AVATARS[idx % FALLBACK_REVIEW_AVATARS.length];
+                const starCount = Math.max(1, Math.min(5, Math.round(rev.rating || 5)));
+
+                return (
+                  <div key={`mob-${rev._id}-${idx}`} className="w-full shrink-0 px-0.5">
+                    <div className="atelier-card-sheen relative bg-white rounded-[22px] border-[1.5px] border-[#E2BF71] shadow-[0_12px_30px_-6px_rgba(128,88,32,0.14)] overflow-hidden flex flex-col justify-between h-full">
+                      <div className="px-5 pt-5 pb-3 flex items-center gap-4">
+                        <div className="w-[74px] h-[74px] rounded-full p-[2.5px] bg-gradient-to-br from-[#FCE79D] via-[#D8A33A] to-[#B07A18] shadow-[0_4px_12px_rgba(176,123,26,0.22)] shrink-0">
+                          <div className="w-full h-full rounded-full overflow-hidden bg-[#FAF1E6]">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={avatarSrc}
+                              alt={fullName}
+                              className="w-full h-full object-cover object-top rounded-full"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-0.5 text-[#F4B829]">
+                            {Array.from({ length: starCount }).map((_, s) => (
+                              <Star key={s} className="w-4 h-4 fill-current" />
+                            ))}
+                          </div>
+                          <p className="font-serif font-bold text-[18px] text-[#22121D] leading-tight truncate mt-1">
+                            {fullName}
+                          </p>
+                          <div className="flex items-center gap-1.5 mt-0.5">
+                            <span className="text-[13px] font-sans font-medium text-[#4A3243] truncate">
+                              Happy Customer
+                            </span>
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              className="w-4 h-4 shrink-0"
+                              aria-label="Verified Customer"
+                            >
+                              <path
+                                d="M12 2L14.6 4.1L17.9 3.7L18.9 6.9L21.8 8.5L20.8 11.7L22.3 14.7L19.7 16.8L19.4 20.1L16.1 20.4L13.9 22.9L12 21.1L10.1 22.9L7.9 20.4L4.6 20.1L4.3 16.8L1.7 14.7L3.2 11.7L2.2 8.5L5.1 6.9L6.1 3.7L9.4 4.1L12 2Z"
+                                fill="#7A095F"
+                              />
+                              <path
+                                d="M8.5 12.2L10.9 14.6L15.7 9.6"
+                                stroke="#FFFFFF"
+                                strokeWidth="2.1"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="px-5 pt-1 pb-11 flex items-start gap-2.5 flex-1">
+                        <svg
+                          viewBox="0 0 32 26"
+                          fill="currentColor"
+                          className="w-7 h-6 text-[#6D0854] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        >
+                          <path d="M13.5 2.5C7.4 4.8 3.2 9.8 2.5 16.6C2.1 20.5 4.9 23.5 8.6 23.5C11.9 23.5 14.3 21.1 14.3 17.9C14.3 14.9 12.2 12.6 9.3 12.4C8.9 12.4 8.5 12.4 8.1 12.5C8.9 9.5 11.2 7.2 14.6 5.7L13.5 2.5ZM29.2 2.5C23.1 4.8 18.9 9.8 18.2 16.6C17.8 20.5 20.6 23.5 24.3 23.5C27.6 23.5 30 21.1 30 17.9C30 14.9 27.9 12.6 25 12.4C24.6 12.4 24.2 12.4 23.8 12.5C24.6 9.5 26.9 7.2 30.3 5.7L29.2 2.5Z" />
+                        </svg>
+                        <p className="font-serif text-[14.5px] text-[#261421] leading-[1.6] line-clamp-4">
+                          {rev.comment}
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="inline-block w-3.5 h-3.5 text-[#7E0B63] ml-1.5 -mt-0.5"
+                            aria-hidden="true"
+                          >
+                            <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" />
+                          </svg>
+                        </p>
+                      </div>
+
+                      <svg
+                        viewBox="0 0 360 38"
+                        preserveAspectRatio="none"
+                        fill="none"
+                        className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-[30px]"
+                        aria-hidden="true"
+                      >
+                        <defs>
+                          <linearGradient id={`reviewWavePurple-mob-${idx}`} x1="0" y1="18" x2="360" y2="18" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#6E0754" />
+                            <stop offset="50%" stopColor="#8F0E70" />
+                            <stop offset="100%" stopColor="#560341" />
+                          </linearGradient>
+                          <linearGradient id={`reviewWaveGold-mob-${idx}`} x1="0" y1="10" x2="360" y2="24" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#C48B22" />
+                            <stop offset="35%" stopColor="#FCE79D" />
+                            <stop offset="68%" stopColor="#D69F35" />
+                            <stop offset="100%" stopColor="#F5DA87" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M 0 18 C 68 8, 126 32, 206 24 C 270 18, 318 6, 360 12 L 360 38 L 0 38 Z"
+                          fill={`url(#reviewWavePurple-mob-${idx})`}
+                        />
+                        <path
+                          d="M 0 13 C 68 4, 126 28, 206 20 C 270 14, 318 2, 360 8 L 360 13 C 318 7, 270 19, 206 25 C 126 33, 68 9, 0 18 Z"
+                          fill={`url(#reviewWaveGold-mob-${idx})`}
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {allHappyReviews.length > 1 && (
+              <div className="mt-4 flex items-center justify-center gap-2">
+                {allHappyReviews.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setReviewStartIndex(idx)}
+                    aria-label={`View review ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      reviewStartIndex === idx
+                        ? 'w-6 bg-[#720156]'
+                        : 'w-2 bg-[#DFBE76]/75 hover:bg-[#C8942D]'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Desktop: 3 Luxury Customer Review Cards */}
+          <div
+            className="hidden md:grid md:grid-cols-3 gap-5 sm:gap-6 touch-pan-y"
             {...makeSwipeHandlers(
               'reviews',
               () => setReviewStartIndex((prev) => (prev + 1) % allHappyReviews.length),
@@ -3991,12 +4215,12 @@ export default function HomePage() {
                     aria-hidden="true"
                   >
                     <defs>
-                      <linearGradient id={`reviewWavePurple-${idx}`} x1="0" y1="18" x2="360" y2="18" gradientUnits="userSpaceOnUse">
+                      <linearGradient id={`reviewWavePurple-desk-${idx}`} x1="0" y1="18" x2="360" y2="18" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stopColor="#6E0754" />
                         <stop offset="50%" stopColor="#8F0E70" />
                         <stop offset="100%" stopColor="#560341" />
                       </linearGradient>
-                      <linearGradient id={`reviewWaveGold-${idx}`} x1="0" y1="10" x2="360" y2="24" gradientUnits="userSpaceOnUse">
+                      <linearGradient id={`reviewWaveGold-desk-${idx}`} x1="0" y1="10" x2="360" y2="24" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stopColor="#C48B22" />
                         <stop offset="35%" stopColor="#FCE79D" />
                         <stop offset="68%" stopColor="#D69F35" />
@@ -4005,11 +4229,11 @@ export default function HomePage() {
                     </defs>
                     <path
                       d="M 0 18 C 68 8, 126 32, 206 24 C 270 18, 318 6, 360 12 L 360 38 L 0 38 Z"
-                      fill={`url(#reviewWavePurple-${idx})`}
+                      fill={`url(#reviewWavePurple-desk-${idx})`}
                     />
                     <path
                       d="M 0 13 C 68 4, 126 28, 206 20 C 270 14, 318 2, 360 8 L 360 13 C 318 7, 270 19, 206 25 C 126 33, 68 9, 0 18 Z"
-                      fill={`url(#reviewWaveGold-${idx})`}
+                      fill={`url(#reviewWaveGold-desk-${idx})`}
                     />
                   </svg>
                 </div>

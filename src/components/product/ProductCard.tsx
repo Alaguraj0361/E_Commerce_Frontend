@@ -170,10 +170,10 @@ export const ProductCard = ({
             ) : null}
           </Link>
 
-          <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+          <div className="p-5 flex-1 flex flex-col justify-between gap-4 text-left">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7A3E]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A7A3E] text-left">
                   {categoryName}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -211,18 +211,18 @@ export const ProductCard = ({
                 </div>
               </div>
 
-              <Link href={`/product/${product.slug}`}>
-                <h3 className="font-serif text-lg font-semibold text-[#1E1326] hover:text-[#720156] transition-colors mt-1">
+              <Link href={`/product/${product.slug}`} className="block">
+                <h3 className="font-serif text-lg font-semibold text-[#1E1326] hover:text-[#720156] transition-colors mt-1 text-left">
                   {product.name}
                 </h3>
               </Link>
 
-              <p className="text-sm text-[#5B4E66] line-clamp-2 mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#5B4E66] line-clamp-2 mt-1.5 leading-relaxed text-left">
                 {product.shortDescription || product.description}
               </p>
 
               {product.rating > 0 && (
-                <div className="inline-flex items-center gap-1 mt-3 text-xs font-medium text-[#1E1326]">
+                <div className="inline-flex items-center justify-start gap-1 mt-3 text-xs font-medium text-[#1E1326]">
                   <Star className="w-3.5 h-3.5 fill-[#D6B676] text-[#D6B676]" />
                   <span>{Number(product.rating).toFixed(1)}</span>
                   {product.reviewCount > 0 && (
@@ -235,15 +235,15 @@ export const ProductCard = ({
             </div>
 
             <div className="flex items-center justify-between pt-3 border-t border-[#F2ECF7] gap-3">
-              <div className="flex items-baseline gap-2">
+              <div className="flex items-baseline justify-start gap-2">
                 <span className="font-sans font-bold text-lg text-[#1E1326]">
                   {formatCurrency(product.price)}
                 </span>
-                {Boolean(product.compareAtPrice && product.compareAtPrice > product.price) && (
+                {product.compareAtPrice != null && product.compareAtPrice > product.price ? (
                   <span className="text-xs text-[#84788F] line-through">
-                    {formatCurrency(product.compareAtPrice!)}
+                    {formatCurrency(product.compareAtPrice)}
                   </span>
-                )}
+                ) : null}
               </div>
 
               {outOfStock ? (
@@ -391,37 +391,36 @@ export const ProductCard = ({
             </Link>
           </div>
 
-          {/* Centered Editorial Product Info */}
-          <div className="px-3 sm:px-4 pt-3 pb-4 flex flex-col items-center text-center flex-1 justify-between">
+          {/* Start-Aligned Editorial Product Info */}
+          <div className="px-3 sm:px-4 pt-3 pb-4 flex flex-col items-start text-left flex-1 justify-between">
             <div className="w-full">
-              {/* Category Name Flanked by Gold Hairlines */}
-              <div className="flex items-center justify-center gap-2 w-full">
-                <span className="h-[1px] w-5 sm:w-8 bg-gradient-to-r from-transparent via-[#DFBE76] to-[#D4A646] shrink-0" />
+              {/* Category Name with Trailing Gold Hairline */}
+              <div className="flex items-center justify-start gap-2 w-full">
                 <span className="text-[11px] sm:text-[12px] font-sans font-semibold text-[#7A0D5E] tracking-[0.01em] truncate capitalize">
                   {categoryName}
                 </span>
-                <span className="h-[1px] w-5 sm:w-8 bg-gradient-to-l from-transparent via-[#DFBE76] to-[#D4A646] shrink-0" />
+                <span className="h-[1px] w-6 sm:w-8 bg-gradient-to-l from-transparent via-[#DFBE76] to-[#D4A646] shrink-0" />
               </div>
 
               {/* Serif Product Name */}
-              <Link href={`/product/${product.slug}`} className="block mt-1">
-                <h3 className="font-serif font-semibold text-[14px] sm:text-[16px] xl:text-[17px] text-[#22121D] group-hover:text-[#720156] transition-colors line-clamp-1 leading-snug">
+              <Link href={`/product/${product.slug}`} className="block mt-1 w-full text-left">
+                <h3 className="font-serif font-semibold text-[14px] sm:text-[16px] xl:text-[17px] text-[#22121D] group-hover:text-[#720156] transition-colors line-clamp-1 leading-snug text-left">
                   {product.name}
                 </h3>
               </Link>
             </div>
 
             <div className="w-full mt-2.5">
-              {/* Centered Bold Plum Price & Muted Compare-At Price */}
-              <div className="flex items-baseline justify-center gap-2 flex-wrap">
+              {/* Start-Aligned Bold Plum Price & Muted Compare-At Price */}
+              <div className="flex items-baseline justify-start gap-2 flex-wrap">
                 <span className="font-sans font-extrabold text-[18px] sm:text-[21px] text-[#6A0750] tracking-tight leading-none">
                   {formatCurrency(product.price)}
                 </span>
-                {Boolean(product.compareAtPrice && product.compareAtPrice > product.price) && (
+                {product.compareAtPrice != null && product.compareAtPrice > product.price ? (
                   <span className="font-sans font-medium text-[12.5px] sm:text-[14.5px] text-[#9A8F99] line-through leading-none">
-                    {formatCurrency(product.compareAtPrice!)}
+                    {formatCurrency(product.compareAtPrice)}
                   </span>
-                )}
+                ) : null}
               </div>
 
               {/* Full-Width CTA: Enquiry on WhatsApp when Out of Stock, Add to Cart otherwise */}
@@ -562,29 +561,29 @@ export const ProductCard = ({
             </Link>
           </div>
 
-          {/* Right-Aligned Luxury Product Details */}
-          <div className="px-3.5 sm:px-4 pt-3 pb-4 flex flex-col flex-1 justify-between text-right">
-            <div>
-              <p className="text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-[0.08em] text-[#7A0D5E] truncate">
+          {/* Start-Aligned Luxury Product Details */}
+          <div className="px-3.5 sm:px-4 pt-3 pb-4 flex flex-col items-start flex-1 justify-between text-left">
+            <div className="w-full">
+              <p className="text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-[0.08em] text-[#7A0D5E] truncate text-left">
                 {categoryName}
               </p>
-              <Link href={`/product/${product.slug}`} className="block mt-0.5">
-                <h3 className="font-serif font-semibold text-[14px] sm:text-[16px] xl:text-[16.5px] text-[#22121D] group-hover:text-[#720156] transition-colors line-clamp-1 leading-snug">
+              <Link href={`/product/${product.slug}`} className="block mt-0.5 w-full text-left">
+                <h3 className="font-serif font-semibold text-[14px] sm:text-[16px] xl:text-[16.5px] text-[#22121D] group-hover:text-[#720156] transition-colors line-clamp-1 leading-snug text-left">
                   {product.name}
                 </h3>
               </Link>
             </div>
 
-            <div className="mt-2">
-              <div className="flex items-baseline justify-end gap-2 flex-wrap">
+            <div className="mt-2 w-full">
+              <div className="flex items-baseline justify-start gap-2 flex-wrap">
                 <span className="font-sans font-extrabold text-[18px] sm:text-[21px] text-[#5E084A] tracking-tight leading-none">
                   {formatCurrency(product.price)}
                 </span>
-                {Boolean(product.compareAtPrice && product.compareAtPrice > product.price) && (
+                {product.compareAtPrice != null && product.compareAtPrice > product.price ? (
                   <span className="font-sans font-medium text-[12px] sm:text-[13.5px] text-[#9A8F99] line-through leading-none">
-                    {formatCurrency(product.compareAtPrice!)}
+                    {formatCurrency(product.compareAtPrice)}
                   </span>
-                )}
+                ) : null}
               </div>
 
               {outOfStock ? (
@@ -709,28 +708,28 @@ export const ProductCard = ({
         </Link>
 
         {/* Product Details */}
-        <div className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between gap-3 text-right">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#9A7A3E] font-semibold truncate">
+        <div className="p-3.5 sm:p-4 flex flex-col items-start flex-1 justify-between gap-3 text-left">
+          <div className="w-full">
+            <p className="text-[10px] uppercase tracking-[0.14em] text-[#9A7A3E] font-semibold truncate text-left">
               {categoryName}
             </p>
-            <Link href={`/product/${product.slug}`}>
-              <h3 className="font-serif font-medium text-sm sm:text-[15px] text-[#1E1326] group-hover:text-[#720156] transition-colors line-clamp-1 mt-0.5">
+            <Link href={`/product/${product.slug}`} className="block w-full text-left">
+              <h3 className="font-serif font-medium text-sm sm:text-[15px] text-[#1E1326] group-hover:text-[#720156] transition-colors line-clamp-1 mt-0.5 text-left">
                 {product.name}
               </h3>
             </Link>
           </div>
 
-          <div className="space-y-2.5">
-            <div className="flex items-baseline justify-end gap-2 flex-wrap">
+          <div className="space-y-2.5 w-full">
+            <div className="flex items-baseline justify-start gap-2 flex-wrap">
               <span className="font-sans font-bold text-sm sm:text-base text-[#1E1326]">
                 {formatCurrency(product.price)}
               </span>
-              {Boolean(product.compareAtPrice && product.compareAtPrice > product.price) && (
+              {product.compareAtPrice != null && product.compareAtPrice > product.price ? (
                 <span className="text-xs text-[#8E8299] line-through">
-                  {formatCurrency(product.compareAtPrice!)}
+                  {formatCurrency(product.compareAtPrice)}
                 </span>
-              )}
+              ) : null}
             </div>
 
             {outOfStock ? (

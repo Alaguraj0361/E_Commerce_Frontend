@@ -120,8 +120,8 @@ export const Navbar = () => {
 
   return (
     <>
-      {/* 01. Top Marquee Announcement Bar — Desktop Only */}
-      <div className="hidden lg:block w-full bg-[#720156] text-white text-[11px] sm:text-xs py-2 overflow-hidden select-none">
+      {/* 01. Top Marquee Announcement Bar */}
+      <div className="w-full bg-[#720156] text-white text-[11px] sm:text-xs py-2 overflow-hidden select-none">
         <div className="animate-marquee flex items-center">
           {[...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((text, idx) => (
             <div
@@ -135,9 +135,9 @@ export const Navbar = () => {
         </div>
       </div>
 
-      {/* 02. Sticky Desktop Editorial Header (Hidden on Mobile) */}
+      {/* 02. Sticky Editorial Header (Mobile & Desktop) */}
       <header
-        className={`hidden lg:block sticky top-0 z-50 w-full transition-all duration-300 bg-[#FFFDFB]/95 backdrop-blur-md border-b ${
+        className={`sticky top-0 z-50 w-full transition-all duration-300 bg-[#FFFDFB]/95 backdrop-blur-md border-b ${
           isScrolled
             ? 'border-[#EFE4EB] shadow-[0_8px_28px_rgba(114,1,86,0.10)] py-2.5'
             : 'border-[#F3E9EF] py-3.5'
