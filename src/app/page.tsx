@@ -506,7 +506,7 @@ const CategorySilhouetteIcon = ({ name }: { name: string }) => {
   );
 };
 
-const CategoryCard = ({ cat }: { cat: Category }) => {
+const CategoryCard = ({ cat, index = 0 }: { cat: Category; index?: number }) => {
   const primarySrc = getCategoryImage(cat);
   const fallbackSrc = getCategoryFallbackImage(`${cat.slug || ''} ${cat.name || ''}`);
   const [imgSrc, setImgSrc] = useState<string>(primarySrc);
@@ -522,114 +522,162 @@ const CategoryCard = ({ cat }: { cat: Category }) => {
       href={`/shop?category=${cat.slug}`}
       className="group flex flex-col items-center text-center focus:outline-none"
     >
-      {/* Sculpted Luxury Circle Elementor Composition */}
-      <div className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-[214px] lg:h-[214px] xl:w-[232px] xl:h-[232px] shrink-0 transition-transform duration-300 group-hover:-translate-y-2">
-        {/* Back Sculptural SVG: Lush Lilac Halos, Bold #720156 Crescent Ribbon & Metallic Gold Botanical Sprig */}
-        <svg
-          viewBox="-16 -16 272 272"
-          fill="none"
-          className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+      {/* Sculpted Royal Spinning Orbital Circle Composition */}
+      <div className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-[214px] lg:h-[214px] xl:w-[232px] xl:h-[232px] shrink-0 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-[1.03]">
+        {/* Ambient Soft Aura Glow Behind Medallion */}
+        <div
           aria-hidden="true"
+          className="pointer-events-none absolute inset-3 rounded-full bg-[radial-gradient(circle,rgba(232,190,104,0.34)_0%,rgba(114,1,86,0.10)_58%,transparent_80%)] blur-md opacity-75 group-hover:opacity-100 transition-opacity duration-300"
+        />
+
+        {/* Layer 1: Smooth Continuously Spinning Floral, Crescent & Orbital Arcs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full animate-category-spin"
+          style={{ animationDelay: `-${index * 3.2}s` }}
         >
-          <defs>
-            <linearGradient id={`catLeafGold-${safeId}`} x1="0" y1="20" x2="60" y2="115" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FCE79D" />
-              <stop offset="50%" stopColor="#D4A43C" />
-              <stop offset="100%" stopColor="#A6761B" />
-            </linearGradient>
-            <linearGradient id={`catPurpleSwoosh-${safeId}`} x1="150" y1="30" x2="238" y2="215" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#A81384" />
-              <stop offset="55%" stopColor="#720156" />
-              <stop offset="100%" stopColor="#4A0138" />
-            </linearGradient>
-            <linearGradient id={`catLilacHalo-${safeId}`} x1="140" y1="10" x2="240" y2="225" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#E6C3F7" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#F4E2FC" stopOpacity="0.55" />
-            </linearGradient>
-          </defs>
+          <svg
+            viewBox="-16 -16 272 272"
+            fill="none"
+            className="w-full h-full overflow-visible"
+          >
+            <defs>
+              <linearGradient id={`catLeafGold-${safeId}`} x1="0" y1="20" x2="60" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FCE79D" />
+                <stop offset="50%" stopColor="#D4A43C" />
+                <stop offset="100%" stopColor="#A6761B" />
+              </linearGradient>
+              <linearGradient id={`catPurpleSwoosh-${safeId}`} x1="150" y1="30" x2="238" y2="215" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#A81384" />
+                <stop offset="55%" stopColor="#720156" />
+                <stop offset="100%" stopColor="#4A0138" />
+              </linearGradient>
+              <linearGradient id={`catLilacHalo-${safeId}`} x1="140" y1="10" x2="240" y2="225" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#E6C3F7" stopOpacity="0.88" />
+                <stop offset="100%" stopColor="#F4E2FC" stopOpacity="0.55" />
+              </linearGradient>
+            </defs>
 
-          {/* Soft Pastel Lilac Organic Halos Extending Boldly Top-Right & Right */}
-          <circle
-            cx="188"
-            cy="46"
-            r="30"
-            fill={`url(#catLilacHalo-${safeId})`}
-            className="transition-transform duration-500 origin-center group-hover:scale-105"
-          />
-          <circle
-            cx="216"
-            cy="88"
-            r="12"
-            fill="#E3BCF6"
-            fillOpacity="0.65"
-          />
-          <path
-            d="M174 20 C222 44 246 92 238 148 C232 194 202 226 150 238 C182 216 206 184 212 142 C218 98 206 54 174 20 Z"
-            fill={`url(#catLilacHalo-${safeId})`}
-          />
+            {/* Soft Pastel Lilac Organic Halos Extending Boldly Top-Right & Right */}
+            <circle
+              cx="188"
+              cy="46"
+              r="30"
+              fill={`url(#catLilacHalo-${safeId})`}
+            />
+            <circle
+              cx="216"
+              cy="88"
+              r="12"
+              fill="#E3BCF6"
+              fillOpacity="0.7"
+            />
+            <path
+              d="M174 20 C222 44 246 92 238 148 C232 194 202 226 150 238 C182 216 206 184 212 142 C218 98 206 54 174 20 Z"
+              fill={`url(#catLilacHalo-${safeId})`}
+            />
 
-          {/* Bold Sculpted #720156 Purple Crescent Swooshes Hugging Outer Right & Bottom-Right */}
-          <path
-            d="M182 40 C216 62 234 98 232 136 C224 106 208 74 182 50 Z"
-            fill={`url(#catPurpleSwoosh-${safeId})`}
-          />
-          <path
-            d="M224 150 C228 182 206 216 172 228 C190 208 202 184 206 158 C208 146 220 140 224 150 Z"
-            fill={`url(#catPurpleSwoosh-${safeId})`}
-          />
+            {/* Bold Sculpted #720156 Purple Crescent Swooshes Hugging Outer Ring */}
+            <path
+              d="M182 40 C216 62 234 98 232 136 C224 106 208 74 182 50 Z"
+              fill={`url(#catPurpleSwoosh-${safeId})`}
+            />
+            <path
+              d="M224 150 C228 182 206 216 172 228 C190 208 202 184 206 158 C208 146 220 140 224 150 Z"
+              fill={`url(#catPurpleSwoosh-${safeId})`}
+            />
 
-          {/* Delicate Outer Champagne-Gold Orbital Hairline Arcs */}
-          <path
-            d="M42 204 C10 166 4 108 24 62"
-            stroke="#DFB85A"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeOpacity="0.75"
-          />
-          <path
-            d="M196 36 C228 68 240 116 230 162"
-            stroke="#E5C56F"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            strokeOpacity="0.65"
-          />
+            {/* Delicate Outer Champagne-Gold Orbital Hairline Arcs */}
+            <path
+              d="M42 204 C10 166 4 108 24 62"
+              stroke="#DFB85A"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeOpacity="0.8"
+            />
+            <path
+              d="M196 36 C228 68 240 116 230 162"
+              stroke="#E5C56F"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeOpacity="0.75"
+            />
 
-          {/* Graceful Hugging Top-Left Metallic Gold Botanical Leaf Sprig */}
-          <path
-            d="M24 114 C14 88 20 58 40 34"
-            stroke="#C99A3B"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          {/* Leaf 1 (Top Tip) */}
-          <path
-            d="M34 50 C28 34 32 22 42 18 C47 30 43 42 34 50 Z"
-            fill={`url(#catLeafGold-${safeId})`}
-          />
-          {/* Leaf 2 (Upper Outer) */}
-          <path
-            d="M22 72 C7 64 3 52 10 44 C20 50 25 60 22 72 Z"
-            fill={`url(#catLeafGold-${safeId})`}
-          />
-          {/* Leaf 3 (Mid Outer) */}
-          <path
-            d="M18 96 C4 92 -1 82 5 73 C14 77 20 86 18 96 Z"
-            fill={`url(#catLeafGold-${safeId})`}
-          />
-          {/* Leaf 4 (Inner Gold Accent Leaf) */}
-          <path
-            d="M29 66 C38 56 48 53 54 58 C47 67 38 69 29 66 Z"
-            fill="#F3D88B"
-          />
-          {/* Tiny Gold Sparkle Dot */}
-          <circle cx="14" cy="34" r="2.2" fill="#DFB85A" />
-        </svg>
+            {/* Graceful Hugging Metallic Gold Botanical Leaf Sprig */}
+            <path
+              d="M24 114 C14 88 20 58 40 34"
+              stroke="#C99A3B"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M34 50 C28 34 32 22 42 18 C47 30 43 42 34 50 Z"
+              fill={`url(#catLeafGold-${safeId})`}
+            />
+            <path
+              d="M22 72 C7 64 3 52 10 44 C20 50 25 60 22 72 Z"
+              fill={`url(#catLeafGold-${safeId})`}
+            />
+            <path
+              d="M18 96 C4 92 -1 82 5 73 C14 77 20 86 18 96 Z"
+              fill={`url(#catLeafGold-${safeId})`}
+            />
+            <path
+              d="M29 66 C38 56 48 53 54 58 C47 67 38 69 29 66 Z"
+              fill="#F3D88B"
+            />
 
-        {/* Crisp Multi-Tone Metallic Light-Gold Circular Bezel + Clean White Mat + Live Photo */}
+            {/* Orbiting 4-Point 24K Gold Star Sparkles */}
+            <path
+              d="M14 26L15.7 31.3L21 33L15.7 34.7L14 40L12.3 34.7L7 33L12.3 31.3L14 26Z"
+              fill="#FCE79D"
+            />
+            <path
+              d="M196 202L197.4 206.6L202 208L197.4 209.4L196 214L194.6 209.4L190 208L194.6 206.6L196 202Z"
+              fill="#E5B64C"
+            />
+            <circle cx="108" cy="4" r="2.2" fill="#FCE79D" />
+          </svg>
+        </div>
+
+        {/* Layer 2: Counter-Spinning Delicate Gold Mandala Dotted Orbit Ring */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[6px] sm:inset-[8px] animate-category-spin-reverse"
+          style={{ animationDelay: `-${index * 2.4}s` }}
+        >
+          <svg viewBox="0 0 220 220" fill="none" className="w-full h-full">
+            <circle
+              cx="110"
+              cy="110"
+              r="104"
+              stroke="#DFBE76"
+              strokeOpacity="0.65"
+              strokeWidth="1.2"
+              strokeDasharray="2.5 7.5"
+              strokeLinecap="round"
+            />
+            <rect x="108" y="3" width="4" height="4" transform="rotate(45 110 5)" fill="#E6B84C" />
+            <rect x="108" y="213" width="4" height="4" transform="rotate(45 110 215)" fill="#E6B84C" />
+            <rect x="3" y="108" width="4" height="4" transform="rotate(45 5 110)" fill="#C9962C" />
+            <rect x="213" y="108" width="4" height="4" transform="rotate(45 215 110)" fill="#C9962C" />
+          </svg>
+        </div>
+
+        {/* Layer 3: Spinning 24K Gold Conic Metallic Bezel + Upright White Mat + Portrait Photo */}
         <div className="relative z-10 w-full h-full p-[16px] sm:p-[18px]">
-          <div className="w-full h-full rounded-full p-[3.5px] bg-gradient-to-br from-[#FFF1BC] via-[#C9962C] via-60% to-[#F5DC8E] shadow-[0_14px_34px_rgba(114,1,86,0.16)] group-hover:shadow-[0_20px_44px_rgba(114,1,86,0.24)] transition-shadow duration-300">
-            <div className="w-full h-full rounded-full p-[3px] bg-white">
-              <div className="relative w-full h-full rounded-full overflow-hidden bg-[#F3E6FA] ring-1 ring-[#D6B676]/35">
+          <div className="relative w-full h-full rounded-full p-[4px] shadow-[0_14px_34px_rgba(114,1,86,0.16)] group-hover:shadow-[0_22px_48px_rgba(114,1,86,0.28)] transition-shadow duration-300">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full animate-category-bezel-spin"
+              style={{
+                animationDelay: `-${index * 1.8}s`,
+                background:
+                  'conic-gradient(from 0deg, #FFF3BE 0%, #C89226 22%, #FCE89C 48%, #9E6B12 72%, #FFF3BE 100%)',
+              }}
+            />
+            <div className="relative z-10 w-full h-full rounded-full p-[3px] bg-white">
+              <div className="relative w-full h-full rounded-full overflow-hidden bg-[#F3E6FA] ring-1 ring-[#D6B676]/45">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={imgSrc}
@@ -637,23 +685,25 @@ const CategoryCard = ({ cat }: { cat: Category }) => {
                   onError={() => {
                     if (imgSrc !== fallbackSrc) setImgSrc(fallbackSrc);
                   }}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.08]"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.09]"
                 />
+                {/* Soft Luminous Satin Gloss Overlay on Hover */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#3D0231]/20 via-transparent to-[#FFF8DB]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Clean, Crisp Luxury Category Name Pill */}
-      <div className="-mt-1 relative z-20 inline-flex items-center gap-2.5 pl-1.5 pr-4 sm:pr-5 py-1.5 rounded-full bg-white group-hover:bg-[#720156] border border-[#D6B676] group-hover:border-[#720156] shadow-[0_8px_22px_rgba(114,1,86,0.09)] group-hover:shadow-[0_12px_28px_rgba(114,1,86,0.24)] transition-all duration-300 max-w-full">
+      {/* Royal Ivory & 24K Gold Category Name Pill */}
+      <div className="-mt-1.5 relative z-20 inline-flex items-center gap-2.5 pl-1.5 pr-4 sm:pr-5 py-1.5 rounded-full bg-gradient-to-b from-white to-[#FFFBF2] group-hover:from-[#7B0A60] group-hover:to-[#4A0238] border-[1.4px] border-[#DFB968] group-hover:border-[#E7C065] shadow-[0_10px_24px_rgba(114,1,86,0.12)] group-hover:shadow-[0_14px_30px_rgba(114,1,86,0.28)] transition-all duration-300 max-w-full">
         <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-[#940872] via-[#720156] to-[#52013E] group-hover:from-[#FFF4CC] group-hover:via-[#EFE1BD] group-hover:to-[#D6B676] text-white group-hover:text-[#720156] flex items-center justify-center shrink-0 shadow-[0_3px_10px_rgba(114,1,86,0.28)] transition-all duration-300">
           <CategorySilhouetteIcon name={cat.name} />
         </span>
         <span className="font-sans font-semibold text-xs sm:text-[13.5px] tracking-[0.02em] text-[#2A0620] group-hover:text-[#FFFDF9] transition-colors whitespace-nowrap">
           {cat.name}
         </span>
-        <ChevronRight className="w-3.5 h-3.5 text-[#C99A3B] group-hover:text-[#EFE1BD] -ml-1 transition-transform duration-300 group-hover:translate-x-0.5 shrink-0" />
+        <ChevronRight className="w-3.5 h-3.5 text-[#C99A3B] group-hover:text-[#FCE8A8] -ml-1 transition-transform duration-300 group-hover:translate-x-0.5 shrink-0" />
       </div>
     </Link>
   );
@@ -1350,12 +1400,35 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================= */}
-      {/* 02. SHOP BY CATEGORY (EXACT REFERENCE CIRCLE ELEMENTOR STYLE)     */}
+      {/* 02. SHOP BY CATEGORY (SPINNING ROYAL BOUTIQUE MEDALLIONS)         */}
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative w-full bg-white py-10 sm:py-14 overflow-hidden"
+        className="relative w-full py-11 sm:py-16 overflow-hidden border-b border-[#EEDDBB]/80"
+        style={{
+          background:
+            'radial-gradient(ellipse 85% 75% at 50% 45%, #FFFFFF 0%, #FFFDF8 58%, #FAF1E3 100%)',
+        }}
       >
+        {/* Warm Golden Atelier Ambient Bokeh Orbs */}
+        <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0">
+          <span
+            className="absolute -top-10 left-[12%] w-72 h-72 rounded-full blur-3xl opacity-65 animate-atelier-orb"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(246,215,130,0.34) 0%, rgba(122,13,94,0.06) 62%, transparent 100%)',
+            }}
+          />
+          <span
+            className="hidden sm:block absolute -bottom-14 right-[10%] w-80 h-80 rounded-full blur-3xl opacity-60 animate-atelier-orb"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(235,198,120,0.32) 0%, rgba(122,13,94,0.06) 62%, transparent 100%)',
+              animationDelay: '2.5s',
+            }}
+          />
+        </div>
+
         {/* Flush Top-Left & Bottom-Right Golden Botanical Corner Filigree */}
         <div
           aria-hidden="true"
@@ -1397,7 +1470,7 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Dual-Tone "Shop by Category" Heading */}
-          <div className="royal-reveal flex flex-col items-center text-center mb-7 sm:mb-9">
+          <div className="royal-reveal flex flex-col items-center text-center mb-8 sm:mb-10">
             {/* Miniature 24K Gold Crown Flanked by Gold Hairlines */}
             <div className="flex items-center justify-center gap-3 w-full max-w-[210px] mb-1.5">
               <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE76] to-[#C8922E]" />
@@ -1437,6 +1510,10 @@ export default function HomePage() {
                 strokeLinecap="round"
               />
             </svg>
+
+            <p className="font-serif italic text-[13.5px] sm:text-[15.5px] font-medium text-[#5B2E48] mt-1.5">
+              Handpicked heritage silks, festive couture &amp; everyday elegance.
+            </p>
           </div>
 
           {/* 5-Column Category Circles Row with Clean Side Arrows */}
@@ -1451,7 +1528,7 @@ export default function HomePage() {
                     )
                   }
                   aria-label="Previous categories"
-                  className="hidden md:flex absolute left-0 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#720156] text-[#720156] hover:text-white border border-[#E5D4DF] shadow-sm items-center justify-center transition-colors cursor-pointer"
+                  className="hidden md:flex absolute left-0 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#720156] text-[#720156] hover:text-white border border-[#E2BF71] shadow-sm items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -1461,7 +1538,7 @@ export default function HomePage() {
                     setCatStartIndex((prev) => (prev + 1) % categories.length)
                   }
                   aria-label="Next categories"
-                  className="hidden md:flex absolute right-0 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#720156] text-[#720156] hover:text-white border border-[#E5D4DF] shadow-sm items-center justify-center transition-colors cursor-pointer"
+                  className="hidden md:flex absolute right-0 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#720156] text-[#720156] hover:text-white border border-[#E2BF71] shadow-sm items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -1502,20 +1579,20 @@ export default function HomePage() {
                     className="royal-reveal-zoom"
                     style={{ transitionDelay: `${70 + idx * 85}ms` }}
                   >
-                    <CategoryCard cat={cat} />
+                    <CategoryCard cat={cat} index={idx} />
                   </div>
                 ))}
               </div>
             )}
           </div>
 
-          <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
+          <div className="royal-reveal mt-9 sm:mt-11 flex justify-center" style={{ transitionDelay: '220ms' }}>
             <Link
               href="/shop"
-              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#720156] bg-white hover:bg-[#720156] text-[#68074D] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] shadow-sm transition-all duration-200"
+              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] shadow-[0_8px_20px_rgba(88,4,66,0.28)] transition-all duration-200"
             >
-              <span>View All</span>
-              <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
+              <span>View All Collections</span>
+              <ArrowRight className="w-4 h-4 text-[#FCE8A8] group-hover/view:translate-x-0.5 transition-transform" />
             </Link>
           </div>
         </div>

@@ -13,6 +13,7 @@ import {
   AlertCircle,
   Sparkles,
   ArrowRight,
+  Navigation,
 } from 'lucide-react';
 import { InnerPageBanner } from '@/components/layout/InnerPageBanner';
 
@@ -384,6 +385,92 @@ export default function ContactPage() {
             <span>Explore Open Roles</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
+        </div>
+
+        {/* Google Map View — Thoothukudi Boutique Location */}
+        <div id="boutique-map" className="space-y-6 pt-2">
+          <div className="text-center space-y-2 max-w-2xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#E2BF71] text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156]">
+              <MapPin className="w-3.5 h-3.5 text-[#C8942D]" />
+              <span>Visit Our Boutique</span>
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A0D3F]">
+              Find Us in{' '}
+              <span className="italic font-semibold text-[#5E0E4F]">Thoothukudi</span>
+            </h2>
+            <p className="font-serif italic text-sm text-[#4A3243]">
+              Step in to feel our handpicked silk weaves or get personalized custom blouse &amp; gown measurements in person.
+            </p>
+          </div>
+
+          <div className="rounded-[26px] bg-white border-[1.5px] border-[#E2BF71] shadow-[0_18px_42px_-10px_rgba(128,88,32,0.18)] overflow-hidden">
+            {/* Top Imperial Plum Boutique Address Header */}
+            <div
+              className="px-5 sm:px-8 py-4 sm:py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              style={{
+                background:
+                  'linear-gradient(135deg, #3D0231 0%, #5E044B 52%, #3D0231 100%)',
+              }}
+            >
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="w-11 h-11 rounded-full bg-white/10 border border-[#E7C065]/75 flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5 text-[#FCE8A8]" />
+                </div>
+                <div>
+                  <p className="font-serif text-base sm:text-lg font-bold text-white leading-tight">
+                    NALMARA FASHION — <span className="text-[#F6D782] italic">Thoothukudi Boutique</span>
+                  </p>
+                  <p className="text-xs text-[#EFE1BD] mt-0.5">
+                    Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi, Tamil Nadu 628008 • Open Daily 9:30 AM – 9:00 PM
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=NALMARA+FASHION+Q4R8%2B3FC+3rd+Mile+Near+Bus+Stop+Thoothukudi+628008"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="royal-btn-shine inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#F3D480] to-[#DFB24D] text-[#3D0231] border border-[#FFFDF8] text-xs font-extrabold uppercase tracking-wider shrink-0 hover:brightness-105 transition-all shadow-md"
+              >
+                <Navigation className="w-3.5 h-3.5" />
+                <span>Get Directions</span>
+              </a>
+            </div>
+
+            {/* Gleaming 24K Gold Hairline */}
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#B8801C] via-[#FFF0B5] to-[#B8801C]" />
+
+            {/* Interactive Google Maps Embed */}
+            <div className="relative w-full bg-[#FAF3E6]">
+              <iframe
+                title="NALMARA FASHION Thoothukudi Boutique Location"
+                src="https://maps.google.com/maps?q=NALMARA%20FASHION%2C%20Q4R8%2B3FC%2C%203rd%20Mile%2C%20Near%20Bus%20Stop%2C%20Thoothukudi%2C%20Tamil%20Nadu%20628008&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                className="w-full h-[340px] sm:h-[420px] lg:h-[460px] border-0 block"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+
+            {/* Bottom Champagne Quick-Info Bar */}
+            <div className="bg-[#FAF3E6] border-t border-[#E2BF71]/70 px-5 sm:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 font-sans font-semibold text-[#5B2E48]">
+                <span>Near 3rd Mile Bus Stop</span>
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#C8942D]" />
+                <span>Walk-In Custom Measurements</span>
+                <span className="w-1.5 h-1.5 rotate-45 bg-[#C8942D]" />
+                <span>Open All 7 Days</span>
+              </div>
+
+              <a
+                href="tel:+916383163609"
+                className="inline-flex items-center gap-1.5 font-sans font-bold text-[#720156] hover:text-[#4A0D3F] transition-colors shrink-0"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                <span>Call Boutique: +91 63831 63609</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </div>

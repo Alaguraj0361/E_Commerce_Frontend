@@ -669,6 +669,40 @@
   animation: whatsappFloat 3.6s ease-in-out infinite;
 }
 
+/* Shop by Category Multi-Layer Orbital Spinning Animations */
+@keyframes categoryOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes categoryOrbitReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-category-spin {
+  animation: categoryOrbitSpin 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-category-spin-reverse {
+  animation: categoryOrbitReverse 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-category-bezel-spin {
+  animation: categoryOrbitSpin 9s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-atelier-mannequin,
   .animate-atelier-machine,
@@ -693,6 +727,9 @@
   .animate-whatsapp-pulse,
   .animate-whatsapp-ring,
   .animate-whatsapp-float,
+  .animate-category-spin,
+  .animate-category-spin-reverse,
+  .animate-category-bezel-spin,
   .boutique-sparkle-pop,
   .boutique-ripple-pop {
     animation: none !important;

@@ -11,6 +11,7 @@ import {
   X,
   LogOut,
   ChevronDown,
+  ChevronRight,
   Search,
   Sparkles,
 } from 'lucide-react';
@@ -18,7 +19,28 @@ import { useCartStore } from '../../store/cartStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 import { useAuthStore } from '../../store/authStore';
 import { useCategoryStore } from '../../store/categoryStore';
-import { STITCHING_MENU_GROUPS } from '../../data/stitchingServicesData';
+import {
+  STITCHING_MENU_GROUPS,
+  type StitchingGroupId,
+} from '../../data/stitchingServicesData';
+
+const STITCHING_GROUP_VISUALS: Record<
+  StitchingGroupId,
+  { image: string; objectPos: string }
+> = {
+  'blouse-varieties': {
+    image: '/images/nalmara/stitching_card_blouse.jpg',
+    objectPos: 'object-[center_18%]',
+  },
+  'traditional-party-wear': {
+    image: '/images/nalmara/stitching_card_ethnic.jpg',
+    objectPos: 'object-[center_14%]',
+  },
+  'childrens-wear': {
+    image: '/images/nalmara/stitching_card_kids.jpg',
+    objectPos: 'object-[center_12%]',
+  },
+};
 
 const ANNOUNCEMENTS = [
   'Free Pan-India Delivery Above ₹2,999 • Express Tamil Nadu Shipping',
@@ -232,61 +254,158 @@ export const Navbar = () => {
                 <ChevronDown className="w-3.5 h-3.5 text-[#8A7582] group-hover:text-[#720156] group-hover:rotate-180 transition-all" />
               </Link>
               <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <div className="w-[690px] xl:w-[750px] rounded-[22px] bg-[#FFFDF8] border-[1.5px] border-[#E2BF71] shadow-[0_22px_50px_rgba(74,13,63,0.18)] overflow-hidden">
-                  {/* Top Overview Link Bar */}
-                  <Link
-                    href="/stitching-services"
-                    className="flex items-center justify-between px-5 py-3 bg-gradient-to-r from-[#4A0238] via-[#66044E] to-[#3D0231] border-b border-[#E7C065]/75 text-white hover:brightness-110 transition-all"
+                <div
+                  className="w-[780px] xl:w-[860px] rounded-[26px] border-[1.6px] border-[#DFB968] shadow-[0_28px_70px_-10px_rgba(61,2,49,0.34)] overflow-hidden"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, #FFFDF9 0%, #FAF1DF 100%)',
+                  }}
+                >
+                  {/* Royal Plum Velvet Top Header Bar */}
+                  <div
+                    className="flex items-center justify-between px-6 py-4 text-white"
+                    style={{
+                      background:
+                        'linear-gradient(135deg, #3D0231 0%, #5E044B 52%, #3D0231 100%)',
+                    }}
                   >
-                    <span className="font-serif text-sm font-bold tracking-wide text-[#FCE8A8]">
-                      All Custom Stitching Studios (15 Bespoke Pages)
-                    </span>
-                    <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-white bg-white/10 border border-[#E7C065]/70 px-3 py-1 rounded-full">
-                      Explore All →
-                    </span>
-                  </Link>
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-10 h-10 rounded-full bg-white/10 border border-[#E7C065]/75 flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(0,0,0,0.22)]">
+                        <svg viewBox="0 0 60 34" fill="none" className="w-6 h-auto" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="navStitchCrownGold" x1="30" y1="3" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stopColor="#FFF4C4" />
+                              <stop offset="50%" stopColor="#E6B84C" />
+                              <stop offset="100%" stopColor="#B57E1A" />
+                            </linearGradient>
+                          </defs>
+                          <path
+                            d="M11 26L6.5 11.5L18.5 18.5L24 8.5L30 17L36 8.5L41.5 18.5L53.5 11.5L49 26H11Z"
+                            fill="url(#navStitchCrownGold)"
+                          />
+                          <rect x="11.5" y="27.5" width="37" height="3.2" rx="1.6" fill="url(#navStitchCrownGold)" />
+                          <circle cx="30" cy="5.5" r="2.2" fill="#FFF4C4" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h3 className="font-serif text-[17px] font-bold tracking-wide text-white leading-tight">
+                          Bespoke Custom Stitching{' '}
+                          <span className="italic font-semibold text-[#F6D782]">Atelier</span>
+                        </h3>
+                        <p className="text-[11px] font-sans text-[#EFE1BD] mt-0.5 tracking-wide">
+                          15 Tailoring Studios • Precision Fit Guaranteed
+                        </p>
+                      </div>
+                    </div>
 
-                  {/* 3-Column Section-Based Stitching Sub-Pages */}
+                    <Link
+                      href="/stitching-services"
+                      className="royal-btn-shine inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#F3D480] to-[#DFB24D] text-[#3D0231] border border-[#FFFDF9] text-[11px] font-sans font-extrabold uppercase tracking-wider shadow-[0_6px_18px_rgba(226,191,113,0.4)] hover:brightness-105 transition-all"
+                    >
+                      <span>Explore All</span>
+                      <ChevronRight className="w-3.5 h-3.5 stroke-[2.6]" />
+                    </Link>
+                  </div>
+
+                  {/* Gleaming 24K Gold Header Divider */}
+                  <div className="h-[2px] w-full bg-gradient-to-r from-[#B8801C] via-[#FFF0B5] to-[#B8801C]" />
+
+                  {/* 3 Illustrated Studio Cards */}
                   <div className="grid grid-cols-3 gap-4 p-4 xl:p-5">
-                    {STITCHING_MENU_GROUPS.map((grp) => (
-                      <div
-                        key={grp.groupId}
-                        className="rounded-2xl bg-white border border-[#E6C574]/65 p-3.5 space-y-2.5"
-                      >
-                        <div className="pb-2 border-b border-[#E6C574]/45">
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-5 h-5 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[#FCE8A8] text-[9.5px] font-extrabold flex items-center justify-center shrink-0">
+                    {STITCHING_MENU_GROUPS.map((grp) => {
+                      const visual = STITCHING_GROUP_VISUALS[grp.groupId];
+                      return (
+                        <div
+                          key={grp.groupId}
+                          className="rounded-[20px] bg-white border-[1.3px] border-[#E2BF71]/85 shadow-[0_10px_26px_-8px_rgba(128,88,32,0.14)] overflow-hidden flex flex-col"
+                        >
+                          {/* Illustrated Top Studio Header */}
+                          <Link
+                            href={grp.defaultHref}
+                            className="relative h-[92px] w-full overflow-hidden block group/studio"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={visual.image}
+                              alt={grp.title}
+                              className={`w-full h-full object-cover ${visual.objectPos} group-hover/studio:scale-105 transition-transform duration-500`}
+                            />
+                            <div
+                              className="absolute inset-0"
+                              style={{
+                                background:
+                                  'linear-gradient(180deg, rgba(61,2,49,0.28) 0%, rgba(61,2,49,0.68) 48%, rgba(43,0,33,0.95) 100%)',
+                              }}
+                            />
+                            <span className="absolute top-2.5 left-3 inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-b from-[#FFF6D6] via-[#F3D480] to-[#DFB24D] border border-[#FFFDF9] text-[#3D0231] text-[10px] font-sans font-extrabold shadow-sm">
                               {grp.badgeNum}
                             </span>
-                            <span className="font-serif text-[13.5px] font-bold text-[#4A0D3F] leading-tight">
-                              {grp.title}
-                            </span>
-                          </div>
-                          <p className="text-[9.5px] font-sans font-bold tracking-[0.16em] text-[#9A7228] uppercase mt-1">
-                            {grp.subtitle}
-                          </p>
-                        </div>
+                            <div className="absolute inset-x-3 bottom-2.5">
+                              <span className="block font-serif text-[14.5px] font-bold text-white leading-tight drop-shadow-xs">
+                                {grp.title}
+                              </span>
+                              <span className="block text-[9px] font-sans font-bold tracking-[0.18em] text-[#FCE8A8] uppercase mt-0.5">
+                                {grp.subtitle}
+                              </span>
+                            </div>
+                          </Link>
 
-                        <div className="space-y-1">
-                          {grp.items.map((item) => {
-                            const isItemActive = pathname === item.href;
-                            return (
-                              <Link
-                                key={item.slug}
-                                href={item.href}
-                                className={`block px-2.5 py-1.5 rounded-lg text-[12px] font-medium transition-colors ${
-                                  isItemActive
-                                    ? 'bg-gradient-to-r from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] font-semibold'
-                                    : 'text-[#2B1726] hover:bg-[#FAF3E6] hover:text-[#720156]'
-                                }`}
-                              >
-                                {item.label}
-                              </Link>
-                            );
-                          })}
+                          {/* Tailoring Service Links */}
+                          <div className="p-2.5 space-y-1 flex-1 bg-white">
+                            {grp.items.map((item) => {
+                              const isItemActive = pathname === item.href;
+                              return (
+                                <Link
+                                  key={item.slug}
+                                  href={item.href}
+                                  className={`group/item flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-[12px] font-medium transition-all border ${
+                                    isItemActive
+                                      ? 'bg-gradient-to-r from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] border-[#E7C065]/80 font-semibold shadow-xs'
+                                      : 'text-[#2B1726] border-transparent hover:bg-[#FAF3E6] hover:text-[#720156] hover:border-[#E2BF71]/55'
+                                  }`}
+                                >
+                                  <span className="flex items-center gap-2 min-w-0">
+                                    <span
+                                      className={`w-1.5 h-1.5 rotate-45 shrink-0 transition-colors ${
+                                        isItemActive
+                                          ? 'bg-[#FCE8A8]'
+                                          : 'bg-[#D6A43D] group-hover/item:bg-[#720156]'
+                                      }`}
+                                    />
+                                    <span className="leading-snug">{item.label}</span>
+                                  </span>
+                                  <ChevronRight
+                                    className={`w-3.5 h-3.5 shrink-0 transition-all ${
+                                      isItemActive
+                                        ? 'text-[#FCE8A8] opacity-100'
+                                        : 'text-[#C8942D] opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0'
+                                    }`}
+                                  />
+                                </Link>
+                              );
+                            })}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
+                  </div>
+
+                  {/* Bottom Royal Tailoring Assurance Strip */}
+                  <div className="bg-[#F7EBD5] border-t border-[#E2BF71]/70 px-5 py-2.5 flex items-center justify-between gap-4 text-[11px]">
+                    <div className="flex items-center gap-2.5 font-sans font-semibold text-[#5B2E48]">
+                      <span>Custom Measurements</span>
+                      <span className="w-1.5 h-1.5 rotate-45 bg-[#C8942D]" />
+                      <span>Pure Mulmul Lining</span>
+                      <span className="w-1.5 h-1.5 rotate-45 bg-[#C8942D]" />
+                      <span>WhatsApp Fit Support</span>
+                    </div>
+                    <Link
+                      href="/stitching-services"
+                      className="inline-flex items-center gap-1 font-sans font-bold text-[#6B0652] hover:text-[#3D0231] transition-colors shrink-0"
+                    >
+                      <span>Book Stitching Consultation</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                 </div>
               </div>
