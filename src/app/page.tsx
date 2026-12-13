@@ -103,25 +103,27 @@ const HERO_SHOWCASE_ITEMS = [
     description:
       'Graceful floor-length gown featuring intricate gold embroidery.',
     sizes: ['S', 'M', 'L', 'XL'],
-    image: '/images/nalmara/hero_imperial_bg.jpg',
+    image: '/images/nalmara/hero_slide_1_purple_gown.jpg',
+    imagePosition: 'object-[78%_top] sm:object-[74%_top] md:object-center lg:object-right-top',
     slug: 'imperial-velvet-party-wear-gown',
     sku: 'NLM-384276-943',
     highlights: ['Gold Zari Yoke', 'Custom Tailored', 'Full Lining'],
   },
   {
     id: 'hero-2',
-    eyebrow: 'Bridal Atelier',
-    name: 'Bridal Zardozi Lehenga Choli',
-    titleMain: 'Bridal Zardozi',
-    titleAccent: 'Lehenga Choli',
-    price: 5499,
+    eyebrow: 'Kids Party Edit',
+    name: 'Butterfly Party Gown',
+    titleMain: 'Butterfly',
+    titleAccent: 'Party Gown',
+    price: 399,
     description:
-      'Handcrafted festive lehenga choli finished with rich zari borders and organza dupatta.',
-    sizes: ['S', 'M', 'L', 'XL'],
-    image: '/images/nalmara/hero_imperial_bg.jpg',
-    slug: 'bridal-zardozi-lehenga-choli',
-    sku: 'NLM-384276-944',
-    highlights: ['Hand Zardozi', 'Organza Dupatta', 'Tailored Fit'],
+      'Adorable butterfly design finished with delicate floral appliqué and soft cotton lining.',
+    sizes: ['1-2Y', '2-3Y', '3-4Y', '4-5Y'],
+    image: '/images/nalmara/hero_slide_2_kids_frock.jpg',
+    imagePosition: 'object-[74%_center] sm:object-[70%_center] md:object-center',
+    slug: 'butterfly-gown',
+    sku: 'NLM-KIDS-399',
+    highlights: ['Floral Appliqué', 'Soft Lining', 'Party Ready'],
   },
   {
     id: 'hero-3',
@@ -134,24 +136,26 @@ const HERO_SHOWCASE_ITEMS = [
       'Refined silk-blend kurti with woven gold motifs and matching tailored trousers.',
     sizes: ['S', 'M', 'L', 'XL'],
     image: '/images/nalmara/hero_imperial_bg.jpg',
+    imagePosition: 'object-[76%_top] sm:object-[72%_top] md:object-center lg:object-right-top',
     slug: 'emerald-silk-festive-kurti-set',
     sku: 'NLM-384276-945',
     highlights: ['Woven Gold Motifs', 'Silk Blend', 'Comfort Fit'],
   },
   {
     id: 'hero-4',
-    eyebrow: 'Kids Party Edit',
-    name: 'Butterfly Party Gown',
-    titleMain: 'Butterfly',
-    titleAccent: 'Party Gown',
-    price: 399,
+    eyebrow: 'Bridal Atelier',
+    name: 'Bridal Zardozi Lehenga Choli',
+    titleMain: 'Bridal Zardozi',
+    titleAccent: 'Lehenga Choli',
+    price: 5499,
     description:
-      'Adorable butterfly design finished with delicate floral appliqué and soft cotton lining.',
-    sizes: ['1-2Y', '2-3Y', '3-4Y', '4-5Y'],
+      'Handcrafted festive lehenga choli finished with rich zari borders and organza dupatta.',
+    sizes: ['S', 'M', 'L', 'XL'],
     image: '/images/nalmara/hero_imperial_bg.jpg',
-    slug: 'butterfly-gown',
-    sku: 'NLM-KIDS-399',
-    highlights: ['Floral Appliqué', 'Soft Lining', 'Party Ready'],
+    imagePosition: 'object-[76%_top] sm:object-[72%_top] md:object-center lg:object-right-top',
+    slug: 'bridal-zardozi-lehenga-choli',
+    sku: 'NLM-384276-944',
+    highlights: ['Hand Zardozi', 'Organza Dupatta', 'Tailored Fit'],
   },
 ];
 
@@ -1171,15 +1175,20 @@ export default function HomePage() {
           trackHeroDrag: true,
         })}
       >
-        {/* Full-Bleed Hero Background Image (Model Right, Open Glowing Canvas Left on All Screens) */}
-        <Image
-          src="/images/nalmara/hero_imperial_bg.jpg"
-          alt={activeHeroItem.name}
-          fill
-          priority
-          unoptimized
-          className="object-cover object-[76%_top] sm:object-[72%_top] md:object-center lg:object-right-top select-none"
-        />
+        {/* Full-Bleed Crossfading Hero Slide Images (Model Right, Open Glowing Canvas Left) */}
+        {HERO_SHOWCASE_ITEMS.map((item, idx) => (
+          <Image
+            key={item.id}
+            src={item.image}
+            alt={item.name}
+            fill
+            priority={idx === 0}
+            unoptimized
+            className={`object-cover ${item.imagePosition} select-none transition-opacity duration-700 ease-out ${
+              idx === currentHeroSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+          />
+        ))}
 
         {/* Soft Left Cream-Gold Veil for Crisp Legibility on Mobile & Desktop */}
         <div
