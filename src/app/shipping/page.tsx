@@ -202,7 +202,7 @@ export default function ShippingPage() {
                 Need to Change Your Delivery Address?
               </h4>
               <p>
-                If you made a mistake in your address or pincode, please call or WhatsApp our Thoothukudi store team immediately at <strong className="text-[#4A0D3F]">6383163609 | 7871207631</strong> before the parcel is dispatched.
+                If you made a mistake in your address or pincode, please call or WhatsApp our Thoothukudi store team immediately at <strong className="text-[#4A0D3F]">7871207631</strong> before the parcel is dispatched.
               </p>
             </div>
           </div>
@@ -214,7 +214,7 @@ export default function ShippingPage() {
                 Need Urgent Next-Day Delivery for a Function or Wedding?
               </h4>
               <p className="text-xs sm:text-sm text-[#EFE1BD] font-normal">
-                Call or WhatsApp us at 6383163609 for priority same-day dispatch from Thoothukudi.
+                Call or WhatsApp us at 7871207631 for priority same-day dispatch from Thoothukudi.
               </p>
             </div>
             <Link

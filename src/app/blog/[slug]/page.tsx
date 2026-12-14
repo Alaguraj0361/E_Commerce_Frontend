@@ -103,7 +103,15 @@ export default async function BlogDetailPage({
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href="https://wa.me/916383163609?text=Hello%20NALMARA%20FASHION,%20I%20would%20like%20saree%20styling%20guidance"
+                href={`https://wa.me/${
+                  article.relatedCategoryHref.startsWith('/stitching-services')
+                    ? '916383163609'
+                    : '917871207631'
+                }?text=${encodeURIComponent(
+                  article.relatedCategoryHref.startsWith('/stitching-services')
+                    ? 'Hello NALMARA FASHION, I have a custom stitching or saree pre-pleating enquiry'
+                    : 'Hello NALMARA FASHION, I would like saree styling guidance'
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#F3D480] to-[#DFB24D] text-[#3D0231] border border-[#E2BF71] text-xs font-bold"

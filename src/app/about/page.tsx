@@ -498,7 +498,8 @@ export default function AboutPage() {
             </h2>
             <p className="text-sm text-[#EFE1BD] leading-relaxed">
               Explore our online collections, book bespoke tailoring, or connect with our Thoothukudi team on WhatsApp at{' '}
-              <strong className="text-[#FFF3CC]">+91 63831 63609</strong>.
+              <strong className="text-[#FFF3CC]">+91 78712 07631</strong> (or{' '}
+              <strong className="text-[#FFF3CC]">+91 63831 63609</strong> for custom stitching).
             </p>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#E7C065]/55 text-[11px] font-semibold text-[#FCE8A8]">
               <MapPin className="w-3.5 h-3.5 text-[#E7C065] shrink-0" />
@@ -515,7 +516,7 @@ export default function AboutPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="https://wa.me/916383163609?text=Hello%20NALMARA%20FASHION,%20I%20would%20like%20to%20explore%20your%20sarees%20and%20stitching%20services"
+              href="https://wa.me/917871207631?text=Hello%20NALMARA%20FASHION,%20I%20would%20like%20to%20explore%20your%20sarees%20and%20collections"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-[#FCE8A8] border border-[#E7C065]/75 font-semibold text-xs sm:text-sm transition-colors"

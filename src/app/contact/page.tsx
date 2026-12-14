@@ -87,7 +87,7 @@ export default function ContactPage() {
       >
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="https://wa.me/916383163609?text=Hello%20NALMARA%20FASHION,%20I%20have%20an%20enquiry"
+            href="https://wa.me/917871207631?text=Hello%20NALMARA%20FASHION,%20I%20have%20an%20enquiry"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#FFF6D6] via-[#F3D480] to-[#DFB24D] hover:brightness-105 text-[#3D0231] border border-[#FFFDF8] font-bold text-xs sm:text-sm transition-all shadow-md"
@@ -96,11 +96,11 @@ export default function ContactPage() {
             <span>Chat on WhatsApp</span>
           </a>
           <a
-            href="tel:+916383163609"
+            href="tel:+917871207631"
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-[#FCE8A8] border border-[#E7C065]/65 font-semibold text-xs sm:text-sm transition-colors"
           >
             <Phone className="w-3.5 h-3.5 shrink-0" />
-            <span>Call +91 63831 63609</span>
+            <span>Call +91 78712 07631</span>
           </a>
         </div>
       </InnerPageBanner>
@@ -127,28 +127,50 @@ export default function ContactPage() {
                 <div className="w-11 h-11 rounded-xl bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[#FFF3CC] flex items-center justify-center flex-shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-2 flex-1">
                   <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7228] font-bold">
                     Phone &amp; WhatsApp
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#4A0D3F]">
-                    <a href="tel:+916383163609" className="hover:text-[#720156] transition-colors">
-                      +91 63831 63609
-                    </a>
-                    <span className="text-[#E2BF71]">|</span>
-                    <a href="tel:+917871207631" className="hover:text-[#720156] transition-colors">
-                      +91 78712 07631
-                    </a>
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                      <div>
+                        <span className="text-[10.5px] uppercase tracking-wider font-bold text-[#720156] block">
+                          Boutique &amp; Orders
+                        </span>
+                        <a href="tel:+917871207631" className="font-bold text-[#4A0D3F] hover:text-[#720156] transition-colors">
+                          +91 78712 07631
+                        </a>
+                      </div>
+                      <a
+                        href="https://wa.me/917871207631?text=Hello%20NALMARA%20FASHION,%20I%20would%20like%20to%20enquire%20about%20your%20collections."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold hover:underline"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm pt-1.5 border-t border-[#E2BF71]/40">
+                      <div>
+                        <span className="text-[10.5px] uppercase tracking-wider font-bold text-[#720156] block">
+                          Custom Stitching
+                        </span>
+                        <a href="tel:+916383163609" className="font-bold text-[#4A0D3F] hover:text-[#720156] transition-colors">
+                          +91 63831 63609
+                        </a>
+                      </div>
+                      <a
+                        href="https://wa.me/916383163609?text=Hello%20NALMARA%20FASHION,%20I%20have%20a%20custom%20stitching%20enquiry."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold hover:underline"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>WhatsApp Stitching</span>
+                      </a>
+                    </div>
                   </div>
-                  <a
-                    href="https://wa.me/916383163609?text=Hello%20NALMARA%20FASHION,%20I%20would%20like%20to%20see%20your%20saree%20collections."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold hover:underline pt-0.5"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>Chat on WhatsApp</span>
-                  </a>
                 </div>
               </div>
 
@@ -463,11 +485,11 @@ export default function ContactPage() {
               </div>
 
               <a
-                href="tel:+916383163609"
+                href="tel:+917871207631"
                 className="inline-flex items-center gap-1.5 font-sans font-bold text-[#720156] hover:text-[#4A0D3F] transition-colors shrink-0"
               >
                 <Phone className="w-3.5 h-3.5" />
-                <span>Call Boutique: +91 63831 63609</span>
+                <span>Call Boutique: +91 78712 07631</span>
               </a>
             </div>
           </div>

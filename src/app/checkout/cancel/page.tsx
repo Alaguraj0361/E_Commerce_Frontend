@@ -60,12 +60,12 @@ export default function CheckoutCancelPage() {
             <MessageCircle className="w-3.5 h-3.5 text-[#720156]" />
             <span>Need help? WhatsApp Support: </span>
             <a
-              href="https://wa.me/916383163609"
+              href="https://wa.me/917871207631"
               target="_blank"
               rel="noreferrer"
               className="font-bold text-[#4A0D3F] underline hover:text-[#720156]"
             >
-              +91 63831 63609
+              +91 78712 07631
             </a>
           </div>
         </div>

@@ -55,7 +55,8 @@ export function resolveMediaUrl(rawUrl?: string, fallback: string = '/images/nal
   return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
 }
 
-export const NALMARA_WHATSAPP_NUMBER = '916383163609';
+export const NALMARA_WHATSAPP_NUMBER = '917871207631';
+export const NALMARA_STITCHING_WHATSAPP_NUMBER = '916383163609';
 
 export function getProductEffectiveStock(product: {
   stock?: number;

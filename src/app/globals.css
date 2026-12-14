@@ -742,6 +742,379 @@
   animation: luxurySparkleTwinkle 4.4s ease-in-out infinite;
 }
 
+/* ================================================================= */
+/* SECTION-STRUCTURED UNIQUE ANIMATIONS ACROSS ALL HOMEPAGE SECTIONS */
+/* ================================================================= */
+
+/* 1. Our Stitching Services: Running Gold Thread Wave + Medallion Wheel */
+@keyframes stitchWaveRun {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -56;
+  }
+}
+
+@keyframes stitchMedallionBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.03);
+  }
+}
+
+@keyframes stitchRingSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-stitch-wave {
+  stroke-dasharray: 8 6;
+  animation: stitchWaveRun 3.2s linear infinite;
+}
+
+.animate-stitch-medallion {
+  animation: stitchMedallionBob 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-stitch-ring {
+  animation: stitchRingSpin 14s linear infinite;
+  will-change: transform;
+}
+
+/* 2. New Arrivals: Runway Levitation + Silk Top-Edge Glint */
+@keyframes arrivalRunwayFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes arrivalTopGlint {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-arrival-float {
+  animation: arrivalRunwayFloat 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-arrival-float:hover {
+  animation-play-state: paused;
+}
+
+.animate-arrival-glint {
+  animation: arrivalTopGlint 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* 3. Festive Collection: Palace Rim Glint Sweep, Diya Bokeh & Lookbook Badge */
+@keyframes festiveRimGlideL {
+  0%, 100% {
+    left: 14%;
+  }
+  50% {
+    left: 84%;
+  }
+}
+
+@keyframes festiveRimGlideR {
+  0%, 100% {
+    left: 82%;
+  }
+  50% {
+    left: 18%;
+  }
+}
+
+@keyframes festiveBokehDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(4px, -12px, 0) scale(1.15);
+    opacity: 0.95;
+  }
+}
+
+@keyframes festiveTagFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-festive-rim-top {
+  animation: festiveRimGlideL 7.5s ease-in-out infinite;
+}
+
+.animate-festive-rim-bottom {
+  animation: festiveRimGlideR 8.2s ease-in-out infinite;
+}
+
+.animate-festive-bokeh {
+  animation: festiveBokehDrift 5.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-festive-tag {
+  animation: festiveTagFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 4. Best Sellers: Royal Crown-Halo Perimeter Glow & Bottom Gold Ribbon */
+@keyframes bestsellerAuraPulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 8px 22px -10px rgba(216, 162, 56, 0.18);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 16px 32px -8px rgba(216, 162, 56, 0.36);
+  }
+}
+
+@keyframes bestsellerShimmerSweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-bestseller-aura {
+  animation: bestsellerAuraPulse 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bestseller-aura:hover {
+  animation-play-state: paused;
+}
+
+.animate-bestseller-ribbon {
+  animation: bestsellerShimmerSweep 5.4s linear infinite;
+  will-change: transform;
+}
+
+/* 5. Why Choose Us: 3D Medallion Luster Turn, Expanding Ring & Diamond Glint */
+@keyframes promiseMedallionLuster {
+  0%, 100% {
+    transform: perspective(400px) rotateY(-10deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(400px) rotateY(10deg) translateY(-4px);
+  }
+}
+
+@keyframes promiseRingPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+@keyframes promiseDiamondTwinkle {
+  0%, 100% {
+    transform: rotate(45deg) scale(0.85);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(45deg) scale(1.22);
+    opacity: 1;
+  }
+}
+
+.animate-promise-medallion {
+  animation: promiseMedallionLuster 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-promise-ring {
+  animation: promiseRingPulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-promise-diamond {
+  animation: promiseDiamondTwinkle 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* 6. Style Inspiration: Mughal Arch Liquid-Gold Trace, Pinnacle Jewel & Plaque Sway */
+@keyframes archGoldTrace {
+  0% {
+    stroke-dashoffset: 1060;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes archJewelPulse {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 1;
+  }
+}
+
+@keyframes archPlaqueFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.animate-arch-trace {
+  stroke-dasharray: 120 940;
+  animation: archGoldTrace 5.6s linear infinite;
+}
+
+.animate-arch-jewel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: archJewelPulse 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-arch-plaque {
+  animation: archPlaqueFloat 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 7. Loved by Our Customers: Rotating Avatar Ring, Sequential Stars & Quote Bob */
+@keyframes reviewAvatarSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reviewStarCascade {
+  0%, 70%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  35% {
+    transform: scale(1.24);
+    opacity: 1;
+  }
+}
+
+@keyframes reviewQuoteBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(2deg);
+  }
+}
+
+.animate-review-avatar-ring {
+  animation: reviewAvatarSpin 12s linear infinite;
+  will-change: transform;
+}
+
+.animate-star-cascade {
+  animation: reviewStarCascade 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-quote-bob {
+  animation: reviewQuoteBob 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 8. FAQ: Spark-Fan Radiance, Floating '?' Medallion & Answer Unfold */
+@keyframes faqSparkBurstL {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-4px, -3px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes faqSparkBurstR {
+  0%, 100% {
+    transform: scaleX(-1) translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleX(-1) translate3d(-4px, -3px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes faqMedallionFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes faqAnswerUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-faq-spark-left {
+  animation: faqSparkBurstL 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-faq-spark-right {
+  animation: faqSparkBurstR 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-faq-medallion {
+  animation: faqMedallionFloat 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-faq-unfold {
+  animation: faqAnswerUnfold 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-atelier-mannequin,
   .animate-atelier-machine,
@@ -771,6 +1144,30 @@
   .animate-category-bezel-spin,
   .animate-hero-dot-fill,
   .animate-luxury-twinkle,
+  .animate-stitch-wave,
+  .animate-stitch-medallion,
+  .animate-stitch-ring,
+  .animate-arrival-float,
+  .animate-arrival-glint,
+  .animate-festive-rim-top,
+  .animate-festive-rim-bottom,
+  .animate-festive-bokeh,
+  .animate-festive-tag,
+  .animate-bestseller-aura,
+  .animate-bestseller-ribbon,
+  .animate-promise-medallion,
+  .animate-promise-ring,
+  .animate-promise-diamond,
+  .animate-arch-trace,
+  .animate-arch-jewel,
+  .animate-arch-plaque,
+  .animate-review-avatar-ring,
+  .animate-star-cascade,
+  .animate-quote-bob,
+  .animate-faq-spark-left,
+  .animate-faq-spark-right,
+  .animate-faq-medallion,
+  .animate-faq-unfold,
   .boutique-sparkle-pop,
   .boutique-ripple-pop {
     animation: none !important;

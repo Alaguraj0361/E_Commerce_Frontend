@@ -33,7 +33,7 @@ const FAQ_DATA = [
     icon: ShoppingBag,
     question: 'Can I order directly on WhatsApp or see the saree on video call?',
     answer:
-      'Yes! You can message us on WhatsApp at 6383163609 or 7871207631. Our Thoothukudi store team will happily show you the saree in natural light on video call and help you place your order.',
+      'Yes! You can message us on WhatsApp at 7871207631. Our Thoothukudi store team will happily show you the saree in natural light on video call and help you place your order.',
   },
   {
     category: 'Orders & Tracking',
@@ -286,13 +286,13 @@ export default function FAQPage() {
               </h3>
               <p className="text-xs sm:text-sm text-[#EFE1BD] font-normal leading-relaxed">
                 Call or WhatsApp our shop team directly at{' '}
-                <span className="text-white font-bold">6383163609 &nbsp;|&nbsp; 7871207631</span> for quick help.
+                <span className="text-white font-bold">7871207631 (Boutique &amp; Orders) &nbsp;|&nbsp; 6383163609 (Stitching)</span> for quick help.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row md:flex-col gap-3 justify-end">
               <a
-                href="https://wa.me/916383163609"
+                href="https://wa.me/917871207631"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-b from-[#FCE69B] via-[#E2AE42] to-[#BE851E] text-[#2B0021] border border-[#FFF4C4] text-xs font-extrabold uppercase tracking-wider shadow-lg hover:brightness-105 transition-all"

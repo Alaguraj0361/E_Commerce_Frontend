@@ -21,7 +21,7 @@ export default function ReturnsPage() {
     {
       step: '01',
       title: 'Message Us Within 7 Days',
-      desc: 'Contact our WhatsApp support (6383163609) or go to My Orders within 7 days of receiving your parcel.',
+      desc: 'Contact our WhatsApp support (7871207631) or go to My Orders within 7 days of receiving your parcel.',
     },
     {
       step: '02',
@@ -208,7 +208,7 @@ export default function ReturnsPage() {
                 Need Help With an Exchange or Return?
               </h4>
               <p className="text-xs sm:text-sm text-[#EFE1BD] font-normal">
-                Message our Thoothukudi support team on WhatsApp (<strong className="text-white">6383163609 | 7871207631</strong>) for quick help.
+                Message our Thoothukudi support team on WhatsApp (<strong className="text-white">7871207631</strong>) for quick help.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">

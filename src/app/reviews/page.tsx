@@ -427,7 +427,7 @@ export default function ReviewsPage() {
             <span>Leave Us a Google Review</span>
           </a>
           <a
-            href="https://wa.me/916383163609?text=Hello%20NALMARA%20FASHION,%20I%20would%20like%20to%20shop%20your%20collections"
+            href="https://wa.me/917871207631?text=Hello%20NALMARA%20FASHION,%20I%20would%20like%20to%20shop%20your%20collections"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#FAF3E6] text-[#4A0D3F] border border-[#E2BF71] text-xs sm:text-sm font-semibold transition-all"

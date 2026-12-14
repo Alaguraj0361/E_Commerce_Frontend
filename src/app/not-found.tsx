@@ -65,13 +65,13 @@ export default function NotFound() {
 
           <div className="pt-4 border-t border-[#E6C574]/45 flex flex-wrap items-center justify-center gap-4 text-xs text-[#4A3243]">
             <a
-              href="https://wa.me/916383163609?text=Hello%20NALMARA%20FASHION,%20I%20need%20help%20finding%20a%20product%20or%20page"
+              href="https://wa.me/917871207631?text=Hello%20NALMARA%20FASHION,%20I%20need%20help%20finding%20a%20product%20or%20page"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:underline"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp Boutique Concierge (+91 63831 63609)</span>
+              <span>WhatsApp Boutique Concierge (+91 78712 07631)</span>
             </a>
             <span className="text-[#E2BF71]">•</span>
             <Link href="/sitemap" className="font-semibold text-[#720156] hover:underline">

@@ -442,7 +442,7 @@ const FAQ_ITEMS = [
     id: 2,
     question: 'Do you provide custom neck designs & WhatsApp measurement support?',
     answer:
-      'Yes! Share your reference neck designs, sleeve patterns, or sample garment measurements on WhatsApp (+91 63831 63609 | +91 78712 07631) and our master tailors in Thoothukudi will craft it to your exact fit.',
+      'Yes! Share your reference neck designs, sleeve patterns, or sample garment measurements on WhatsApp (+91 63831 63609) and our master tailors in Thoothukudi will craft it to your exact fit.',
     highlights: ['Video Call Support', 'Custom Neck & Sleeves', 'Exact Fit Guarantee'],
   },
   {
@@ -2009,6 +2009,15 @@ export default function HomePage() {
                         strokeWidth="3.2"
                         fill="none"
                       />
+                      <path
+                        d="M 0 8 C 95 44, 305 44, 400 8"
+                        stroke="#FFF4CC"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        className="animate-stitch-wave"
+                        style={{ animationDelay: `${groupIdx * 0.45}s` }}
+                        fill="none"
+                      />
                     </svg>
                   </Link>
 
@@ -2017,7 +2026,15 @@ export default function HomePage() {
                     <div>
                       {/* Overlapping Deep Plum Medallion Icon + Title & Gold Subtitle */}
                       <div className="flex items-start gap-3 mb-4 relative z-20">
-                        <div className="-mt-10 w-[62px] h-[62px] sm:w-[68px] sm:h-[68px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#A1147E_0%,#6D0852_58%,#3E032F_100%)] border-[2.5px] border-[#E7C26B] ring-[3px] ring-[#FFFDF9] shadow-[0_8px_20px_rgba(88,6,66,0.34)] flex items-center justify-center shrink-0 text-white group-hover:scale-105 transition-transform duration-300">
+                        <div
+                          className="relative -mt-10 w-[62px] h-[62px] sm:w-[68px] sm:h-[68px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#A1147E_0%,#6D0852_58%,#3E032F_100%)] border-[2.5px] border-[#E7C26B] ring-[3px] ring-[#FFFDF9] shadow-[0_8px_20px_rgba(88,6,66,0.34)] flex items-center justify-center shrink-0 text-white group-hover:scale-105 transition-transform duration-300 animate-stitch-medallion"
+                          style={{ animationDelay: `${groupIdx * 0.65}s` }}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -inset-[6px] rounded-full border border-dashed border-[#DFB658]/80 animate-stitch-ring"
+                            style={{ animationDelay: `-${groupIdx * 3}s` }}
+                          />
                           {groupIdx === 0 ? (
                             <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
                               <path d="M12.5 8.5L18 14L23.5 8.5L29.5 12L27.5 19L24.2 17.8V27.2H11.8V17.8L8.5 19L6.5 12L12.5 8.5Z" />
@@ -2425,9 +2442,18 @@ export default function HomePage() {
               {visibleNewArrivals.map((prod, idx) => (
                 <div
                   key={prod._id}
-                  className="royal-reveal atelier-card-sheen relative rounded-[22px] overflow-hidden"
-                  style={{ transitionDelay: `${80 + idx * 95}ms` }}
+                  className="royal-reveal atelier-card-sheen animate-arrival-float relative rounded-[22px] overflow-hidden"
+                  style={{ transitionDelay: `${80 + idx * 95}ms`, animationDelay: `${idx * 0.45}s` }}
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 inset-x-0 h-[2.5px] z-20 overflow-hidden"
+                  >
+                    <span
+                      className="block w-1/2 h-full bg-gradient-to-r from-transparent via-[#FCE8A8] to-transparent animate-arrival-glint"
+                      style={{ animationDelay: `${idx * 0.7}s` }}
+                    />
+                  </span>
                   <ProductCard product={prod} variant="royal" />
                 </div>
               ))}
@@ -2682,11 +2708,11 @@ export default function HomePage() {
           </svg>
 
           {/* Crisp Floating Bokeh Light Circles Around Outer Edges */}
-          <span className="absolute top-12 left-6 w-6 h-6 rounded-full bg-[#F8A5DF]/40 blur-[2px]" />
-          <span className="absolute top-28 left-3 w-3.5 h-3.5 rounded-full bg-[#FCE09B]/55 blur-[1px]" />
-          <span className="absolute bottom-14 left-4 w-5 h-5 rounded-full bg-[#F598D8]/35 blur-[2px]" />
-          <span className="absolute top-14 right-6 w-7 h-7 rounded-full bg-[#F8A5DF]/40 blur-[2px]" />
-          <span className="absolute bottom-16 right-4 w-5 h-5 rounded-full bg-[#FCD589]/45 blur-[2px]" />
+          <span className="absolute top-12 left-6 w-6 h-6 rounded-full bg-[#F8A5DF]/40 blur-[2px] animate-festive-bokeh" style={{ animationDelay: '0s' }} />
+          <span className="absolute top-28 left-3 w-3.5 h-3.5 rounded-full bg-[#FCE09B]/55 blur-[1px] animate-festive-bokeh" style={{ animationDelay: '1.1s' }} />
+          <span className="absolute bottom-14 left-4 w-5 h-5 rounded-full bg-[#F598D8]/35 blur-[2px] animate-festive-bokeh" style={{ animationDelay: '2.2s' }} />
+          <span className="absolute top-14 right-6 w-7 h-7 rounded-full bg-[#F8A5DF]/40 blur-[2px] animate-festive-bokeh" style={{ animationDelay: '0.6s' }} />
+          <span className="absolute bottom-16 right-4 w-5 h-5 rounded-full bg-[#FCD589]/45 blur-[2px] animate-festive-bokeh" style={{ animationDelay: '1.7s' }} />
         </div>
 
         {/* Metallic 24K Gold Rounded Frame Wrapper */}
@@ -2695,11 +2721,11 @@ export default function HomePage() {
             {/* Golden Rim Specular Sparkle Glints */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-[3.5px] left-[48%] -translate-x-1/2 w-32 h-[8px] rounded-full bg-[radial-gradient(ellipse_at_center,#FFFFFF_0%,#FDE99E_45%,transparent_80%)] opacity-95 blur-[1px]"
+              className="pointer-events-none absolute -top-[3.5px] left-[48%] -translate-x-1/2 w-32 h-[8px] rounded-full bg-[radial-gradient(ellipse_at_center,#FFFFFF_0%,#FDE99E_45%,transparent_80%)] opacity-95 blur-[1px] animate-festive-rim-top"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-[3.5px] left-[35%] -translate-x-1/2 w-32 h-[8px] rounded-full bg-[radial-gradient(ellipse_at_center,#FFFFFF_0%,#FDE99E_45%,transparent_80%)] opacity-95 blur-[1px]"
+              className="pointer-events-none absolute -bottom-[3.5px] left-[35%] -translate-x-1/2 w-32 h-[8px] rounded-full bg-[radial-gradient(ellipse_at_center,#FFFFFF_0%,#FDE99E_45%,transparent_80%)] opacity-95 blur-[1px] animate-festive-rim-bottom"
             />
 
             {/* Inner Rounded Golden Banner Card — Exact 450px Height */}
@@ -2741,7 +2767,7 @@ export default function HomePage() {
                 src="/images/nalmara/festive_purple_gold_filigree_bl.png"
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute -bottom-1 -left-1 z-[2] w-36 sm:w-48 lg:w-56 h-auto object-contain drop-shadow-[0_8px_16px_rgba(92,8,72,0.24)]"
+                className="pointer-events-none select-none absolute -bottom-1 -left-1 z-[2] w-36 sm:w-48 lg:w-56 h-auto object-contain drop-shadow-[0_8px_16px_rgba(92,8,72,0.24)] origin-bottom-left animate-royal-corner"
               />
 
               {/* Bottom-Center Mirrored Purple & Gold Filigree Accent */}
@@ -2750,11 +2776,11 @@ export default function HomePage() {
                 src="/images/nalmara/festive_purple_gold_filigree_bl.png"
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none select-none hidden lg:block absolute -bottom-1 left-[49%] -translate-x-1/2 z-[2] w-36 xl:w-40 h-auto object-contain scale-x-[-1] opacity-95 drop-shadow-[0_6px_14px_rgba(92,8,72,0.20)]"
+                className="pointer-events-none select-none hidden lg:block absolute -bottom-1 left-[49%] -translate-x-1/2 z-[2] w-36 xl:w-40 h-auto object-contain scale-x-[-1] opacity-95 drop-shadow-[0_6px_14px_rgba(92,8,72,0.20)] origin-bottom animate-royal-corner-slow"
               />
 
               {/* Floating Frosted Lookbook Editorial Tag (Bottom-Right) */}
-              <div className="hidden lg:flex items-center gap-3 absolute bottom-6 right-7 z-20 px-4 py-2 rounded-2xl bg-[#FFFDF8]/88 backdrop-blur-md border border-[#DFB85A]/80 shadow-[0_12px_28px_rgba(58,8,44,0.18)]">
+              <div className="hidden lg:flex items-center gap-3 absolute bottom-6 right-7 z-20 px-4 py-2 rounded-2xl bg-[#FFFDF8]/88 backdrop-blur-md border border-[#DFB85A]/80 shadow-[0_12px_28px_rgba(58,8,44,0.18)] animate-festive-tag">
                 <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0F6E42] via-[#0B5533] to-[#073B23] border-[1.5px] border-[#E7C26B] flex items-center justify-center shrink-0 shadow-inner">
                   <Sparkles className="w-3.5 h-3.5 text-[#FBE39B]" />
                 </span>
@@ -3097,9 +3123,18 @@ export default function HomePage() {
               {visibleBestSellers.map((prod, idx) => (
                 <div
                   key={prod._id}
-                  className="royal-reveal atelier-card-sheen relative rounded-[22px] overflow-hidden"
-                  style={{ transitionDelay: `${70 + idx * 80}ms` }}
+                  className="royal-reveal atelier-card-sheen animate-bestseller-aura relative rounded-[22px] overflow-hidden"
+                  style={{ transitionDelay: `${70 + idx * 80}ms`, animationDelay: `${idx * 0.6}s` }}
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-0 inset-x-0 h-[3px] z-20 overflow-hidden"
+                  >
+                    <span
+                      className="block w-1/2 h-full bg-gradient-to-r from-transparent via-[#F7DE8C] to-transparent animate-bestseller-ribbon"
+                      style={{ animationDelay: `${idx * 0.8}s` }}
+                    />
+                  </span>
                   <ProductCard product={prod} variant="bestseller" />
                 </div>
               ))}
@@ -3268,7 +3303,10 @@ export default function HomePage() {
                   key={`mobile-${item.title}`}
                   className="col-span-2 atelier-card-sheen relative bg-gradient-to-r from-[#FFFDF8] via-white to-[#FAF3E6] rounded-[18px] border-[1.3px] border-[#DFBC6D] shadow-[0_8px_20px_-6px_rgba(128,88,32,0.14)] px-4 py-3 text-left flex items-center gap-3.5 overflow-hidden"
                 >
-                  <div className="w-11 h-11 rounded-full bg-[radial-gradient(circle_at_35%_28%,#A3137F_0%,#6B0652_58%,#3D022E_100%)] border-2 border-[#E7C065] shadow-[0_6px_14px_rgba(94,8,74,0.26)] flex items-center justify-center text-white shrink-0 [&>svg]:w-5 [&>svg]:h-5">
+                  <div
+                    className="relative w-11 h-11 rounded-full bg-[radial-gradient(circle_at_35%_28%,#A3137F_0%,#6B0652_58%,#3D022E_100%)] border-2 border-[#E7C065] shadow-[0_6px_14px_rgba(94,8,74,0.26)] flex items-center justify-center text-white shrink-0 [&>svg]:w-5 [&>svg]:h-5 animate-promise-medallion"
+                    style={{ animationDelay: `${idx * 0.45}s` }}
+                  >
                     <WhyChooseMedallionIcon iconKey={item.key} />
                   </div>
                   <div className="min-w-0 flex-1 pr-2">
@@ -3294,7 +3332,10 @@ export default function HomePage() {
                   key={`mobile-${item.title}`}
                   className="atelier-card-sheen relative bg-gradient-to-b from-white to-[#FFFDF8] rounded-[18px] border-[1.3px] border-[#DFBC6D] shadow-[0_8px_20px_-6px_rgba(128,88,32,0.14)] px-3 pt-3.5 pb-4 text-center flex flex-col items-center overflow-hidden"
                 >
-                  <div className="w-11 h-11 rounded-full bg-[radial-gradient(circle_at_35%_28%,#A3137F_0%,#6B0652_58%,#3D022E_100%)] border-2 border-[#E7C065] shadow-[0_6px_14px_rgba(94,8,74,0.26)] flex items-center justify-center text-white mb-2 [&>svg]:w-5 [&>svg]:h-5">
+                  <div
+                    className="relative w-11 h-11 rounded-full bg-[radial-gradient(circle_at_35%_28%,#A3137F_0%,#6B0652_58%,#3D022E_100%)] border-2 border-[#E7C065] shadow-[0_6px_14px_rgba(94,8,74,0.26)] flex items-center justify-center text-white mb-2 [&>svg]:w-5 [&>svg]:h-5 animate-promise-medallion"
+                    style={{ animationDelay: `${idx * 0.45}s` }}
+                  >
                     <WhyChooseMedallionIcon iconKey={item.key} />
                   </div>
                   <h3 className="font-serif font-bold text-[13.5px] text-[#4E073E] leading-tight">
@@ -3333,19 +3374,29 @@ export default function HomePage() {
                 {/* Tiny Flanking Gold Sparkle Accents */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-4 left-4 text-[10px] text-[#E0B553] opacity-80"
+                  className="pointer-events-none absolute top-4 left-4 text-[10px] text-[#E0B553] opacity-80 animate-atelier-twinkle"
+                  style={{ animationDelay: `${idx * 0.4}s` }}
                 >
                   ✦
                 </span>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-4 right-4 text-[10px] text-[#E0B553] opacity-80"
+                  className="pointer-events-none absolute top-4 right-4 text-[10px] text-[#E0B553] opacity-80 animate-atelier-twinkle"
+                  style={{ animationDelay: `${idx * 0.4 + 1.2}s` }}
                 >
                   ✦
                 </span>
 
                 {/* Floating Royal Purple-Magenta Circular Medallion with 24K Gold Bezel */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-[78px] h-[78px] sm:w-[82px] sm:h-[82px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#A3137F_0%,#6B0652_58%,#3D022E_100%)] border-[3px] border-[#E7C065] ring-[2.5px] ring-white shadow-[0_10px_24px_rgba(94,8,74,0.30)] flex items-center justify-center text-white group-hover:scale-105 transition-transform duration-300">
+                <div
+                  className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-[78px] h-[78px] sm:w-[82px] sm:h-[82px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#A3137F_0%,#6B0652_58%,#3D022E_100%)] border-[3px] border-[#E7C065] ring-[2.5px] ring-white shadow-[0_10px_24px_rgba(94,8,74,0.30)] flex items-center justify-center text-white group-hover:scale-105 transition-transform duration-300 animate-promise-medallion"
+                  style={{ animationDelay: `${idx * 0.5}s` }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-1 rounded-full border border-[#E7C065]/75 animate-promise-ring"
+                    style={{ animationDelay: `${idx * 0.55}s` }}
+                  />
                   <WhyChooseMedallionIcon iconKey={item.key} />
                 </div>
 
@@ -3359,7 +3410,10 @@ export default function HomePage() {
                   {/* Mini Centered Gold Diamond Divider */}
                   <div className="flex items-center justify-center gap-2 my-2.5 w-full max-w-[110px]">
                     <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D6A43D]" />
-                    <span className="w-2 h-2 rotate-45 bg-gradient-to-br from-[#F7DE8C] via-[#D8A238] to-[#B07A18]" />
+                    <span
+                      className="w-2 h-2 rotate-45 bg-gradient-to-br from-[#F7DE8C] via-[#D8A238] to-[#B07A18] animate-promise-diamond"
+                      style={{ animationDelay: `${idx * 0.35}s` }}
+                    />
                     <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D6A43D]" />
                   </div>
 
@@ -3855,13 +3909,29 @@ export default function HomePage() {
                             strokeWidth="1.2"
                           />
                           <path
+                            d="M 7.5 300 L 7.5 77.5 C 7.5 45.8 34.8 36.6 62.4 29.4 C 88.8 22.3 108 14 120 5 C 132 14 151.2 22.3 177.6 29.4 C 205.2 36.6 232.5 45.8 232.5 77.5 L 232.5 300 Q 232.5 306.2 226.8 306.2 L 13.2 306.2 Q 7.5 306.2 7.5 300 Z"
+                            stroke="#FFF7D6"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            className="animate-arch-trace"
+                            style={{ animationDelay: `-${idx * 1.1}s` }}
+                            fill="none"
+                          />
+                          <path
                             d="M120 -6 L124.5 2.5 L131 1 L126.5 8.5 H113.5 L109 1 L115.5 2.5 Z"
                             fill={`url(#mughalGoldFrame-${idx})`}
                             stroke="#9A6612"
                             strokeWidth="0.8"
                             strokeLinejoin="round"
                           />
-                          <circle cx="120" cy="4.5" r="1.8" fill="#FFF7D6" />
+                          <circle
+                            cx="120"
+                            cy="4.5"
+                            r="1.8"
+                            fill="#FFF7D6"
+                            className="animate-arch-jewel"
+                            style={{ animationDelay: `${idx * 0.45}s` }}
+                          />
                         </svg>
 
                         {/* Subtle Floating Like Button */}
@@ -3894,7 +3964,8 @@ export default function HomePage() {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="-mt-6 relative z-20 w-[92%] px-3 py-2 rounded-full bg-gradient-to-b from-[#6F0956] via-[#4E043C] to-[#300124] hover:from-[#850C68] hover:to-[#420231] border-[1.8px] border-[#E7C065] ring-1 ring-inset ring-[#FCE8A6]/45 shadow-[0_8px_18px_rgba(68,4,52,0.34)] text-center transition-all"
+                          className="-mt-6 relative z-20 w-[92%] px-3 py-2 rounded-full bg-gradient-to-b from-[#6F0956] via-[#4E043C] to-[#300124] hover:from-[#850C68] hover:to-[#420231] border-[1.8px] border-[#E7C065] ring-1 ring-inset ring-[#FCE8A6]/45 shadow-[0_8px_18px_rgba(68,4,52,0.34)] text-center transition-all animate-arch-plaque"
+                          style={{ animationDelay: `${idx * 0.5}s` }}
                         >
                           <span className="block font-serif font-semibold text-[12px] sm:text-[13px] xl:text-[14px] text-[#FFFDF8] tracking-[0.01em] truncate">
                             {item.title}
@@ -3907,7 +3978,8 @@ export default function HomePage() {
                       ) : (
                         <Link
                           href={item.href}
-                          className="-mt-6 relative z-20 w-[92%] px-3 py-2 rounded-full bg-gradient-to-b from-[#6F0956] via-[#4E043C] to-[#300124] hover:from-[#850C68] hover:to-[#420231] border-[1.8px] border-[#E7C065] ring-1 ring-inset ring-[#FCE8A6]/45 shadow-[0_8px_18px_rgba(68,4,52,0.34)] text-center transition-all"
+                          className="-mt-6 relative z-20 w-[92%] px-3 py-2 rounded-full bg-gradient-to-b from-[#6F0956] via-[#4E043C] to-[#300124] hover:from-[#850C68] hover:to-[#420231] border-[1.8px] border-[#E7C065] ring-1 ring-inset ring-[#FCE8A6]/45 shadow-[0_8px_18px_rgba(68,4,52,0.34)] text-center transition-all animate-arch-plaque"
+                          style={{ animationDelay: `${idx * 0.5}s` }}
                         >
                           <span className="block font-serif font-semibold text-[12px] sm:text-[13px] xl:text-[14px] text-[#FFFDF8] tracking-[0.01em] truncate">
                             {item.title}
@@ -4225,7 +4297,12 @@ export default function HomePage() {
                   <div key={`mob-${rev._id}-${idx}`} className="w-full shrink-0 px-0.5">
                     <div className="atelier-card-sheen relative bg-white rounded-[22px] border-[1.5px] border-[#E2BF71] shadow-[0_12px_30px_-6px_rgba(128,88,32,0.14)] overflow-hidden flex flex-col justify-between h-full">
                       <div className="px-5 pt-5 pb-3 flex items-center gap-4">
-                        <div className="w-[74px] h-[74px] rounded-full p-[2.5px] bg-gradient-to-br from-[#FCE79D] via-[#D8A33A] to-[#B07A18] shadow-[0_4px_12px_rgba(176,123,26,0.22)] shrink-0">
+                        <div className="relative w-[74px] h-[74px] rounded-full p-[2.5px] bg-gradient-to-br from-[#FCE79D] via-[#D8A33A] to-[#B07A18] shadow-[0_4px_12px_rgba(176,123,26,0.22)] shrink-0">
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -inset-[3px] rounded-full border-[1.5px] border-dashed border-[#DFA83B]/80 animate-review-avatar-ring"
+                            style={{ animationDelay: `-${idx * 2.4}s` }}
+                          />
                           <div className="w-full h-full rounded-full overflow-hidden bg-[#FAF1E6]">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
@@ -4239,7 +4316,11 @@ export default function HomePage() {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-0.5 text-[#F4B829]">
                             {Array.from({ length: starCount }).map((_, s) => (
-                              <Star key={s} className="w-4 h-4 fill-current" />
+                              <Star
+                                key={s}
+                                className="w-4 h-4 fill-current animate-star-cascade"
+                                style={{ animationDelay: `${idx * 0.35 + s * 0.2}s` }}
+                              />
                             ))}
                           </div>
                           <p className="font-serif font-bold text-[18px] text-[#22121D] leading-tight truncate mt-1">
@@ -4275,7 +4356,8 @@ export default function HomePage() {
                         <svg
                           viewBox="0 0 32 26"
                           fill="currentColor"
-                          className="w-7 h-6 text-[#6D0854] shrink-0 mt-0.5"
+                          className="w-7 h-6 text-[#6D0854] shrink-0 mt-0.5 animate-quote-bob"
+                          style={{ animationDelay: `${idx * 0.5}s` }}
                           aria-hidden="true"
                         >
                           <path d="M13.5 2.5C7.4 4.8 3.2 9.8 2.5 16.6C2.1 20.5 4.9 23.5 8.6 23.5C11.9 23.5 14.3 21.1 14.3 17.9C14.3 14.9 12.2 12.6 9.3 12.4C8.9 12.4 8.5 12.4 8.1 12.5C8.9 9.5 11.2 7.2 14.6 5.7L13.5 2.5ZM29.2 2.5C23.1 4.8 18.9 9.8 18.2 16.6C17.8 20.5 20.6 23.5 24.3 23.5C27.6 23.5 30 21.1 30 17.9C30 14.9 27.9 12.6 25 12.4C24.6 12.4 24.2 12.4 23.8 12.5C24.6 9.5 26.9 7.2 30.3 5.7L29.2 2.5Z" />
@@ -4285,7 +4367,8 @@ export default function HomePage() {
                           <svg
                             viewBox="0 0 24 24"
                             fill="currentColor"
-                            className="inline-block w-3.5 h-3.5 text-[#7E0B63] ml-1.5 -mt-0.5"
+                            className="inline-block w-3.5 h-3.5 text-[#7E0B63] ml-1.5 -mt-0.5 animate-heart-beat"
+                            style={{ animationDelay: `${idx * 0.4}s` }}
                             aria-hidden="true"
                           >
                             <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" />
@@ -4383,7 +4466,12 @@ export default function HomePage() {
                 >
                   {/* Card Top Row: Gold-Rimmed Avatar + 5 Stars + Name + Verified Badge */}
                   <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-3 flex items-center gap-4">
-                    <div className="w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] rounded-full p-[2.5px] bg-gradient-to-br from-[#FCE79D] via-[#D8A33A] to-[#B07A18] shadow-[0_4px_12px_rgba(176,123,26,0.22)] shrink-0">
+                    <div className="relative w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] rounded-full p-[2.5px] bg-gradient-to-br from-[#FCE79D] via-[#D8A33A] to-[#B07A18] shadow-[0_4px_12px_rgba(176,123,26,0.22)] shrink-0">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -inset-[3px] rounded-full border-[1.5px] border-dashed border-[#DFA83B]/80 animate-review-avatar-ring"
+                        style={{ animationDelay: `-${idx * 2.4}s` }}
+                      />
                       <div className="w-full h-full rounded-full overflow-hidden bg-[#FAF1E6]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -4399,7 +4487,8 @@ export default function HomePage() {
                         {Array.from({ length: starCount }).map((_, s) => (
                           <Star
                             key={s}
-                            className="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current"
+                            className="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-current animate-star-cascade"
+                            style={{ animationDelay: `${idx * 0.35 + s * 0.2}s` }}
                           />
                         ))}
                       </div>
@@ -4439,7 +4528,8 @@ export default function HomePage() {
                     <svg
                       viewBox="0 0 32 26"
                       fill="currentColor"
-                      className="w-7 h-6 text-[#6D0854] shrink-0 mt-0.5"
+                      className="w-7 h-6 text-[#6D0854] shrink-0 mt-0.5 animate-quote-bob"
+                      style={{ animationDelay: `${idx * 0.5}s` }}
                       aria-hidden="true"
                     >
                       <path d="M13.5 2.5C7.4 4.8 3.2 9.8 2.5 16.6C2.1 20.5 4.9 23.5 8.6 23.5C11.9 23.5 14.3 21.1 14.3 17.9C14.3 14.9 12.2 12.6 9.3 12.4C8.9 12.4 8.5 12.4 8.1 12.5C8.9 9.5 11.2 7.2 14.6 5.7L13.5 2.5ZM29.2 2.5C23.1 4.8 18.9 9.8 18.2 16.6C17.8 20.5 20.6 23.5 24.3 23.5C27.6 23.5 30 21.1 30 17.9C30 14.9 27.9 12.6 25 12.4C24.6 12.4 24.2 12.4 23.8 12.5C24.6 9.5 26.9 7.2 30.3 5.7L29.2 2.5Z" />
@@ -4449,7 +4539,8 @@ export default function HomePage() {
                       <svg
                         viewBox="0 0 24 24"
                         fill="currentColor"
-                        className="inline-block w-3.5 h-3.5 text-[#7E0B63] ml-1.5 -mt-0.5"
+                        className="inline-block w-3.5 h-3.5 text-[#7E0B63] ml-1.5 -mt-0.5 animate-heart-beat"
+                        style={{ animationDelay: `${idx * 0.4}s` }}
                         aria-hidden="true"
                       >
                         <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" />
@@ -4804,14 +4895,14 @@ export default function HomePage() {
                   className="pointer-events-none absolute inset-0 rounded-full bg-[#F5CF74]/35 blur-md animate-royal-halo"
                 />
                 {/* Left 3-Ray Golden Spark Fan */}
-                <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#D9A234]" aria-hidden="true">
+                <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#D9A234] animate-faq-spark-left" aria-hidden="true">
                   <path d="M26 20 L8 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                   <path d="M25 14 L2 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   <path d="M26 21 L12 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                 </svg>
 
                 {/* Metallic 24K Gold-Rimmed Royal Purple Speech-Bubble '?' Medallion */}
-                <div className="w-[76px] h-[76px] rounded-full p-[3.5px] bg-gradient-to-br from-[#FFF1BA] via-[#DFA83B] to-[#9E6B12] shadow-[0_8px_22px_rgba(92,8,72,0.34)]">
+                <div className="w-[76px] h-[76px] rounded-full p-[3.5px] bg-gradient-to-br from-[#FFF1BA] via-[#DFA83B] to-[#9E6B12] shadow-[0_8px_22px_rgba(92,8,72,0.34)] animate-faq-medallion">
                   <div className="w-full h-full rounded-full bg-gradient-to-b from-[#7E0B63] via-[#5B0446] to-[#3B012D] flex items-center justify-center">
                     <svg viewBox="0 0 36 36" fill="none" className="w-9 h-9 text-white" aria-hidden="true">
                       <path
@@ -4832,7 +4923,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Right 3-Ray Golden Spark Fan */}
-                <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#D9A234] scale-x-[-1]" aria-hidden="true">
+                <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#D9A234] scale-x-[-1] animate-faq-spark-right" aria-hidden="true">
                   <path d="M26 20 L8 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                   <path d="M25 14 L2 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   <path d="M26 21 L12 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -4880,7 +4971,7 @@ export default function HomePage() {
                     </Link>
 
                     <a
-                      href="https://wa.me/916383163609"
+                      href="https://wa.me/917871207631"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-3.5 py-2.5 rounded-full bg-[#FFFDF8] border-[1.5px] border-[#DFB352] hover:bg-[#FDF3DC] text-[#2E1327] text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
@@ -4957,7 +5048,7 @@ export default function HomePage() {
                         </span>
                       </button>
 
-                      <div className="px-5 sm:pl-[68px] sm:pr-6 pt-4 pb-5 space-y-3.5 bg-white">
+                      <div className="animate-faq-unfold px-5 sm:pl-[68px] sm:pr-6 pt-4 pb-5 space-y-3.5 bg-white">
                         <p className="text-[13.5px] sm:text-[14.5px] text-[#2B1726] leading-[1.65]">
                           {item.answer}
                         </p>
@@ -4999,7 +5090,7 @@ export default function HomePage() {
                         </span>
                       </div>
 
-                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
+                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)] transition-transform duration-300 group-hover:rotate-90 group-hover:scale-110">
                         <Plus className="w-4 h-4 stroke-[2.8]" />
                       </span>
                     </button>

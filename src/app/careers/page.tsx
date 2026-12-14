@@ -84,7 +84,7 @@ export default function CareersPage() {
 
               <div className="pt-4 border-t border-[#E6C574]/45 flex flex-wrap items-center gap-3">
                 <a
-                  href={`https://wa.me/916383163609?text=${encodeURIComponent(
+                  href={`https://wa.me/917871207631?text=${encodeURIComponent(
                     `Hello NALMARA FASHION, I would like to apply for the ${role.title} role.`
                   )}`}
                   target="_blank"
@@ -116,7 +116,7 @@ export default function CareersPage() {
               Visit Our Thoothukudi Studio Directly
             </h3>
             <p className="text-xs sm:text-sm text-[#EFE1BD] max-w-xl">
-              Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi, 628008 • Call or WhatsApp +91 63831 63609.
+              Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi, 628008 • Call or WhatsApp +91 78712 07631.
             </p>
           </div>
           <Link

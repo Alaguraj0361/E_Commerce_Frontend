@@ -1,11 +1,16 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 
 export const WhatsAppButton: React.FC = () => {
-  const phoneNumber = '916383163609';
+  const pathname = usePathname();
+  const isStitchingPage = pathname?.startsWith('/stitching-services');
+  const phoneNumber = isStitchingPage ? '916383163609' : '917871207631';
   const message = encodeURIComponent(
-    'Hi Nalmara Fashion team! I would like to inquire about express shipping, sizing, and custom orders.'
+    isStitchingPage
+      ? 'Hi Nalmara Fashion Stitching Studio! I would like to enquire about custom tailoring & blouse stitching.'
+      : 'Hi Nalmara Fashion team! I would like to inquire about sarees, express shipping, sizing, and orders.'
   );
 
   return (

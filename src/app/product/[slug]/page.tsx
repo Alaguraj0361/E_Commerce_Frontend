@@ -1158,7 +1158,7 @@ export default function ProductDetailPage() {
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDF9] border border-[#E5C682]/65 space-y-1">
                   <strong className="text-[#4A0D3F] block text-xs uppercase tracking-wider">Direct Concierge</strong>
-                  <p>WhatsApp us at <strong className="text-[#5B0847]">6383163609 | 7871207631</strong> for bespoke bridal or international shipping queries.</p>
+                  <p>WhatsApp us at <strong className="text-[#5B0847]">7871207631 (Orders &amp; Sarees)</strong> or <strong className="text-[#5B0847]">6383163609 (Custom Stitching)</strong> for bespoke bridal or international shipping queries.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDF9] border border-[#E5C682]/65 space-y-1">
                   <strong className="text-[#4A0D3F] block text-xs uppercase tracking-wider">Returns & Exchange</strong>

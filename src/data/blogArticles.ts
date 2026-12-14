@@ -96,7 +96,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tips: [
       'Book Saree Pre-Pleating and custom blouse stitching together before Muhurtham week for stress-free bridal dressing.',
       'Share your height (in inches with heels) and hip round so both waist and pallu pleats fall to exact floor length.',
-      'Visit our 3rd Mile, Thoothukudi boutique or WhatsApp +91 63831 63609 for live saree video selection and express box delivery.',
+      'Visit our 3rd Mile, Thoothukudi boutique or WhatsApp +91 78712 07631 for live saree video selection or +91 63831 63609 for stitching & pre-pleating.',
     ],
     relatedCategoryHref: '/stitching-services/saree-pre-pleating',
     relatedCategoryLabel: 'Book Saree Pre-Pleating',
