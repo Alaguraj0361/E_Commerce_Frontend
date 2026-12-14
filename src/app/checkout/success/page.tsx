@@ -10,6 +10,7 @@ import { api } from '../../../lib/api';
 import { Order } from '../../../types';
 import { formatCurrency } from '../../../lib/utils';
 import { useCartStore } from '../../../store/cartStore';
+import { useAuthStore } from '../../../store/authStore';
 import { InnerPageBanner } from '../../../components/layout/InnerPageBanner';
 
 function OrderSuccessContent() {
@@ -17,6 +18,7 @@ function OrderSuccessContent() {
   const orderId = searchParams.get('order_id');
   const [order, setOrder] = useState<Order | null>(null);
   const { clearCart } = useCartStore();
+  const { isAuthenticated } = useAuthStore();
 
   useEffect(() => {
     clearCart();
@@ -29,10 +31,21 @@ function OrderSuccessContent() {
 
     const fetchOrder = async () => {
       if (!orderId) return;
+      if (isAuthenticated) {
+        try {
+          const res = await api.get(`/orders/${orderId}`);
+          if (res.data?.success && res.data.data) {
+            setOrder(res.data.data);
+            return;
+          }
+        } catch {
+          // Fall back to public track lookup below
+        }
+      }
       try {
-        const res = await api.get(`/orders/${orderId}`);
-        if (res.data?.success && res.data.data) {
-          setOrder(res.data.data);
+        const trackRes = await api.get(`/orders/track/${orderId}`);
+        if (trackRes.data?.success && trackRes.data.data) {
+          setOrder(trackRes.data.data);
         }
       } catch {
         // Ignore
@@ -40,7 +53,7 @@ function OrderSuccessContent() {
     };
 
     fetchOrder();
-  }, [orderId, clearCart]);
+  }, [orderId, clearCart, isAuthenticated]);
 
   return (
     <div
@@ -149,14 +162,22 @@ function OrderSuccessContent() {
           </div>
         )}
 
+        {/* Guest Tracking Tip */}
+        {order && !isAuthenticated && (
+          <div className="max-w-xl mx-auto px-5 py-3.5 rounded-2xl bg-white border border-[#E2BF71] text-xs text-[#4A3243] shadow-xs">
+            Save your Order Number <strong className="font-mono text-[#720156]">#{order.orderNumber}</strong> to track your parcel status anytime.
+          </div>
+        )}
+
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
           {order && (
             <Link
-              href={`/account/orders/${order._id}`}
+              href={isAuthenticated ? `/account/orders/${order._id}` : `/track-order?id=${order.orderNumber}`}
               className="royal-btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-white px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.18em] transition-all shadow-md"
             >
-              <Package className="w-4 h-4 text-[#F6D782]" /> View Order Details
+              <Package className="w-4 h-4 text-[#F6D782]" />{' '}
+              {isAuthenticated ? 'View Order Details' : 'Track Your Order'}
             </Link>
           )}
           <Link

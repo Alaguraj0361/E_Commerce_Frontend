@@ -104,7 +104,7 @@ const HERO_SHOWCASE_ITEMS = [
       'Graceful floor-length gown featuring intricate gold embroidery.',
     sizes: ['S', 'M', 'L', 'XL'],
     image: '/images/nalmara/hero_slide_1_purple_gown.jpg',
-    imagePosition: 'object-[78%_top] sm:object-[74%_top] md:object-center lg:object-right-top',
+    imagePosition: 'object-[center_22%]',
     slug: 'imperial-velvet-party-wear-gown',
     sku: 'NLM-384276-943',
     highlights: ['Gold Zari Yoke', 'Custom Tailored', 'Full Lining'],
@@ -119,43 +119,43 @@ const HERO_SHOWCASE_ITEMS = [
     description:
       'Adorable butterfly design finished with delicate floral appliqué and soft cotton lining.',
     sizes: ['1-2Y', '2-3Y', '3-4Y', '4-5Y'],
-    image: '/images/nalmara/hero_slide_2_kids_frock.jpg',
-    imagePosition: 'object-[74%_center] sm:object-[70%_center] md:object-center',
+    image: '/images/nalmara/hero_slide_2_kids_frock_v2.jpg',
+    imagePosition: 'object-[center_15%]',
     slug: 'butterfly-gown',
     sku: 'NLM-KIDS-399',
     highlights: ['Floral Appliqué', 'Soft Lining', 'Party Ready'],
   },
   {
     id: 'hero-3',
-    eyebrow: 'Festive Elegance',
-    name: 'Emerald Silk Festive Kurti Set',
-    titleMain: 'Emerald Silk',
-    titleAccent: 'Kurti Set',
-    price: 1899,
+    eyebrow: 'Bridal Aari Couture',
+    name: 'Royal Purple Aari Bridal Blouse',
+    titleMain: 'Royal Bridal',
+    titleAccent: 'Aari Blouse',
+    price: 2499,
     description:
-      'Refined silk-blend kurti with woven gold motifs and matching tailored trousers.',
+      'Handcrafted purple silk bridal blouse with intricate zardozi, pearl tassels, and puff sleeves.',
     sizes: ['S', 'M', 'L', 'XL'],
-    image: '/images/nalmara/hero_imperial_bg.jpg',
-    imagePosition: 'object-[76%_top] sm:object-[72%_top] md:object-center lg:object-right-top',
+    image: '/images/nalmara/hero_slide_3_aari_blouse.jpg',
+    imagePosition: 'object-[center_30%]',
     slug: 'emerald-silk-festive-kurti-set',
     sku: 'NLM-384276-945',
-    highlights: ['Woven Gold Motifs', 'Silk Blend', 'Comfort Fit'],
+    highlights: ['Hand Aari Zardozi', 'Pearl Tassel Back', 'Custom Tailored'],
   },
   {
     id: 'hero-4',
-    eyebrow: 'Bridal Atelier',
-    name: 'Bridal Zardozi Lehenga Choli',
-    titleMain: 'Bridal Zardozi',
-    titleAccent: 'Lehenga Choli',
-    price: 5499,
+    eyebrow: 'Direct Loom Curations',
+    name: 'Handpicked Royal Silk Sarees',
+    titleMain: 'Handpicked',
+    titleAccent: 'Silk Sarees',
+    price: 1999,
     description:
-      'Handcrafted festive lehenga choli finished with rich zari borders and organza dupatta.',
+      'Authentic Kanchipuram & festive silk sarees hand-selected and gift-packed fresh from our Thoothukudi boutique.',
     sizes: ['S', 'M', 'L', 'XL'],
-    image: '/images/nalmara/hero_imperial_bg.jpg',
-    imagePosition: 'object-[76%_top] sm:object-[72%_top] md:object-center lg:object-right-top',
+    image: '/images/nalmara/hero_slide_4_silk_sarees.jpg',
+    imagePosition: 'object-[center_14%]',
     slug: 'bridal-zardozi-lehenga-choli',
     sku: 'NLM-384276-944',
-    highlights: ['Hand Zardozi', 'Organza Dupatta', 'Tailored Fit'],
+    highlights: ['Weaver Direct', 'Quality Checked', 'Gift Packed'],
   },
 ];
 
@@ -1255,263 +1255,256 @@ export default function HomePage() {
       {/* 01. FULL-BLEED ROYAL HERO BANNER — #720156 & LIGHT GOLD           */}
       {/* ================================================================= */}
       <section
-        className="relative w-full h-[330px] sm:h-[420px] md:h-[600px] lg:h-[680px] xl:h-[740px] bg-[#FFF6DF] overflow-hidden border-b border-[#EFE4EB] touch-pan-y select-none"
+        className="relative w-full h-[270px] sm:h-[420px] md:h-[540px] lg:h-[640px] xl:h-[720px] 2xl:h-[780px] bg-[#FFF2C8] border-b border-[#E5C682]/80 overflow-hidden touch-pan-y select-none"
         {...makeSwipeHandlers('hero', handleNextHeroSlide, handlePrevHeroSlide, {
           trackHeroDrag: true,
         })}
       >
-        {/* Full-Bleed Crossfading Hero Slide Images (Model Right, Open Glowing Canvas Left) */}
-        {HERO_SHOWCASE_ITEMS.map((item, idx) => (
-          <Image
-            key={item.id}
-            src={item.image}
-            alt={item.name}
-            fill
-            priority={idx === 0}
-            unoptimized
-            className={`object-cover ${item.imagePosition} select-none transition-all duration-[1800ms] ease-out ${
-              idx === currentHeroSlide
-                ? 'opacity-100 scale-100'
-                : 'opacity-0 scale-[1.06] pointer-events-none'
-            }`}
-          />
-        ))}
-
-        {/* Twinkling 24K Gold Starlight Accents over Left Bokeh Canvas */}
-        <div className="pointer-events-none hidden sm:block absolute inset-0 z-[5]">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            className="absolute top-[14%] left-[9%] w-4 h-4 text-[#E8C05F] animate-luxury-twinkle drop-shadow-[0_0_8px_rgba(232,192,95,0.65)]"
-            aria-hidden="true"
-          >
-            <path
-              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
-              fill="currentColor"
+          {/* Full-Bleed Exact 16:9 Crossfading Hero Slide Images */}
+          {HERO_SHOWCASE_ITEMS.map((item, idx) => (
+            <Image
+              key={item.id}
+              src={item.image}
+              alt={item.name}
+              fill
+              priority={idx === 0}
+              unoptimized
+              className={`object-cover ${item.imagePosition} select-none transition-opacity duration-500 ease-out ${
+                idx === currentHeroSlide
+                  ? 'opacity-100'
+                  : 'opacity-0 pointer-events-none'
+              }`}
             />
-          </svg>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            className="absolute top-[22%] left-[44%] w-3 h-3 text-[#F2D27E] animate-luxury-twinkle drop-shadow-[0_0_6px_rgba(242,210,126,0.65)]"
-            style={{ animationDelay: '1.4s' }}
-            aria-hidden="true"
-          >
-            <path
-              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
-              fill="currentColor"
-            />
-          </svg>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            className="absolute bottom-[18%] left-[12%] w-3.5 h-3.5 text-[#D8A844] animate-luxury-twinkle drop-shadow-[0_0_8px_rgba(216,168,68,0.6)]"
-            style={{ animationDelay: '2.6s' }}
-            aria-hidden="true"
-          >
-            <path
-              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
-              fill="currentColor"
-            />
-          </svg>
-        </div>
+          ))}
 
-        {/* Soft Left Cream-Gold Veil for Crisp Legibility on Mobile & Desktop */}
-        <div
-          className="pointer-events-none absolute inset-0 md:hidden"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(255, 247, 228, 0.94) 0%, rgba(255, 247, 228, 0.80) 44%, rgba(255, 247, 228, 0.18) 62%, rgba(255, 247, 228, 0) 76%)',
-          }}
-        />
-        <div
-          className="pointer-events-none absolute inset-0 hidden md:block"
-          style={{
-            background:
-              'radial-gradient(ellipse at 28% 50%, rgba(255, 249, 232, 0.72) 0%, rgba(255, 246, 223, 0.35) 38%, rgba(255, 246, 223, 0) 64%)',
-          }}
-        />
-
-        {/* Left-Aligned Centered Editorial Content Overlay (Mobile + Tablet + Desktop) */}
-        <div
-          className="relative z-10 max-w-7xl mx-auto h-full px-3.5 sm:px-8 lg:px-14 flex items-center transition-transform duration-200"
-          style={{
-            transform: heroSwipeOffset ? `translateX(${heroSwipeOffset}px)` : undefined,
-          }}
-        >
-          <div
-            key={`hero-copy-${activeHeroItem.id}`}
-            className="w-[58%] sm:w-[54%] md:w-[54%] lg:w-[50%] flex flex-col items-center text-center animate-hero-fade -mt-3 md:mt-0"
-          >
-            {/* Floating Couture Eyebrow Pill */}
-            <div className="mb-1.5 sm:mb-2 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-[#FFFDF8]/85 backdrop-blur-sm border border-[#DFBC6D]/75 shadow-[0_4px_14px_rgba(148,104,28,0.12)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C9962C] animate-pulse" />
-              <span className="text-[9px] sm:text-[10.5px] md:text-[11px] font-sans font-bold uppercase tracking-[0.18em] text-[#6E0553]">
-                {activeHeroItem.eyebrow}
-              </span>
-            </div>
-
-            {/* Minimalist Gold Crown + Flanking Hairline Rules */}
-            <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 md:gap-3 w-full max-w-[140px] sm:max-w-[220px] md:max-w-[300px] mb-1.5 sm:mb-2.5 md:mb-3">
-              <span className="h-[1px] md:h-[1.2px] flex-1 bg-gradient-to-r from-transparent to-[#C99A3B]" />
-              <span className="w-1 h-1 md:w-1.5 md:h-1.5 rotate-45 bg-[#C99A3B]" />
-              <svg
-                viewBox="0 0 64 40"
-                fill="none"
-                className="w-7 sm:w-10 md:w-12 lg:w-14 h-auto shrink-0 animate-crown-float drop-shadow-[0_2px_6px_rgba(180,130,30,0.28)]"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="heroCrownUnified" x1="0" y1="0" x2="64" y2="40" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#F5DA8D" />
-                    <stop offset="50%" stopColor="#C9962C" />
-                    <stop offset="100%" stopColor="#946711" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M8 31L4 13L19 21L32 7L45 21L60 13L56 31H8Z"
-                  fill="url(#heroCrownUnified)"
-                />
-                <circle cx="32" cy="5" r="2.6" fill="#D6A63E" />
-                <circle cx="19" cy="15" r="1.8" fill="#E6BE5A" />
-                <circle cx="45" cy="15" r="1.8" fill="#E6BE5A" />
-                <circle cx="4" cy="11" r="2.2" fill="#D6A63E" />
-                <circle cx="60" cy="11" r="2.2" fill="#D6A63E" />
-                <rect x="8" y="33" width="48" height="3.2" rx="1.6" fill="url(#heroCrownUnified)" />
-              </svg>
-              <span className="w-1 h-1 md:w-1.5 md:h-1.5 rotate-45 bg-[#C99A3B]" />
-              <span className="h-[1px] md:h-[1.2px] flex-1 bg-gradient-to-l from-transparent to-[#C99A3B]" />
-            </div>
-
-            {/* Bold #720156 Serif Main Line + Flowing Luminous Gold Signature Line */}
-            <h1 className="flex flex-col items-center leading-none">
-              <span className="font-serif font-bold text-[22px] sm:text-4xl md:text-5xl lg:text-[62px] xl:text-[72px] text-[#720156] tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]">
-                {activeHeroItem.titleMain}
-              </span>
-              <span className="font-signature text-[30px] sm:text-5xl md:text-6xl lg:text-[78px] xl:text-[90px] leading-[1.06] bg-gradient-to-b from-[#E5B84B] via-[#C69228] to-[#946711] bg-clip-text text-transparent px-1 sm:px-2 -mt-1 md:-mt-2 lg:-mt-3 drop-shadow-[0_2px_10px_rgba(180,130,30,0.18)]">
-                {activeHeroItem.titleAccent}
-              </span>
-            </h1>
-
-            {/* Graceful Curved Gold Brush Underline */}
+          {/* Twinkling 24K Gold Starlight Accents over Left Bokeh Canvas */}
+          <div className="pointer-events-none hidden sm:block absolute inset-0 z-[5]">
             <svg
-              viewBox="0 0 320 16"
+              viewBox="0 0 24 24"
               fill="none"
-              className="w-28 sm:w-44 md:w-60 lg:w-72 h-2.5 sm:h-3 md:h-4 -mt-0.5 md:-mt-1.5 mb-2 sm:mb-3 md:mb-4"
+              className="absolute top-[14%] left-[12%] w-4 h-4 text-[#E8C05F] animate-luxury-twinkle drop-shadow-[0_0_8px_rgba(232,192,95,0.65)]"
               aria-hidden="true"
             >
               <path
-                d="M12 12 C105 2, 215 2, 308 10"
-                stroke="url(#heroCrownUnified)"
-                strokeWidth="3"
-                strokeLinecap="round"
+                d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
+                fill="currentColor"
               />
             </svg>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="absolute top-[22%] left-[46%] w-3 h-3 text-[#F2D27E] animate-luxury-twinkle drop-shadow-[0_0_6px_rgba(242,210,126,0.65)]"
+              style={{ animationDelay: '1.4s' }}
+              aria-hidden="true"
+            >
+              <path
+                d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
+                fill="currentColor"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="absolute bottom-[18%] left-[15%] w-3.5 h-3.5 text-[#D8A844] animate-luxury-twinkle drop-shadow-[0_0_8px_rgba(216,168,68,0.6)]"
+              style={{ animationDelay: '2.6s' }}
+              aria-hidden="true"
+            >
+              <path
+                d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
 
-            {/* Clean Centered Editorial Subtitle */}
-            <p className="font-serif text-[10.5px] sm:text-xs md:text-base lg:text-[19px] text-[#3B0B2E] font-medium max-w-[200px] sm:max-w-xs md:max-w-md leading-snug md:leading-relaxed line-clamp-2 sm:line-clamp-none">
-              {activeHeroItem.description}
-            </p>
+          {/* Feather-Light Text-Zone Glow (Preserves 100% Image Clarity & Colors) */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse at 35% 50%, rgba(255, 250, 236, 0.24) 0%, rgba(255, 248, 228, 0.06) 26%, transparent 48%)',
+            }}
+          />
 
-            {/* Desktop Craft Highlights + Formatted Price Pill */}
-            <div className="hidden md:flex flex-wrap items-center justify-center gap-2 mt-3.5">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#720156] text-[#FFF4D6] text-xs font-sans font-bold tracking-wide shadow-[0_4px_12px_rgba(114,1,86,0.22)]">
-                {formatCurrency(activeHeroItem.price)}
-              </span>
-              {activeHeroItem.highlights.map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFDF8]/85 border border-[#E0BE71]/65 text-[11px] font-sans font-semibold text-[#4B113C] backdrop-blur-xs"
-                >
-                  <span className="w-1 h-1 rounded-full bg-[#C89428]" />
-                  {tag}
+          {/* Centered Editorial Content Overlay inside Open Left Golden Canvas */}
+          <div
+            className="relative z-10 w-full h-full pl-[11%] sm:pl-[10%] md:pl-[9%] pr-2 flex items-center transition-transform duration-200"
+            style={{
+              transform: heroSwipeOffset ? `translateX(${heroSwipeOffset}px)` : undefined,
+            }}
+          >
+            <div
+              key={`hero-copy-${activeHeroItem.id}`}
+              className="w-[57%] sm:w-[54%] md:w-[52%] lg:w-[49%] flex flex-col items-center text-center animate-hero-fade"
+            >
+              {/* Floating Couture Eyebrow Pill */}
+              <div className="hidden sm:inline-flex mb-1.5 md:mb-2 items-center gap-1.5 px-3 py-0.5 md:py-1 rounded-full bg-[#FFFDF8]/88 backdrop-blur-sm border border-[#DFBC6D]/75 shadow-[0_4px_14px_rgba(148,104,28,0.12)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C9962C] animate-pulse" />
+                <span className="text-[9.5px] md:text-[10.5px] font-sans font-bold uppercase tracking-[0.18em] text-[#6E0553]">
+                  {activeHeroItem.eyebrow}
                 </span>
-              ))}
-            </div>
+              </div>
 
-            {/* Dual Pill CTA Buttons */}
-            <div className="mt-3 sm:mt-5 md:mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3 md:gap-4">
-              <Link
-                href="/shop"
-                className="royal-btn-shine group px-3.5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3.5 rounded-full bg-gradient-to-b from-[#8A0269] via-[#720156] to-[#52013D] hover:from-[#9A0375] hover:to-[#450133] text-white text-[10px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1.5 md:gap-2.5 shadow-[0_8px_20px_rgba(114,1,86,0.32)] transition-all hover:-translate-y-0.5"
-              >
-                <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" />
-                <span>Shop Collection</span>
-                <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
-
-              <button
-                type="button"
-                onClick={handleHeroAddClick}
-                className="px-3.5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3.5 rounded-full border border-[#B8862B]/70 hover:border-[#720156] md:border-[1.5px] bg-[#FFFDF8]/88 hover:bg-[#720156] text-[#720156] hover:text-white text-[10px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1.5 md:gap-2.5 backdrop-blur-xs shadow-[0_6px_18px_rgba(148,104,28,0.14)] transition-all hover:-translate-y-0.5 cursor-pointer"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4">
-                  <path d="M12 6a2 2 0 1 0-2-2" strokeLinecap="round" />
-                  <path d="M12 6v2l8 6.5a1.5 1.5 0 0 1-.9 2.7H4.9a1.5 1.5 0 0 1-.9-2.7L12 8Z" strokeLinejoin="round" />
+              {/* Minimalist Gold Crown + Flanking Hairline Rules */}
+              <div className="flex items-center justify-center gap-1 sm:gap-2 md:gap-3 w-full max-w-[110px] sm:max-w-[200px] md:max-w-[280px] mb-0.5 sm:mb-2">
+                <span className="h-[1px] md:h-[1.2px] flex-1 bg-gradient-to-r from-transparent to-[#C99A3B]" />
+                <span className="w-1 h-1 md:w-1.5 md:h-1.5 rotate-45 bg-[#C99A3B]" />
+                <svg
+                  viewBox="0 0 64 40"
+                  fill="none"
+                  className="w-5 sm:w-8 md:w-11 lg:w-12 h-auto shrink-0 animate-crown-float drop-shadow-[0_2px_6px_rgba(180,130,30,0.28)]"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="heroCrownUnified" x1="0" y1="0" x2="64" y2="40" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#F5DA8D" />
+                      <stop offset="50%" stopColor="#C9962C" />
+                      <stop offset="100%" stopColor="#946711" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M8 31L4 13L19 21L32 7L45 21L60 13L56 31H8Z"
+                    fill="url(#heroCrownUnified)"
+                  />
+                  <circle cx="32" cy="5" r="2.6" fill="#D6A63E" />
+                  <circle cx="19" cy="15" r="1.8" fill="#E6BE5A" />
+                  <circle cx="45" cy="15" r="1.8" fill="#E6BE5A" />
+                  <circle cx="4" cy="11" r="2.2" fill="#D6A63E" />
+                  <circle cx="60" cy="11" r="2.2" fill="#D6A63E" />
+                  <rect x="8" y="33" width="48" height="3.2" rx="1.6" fill="url(#heroCrownUnified)" />
                 </svg>
-                <span>Add to Bag</span>
-              </button>
+                <span className="w-1 h-1 md:w-1.5 md:h-1.5 rotate-45 bg-[#C99A3B]" />
+                <span className="h-[1px] md:h-[1.2px] flex-1 bg-gradient-to-l from-transparent to-[#C99A3B]" />
+              </div>
+
+              {/* Bold #720156 Serif Main Line + Flowing Luminous Gold Signature Line */}
+              <h1 className="flex flex-col items-center leading-none">
+                <span className="font-serif font-bold text-[15px] sm:text-3xl md:text-4xl lg:text-[54px] xl:text-[62px] text-[#720156] tracking-tight drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+                  {activeHeroItem.titleMain}
+                </span>
+                <span className="font-signature text-[21px] sm:text-4xl md:text-5xl lg:text-[68px] xl:text-[78px] leading-[1.06] bg-gradient-to-b from-[#E5B84B] via-[#C69228] to-[#946711] bg-clip-text text-transparent px-1 sm:px-2 -mt-0.5 md:-mt-1.5 lg:-mt-2 drop-shadow-[0_2px_10px_rgba(180,130,30,0.2)]">
+                  {activeHeroItem.titleAccent}
+                </span>
+              </h1>
+
+              {/* Graceful Curved Gold Brush Underline */}
+              <svg
+                viewBox="0 0 320 16"
+                fill="none"
+                className="w-20 sm:w-36 md:w-52 lg:w-64 h-2 sm:h-3 md:h-3.5 -mt-0.5 mb-1 sm:mb-2 md:mb-3"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 12 C105 2, 215 2, 308 10"
+                  stroke="url(#heroCrownUnified)"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              {/* Clean Centered Editorial Subtitle */}
+              <p className="hidden sm:block font-serif text-xs md:text-sm lg:text-[17px] text-[#3B0B2E] font-medium max-w-xs md:max-w-md leading-snug md:leading-relaxed line-clamp-2">
+                {activeHeroItem.description}
+              </p>
+
+              {/* Desktop Craft Highlights + Formatted Price Pill */}
+              <div className="hidden lg:flex flex-wrap items-center justify-center gap-2 mt-2 lg:mt-2.5">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#720156] text-[#FFF4D6] text-xs font-sans font-bold tracking-wide shadow-[0_4px_12px_rgba(114,1,86,0.22)]">
+                  {formatCurrency(activeHeroItem.price)}
+                </span>
+                {activeHeroItem.highlights.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFDF8]/88 border border-[#E0BE71]/65 text-[11px] font-sans font-semibold text-[#4B113C] backdrop-blur-xs"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-[#C89428]" />
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Dual Pill CTA Buttons */}
+              <div className="mt-2 sm:mt-3.5 md:mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 md:gap-3.5">
+                <Link
+                  href="/shop"
+                  className="royal-btn-shine group px-2.5 sm:px-5 md:px-7 py-1 sm:py-2 md:py-3 rounded-full bg-gradient-to-b from-[#8A0269] via-[#720156] to-[#52013D] hover:from-[#9A0375] hover:to-[#450133] text-white text-[8.5px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1 md:gap-2 shadow-[0_6px_16px_rgba(114,1,86,0.3)] transition-all hover:-translate-y-0.5"
+                >
+                  <ShoppingBag className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" />
+                  <span>Shop Collection</span>
+                  <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={handleHeroAddClick}
+                  className="px-2.5 sm:px-5 md:px-7 py-1 sm:py-2 md:py-3 rounded-full border border-[#B8862B]/75 hover:border-[#720156] md:border-[1.5px] bg-[#FFFDF8]/90 hover:bg-[#720156] text-[#720156] hover:text-white text-[8.5px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1 md:gap-2 backdrop-blur-xs shadow-[0_4px_14px_rgba(148,104,28,0.14)] transition-all hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4">
+                    <path d="M12 6a2 2 0 1 0-2-2" strokeLinecap="round" />
+                    <path d="M12 6v2l8 6.5a1.5 1.5 0 0 1-.9 2.7H4.9a1.5 1.5 0 0 1-.9-2.7L12 8Z" strokeLinejoin="round" />
+                  </svg>
+                  <span>Add to Bag</span>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Minimal Floating Prev / Next Controls (sm+ so mobile left text stays completely unobstructed) */}
-        <button
-          type="button"
-          onClick={() =>
-            setCurrentHeroSlide(
-              (prev) =>
-                (prev - 1 + HERO_SHOWCASE_ITEMS.length) % HERO_SHOWCASE_ITEMS.length
-            )
-          }
-          aria-label="Previous look"
-          className="hidden sm:flex absolute left-4 md:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/90 hover:bg-[#720156] text-[#720156] hover:text-white border border-[#D6B676]/75 shadow-[0_8px_22px_rgba(92,4,68,0.16)] items-center justify-center backdrop-blur-xs transition-all hover:scale-105 cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
+          {/* Minimal Floating Prev / Next Controls (sm+ so mobile stays unobstructed) */}
+          <button
+            type="button"
+            onClick={() =>
+              setCurrentHeroSlide(
+                (prev) =>
+                  (prev - 1 + HERO_SHOWCASE_ITEMS.length) % HERO_SHOWCASE_ITEMS.length
+              )
+            }
+            aria-label="Previous look"
+            className="hidden sm:flex absolute left-3 md:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/90 hover:bg-[#720156] text-[#720156] hover:text-white border border-[#D6B676]/75 shadow-[0_8px_22px_rgba(92,4,68,0.16)] items-center justify-center backdrop-blur-xs transition-all hover:scale-105 cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
 
-        <button
-          type="button"
-          onClick={() =>
-            setCurrentHeroSlide((prev) => (prev + 1) % HERO_SHOWCASE_ITEMS.length)
-          }
-          aria-label="Next look"
-          className="hidden sm:flex absolute right-4 md:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/90 hover:bg-[#720156] text-[#720156] hover:text-white border border-[#D6B676]/75 shadow-[0_8px_22px_rgba(92,4,68,0.16)] items-center justify-center backdrop-blur-xs transition-all hover:scale-105 cursor-pointer"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
+          <button
+            type="button"
+            onClick={() =>
+              setCurrentHeroSlide((prev) => (prev + 1) % HERO_SHOWCASE_ITEMS.length)
+            }
+            aria-label="Next look"
+            className="hidden sm:flex absolute right-3 md:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/90 hover:bg-[#720156] text-[#720156] hover:text-white border border-[#D6B676]/75 shadow-[0_8px_22px_rgba(92,4,68,0.16)] items-center justify-center backdrop-blur-xs transition-all hover:scale-105 cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
 
-        {/* Minimal Bottom Pagination Dots with Gold Fill Track */}
-        <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-[#FFFDF8]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#DFBC6D]/60 shadow-[0_6px_18px_rgba(72,2,54,0.12)]">
-          {HERO_SHOWCASE_ITEMS.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setCurrentHeroSlide(idx)}
-              aria-label={`View ${item.name}`}
-              className={`h-1.5 rounded-full transition-all overflow-hidden cursor-pointer ${
-                idx === currentHeroSlide
-                  ? 'w-8 bg-[#E9D3A3]'
-                  : 'w-1.5 bg-[#D6B676] hover:bg-[#720156]/60'
-              }`}
-            >
-              {idx === currentHeroSlide && (
-                <span
-                  key={`dot-progress-${activeHeroItem.id}`}
-                  className="block h-full w-full rounded-full bg-gradient-to-r from-[#720156] via-[#B41986] to-[#D4A33A] animate-hero-dot-fill"
-                />
-              )}
-            </button>
-          ))}
-        </div>
+          {/* Minimal Bottom Pagination Dots with Gold Fill Track */}
+          <div className="absolute bottom-1.5 sm:bottom-3 md:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 bg-[#FFFDF8]/88 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-[#DFBC6D]/60 shadow-[0_6px_18px_rgba(72,2,54,0.12)]">
+            {HERO_SHOWCASE_ITEMS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setCurrentHeroSlide(idx)}
+                aria-label={`View ${item.name}`}
+                className={`h-1 sm:h-1.5 rounded-full transition-all overflow-hidden cursor-pointer ${
+                  idx === currentHeroSlide
+                    ? 'w-5 sm:w-8 bg-[#E9D3A3]'
+                    : 'w-1 sm:w-1.5 bg-[#D6B676] hover:bg-[#720156]/60'
+                }`}
+              >
+                {idx === currentHeroSlide && (
+                  <span
+                    key={`dot-progress-${activeHeroItem.id}`}
+                    className="block h-full w-full rounded-full bg-gradient-to-r from-[#720156] via-[#B41986] to-[#D4A33A] animate-hero-dot-fill"
+                  />
+                )}
+              </button>
+            ))}
+          </div>
 
-        {/* Desktop Atelier Trust Pill */}
-        <div className="hidden lg:flex items-center gap-2 absolute bottom-6 right-8 z-20 bg-[#FFFDF8]/85 backdrop-blur-md border border-[#E2C27A]/70 px-3.5 py-1.5 rounded-full shadow-[0_8px_24px_rgba(72,2,54,0.14)]">
-          <Sparkles className="w-3.5 h-3.5 text-[#C89428]" />
-          <span className="text-[11px] font-sans font-semibold tracking-wide text-[#5B0847]">
-            Thoothukudi Couture • Custom Fit Available
-          </span>
-        </div>
+          {/* Desktop Atelier Trust Pill */}
+          <div className="hidden lg:flex items-center gap-2 absolute bottom-5 right-6 z-20 bg-[#FFFDF8]/88 backdrop-blur-md border border-[#E2C27A]/70 px-3.5 py-1.5 rounded-full shadow-[0_8px_24px_rgba(72,2,54,0.14)]">
+            <Sparkles className="w-3.5 h-3.5 text-[#C89428]" />
+            <span className="text-[11px] font-sans font-semibold tracking-wide text-[#5B0847]">
+              Thoothukudi Couture • Custom Fit Available
+            </span>
+          </div>
       </section>
 
       {/* ================================================================= */}

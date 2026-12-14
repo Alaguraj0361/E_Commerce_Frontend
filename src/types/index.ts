@@ -88,6 +88,7 @@ export interface Address {
   _id?: string;
   fullName: string;
   phone: string;
+  email?: string;
   addressLine1: string;
   addressLine2?: string;
   city: string;
@@ -117,7 +118,9 @@ export interface OrderTimeline {
 export interface Order {
   _id: string;
   orderNumber: string;
-  user: string | User;
+  user?: string | User;
+  isGuest?: boolean;
+  guestEmail?: string;
   items: OrderItem[];
   shippingAddress: Address;
   billingAddress?: Address;

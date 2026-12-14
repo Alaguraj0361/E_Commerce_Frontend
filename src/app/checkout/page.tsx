@@ -72,6 +72,7 @@ export default function CheckoutPage() {
   const { user, isAuthenticated, checkAuth } = useAuthStore();
 
   const [isLoading, setIsLoading] = useState(false);
+  const [guestEmail, setGuestEmail] = useState('');
   const [shippingAddress, setShippingAddress] = useState({
     fullName: user ? `${user.firstName} ${user.lastName}` : '',
     phone: user?.phone || '',
@@ -89,6 +90,7 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     if (user) {
+      setGuestEmail((prev) => prev || user.email || '');
       setShippingAddress((prev) => ({
         ...prev,
         fullName: `${user.firstName} ${user.lastName}`,
@@ -184,17 +186,12 @@ export default function CheckoutPage() {
   const handleProcessCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!isAuthenticated) {
-      toast.error('Please sign in or create an account to secure your order');
-      router.push('/login?redirect=/checkout');
-      return;
-    }
-
     if (
       !shippingAddress.fullName ||
       !shippingAddress.phone ||
       !shippingAddress.addressLine1 ||
       !shippingAddress.city ||
+      !shippingAddress.state ||
       !shippingAddress.postalCode
     ) {
       toast.error('Please complete all required shipping address fields');
@@ -210,10 +207,17 @@ export default function CheckoutPage() {
         quantity: i.quantity,
       }));
 
+      const contactEmail = guestEmail.trim() || user?.email || '';
+      const shippingPayload = {
+        ...shippingAddress,
+        ...(contactEmail ? { email: contactEmail } : {}),
+      };
+
       if (paymentMethod === 'cod') {
         const res = await api.post('/payments/cod/create-order', {
           items: checkoutItems,
-          shippingAddress,
+          shippingAddress: shippingPayload,
+          guestEmail: contactEmail || undefined,
           couponCode: appliedCoupon?.code,
         });
 
@@ -228,7 +232,8 @@ export default function CheckoutPage() {
       if (paymentMethod === 'razorpay') {
         const res = await api.post('/payments/razorpay/create-order', {
           items: checkoutItems,
-          shippingAddress,
+          shippingAddress: shippingPayload,
+          guestEmail: contactEmail || undefined,
           couponCode: appliedCoupon?.code,
         });
 
@@ -260,7 +265,7 @@ export default function CheckoutPage() {
               order_id: razorpayOrderId,
               prefill: {
                 name: customer?.name || shippingAddress.fullName,
-                email: customer?.email,
+                email: customer?.email || guestEmail.trim() || undefined,
                 contact: customer?.phone || shippingAddress.phone,
               },
               theme: {
@@ -350,18 +355,25 @@ export default function CheckoutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Left: Address & Payment Info */}
           <form onSubmit={handleProcessCheckout} className="lg:col-span-7 space-y-7">
-            {/* User Status Notice */}
+            {/* Guest Checkout Notice */}
             {!isAuthenticated && (
-              <div className="atelier-card-sheen bg-white border-[1.5px] border-[#E2BF71] p-4 rounded-[20px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_10px_26px_-8px_rgba(128,88,32,0.12)]">
-                <div className="flex items-center gap-3 text-xs text-[#4A0D3F] font-semibold">
-                  <AlertCircle className="w-5 h-5 flex-shrink-0 text-[#C8942D]" />
-                  <span>Have an account? Sign in for faster checkout and easy order tracking.</span>
+              <div className="atelier-card-sheen bg-white border-[1.5px] border-[#E2BF71] p-4 sm:p-5 rounded-[20px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_10px_26px_-8px_rgba(128,88,32,0.12)]">
+                <div className="flex items-start sm:items-center gap-3 text-xs text-[#4A0D3F]">
+                  <AlertCircle className="w-5 h-5 flex-shrink-0 text-[#C8942D] mt-0.5 sm:mt-0" />
+                  <div>
+                    <p className="font-bold text-[#4A0D3F]">
+                      Guest Checkout Enabled — No Account Needed!
+                    </p>
+                    <p className="text-[11px] text-[#5B4152] mt-0.5">
+                      Complete your order below in seconds, or sign in for saved addresses &amp; order history.
+                    </p>
+                  </div>
                 </div>
                 <Link
                   href="/login?redirect=/checkout"
-                  className="royal-btn-shine self-start sm:self-auto text-xs font-bold text-white bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] px-5 py-2 rounded-full uppercase tracking-wider whitespace-nowrap"
+                  className="royal-btn-shine self-start sm:self-auto text-[11px] font-bold text-white bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] px-4 py-2 rounded-full uppercase tracking-wider whitespace-nowrap shrink-0"
                 >
-                  Sign In
+                  Sign In (Optional)
                 </Link>
               </div>
             )}
@@ -511,6 +523,19 @@ export default function CheckoutPage() {
                       })
                     }
                     className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl p-3 text-sm text-[#2B1726] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35 font-mono font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5">
+                    Email Address <span className="normal-case font-normal text-[#8E7785]">(Optional — for updates)</span>
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="Enter email for order confirmation"
+                    value={guestEmail}
+                    onChange={(e) => setGuestEmail(e.target.value)}
+                    className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl p-3 text-sm text-[#2B1726] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                   />
                 </div>
               </div>
