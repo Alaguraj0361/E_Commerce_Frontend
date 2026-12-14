@@ -97,7 +97,7 @@ export default function CheckoutPage() {
     }
   }, [user]);
 
-  const [paymentMethod, setPaymentMethod] = useState<'razorpay' | 'cod' | 'stripe'>('razorpay');
+  const [paymentMethod, setPaymentMethod] = useState<'razorpay' | 'cod'>('razorpay');
   const [razorpaySimulator, setRazorpaySimulator] = useState<{
     isOpen: boolean;
     orderId: string;
@@ -315,27 +315,6 @@ export default function CheckoutPage() {
             currency: currency || 'INR',
           });
           setIsLoading(false);
-        }
-        return;
-      }
-
-      if (paymentMethod === 'stripe') {
-        const res = await api.post('/payments/create-checkout-session', {
-          items: checkoutItems,
-          shippingAddress,
-          couponCode: appliedCoupon?.code,
-        });
-
-        if (res.data?.success && res.data.data) {
-          const { url, isTestMode, orderId } = res.data.data;
-
-          if (isTestMode || !url) {
-            clearCart();
-            toast.success('Order placed successfully (Test Mode)');
-            router.push(`/checkout/success?order_id=${orderId}`);
-          } else {
-            window.location.href = url;
-          }
         }
         return;
       }
@@ -674,41 +653,6 @@ export default function CheckoutPage() {
                     <Banknote className="w-5 h-5 text-[#C8942D] shrink-0" />
                   </div>
                 </div>
-
-                {/* Option 3: International Cards / Stripe */}
-                <div
-                  onClick={() => setPaymentMethod('stripe')}
-                  className={`relative p-4 rounded-2xl border-[1.5px] cursor-pointer transition-all ${
-                    paymentMethod === 'stripe'
-                      ? 'border-[#720156] bg-[#FFFDF8] shadow-md ring-2 ring-[#DFBE76]/45'
-                      : 'border-[#E2BF71]/60 bg-white hover:border-[#C8942D]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                          paymentMethod === 'stripe'
-                            ? 'border-[#E7C065] bg-[#720156]'
-                            : 'border-[#C8942D]'
-                        }`}
-                      >
-                        {paymentMethod === 'stripe' && (
-                          <div className="w-1.5 h-1.5 rounded-full bg-[#FCE8A8]" />
-                        )}
-                      </div>
-                      <div>
-                        <h4 className="font-serif font-bold text-xs text-[#4A0D3F]">
-                          International Card (Stripe Global)
-                        </h4>
-                        <p className="text-[11px] text-[#4A3243]">
-                          For non-INR overseas credit cards
-                        </p>
-                      </div>
-                    </div>
-                    <Lock className="w-4 h-4 text-[#C8942D]" />
-                  </div>
-                </div>
               </div>
 
               {/* Action Submit Button */}
@@ -724,10 +668,6 @@ export default function CheckoutPage() {
                 ) : paymentMethod === 'cod' ? (
                   <>
                     CONFIRM ORDER WITH COD ({formatCurrency(total)}) <ArrowRight className="w-4 h-4 text-[#F6D782] group-hover:translate-x-0.5 transition-transform" />
-                  </>
-                ) : paymentMethod === 'stripe' ? (
-                  <>
-                    PAY {formatCurrency(total)} WITH STRIPE <ArrowRight className="w-4 h-4 text-[#F6D782] group-hover:translate-x-0.5 transition-transform" />
                   </>
                 ) : (
                   <>

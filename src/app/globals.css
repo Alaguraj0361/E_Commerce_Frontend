@@ -703,6 +703,36 @@
   will-change: transform;
 }
 
+/* Hero Active Dot Progress & Luxury Twinkle Starlight */
+@keyframes heroDotProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-dot-fill {
+  transform-origin: left center;
+  animation: heroDotProgress 6.5s linear forwards;
+}
+
+@keyframes luxurySparkleTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18) rotate(22deg);
+  }
+}
+
+.animate-luxury-twinkle {
+  animation: luxurySparkleTwinkle 4.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-atelier-mannequin,
   .animate-atelier-machine,
@@ -730,6 +760,8 @@
   .animate-category-spin,
   .animate-category-spin-reverse,
   .animate-category-bezel-spin,
+  .animate-hero-dot-fill,
+  .animate-luxury-twinkle,
   .boutique-sparkle-pop,
   .boutique-ripple-pop {
     animation: none !important;

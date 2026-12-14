@@ -749,6 +749,8 @@ export default function HomePage() {
 
   const stitchingSectionRef = useRef<HTMLElement | null>(null);
   const [isStitchingInView, setIsStitchingInView] = useState(false);
+  const stitchingTrackRef = useRef<HTMLDivElement | null>(null);
+  const [activeStitchingCard, setActiveStitchingCard] = useState(0);
 
   const { addItem, setIsCartOpen } = useCartStore();
 
@@ -865,6 +867,39 @@ export default function HomePage() {
     if (!el) return;
     el.style.setProperty('--mx', '0');
     el.style.setProperty('--my', '0');
+  };
+
+  const handleStitchingTrackScroll = () => {
+    const container = stitchingTrackRef.current;
+    if (!container) return;
+    const center = container.scrollLeft + container.clientWidth / 2;
+    const cards = Array.from(container.children) as HTMLElement[];
+    let closestIdx = 0;
+    let closestDist = Infinity;
+    cards.forEach((card, idx) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const dist = Math.abs(cardCenter - center);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+    setActiveStitchingCard(closestIdx);
+  };
+
+  const scrollToStitchingCard = (idx: number) => {
+    const container = stitchingTrackRef.current;
+    const clamped = Math.max(0, Math.min(STITCHING_SERVICE_GROUPS.length - 1, idx));
+    setActiveStitchingCard(clamped);
+    if (!container) return;
+    const targetCard = container.children[clamped] as HTMLElement | undefined;
+    if (!targetCard) return;
+    const targetLeft =
+      targetCard.offsetLeft - (container.clientWidth - targetCard.offsetWidth) / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: 'smooth',
+    });
   };
 
   useEffect(() => {
@@ -1234,11 +1269,52 @@ export default function HomePage() {
             fill
             priority={idx === 0}
             unoptimized
-            className={`object-cover ${item.imagePosition} select-none transition-opacity duration-700 ease-out ${
-              idx === currentHeroSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            className={`object-cover ${item.imagePosition} select-none transition-all duration-[1800ms] ease-out ${
+              idx === currentHeroSlide
+                ? 'opacity-100 scale-100'
+                : 'opacity-0 scale-[1.06] pointer-events-none'
             }`}
           />
         ))}
+
+        {/* Twinkling 24K Gold Starlight Accents over Left Bokeh Canvas */}
+        <div className="pointer-events-none hidden sm:block absolute inset-0 z-[5]">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute top-[14%] left-[9%] w-4 h-4 text-[#E8C05F] animate-luxury-twinkle drop-shadow-[0_0_8px_rgba(232,192,95,0.65)]"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
+              fill="currentColor"
+            />
+          </svg>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute top-[22%] left-[44%] w-3 h-3 text-[#F2D27E] animate-luxury-twinkle drop-shadow-[0_0_6px_rgba(242,210,126,0.65)]"
+            style={{ animationDelay: '1.4s' }}
+            aria-hidden="true"
+          >
+            <path
+              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
+              fill="currentColor"
+            />
+          </svg>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute bottom-[18%] left-[12%] w-3.5 h-3.5 text-[#D8A844] animate-luxury-twinkle drop-shadow-[0_0_8px_rgba(216,168,68,0.6)]"
+            style={{ animationDelay: '2.6s' }}
+            aria-hidden="true"
+          >
+            <path
+              d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
 
         {/* Soft Left Cream-Gold Veil for Crisp Legibility on Mobile & Desktop */}
         <div
@@ -1267,6 +1343,14 @@ export default function HomePage() {
             key={`hero-copy-${activeHeroItem.id}`}
             className="w-[58%] sm:w-[54%] md:w-[54%] lg:w-[50%] flex flex-col items-center text-center animate-hero-fade -mt-3 md:mt-0"
           >
+            {/* Floating Couture Eyebrow Pill */}
+            <div className="mb-1.5 sm:mb-2 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-[#FFFDF8]/85 backdrop-blur-sm border border-[#DFBC6D]/75 shadow-[0_4px_14px_rgba(148,104,28,0.12)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C9962C] animate-pulse" />
+              <span className="text-[9px] sm:text-[10.5px] md:text-[11px] font-sans font-bold uppercase tracking-[0.18em] text-[#6E0553]">
+                {activeHeroItem.eyebrow}
+              </span>
+            </div>
+
             {/* Minimalist Gold Crown + Flanking Hairline Rules */}
             <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 md:gap-3 w-full max-w-[140px] sm:max-w-[220px] md:max-w-[300px] mb-1.5 sm:mb-2.5 md:mb-3">
               <span className="h-[1px] md:h-[1.2px] flex-1 bg-gradient-to-r from-transparent to-[#C99A3B]" />
@@ -1329,8 +1413,24 @@ export default function HomePage() {
               {activeHeroItem.description}
             </p>
 
+            {/* Desktop Craft Highlights + Formatted Price Pill */}
+            <div className="hidden md:flex flex-wrap items-center justify-center gap-2 mt-3.5">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#720156] text-[#FFF4D6] text-xs font-sans font-bold tracking-wide shadow-[0_4px_12px_rgba(114,1,86,0.22)]">
+                {formatCurrency(activeHeroItem.price)}
+              </span>
+              {activeHeroItem.highlights.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFDF8]/85 border border-[#E0BE71]/65 text-[11px] font-sans font-semibold text-[#4B113C] backdrop-blur-xs"
+                >
+                  <span className="w-1 h-1 rounded-full bg-[#C89428]" />
+                  {tag}
+                </span>
+              ))}
+            </div>
+
             {/* Dual Pill CTA Buttons */}
-            <div className="mt-3 sm:mt-5 md:mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-3 md:gap-4">
+            <div className="mt-3 sm:mt-5 md:mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3 md:gap-4">
               <Link
                 href="/shop"
                 className="royal-btn-shine group px-3.5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3.5 rounded-full bg-gradient-to-b from-[#8A0269] via-[#720156] to-[#52013D] hover:from-[#9A0375] hover:to-[#450133] text-white text-[10px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1.5 md:gap-2.5 shadow-[0_8px_20px_rgba(114,1,86,0.32)] transition-all hover:-translate-y-0.5"
@@ -1343,7 +1443,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={handleHeroAddClick}
-                className="px-3.5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3.5 rounded-full border border-[#720156] md:border-[1.5px] bg-[#FFFDF8]/75 hover:bg-[#720156] text-[#720156] hover:text-white text-[10px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1.5 md:gap-2.5 backdrop-blur-xs transition-all hover:-translate-y-0.5 cursor-pointer"
+                className="px-3.5 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3.5 rounded-full border border-[#B8862B]/70 hover:border-[#720156] md:border-[1.5px] bg-[#FFFDF8]/88 hover:bg-[#720156] text-[#720156] hover:text-white text-[10px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1.5 md:gap-2.5 backdrop-blur-xs shadow-[0_6px_18px_rgba(148,104,28,0.14)] transition-all hover:-translate-y-0.5 cursor-pointer"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4">
                   <path d="M12 6a2 2 0 1 0-2-2" strokeLinecap="round" />
@@ -1365,7 +1465,7 @@ export default function HomePage() {
             )
           }
           aria-label="Previous look"
-          className="hidden sm:flex absolute left-4 md:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/85 hover:bg-[#720156] text-[#720156] hover:text-white border border-[#D6B676]/45 shadow-md items-center justify-center backdrop-blur-xs transition-colors cursor-pointer"
+          className="hidden sm:flex absolute left-4 md:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/90 hover:bg-[#720156] text-[#720156] hover:text-white border border-[#D6B676]/75 shadow-[0_8px_22px_rgba(92,4,68,0.16)] items-center justify-center backdrop-blur-xs transition-all hover:scale-105 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -1376,26 +1476,41 @@ export default function HomePage() {
             setCurrentHeroSlide((prev) => (prev + 1) % HERO_SHOWCASE_ITEMS.length)
           }
           aria-label="Next look"
-          className="hidden sm:flex absolute right-4 md:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/85 hover:bg-[#720156] text-[#720156] hover:text-white border border-[#D6B676]/45 shadow-md items-center justify-center backdrop-blur-xs transition-colors cursor-pointer"
+          className="hidden sm:flex absolute right-4 md:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/90 hover:bg-[#720156] text-[#720156] hover:text-white border border-[#D6B676]/75 shadow-[0_8px_22px_rgba(92,4,68,0.16)] items-center justify-center backdrop-blur-xs transition-all hover:scale-105 cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
 
-        {/* Minimal Bottom Pagination Dots */}
-        <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-white/75 backdrop-blur-sm px-3 py-1.5 rounded-full border border-[#D6B676]/40 shadow-xs">
+        {/* Minimal Bottom Pagination Dots with Gold Fill Track */}
+        <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-[#FFFDF8]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#DFBC6D]/60 shadow-[0_6px_18px_rgba(72,2,54,0.12)]">
           {HERO_SHOWCASE_ITEMS.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setCurrentHeroSlide(idx)}
               aria-label={`View ${item.name}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+              className={`h-1.5 rounded-full transition-all overflow-hidden cursor-pointer ${
                 idx === currentHeroSlide
-                  ? 'w-6 bg-[#720156]'
+                  ? 'w-8 bg-[#E9D3A3]'
                   : 'w-1.5 bg-[#D6B676] hover:bg-[#720156]/60'
               }`}
-            />
+            >
+              {idx === currentHeroSlide && (
+                <span
+                  key={`dot-progress-${activeHeroItem.id}`}
+                  className="block h-full w-full rounded-full bg-gradient-to-r from-[#720156] via-[#B41986] to-[#D4A33A] animate-hero-dot-fill"
+                />
+              )}
+            </button>
           ))}
+        </div>
+
+        {/* Desktop Atelier Trust Pill */}
+        <div className="hidden lg:flex items-center gap-2 absolute bottom-6 right-8 z-20 bg-[#FFFDF8]/85 backdrop-blur-md border border-[#E2C27A]/70 px-3.5 py-1.5 rounded-full shadow-[0_8px_24px_rgba(72,2,54,0.14)]">
+          <Sparkles className="w-3.5 h-3.5 text-[#C89428]" />
+          <span className="text-[11px] font-sans font-semibold tracking-wide text-[#5B0847]">
+            Thoothukudi Couture • Custom Fit Available
+          </span>
         </div>
       </section>
 
@@ -1822,15 +1937,19 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 3 Luxury Couture Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-7 items-stretch">
+          {/* 3 Luxury Couture Cards (Horizontal Snap Scroll on Mobile/Tablet, 3-Col Grid on Desktop) */}
+          <div
+            ref={stitchingTrackRef}
+            onScroll={handleStitchingTrackScroll}
+            className="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 xl:gap-7 items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 py-2 lg:mx-0 lg:px-0 lg:py-0 scroll-smooth touch-pan-x"
+          >
             {STITCHING_SERVICE_GROUPS.map((group, groupIdx) => (
               <div
                 key={group.title}
-                className="atelier-reveal"
+                className="atelier-reveal shrink-0 w-[84vw] max-w-[360px] sm:w-[390px] sm:max-w-[400px] snap-center lg:w-auto lg:max-w-none lg:shrink"
                 style={{ transitionDelay: `${90 + groupIdx * 110}ms` }}
               >
-                <div className="group atelier-card-sheen relative h-full rounded-[24px] bg-gradient-to-b from-[#FFFDF9] via-[#FFFBF5] to-[#FDF5E8] border-[1.5px] border-[#DFBE76] shadow-[0_14px_38px_-8px_rgba(125,82,30,0.18),0_2px_10px_rgba(223,190,118,0.2)] hover:shadow-[0_24px_50px_-10px_rgba(92,15,72,0.22)] hover:-translate-y-1.5 transition-all duration-500 ease-out overflow-hidden flex flex-col">
+                <div className="group atelier-card-sheen relative h-full rounded-[24px] bg-gradient-to-b from-[#FFFDF9] via-[#FFFBF5] to-[#FDF5E8] border-[1.5px] border-[#DFBE76] shadow-[0_14px_38px_-8px_rgba(125,82,30,0.18),0_2px_10px_rgba(223,190,118,0.2)] hover:shadow-[0_24px_50px_-10px_rgba(92,15,72,0.22)] lg:hover:-translate-y-1.5 transition-all duration-500 ease-out overflow-hidden flex flex-col">
                   {/* Top Editorial Photo with Graceful Gold-Trimmed Curve */}
                   <Link
                     href={group.href}
@@ -2017,6 +2136,45 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Mobile & Tablet Horizontal Scroll Controls & Pagination Dots */}
+          <div className="flex lg:hidden items-center justify-center gap-3 mt-4">
+            <button
+              type="button"
+              onClick={() => scrollToStitchingCard(activeStitchingCard - 1)}
+              disabled={activeStitchingCard === 0}
+              aria-label="Previous stitching category"
+              className="w-8 h-8 rounded-full border border-[#DFBE76] bg-[#FFFDF9] text-[#5E0E4F] hover:bg-[#720156] hover:text-white disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center shadow-xs transition-all cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFFDF9]/90 border border-[#E5C682]/75 shadow-xs">
+              {STITCHING_SERVICE_GROUPS.map((group, idx) => (
+                <button
+                  key={group.title}
+                  type="button"
+                  onClick={() => scrollToStitchingCard(idx)}
+                  aria-label={`View ${group.title}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeStitchingCard
+                      ? 'w-7 bg-gradient-to-r from-[#720156] via-[#9A0F77] to-[#D4A33A]'
+                      : 'w-2 bg-[#D6B676] hover:bg-[#720156]/60'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollToStitchingCard(activeStitchingCard + 1)}
+              disabled={activeStitchingCard === STITCHING_SERVICE_GROUPS.length - 1}
+              aria-label="Next stitching category"
+              className="w-8 h-8 rounded-full border border-[#DFBE76] bg-[#FFFDF9] text-[#5E0E4F] hover:bg-[#720156] hover:text-white disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center shadow-xs transition-all cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
 
           {/* Centered Floating Luxury Trust Bar */}
@@ -2286,10 +2444,10 @@ export default function HomePage() {
             <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
               <Link
                 href="/shop?sort=newest"
-                className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#720156] bg-white hover:bg-[#720156] text-[#68074D] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] shadow-sm transition-all duration-200"
+                className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] shadow-[0_10px_26px_-6px_rgba(114,1,86,0.28)] hover:-translate-y-0.5 transition-all duration-200"
               >
                 <span>View All</span>
-                <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-[#FCE8A8] group-hover/view:translate-x-0.5 transition-transform" />
               </Link>
             </div>
           )}
@@ -2944,10 +3102,10 @@ export default function HomePage() {
           <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
             <Link
               href="/shop?filter=best-sellers"
-              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full border-[1.5px] border-[#6A0850] bg-white/70 hover:bg-[#6A0850] text-[#5B0847] hover:text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] backdrop-blur-xs shadow-sm transition-all duration-200"
+              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13.5px] sm:text-sm font-sans font-semibold tracking-[0.01em] shadow-[0_10px_26px_-6px_rgba(114,1,86,0.28)] hover:-translate-y-0.5 transition-all duration-200"
             >
               <span>View All</span>
-              <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-[#FCE8A8] group-hover/view:translate-x-0.5 transition-transform" />
             </Link>
           </div>
         </div>
@@ -4330,10 +4488,10 @@ export default function HomePage() {
           <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
             <Link
               href="/reviews"
-              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_6px_16px_rgba(88,4,66,0.3)] transition-all"
+              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_10px_26px_-6px_rgba(114,1,86,0.28)] hover:-translate-y-0.5 transition-all duration-200"
             >
               <span>View All Reviews</span>
-              <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-[#FCE8A8] group-hover/view:translate-x-0.5 transition-transform" />
             </Link>
           </div>
         </div>
@@ -4847,10 +5005,10 @@ export default function HomePage() {
           <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
             <Link
               href="/faq"
-              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_6px_16px_rgba(88,4,66,0.28)] transition-all"
+              className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_10px_26px_-6px_rgba(114,1,86,0.28)] hover:-translate-y-0.5 transition-all duration-200"
             >
               <span>View All FAQs</span>
-              <ArrowRight className="w-4 h-4 group-hover/view:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-[#FCE8A8] group-hover/view:translate-x-0.5 transition-transform" />
             </Link>
           </div>
         </div>

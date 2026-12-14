@@ -144,7 +144,7 @@ export const ProductCard = ({
   if (viewMode === 'list') {
     return (
       <>
-        <div className="group bg-white rounded-2xl border border-[#EAE2F0] hover:border-[#D6B676]/70 shadow-subtle hover:shadow-royal transition-all duration-300 overflow-hidden flex flex-col sm:flex-row">
+        <div className="group relative atelier-card-sheen bg-white rounded-2xl border border-[#E4C684]/85 hover:border-[#C99A3B] shadow-[0_10px_28px_-8px_rgba(128,88,32,0.12)] hover:shadow-[0_18px_40px_-8px_rgba(114,1,86,0.18)] transition-all duration-300 overflow-hidden flex flex-col sm:flex-row">
           <Link
             href={`/product/${product.slug}`}
             className="relative aspect-[3/4] sm:w-52 shrink-0 overflow-hidden bg-[#F7F3FA] block"
@@ -252,7 +252,7 @@ export const ProductCard = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#15803D] to-[#1FA34F] hover:from-[#126B33] hover:to-[#188B42] text-white text-xs font-semibold tracking-wide flex items-center gap-2 shadow-sm transition-all"
+                  className="royal-btn-shine px-5 py-2.5 rounded-full bg-gradient-to-r from-[#15803D] to-[#1FA34F] hover:from-[#126B33] hover:to-[#188B42] text-white text-xs font-semibold tracking-wide flex items-center gap-2 shadow-sm transition-all"
                 >
                   <MessageCircle className="w-3.5 h-3.5 fill-current" />
                   <span>Enquiry on WhatsApp</span>
@@ -261,7 +261,7 @@ export const ProductCard = ({
                 <button
                   type="button"
                   onClick={handleQuickAdd}
-                  className="px-5 py-2.5 rounded-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] text-xs font-semibold tracking-wide flex items-center gap-2 transition-colors cursor-pointer"
+                  className="royal-btn-shine px-5 py-2.5 rounded-full bg-gradient-to-r from-[#570342] via-[#7A085E] to-[#570342] hover:from-[#6A0551] hover:via-[#900E70] hover:to-[#6A0551] text-[#FFFDF8] text-xs font-semibold tracking-wide flex items-center gap-2 shadow-[0_6px_16px_rgba(114,1,86,0.24)] transition-all cursor-pointer"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
                   <span>Add to Cart</span>
@@ -286,7 +286,7 @@ export const ProductCard = ({
   if (variant === 'royal') {
     return (
       <>
-        <div className="group bg-white rounded-[22px] border-[1.3px] border-[#E4C684] hover:border-[#C99A3B] shadow-[0_10px_28px_-6px_rgba(128,88,32,0.12)] hover:shadow-[0_18px_40px_-8px_rgba(114,1,86,0.18)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden">
+        <div className="group relative atelier-card-sheen bg-white rounded-[22px] border-[1.3px] border-[#E4C684] hover:border-[#C99A3B] shadow-[0_10px_28px_-6px_rgba(128,88,32,0.12)] hover:shadow-[0_22px_46px_-8px_rgba(114,1,86,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden">
           {/* Framed Portrait Product Photo with Crisp White Mat */}
           <div className="p-[5px] sm:p-[6px] pb-0">
             <Link
@@ -361,7 +361,7 @@ export const ProductCard = ({
                   onClick={handleLike}
                   title={isLiked ? 'Remove from Wishlist' : 'Add to Wishlist'}
                   aria-label={isLiked ? 'Remove from wishlist' : 'Add to wishlist'}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-[#FFF9FB] text-[#2A1220] flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-transform hover:scale-105 cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-sm border border-[#E8C97E]/45 hover:bg-[#FFF9FB] text-[#2A1220] flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-transform hover:scale-105 cursor-pointer"
                 >
                   <Heart
                     className={`w-4 h-4 sm:w-[17px] sm:h-[17px] ${
@@ -374,7 +374,7 @@ export const ProductCard = ({
                   onClick={handleQuickView}
                   title="Quick View"
                   aria-label="Quick view product"
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 hover:bg-[#720156] text-[#2A1220] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-sm border border-[#E8C97E]/45 hover:bg-[#720156] text-[#2A1220] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
                 >
                   <Eye className="w-4 h-4 sm:w-[17px] sm:h-[17px] stroke-[1.8]" />
                 </button>
@@ -383,7 +383,7 @@ export const ProductCard = ({
                   onClick={handleShare}
                   title="Share Product"
                   aria-label="Share product"
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 hover:bg-[#720156] text-[#2A1220] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-sm border border-[#E8C97E]/45 hover:bg-[#720156] text-[#2A1220] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
                 >
                   <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.8]" />
                 </button>
@@ -430,7 +430,7 @@ export const ProductCard = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="group/cart relative w-full mt-3 py-2.5 pl-3.5 pr-8 sm:pl-4 sm:pr-9 rounded-full bg-gradient-to-r from-[#147A3A] via-[#1FA14E] to-[#147A3A] hover:from-[#116731] hover:via-[#198E44] hover:to-[#116731] text-white text-[11.5px] sm:text-[13px] font-sans font-semibold tracking-[0.01em] shadow-[0_6px_16px_rgba(21,128,61,0.28),inset_0_1px_1px_rgba(255,255,255,0.24)] flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-200 active:scale-[0.98]"
+                  className="royal-btn-shine group/cart relative w-full mt-3 py-2.5 pl-3.5 pr-8 sm:pl-4 sm:pr-9 rounded-full bg-gradient-to-r from-[#147A3A] via-[#1FA14E] to-[#147A3A] hover:from-[#116731] hover:via-[#198E44] hover:to-[#116731] text-white text-[11.5px] sm:text-[13px] font-sans font-semibold tracking-[0.01em] shadow-[0_6px_16px_rgba(21,128,61,0.28),inset_0_1px_1px_rgba(255,255,255,0.24)] flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-200 active:scale-[0.98]"
                 >
                   <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
                   <span className="truncate">Enquiry on WhatsApp</span>
@@ -442,7 +442,7 @@ export const ProductCard = ({
                 <button
                   type="button"
                   onClick={handleQuickAdd}
-                  className="group/cart relative w-full mt-3 py-2.5 pl-4 pr-9 rounded-full bg-gradient-to-r from-[#570342] via-[#7A085E] to-[#570342] hover:from-[#6A0551] hover:via-[#900E70] hover:to-[#6A0551] text-white text-[12px] sm:text-[13.5px] font-sans font-semibold tracking-[0.015em] shadow-[0_6px_16px_rgba(114,1,86,0.28),inset_0_1px_1px_rgba(255,255,255,0.24)] flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                  className="royal-btn-shine group/cart relative w-full mt-3 py-2.5 pl-4 pr-9 rounded-full bg-gradient-to-r from-[#570342] via-[#7A085E] to-[#570342] hover:from-[#6A0551] hover:via-[#900E70] hover:to-[#6A0551] text-white text-[12px] sm:text-[13.5px] font-sans font-semibold tracking-[0.015em] shadow-[0_6px_16px_rgba(114,1,86,0.28),inset_0_1px_1px_rgba(255,255,255,0.24)] flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] cursor-pointer"
                 >
                   <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.9] shrink-0" />
                   <span>Add to Cart</span>
@@ -470,7 +470,7 @@ export const ProductCard = ({
   if (variant === 'bestseller') {
     return (
       <>
-        <div className="group bg-white rounded-[22px] border-[1.4px] border-[#E4C276] hover:border-[#C8962E] shadow-[0_12px_30px_-6px_rgba(148,104,28,0.18)] hover:shadow-[0_20px_42px_-8px_rgba(98,10,76,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden">
+        <div className="group relative atelier-card-sheen bg-white rounded-[22px] border-[1.4px] border-[#E4C276] hover:border-[#C8962E] shadow-[0_12px_30px_-6px_rgba(148,104,28,0.18)] hover:shadow-[0_22px_46px_-8px_rgba(98,10,76,0.24)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden">
           {/* Framed Portrait Product Photo with Crisp White Mat */}
           <div className="p-[5px] sm:p-[6px] pb-0">
             <Link
@@ -531,7 +531,7 @@ export const ProductCard = ({
                   onClick={handleLike}
                   title={isLiked ? 'Remove from Wishlist' : 'Add to Wishlist'}
                   aria-label={isLiked ? 'Remove from wishlist' : 'Add to wishlist'}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-[#FFF9FB] text-[#5B0847] flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-transform hover:scale-105 cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-sm border border-[#E8C97E]/45 hover:bg-[#FFF9FB] text-[#5B0847] flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-transform hover:scale-105 cursor-pointer"
                 >
                   <Heart
                     className={`w-4 h-4 sm:w-[17px] sm:h-[17px] ${
@@ -544,7 +544,7 @@ export const ProductCard = ({
                   onClick={handleShare}
                   title="Share Product"
                   aria-label="Share product"
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-[#720156] text-[#5B0847] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-sm border border-[#E8C97E]/45 hover:bg-[#720156] text-[#5B0847] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
                 >
                   <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.9]" />
                 </button>
@@ -553,7 +553,7 @@ export const ProductCard = ({
                   onClick={handleQuickView}
                   title="Quick View"
                   aria-label="Quick view product"
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-[#720156] text-[#5B0847] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-sm border border-[#E8C97E]/45 hover:bg-[#720156] text-[#5B0847] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-all hover:scale-105 cursor-pointer"
                 >
                   <Eye className="w-4 h-4 sm:w-[17px] sm:h-[17px] stroke-[1.9]" />
                 </button>
@@ -592,7 +592,7 @@ export const ProductCard = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="w-full mt-3 py-2.5 px-3 rounded-full bg-gradient-to-r from-[#147A3A] via-[#1FA14E] to-[#147A3A] hover:from-[#116731] hover:to-[#188B42] text-white text-[11.5px] sm:text-[13px] font-sans font-semibold tracking-[0.01em] shadow-[0_6px_16px_rgba(21,128,61,0.28)] flex items-center justify-center gap-1.5 sm:gap-2 transition-all active:scale-[0.98]"
+                  className="royal-btn-shine w-full mt-3 py-2.5 px-3 rounded-full bg-gradient-to-r from-[#147A3A] via-[#1FA14E] to-[#147A3A] hover:from-[#116731] hover:to-[#188B42] text-white text-[11.5px] sm:text-[13px] font-sans font-semibold tracking-[0.01em] shadow-[0_6px_16px_rgba(21,128,61,0.28)] flex items-center justify-center gap-1.5 sm:gap-2 transition-all active:scale-[0.98]"
                 >
                   <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
                   <span className="truncate">Enquiry on WhatsApp</span>
@@ -601,7 +601,7 @@ export const ProductCard = ({
                 <button
                   type="button"
                   onClick={handleQuickAdd}
-                  className="w-full mt-3 py-2.5 px-4 rounded-full bg-gradient-to-r from-[#5B0446] via-[#75075B] to-[#5B0446] hover:from-[#6D0654] hover:via-[#8A0B6C] hover:to-[#6D0654] text-white text-[12px] sm:text-[13.5px] font-sans font-semibold tracking-[0.015em] shadow-[0_6px_16px_rgba(94,8,74,0.30),inset_0_1px_1px_rgba(255,255,255,0.22)] flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer"
+                  className="royal-btn-shine w-full mt-3 py-2.5 px-4 rounded-full bg-gradient-to-r from-[#5B0446] via-[#75075B] to-[#5B0446] hover:from-[#6D0654] hover:via-[#8A0B6C] hover:to-[#6D0654] text-white text-[12px] sm:text-[13.5px] font-sans font-semibold tracking-[0.015em] shadow-[0_6px_16px_rgba(94,8,74,0.30),inset_0_1px_1px_rgba(255,255,255,0.22)] flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer"
                 >
                   <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.9] shrink-0" />
                   <span>Add to Cart</span>
@@ -625,96 +625,101 @@ export const ProductCard = ({
   // =========================================================================
   return (
     <>
-      <div className="group bg-white rounded-2xl border border-[#EAE2F0] hover:border-[#D6B676]/75 shadow-subtle card-royal-lift flex flex-col overflow-hidden">
-        {/* Clean Portrait Product Photo */}
-        <Link
-          href={`/product/${product.slug}`}
-          className="relative aspect-[3/4] w-full bg-[#F7F3FA] overflow-hidden block"
-        >
-          <Image
-            src={mainImage}
-            alt={product.name}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className={`object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 ${
-              outOfStock ? 'opacity-80' : ''
-            }`}
-            unoptimized
-          />
+      <div className="group relative atelier-card-sheen bg-white rounded-[22px] border-[1.3px] border-[#E4C684] hover:border-[#C99A3B] shadow-[0_10px_28px_-8px_rgba(128,88,32,0.12)] hover:shadow-[0_20px_42px_-10px_rgba(114,1,86,0.20)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden">
+        {/* Crisp Ivory-Matted Portrait Product Photo */}
+        <div className="p-[5px] sm:p-[6px] pb-0">
+          <Link
+            href={`/product/${product.slug}`}
+            className="relative aspect-[3/4] w-full rounded-[17px] rounded-b-[6px] bg-[#FAF4EF] overflow-hidden block"
+          >
+            <Image
+              src={mainImage}
+              alt={product.name}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className={`object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 ${
+                outOfStock ? 'opacity-80' : ''
+              }`}
+              unoptimized
+            />
 
-          {/* Single Top-Left Badge */}
-          <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
-            {outOfStock ? (
-              <span className="bg-[#3A1E2F]/92 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
-                Out of Stock
-              </span>
-            ) : discountPercent > 0 ? (
-              <span className="bg-[#720156]/95 text-[#F7EED7] text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
-                {discountPercent}% OFF
-              </span>
-            ) : product.newArrival ? (
-              <span className="bg-white/95 text-[#720156] border border-[#D6B676]/50 text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
-                New
-              </span>
-            ) : product.bestSeller ? (
-              <span className="bg-[#F8F1DF]/95 text-[#720156] text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
-                Bestseller
-              </span>
-            ) : null}
-          </div>
-
-          {/* Top-Right Action Stack: Wishlist, Quick View & Share */}
-          <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
-            <button
-              type="button"
-              onClick={handleLike}
-              title={isLiked ? 'Remove from Wishlist' : 'Add to Wishlist'}
-              aria-label={isLiked ? 'Remove from wishlist' : 'Add to wishlist'}
-              className="w-8 h-8 rounded-full bg-white/95 hover:bg-white text-[#720156] flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer"
-            >
-              <Heart
-                className={`w-4 h-4 ${
-                  isLiked ? 'fill-rose-500 text-rose-500' : ''
-                }`}
-              />
-            </button>
-            <button
-              type="button"
-              onClick={handleQuickView}
-              title="Quick View"
-              aria-label="Quick view product"
-              className="w-8 h-8 rounded-full bg-white/95 hover:bg-[#720156] text-[#720156] hover:text-white flex items-center justify-center shadow-sm transition-all hover:scale-105 cursor-pointer"
-            >
-              <Eye className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleShare}
-              title="Share Product"
-              aria-label="Share product"
-              className="w-8 h-8 rounded-full bg-white/95 hover:bg-[#720156] text-[#720156] hover:text-white flex items-center justify-center shadow-sm transition-all hover:scale-105 cursor-pointer"
-            >
-              <Share2 className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Subtle Rating Chip */}
-          {product.rating > 0 && (
-            <div className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/92 text-[11px] font-semibold text-[#1E1326] shadow-xs">
-              <Star className="w-3 h-3 fill-[#D6B676] text-[#D6B676]" />
-              <span>{Number(product.rating).toFixed(1)}</span>
+            {/* Single Top-Left Badge */}
+            <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+              {outOfStock ? (
+                <span className="bg-[#3A1E2F]/92 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
+                  Out of Stock
+                </span>
+              ) : discountPercent > 0 ? (
+                <span className="bg-gradient-to-r from-[#6C0652] to-[#8A0E6C] text-[#F7EED7] text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide shadow-[0_3px_10px_rgba(88,4,66,0.28)]">
+                  {discountPercent}% OFF
+                </span>
+              ) : product.newArrival ? (
+                <span className="bg-white/95 text-[#720156] border border-[#D6B676]/60 text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
+                  New
+                </span>
+              ) : product.bestSeller ? (
+                <span className="bg-[#F8F1DF]/95 text-[#720156] border border-[#D6B676]/50 text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
+                  Bestseller
+                </span>
+              ) : null}
             </div>
-          )}
-        </Link>
 
-        {/* Product Details */}
+            {/* Top-Right Action Stack: Wishlist, Quick View & Share */}
+            <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
+              <button
+                type="button"
+                onClick={handleLike}
+                title={isLiked ? 'Remove from Wishlist' : 'Add to Wishlist'}
+                aria-label={isLiked ? 'Remove from wishlist' : 'Add to wishlist'}
+                className="w-8 h-8 rounded-full bg-white/95 backdrop-blur-sm border border-[#E8C97E]/45 hover:bg-white text-[#720156] flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.12)] transition-transform hover:scale-105 cursor-pointer"
+              >
+                <Heart
+                  className={`w-4 h-4 ${
+                    isLiked ? 'fill-rose-500 text-rose-500' : ''
+                  }`}
+                />
+              </button>
+              <button
+                type="button"
+                onClick={handleQuickView}
+                title="Quick View"
+                aria-label="Quick view product"
+                className="w-8 h-8 rounded-full bg-white/95 backdrop-blur-sm border border-[#E8C97E]/45 hover:bg-[#720156] text-[#720156] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.12)] transition-all hover:scale-105 cursor-pointer"
+              >
+                <Eye className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                title="Share Product"
+                aria-label="Share product"
+                className="w-8 h-8 rounded-full bg-white/95 backdrop-blur-sm border border-[#E8C97E]/45 hover:bg-[#720156] text-[#720156] hover:text-white flex items-center justify-center shadow-[0_3px_10px_rgba(0,0,0,0.12)] transition-all hover:scale-105 cursor-pointer"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Subtle Rating Chip */}
+            {product.rating > 0 && (
+              <div className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/92 backdrop-blur-sm border border-[#E8C97E]/40 text-[11px] font-semibold text-[#1E1326] shadow-xs">
+                <Star className="w-3 h-3 fill-[#D6B676] text-[#D6B676]" />
+                <span>{Number(product.rating).toFixed(1)}</span>
+              </div>
+            )}
+          </Link>
+        </div>
+
+        {/* Start-Aligned Product Details */}
         <div className="p-3.5 sm:p-4 flex flex-col items-start flex-1 justify-between gap-3 text-left">
           <div className="w-full">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#9A7A3E] font-semibold truncate text-left">
-              {categoryName}
-            </p>
+            <div className="flex items-center justify-start gap-2 w-full">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#7A0D5E] font-semibold truncate text-left">
+                {categoryName}
+              </p>
+              <span className="h-[1px] w-6 sm:w-8 bg-gradient-to-l from-transparent via-[#DFBE76] to-[#D4A646] shrink-0" />
+            </div>
             <Link href={`/product/${product.slug}`} className="block w-full text-left">
-              <h3 className="font-serif font-medium text-sm sm:text-[15px] text-[#1E1326] group-hover:text-[#720156] transition-colors line-clamp-1 mt-0.5 text-left">
+              <h3 className="font-serif font-semibold text-sm sm:text-[15.5px] text-[#1E1326] group-hover:text-[#720156] transition-colors line-clamp-1 mt-0.5 text-left">
                 {product.name}
               </h3>
             </Link>
@@ -722,7 +727,7 @@ export const ProductCard = ({
 
           <div className="space-y-2.5 w-full">
             <div className="flex items-baseline justify-start gap-2 flex-wrap">
-              <span className="font-sans font-bold text-sm sm:text-base text-[#1E1326]">
+              <span className="font-sans font-extrabold text-base sm:text-[18px] text-[#6A0750] tracking-tight">
                 {formatCurrency(product.price)}
               </span>
               {product.compareAtPrice != null && product.compareAtPrice > product.price ? (
@@ -738,7 +743,7 @@ export const ProductCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="w-full py-2 px-3 rounded-full bg-gradient-to-r from-[#15803D] to-[#1FA34F] hover:from-[#126B33] hover:to-[#188B42] text-white text-[11.5px] sm:text-xs font-sans font-semibold tracking-wide flex items-center justify-center gap-1.5 shadow-xs transition-all active:scale-[0.98]"
+                className="royal-btn-shine w-full py-2.5 px-3 rounded-full bg-gradient-to-r from-[#15803D] to-[#1FA34F] hover:from-[#126B33] hover:to-[#188B42] text-white text-[11.5px] sm:text-xs font-sans font-semibold tracking-wide flex items-center justify-center gap-1.5 shadow-[0_6px_14px_rgba(21,128,61,0.24)] transition-all active:scale-[0.98]"
               >
                 <MessageCircle className="w-3.5 h-3.5 fill-current shrink-0" />
                 <span className="truncate">Enquiry on WhatsApp</span>
@@ -747,7 +752,7 @@ export const ProductCard = ({
               <button
                 type="button"
                 onClick={handleQuickAdd}
-                className="w-full py-2 px-3 rounded-full bg-[#720156] hover:bg-[#580142] text-[#F7EED7] text-xs font-sans font-semibold tracking-wide flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98] cursor-pointer"
+                className="royal-btn-shine w-full py-2.5 px-3 rounded-full bg-gradient-to-r from-[#570342] via-[#7A085E] to-[#570342] hover:from-[#6A0551] hover:via-[#900E70] hover:to-[#6A0551] text-white text-xs font-sans font-semibold tracking-wide flex items-center justify-center gap-1.5 shadow-[0_6px_16px_rgba(114,1,86,0.25),inset_0_1px_1px_rgba(255,255,255,0.22)] transition-all active:scale-[0.98] cursor-pointer"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>Add to Cart</span>

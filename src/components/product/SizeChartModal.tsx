@@ -26,32 +26,33 @@ export function SizeChartModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#1E1326]/80 backdrop-blur-md p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2E0023]/75 backdrop-blur-md p-4 animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl bg-[#FAF7F2] rounded-2xl border-2 border-[#D6B676] shadow-[0_28px_80px_rgba(0,0,0,0.65)] overflow-hidden"
+        className="relative w-full max-w-2xl bg-[#FFFDF9] rounded-[24px] border-[1.5px] border-[#E5C682] shadow-[0_28px_80px_rgba(46,0,35,0.55)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Royal Obsidian & 24K Gold Header */}
-        <div className="relative bg-gradient-to-r from-[#1E1326] via-[#17120D] to-[#1E1326] text-[#FFFFFF] px-6 py-5 flex items-center justify-between border-b-2 border-[#D6B676]/60">
+        {/* Imperial Plum Velvet & 24K Gold Header */}
+        <div className="relative bg-gradient-to-r from-[#4A0238] via-[#720156] to-[#3D0231] text-[#FFFFFF] px-6 py-5 flex items-center justify-between border-b-2 border-[#E7C065]/75">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#17120D] border border-[#D6B676] flex items-center justify-center text-[#EFE1BD] shadow-md">
+            <div className="w-10 h-10 rounded-full bg-[#3D0231] border border-[#E7C065] flex items-center justify-center text-[#FCE8A8] shadow-md">
               <NalmaraEmblem className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#D6B676]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#FCE8A8]">
                 Nalmara Bespoke Atelier
               </p>
               <h3 className="text-lg font-serif font-normal text-[#FFFFFF] flex items-center gap-2">
-                <Ruler className="w-4 h-4 text-[#EFE1BD]" /> Standard Size & Drape Guide
+                <Ruler className="w-4 h-4 text-[#FCE8A8]" /> Standard Size & Drape Guide
               </h3>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close Size Guide"
-            className="w-9 h-9 rounded-full bg-[#1F1811] border border-[#D6B676]/50 hover:border-[#EFE1BD] flex items-center justify-center text-[#EFE1BD] transition-colors"
+            className="w-9 h-9 rounded-full bg-white/15 border border-[#E7C065]/65 hover:bg-white/25 flex items-center justify-center text-[#FCE8A8] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -82,10 +83,10 @@ export function SizeChartModal({
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border-2 border-[#D6B676]/60 bg-[#FFFFFF] shadow-sm">
+            <div className="overflow-x-auto rounded-xl border-[1.5px] border-[#E5C682] bg-[#FFFFFF] shadow-sm">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-gradient-to-r from-[#1E1326] via-[#17120D] to-[#1E1326] text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#EFE1BD] border-b border-[#D6B676]/50">
+                  <tr className="bg-gradient-to-r from-[#4A0238] via-[#720156] to-[#3D0231] text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#FCE8A8] border-b border-[#E7C065]/60">
                     <th className="py-3.5 px-4">Size</th>
                     <th className="py-3.5 px-4">Bust</th>
                     <th className="py-3.5 px-4">Waist</th>

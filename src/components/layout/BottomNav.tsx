@@ -18,16 +18,18 @@ export const BottomNav = () => {
   const wishlistCount = wishlistProducts.length;
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EAE2F0] py-1.5 px-2 shadow-[0_-6px_24px_rgba(36,11,56,0.08)]">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF9]/95 backdrop-blur-xl border-t border-[#E6CA89]/75 py-1.5 px-2 shadow-[0_-10px_30px_rgba(78,2,58,0.12)]">
       <div className="flex items-center justify-around max-w-md mx-auto">
         <Link
           href="/"
-          className={`relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium transition-colors ${
-            pathname === '/' ? 'text-[#720156] font-semibold' : 'text-[#7C6F88] hover:text-[#720156]'
+          className={`relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium rounded-2xl transition-colors ${
+            pathname === '/'
+              ? 'text-[#720156] font-semibold bg-[#FAF0F6] border border-[#E5C47B]/65'
+              : 'text-[#7C6F88] hover:text-[#720156]'
           }`}
         >
           {pathname === '/' && (
-            <span className="absolute -top-1.5 inset-x-3 h-[2px] rounded-full bg-[#D6B676]" />
+            <span className="absolute -top-1.5 inset-x-3 h-[2px] rounded-full bg-gradient-to-r from-[#B88424] via-[#F2D27E] to-[#B88424]" />
           )}
           <Home className="w-5 h-5" />
           <span>Home</span>
@@ -35,12 +37,14 @@ export const BottomNav = () => {
 
         <Link
           href="/shop"
-          className={`relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium transition-colors ${
-            pathname === '/shop' ? 'text-[#720156] font-semibold' : 'text-[#7C6F88] hover:text-[#720156]'
+          className={`relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium rounded-2xl transition-colors ${
+            pathname === '/shop'
+              ? 'text-[#720156] font-semibold bg-[#FAF0F6] border border-[#E5C47B]/65'
+              : 'text-[#7C6F88] hover:text-[#720156]'
           }`}
         >
           {pathname === '/shop' && (
-            <span className="absolute -top-1.5 inset-x-3 h-[2px] rounded-full bg-[#D6B676]" />
+            <span className="absolute -top-1.5 inset-x-3 h-[2px] rounded-full bg-gradient-to-r from-[#B88424] via-[#F2D27E] to-[#B88424]" />
           )}
           <Grid className="w-5 h-5" />
           <span>Shop</span>
@@ -48,16 +52,18 @@ export const BottomNav = () => {
 
         <Link
           href="/wishlist"
-          className={`relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium transition-colors ${
-            pathname === '/wishlist' ? 'text-[#720156] font-semibold' : 'text-[#7C6F88] hover:text-[#720156]'
+          className={`relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium rounded-2xl transition-colors ${
+            pathname === '/wishlist'
+              ? 'text-[#720156] font-semibold bg-[#FAF0F6] border border-[#E5C47B]/65'
+              : 'text-[#7C6F88] hover:text-[#720156]'
           }`}
         >
           {pathname === '/wishlist' && (
-            <span className="absolute -top-1.5 inset-x-3 h-[2px] rounded-full bg-[#D6B676]" />
+            <span className="absolute -top-1.5 inset-x-3 h-[2px] rounded-full bg-gradient-to-r from-[#B88424] via-[#F2D27E] to-[#B88424]" />
           )}
           <Heart className="w-5 h-5" />
           {wishlistCount > 0 && (
-            <span className="absolute top-0 right-2 bg-[#720156] text-[#F7EED7] text-[8.5px] font-bold min-w-[15px] h-[15px] px-1 rounded-full flex items-center justify-center leading-none">
+            <span className="absolute top-0 right-1.5 bg-gradient-to-br from-[#8A0368] to-[#560140] text-[#FFF4D4] ring-2 ring-[#FFFDF9] text-[8.5px] font-bold min-w-[15px] h-[15px] px-1 rounded-full flex items-center justify-center leading-none">
               {wishlistCount}
             </span>
           )}
@@ -66,11 +72,11 @@ export const BottomNav = () => {
 
         <button
           onClick={() => setIsCartOpen(true)}
-          className="relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium text-[#7C6F88] hover:text-[#720156] transition-colors"
+          className="relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium text-[#7C6F88] hover:text-[#720156] rounded-2xl transition-colors"
         >
           <ShoppingBag className="w-5 h-5" />
           {totalCartCount > 0 && (
-            <span className="absolute top-0 right-2 bg-[#720156] text-[#F7EED7] text-[8.5px] font-bold min-w-[15px] h-[15px] px-1 rounded-full flex items-center justify-center leading-none">
+            <span className="absolute top-0 right-1.5 bg-gradient-to-br from-[#8A0368] to-[#560140] text-[#FFF4D4] ring-2 ring-[#FFFDF9] text-[8.5px] font-bold min-w-[15px] h-[15px] px-1 rounded-full flex items-center justify-center leading-none">
               {totalCartCount}
             </span>
           )}
@@ -79,14 +85,14 @@ export const BottomNav = () => {
 
         <Link
           href={isAuthenticated ? '/account' : '/login'}
-          className={`relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium transition-colors ${
+          className={`relative flex flex-col items-center gap-0.5 py-1 px-3 text-[10px] font-medium rounded-2xl transition-colors ${
             pathname.startsWith('/account') || pathname.startsWith('/login')
-              ? 'text-[#720156] font-semibold'
+              ? 'text-[#720156] font-semibold bg-[#FAF0F6] border border-[#E5C47B]/65'
               : 'text-[#7C6F88] hover:text-[#720156]'
           }`}
         >
           {(pathname.startsWith('/account') || pathname.startsWith('/login')) && (
-            <span className="absolute -top-1.5 inset-x-3 h-[2px] rounded-full bg-[#D6B676]" />
+            <span className="absolute -top-1.5 inset-x-3 h-[2px] rounded-full bg-gradient-to-r from-[#B88424] via-[#F2D27E] to-[#B88424]" />
           )}
           <User className="w-5 h-5" />
           <span>{isAuthenticated ? 'Account' : 'Login'}</span>

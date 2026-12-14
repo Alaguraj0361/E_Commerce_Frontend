@@ -31,7 +31,7 @@ const SECTIONS = [
     title: "3. Data Security & Encryption",
     content: [
       "All data transmitted between your browser and Nalmara Fashion is protected using 256-bit SSL/TLS encryption.",
-      "Payment transactions are handled exclusively by certified Tier-1 payment processors (Razorpay / Stripe) with bank-grade security protocols.",
+      "Payment transactions are handled exclusively by certified Tier-1 payment processors (Razorpay) with bank-grade security protocols.",
       "Access to patron records is strictly restricted to authorized Nalmara concierge and fulfillment personnel under confidentiality obligations.",
     ],
   },

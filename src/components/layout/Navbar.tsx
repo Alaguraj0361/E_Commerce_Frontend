@@ -54,6 +54,7 @@ export const Navbar = () => {
   const router = useRouter();
   const [mobileSearchQuery, setMobileSearchQuery] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
@@ -100,9 +101,15 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
+      const scrollTop = window.scrollY;
+      setIsScrolled(scrollTop > 12);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(
+        docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0
+      );
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -143,14 +150,14 @@ export const Navbar = () => {
   return (
     <>
       {/* 01. Top Marquee Announcement Bar */}
-      <div className="w-full bg-[#720156] text-white text-[11px] sm:text-xs py-2 overflow-hidden select-none">
+      <div className="w-full bg-[linear-gradient(90deg,#3B012E_0%,#720156_50%,#3B012E_100%)] border-b border-[#E5C169]/55 text-white text-[11px] sm:text-xs py-2 overflow-hidden select-none">
         <div className="animate-marquee flex items-center">
           {[...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((text, idx) => (
             <div
               key={idx}
               className="flex items-center gap-3 px-6 whitespace-nowrap font-sans font-medium tracking-wide"
             >
-              <Sparkles className="w-3 h-3 text-[#EFE1BD] shrink-0" />
+              <Sparkles className="w-3 h-3 text-[#F3D482] shrink-0" />
               <span className="text-[#FFFDFB]">{text}</span>
             </div>
           ))}
@@ -159,10 +166,10 @@ export const Navbar = () => {
 
       {/* 02. Sticky Editorial Header (Mobile & Desktop) */}
       <header
-        className={`sticky top-0 z-50 w-full transition-all duration-300 bg-[#FFFDFB]/95 backdrop-blur-md border-b ${
+        className={`sticky top-0 z-50 w-full transition-all duration-300 bg-[#FFFDF9]/95 backdrop-blur-lg border-b ${
           isScrolled
-            ? 'border-[#EFE4EB] shadow-[0_8px_28px_rgba(114,1,86,0.10)] py-2.5'
-            : 'border-[#F3E9EF] py-3.5'
+            ? 'border-[#E9D7B0]/70 shadow-[0_10px_32px_rgba(92,4,68,0.12)] py-2.5'
+            : 'border-[#EFE2EA] py-3.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -225,17 +232,29 @@ export const Navbar = () => {
                 <span>Shop</span>
                 <ChevronDown className="w-3.5 h-3.5 text-[#8A7582] group-hover:text-[#720156] group-hover:rotate-180 transition-all" />
               </Link>
-              <div className="absolute left-0 top-full pt-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <div className="w-56 rounded-2xl bg-white border border-[#EFE4EB] shadow-[0_16px_40px_rgba(114,1,86,0.12)] py-2 px-1.5">
-                  {shopDropdownItems.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="block px-3.5 py-2 rounded-xl text-[13px] font-medium text-[#2A1B24] hover:bg-[#FAF5F8] hover:text-[#720156] transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+              <div className="absolute left-0 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="w-64 rounded-[20px] bg-[#FFFDF8] border border-[#E5C682]/85 shadow-[0_24px_60px_-14px_rgba(72,2,54,0.24)] overflow-hidden">
+                  <div className="bg-[linear-gradient(100deg,#4A0238_0%,#720156_55%,#560241_100%)] px-4 py-2.5 flex items-center justify-between border-b border-[#E5C169]/60">
+                    <span className="font-serif text-[13px] font-semibold tracking-wide text-[#FFF8E8]">
+                      Collections
+                    </span>
+                    <Sparkles className="w-3.5 h-3.5 text-[#F4D584]" />
+                  </div>
+                  <div className="p-2 space-y-0.5">
+                    {shopDropdownItems.map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        className="group/shopitem flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-[#2A1B24] hover:bg-[#FAF1E4] hover:text-[#720156] transition-colors"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <span className="w-1.5 h-1.5 rotate-45 bg-[#D4A84E] group-hover/shopitem:bg-[#720156] transition-colors shrink-0" />
+                          <span>{item.label}</span>
+                        </span>
+                        <ChevronRight className="w-3.5 h-3.5 text-[#C79B42] opacity-0 -translate-x-1 group-hover/shopitem:opacity-100 group-hover/shopitem:translate-x-0 transition-all" />
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -450,7 +469,7 @@ export const Navbar = () => {
             {/* Search */}
             <Link
               href="/shop"
-              className="hidden sm:inline-flex items-center justify-center hover:text-[#720156] transition-colors"
+              className="hidden sm:inline-flex w-9 h-9 rounded-full items-center justify-center hover:bg-[#FAF1F6] hover:text-[#720156] transition-colors"
               aria-label="Search collections"
             >
               <Search className="w-[18px] h-[18px] stroke-[1.75]" />
@@ -523,12 +542,12 @@ export const Navbar = () => {
             {/* Wishlist */}
             <Link
               href="/wishlist"
-              className="relative inline-flex items-center justify-center hover:text-[#720156] transition-colors"
+              className="relative inline-flex w-9 h-9 rounded-full items-center justify-center hover:bg-[#FAF1F6] hover:text-[#720156] transition-colors"
               aria-label="Wishlist"
             >
               <Heart className="w-[18px] h-[18px] stroke-[1.75]" />
               {wishlistCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-[#720156] text-white text-[10px] font-bold min-w-[16px] h-[16px] px-1 rounded-full flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 bg-gradient-to-br from-[#8A0368] to-[#560140] text-[#FFF4D4] ring-2 ring-[#FFFDF9] text-[9.5px] font-bold min-w-[16px] h-[16px] px-1 rounded-full flex items-center justify-center leading-none shadow-[0_2px_8px_rgba(114,1,86,0.3)]">
                   {wishlistCount}
                 </span>
               )}
@@ -541,11 +560,11 @@ export const Navbar = () => {
                 setIsMobileMenuOpen(false);
                 setIsCartOpen(true);
               }}
-              className="relative inline-flex items-center justify-center hover:text-[#720156] transition-colors cursor-pointer"
+              className="relative inline-flex w-9 h-9 rounded-full items-center justify-center hover:bg-[#FAF1F6] hover:text-[#720156] transition-colors cursor-pointer"
               aria-label="Shopping cart"
             >
               <ShoppingCart className="w-[18px] h-[18px] stroke-[1.75]" />
-              <span className="absolute -top-2 -right-2.5 bg-[#720156] text-white text-[10px] font-bold min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center leading-none">
+              <span className="absolute top-0.5 right-0 bg-gradient-to-br from-[#8A0368] to-[#560140] text-[#FFF4D4] ring-2 ring-[#FFFDF9] text-[9.5px] font-bold min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center leading-none shadow-[0_2px_8px_rgba(114,1,86,0.3)]">
                 {totalCartCount}
               </span>
             </button>
@@ -590,6 +609,20 @@ export const Navbar = () => {
             </div>
           </form>
         </div>
+
+        {/* 24K Gold Scroll Progress Hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-[#EEDBB3]/35 overflow-hidden"
+        >
+          <div
+            className="h-full transition-[width] duration-150 ease-out"
+            style={{
+              width: `${scrollProgress}%`,
+              background: 'linear-gradient(90deg, #A4731E 0%, #ECC972 52%, #720156 100%)',
+            }}
+          />
+        </div>
       </header>
 
       {/* Mobile Slideout Drawer */}
@@ -599,11 +632,11 @@ export const Navbar = () => {
             className="fixed inset-0 bg-[#2E0023]/45 backdrop-blur-xs animate-fade-in"
             onClick={() => setIsMobileMenuOpen(false)}
           />
-          <div className="fixed inset-y-0 left-0 w-full max-w-xs bg-white text-[#1E1326] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto border-r border-[#EFE4EB]">
+          <div className="fixed inset-y-0 left-0 w-full max-w-xs bg-[#FFFDF9] text-[#1E1326] shadow-2xl flex flex-col justify-between overflow-y-auto border-r border-[#E6CA89]/80">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#F3E9EF]">
+              <div className="flex items-center justify-between px-5 py-4 bg-[linear-gradient(105deg,#4A0238_0%,#720156_60%,#580242_100%)] border-b border-[#E5C169]/60">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full overflow-hidden border border-[#D6B676]/80 bg-[#4D013A]">
+                  <div className="w-9 h-9 rounded-full overflow-hidden border border-[#E8C778]/90 bg-[#4D013A]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/images/nalmara-logo.jpg"
@@ -611,20 +644,25 @@ export const Navbar = () => {
                       className="w-full h-full object-cover scale-[1.34]"
                     />
                   </div>
-                  <span className="font-serif font-bold text-base tracking-[0.1em] text-[#720156]">
-                    NALMARA
-                  </span>
+                  <div className="flex flex-col leading-none">
+                    <span className="font-serif font-bold text-base tracking-[0.1em] text-[#FFFDFB]">
+                      NALMARA
+                    </span>
+                    <span className="text-[8.5px] font-sans font-semibold tracking-[0.26em] text-[#F2D27E] uppercase mt-0.5">
+                      FASHION
+                    </span>
+                  </div>
                 </div>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-1.5 rounded-lg text-[#7D6E8A] hover:bg-[#FAF5F8] hover:text-[#1E1326]"
+                  className="p-1.5 rounded-lg bg-white/15 text-[#FFF6DE] border border-[#E8C778]/50 hover:bg-white/25 transition-colors"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="py-4 space-y-1">
+              <div className="px-6 py-4 space-y-1">
                 <Link
                   href="/"
                   onClick={() => setIsMobileMenuOpen(false)}
