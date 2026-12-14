@@ -105,19 +105,19 @@ export default function ContactPage() {
         </div>
       </InnerPageBanner>
 
-      <section className="py-14 sm:py-20 pb-24 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+      <section className="py-7 sm:py-20 pb-24 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 sm:space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Contact Info */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-2">
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white border border-[#E2BF71] text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156]">
+            <div className="space-y-1 sm:space-y-2">
+              <span className="inline-flex items-center px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white border border-[#E2BF71] text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156]">
                 Customer Support
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A0D3F]">
+              <h2 className="font-serif text-[22px] sm:text-4xl font-bold text-[#4A0D3F]">
                 Happy to Help{' '}
                 <span className="italic font-semibold text-[#5E0E4F]">You</span>
               </h2>
-              <p className="font-serif italic text-sm text-[#4A3243] leading-relaxed">
+              <p className="font-serif italic text-xs sm:text-sm text-[#4A3243] leading-relaxed">
                 Message us on WhatsApp to see live saree photos, check stock, or discuss custom stitching measurements.
               </p>
             </div>
@@ -389,16 +389,16 @@ export default function ContactPage() {
 
         {/* Google Map View — Thoothukudi Boutique Location */}
         <div id="boutique-map" className="space-y-6 pt-2">
-          <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#E2BF71] text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156]">
+          <div className="text-center space-y-1 sm:space-y-2 max-w-2xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white border border-[#E2BF71] text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156]">
               <MapPin className="w-3.5 h-3.5 text-[#C8942D]" />
               <span>Visit Our Boutique</span>
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A0D3F]">
+            <h2 className="font-serif text-[22px] sm:text-4xl font-bold text-[#4A0D3F]">
               Find Us in{' '}
               <span className="italic font-semibold text-[#5E0E4F]">Thoothukudi</span>
             </h2>
-            <p className="font-serif italic text-sm text-[#4A3243]">
+            <p className="font-serif italic text-xs sm:text-sm text-[#4A3243]">
               Step in to feel our handpicked silk weaves or get personalized custom blouse &amp; gown measurements in person.
             </p>
           </div>

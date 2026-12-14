@@ -278,8 +278,40 @@ export function buildGlobalJsonLd() {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
+                name: 'Trending Sarees Collections in Thoothukudi',
+                url: `${SITE_URL}/best-sellers`,
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'New Model & Latest Saree Collections in Thoothukudi',
+                url: `${SITE_URL}/new-arrivals`,
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Best Tailoring Shop in Thoothukudi',
+                url: `${SITE_URL}/stitching-services`,
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
                 name: 'Bridal Aari Work & Designer Blouse Stitching in Thoothukudi',
                 url: `${SITE_URL}/stitching-services/embroidery-aari-work-blouse`,
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Trending & Princess Cut Blouse Stitching in Thoothukudi',
+                url: `${SITE_URL}/stitching-services/trending-blouse`,
               },
             },
             {
@@ -302,8 +334,32 @@ export function buildGlobalJsonLd() {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
+                name: 'Chudithar & Long Top Tailoring in Thoothukudi',
+                url: `${SITE_URL}/stitching-services/chudithar`,
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
                 name: 'Kids Pattu Pavadai, Kids Gown & Lehenga Stitching in Thoothukudi',
                 url: `${SITE_URL}/stitching-services/pattu-pavadai`,
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Lehenga Choli & Half Saree Stitching in Thoothukudi',
+                url: `${SITE_URL}/stitching-services/lehenga`,
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Thoothukudi Boutique Store & Location Map',
+                url: `${SITE_URL}/contact#boutique-map`,
               },
             },
           ],

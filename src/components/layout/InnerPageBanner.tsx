@@ -122,11 +122,11 @@ export function InnerPageBanner({
       </div>
 
       {/* Central Royal Editorial Header Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center flex flex-col items-center space-y-3 animate-royal-fade-up">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-16 text-center flex flex-col items-center space-y-1.5 sm:space-y-3 animate-royal-fade-up">
         {breadcrumb.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center justify-center flex-wrap gap-2 text-xs font-sans text-[#E7D8F2]"
+            className="flex items-center justify-center flex-wrap gap-1.5 sm:gap-2 text-[10.5px] sm:text-xs font-sans text-[#E7D8F2]"
           >
             <Link href="/" className="hover:text-[#FCE8A8] transition-colors">
               Home
@@ -147,7 +147,7 @@ export function InnerPageBanner({
         )}
 
         {/* Miniature 24K Gold Crown Flanked by Gold Hairlines */}
-        <div className="flex items-center justify-center gap-3 w-full max-w-[220px] pt-1">
+        <div className="hidden sm:flex items-center justify-center gap-3 w-full max-w-[220px] pt-1">
           <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#E5BE67] to-[#D4A03C]" />
           <svg viewBox="0 0 60 34" fill="none" className="w-7 sm:w-8 h-auto shrink-0 animate-royal-halo" aria-hidden="true">
             <defs>
@@ -168,12 +168,12 @@ export function InnerPageBanner({
         </div>
 
         {badge && (
-          <span className="inline-flex items-center px-4 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-[#DFBE76]/75 text-[#FCE8A8] text-[10.5px] sm:text-[11px] font-sans font-bold tracking-[0.2em] uppercase shadow-[0_4px_14px_rgba(0,0,0,0.22)]">
+          <span className="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1 rounded-full bg-white/10 backdrop-blur-sm border border-[#DFBE76]/75 text-[#FCE8A8] text-[9px] sm:text-[11px] font-sans font-bold tracking-[0.14em] sm:tracking-[0.2em] uppercase shadow-[0_4px_14px_rgba(0,0,0,0.22)]">
             {badge}
           </span>
         )}
 
-        <h1 className="font-serif font-bold text-3xl sm:text-4xl md:text-5xl tracking-[-0.015em] leading-[1.12] text-white">
+        <h1 className="font-serif font-bold text-[22px] sm:text-4xl md:text-5xl tracking-[-0.015em] leading-[1.15] sm:leading-[1.12] text-white">
           <span>{toTitleCase(title)}</span>
           {titleHighlight && (
             <>
@@ -186,7 +186,7 @@ export function InnerPageBanner({
         </h1>
 
         {/* Triple-Diamond Gold Divider */}
-        <div className="flex items-center justify-center gap-2 w-full max-w-[230px]">
+        <div className="hidden sm:flex items-center justify-center gap-2 w-full max-w-[230px]">
           <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#E5BE67]" />
           <span className="w-1.5 h-1.5 rotate-45 bg-[#E5BE67]" />
           <span className="w-2 h-2 rotate-45 bg-[#FFF0B8]" />
@@ -195,12 +195,12 @@ export function InnerPageBanner({
         </div>
 
         {subtitle && (
-          <p className="font-serif italic text-sm sm:text-base md:text-[17px] text-[#EFE1BD] max-w-2xl mx-auto leading-relaxed">
+          <p className="font-serif italic text-xs sm:text-base md:text-[17px] text-[#EFE1BD] max-w-2xl mx-auto leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
             {subtitle}
           </p>
         )}
 
-        {children && <div className="w-full pt-2">{children}</div>}
+        {children && <div className="w-full pt-1 sm:pt-2">{children}</div>}
       </div>
 
       {/* Bottom Full-Width Gleaming 24K Gold Border Line */}

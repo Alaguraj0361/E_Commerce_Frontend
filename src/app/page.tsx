@@ -1526,7 +1526,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative w-full py-11 sm:py-16 overflow-hidden border-b border-[#EEDDBB]/80"
+        className="relative w-full py-6 sm:py-16 overflow-hidden border-b border-[#EEDDBB]/80"
         style={{
           background:
             'radial-gradient(ellipse 85% 75% at 50% 45%, #FFFFFF 0%, #FFFDF8 58%, #FAF1E3 100%)',
@@ -1592,11 +1592,11 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Dual-Tone "Shop by Category" Heading */}
-          <div className="royal-reveal flex flex-col items-center text-center mb-8 sm:mb-10">
+          <div className="royal-reveal flex flex-col items-center text-center mb-4 sm:mb-10">
             {/* Miniature 24K Gold Crown Flanked by Gold Hairlines */}
-            <div className="flex items-center justify-center gap-3 w-full max-w-[210px] mb-1.5">
+            <div className="flex items-center justify-center gap-2 sm:gap-3 w-full max-w-[130px] sm:max-w-[210px] mb-1 sm:mb-1.5">
               <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE76] to-[#C8922E]" />
-              <svg viewBox="0 0 60 34" fill="none" className="w-7 h-auto shrink-0 animate-crown-float" aria-hidden="true">
+              <svg viewBox="0 0 60 34" fill="none" className="w-5 sm:w-7 h-auto shrink-0 animate-crown-float" aria-hidden="true">
                 <defs>
                   <linearGradient id="catCrownGold" x1="30" y1="3" x2="30" y2="31" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#FFF0B8" />
@@ -1613,7 +1613,7 @@ export default function HomePage() {
               <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#DFBE76] to-[#C8922E]" />
             </div>
 
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
+            <h2 className="font-serif text-[22px] sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
               <span>Shop by </span>
               <span className="italic font-semibold text-[#5E0E4F]">Category</span>
             </h2>
@@ -1622,7 +1622,7 @@ export default function HomePage() {
             <svg
               viewBox="0 0 240 16"
               fill="none"
-              className="w-40 sm:w-52 h-3.5 mt-1.5"
+              className="hidden sm:block w-40 sm:w-52 h-3.5 mt-1.5"
               aria-hidden="true"
             >
               <path
@@ -1633,7 +1633,7 @@ export default function HomePage() {
               />
             </svg>
 
-            <p className="font-serif italic text-[13.5px] sm:text-[15.5px] font-medium text-[#5B2E48] mt-1.5">
+            <p className="font-serif italic text-[11.5px] sm:text-[15.5px] font-medium text-[#5B2E48] mt-0.5 sm:mt-1.5 line-clamp-1 sm:line-clamp-none max-w-[290px] sm:max-w-none">
               Handpicked heritage silks, festive couture &amp; everyday elegance.
             </p>
           </div>
@@ -1727,7 +1727,7 @@ export default function HomePage() {
         ref={stitchingSectionRef}
         onMouseMove={handleStitchingMouseMove}
         onMouseLeave={handleStitchingMouseLeave}
-        className={`relative w-full pt-10 pb-11 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16 overflow-hidden border-y border-[#E9D5AC] ${
+        className={`relative w-full pt-6 pb-8 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16 overflow-hidden border-y border-[#E9D5AC] ${
           isStitchingInView ? 'atelier-in-view' : ''
         }`}
         style={{
@@ -1828,14 +1828,14 @@ export default function HomePage() {
         {/* Main Content Container */}
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
           {/* Royal Centered Editorial Header */}
-          <div className="atelier-reveal flex flex-col items-center text-center max-w-3xl mx-auto mb-7 sm:mb-9">
+          <div className="atelier-reveal flex flex-col items-center text-center max-w-3xl mx-auto mb-4 sm:mb-9">
             {/* Gold Crown Emblem with Flanking Hairlines & Dots */}
-            <div className="flex items-center justify-center gap-3 w-full max-w-[320px] mb-1">
+            <div className="flex items-center justify-center gap-2 sm:gap-3 w-full max-w-[140px] sm:max-w-[320px] mb-1">
               <div className="flex items-center flex-1 gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D9A744] shrink-0" />
                 <span className="h-[1.2px] flex-1 bg-gradient-to-r from-[#D9A744] via-[#E5BE67] to-[#C8922E]" />
               </div>
-              <svg viewBox="0 0 64 40" fill="none" className="w-10 sm:w-11 h-auto shrink-0 animate-crown-float drop-shadow-[0_2px_4px_rgba(168,116,24,0.3)]" aria-hidden="true">
+              <svg viewBox="0 0 64 40" fill="none" className="w-6 sm:w-11 h-auto shrink-0 animate-crown-float drop-shadow-[0_2px_4px_rgba(168,116,24,0.3)]" aria-hidden="true">
                 <defs>
                   <linearGradient id="stitchRoyalCrown" x1="32" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#FFF0B8" />
@@ -1895,7 +1895,7 @@ export default function HomePage() {
                 <circle cx="91" cy="16" r="2.2" fill="#D4A03C" />
               </svg>
 
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
+              <h2 className="font-serif text-[22px] sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
                 <span>Our Stitching </span>
                 <span className="italic font-semibold text-[#5E0E4F]">Services</span>
               </h2>
@@ -1930,7 +1930,7 @@ export default function HomePage() {
             </div>
 
             {/* Italic Serif Subtitle */}
-            <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] mt-2 leading-[1.45] max-w-[600px]">
+            <p className="font-serif italic text-[11.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] mt-1 sm:mt-2 leading-snug sm:leading-[1.45] line-clamp-1 sm:line-clamp-none max-w-[300px] sm:max-w-[600px]">
               Your design, our craft — custom-stitched to your exact measurements with pure premium finishing.
             </p>
 
@@ -2248,7 +2248,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative w-full bg-white py-12 sm:py-16 overflow-hidden"
+        className="relative w-full bg-white py-6 sm:py-16 overflow-hidden"
       >
         {/* Subtle Warm Ivory-Gold Ambient Corner Glows */}
         <div
@@ -2309,14 +2309,14 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Royal Editorial Header with Optional Carousel Arrows */}
-          <div className="royal-reveal relative flex flex-col items-center text-center mb-8 sm:mb-10">
+          <div className="royal-reveal relative flex flex-col items-center text-center mb-4 sm:mb-10">
             {/* Gold Crown Flanked by Warm Gold Hairlines */}
-            <div className="flex items-center justify-center gap-3 w-full max-w-[260px] mb-1.5">
+            <div className="flex items-center justify-center gap-2 sm:gap-3 w-full max-w-[130px] sm:max-w-[260px] mb-0.5 sm:mb-1.5">
               <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE76] to-[#D19E38]" />
               <svg
                 viewBox="0 0 60 36"
                 fill="none"
-                className="w-8 sm:w-9 h-auto shrink-0 animate-crown-float"
+                className="w-5 sm:w-9 h-auto shrink-0 animate-crown-float"
                 aria-hidden="true"
               >
                 <defs>
@@ -2343,21 +2343,21 @@ export default function HomePage() {
               <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#DFBE76] to-[#D19E38]" />
             </div>
 
-            <p className="font-sans text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.28em] text-[#6A084E]">
+            <p className="hidden sm:block font-sans text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.28em] text-[#6A084E]">
               Fresh Arrivals
             </p>
 
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-1">
+            <h2 className="font-serif text-[22px] sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-0.5 sm:mt-1">
               <span>New </span>
               <span className="italic font-semibold text-[#5E0E4F]">Arrivals</span>
             </h2>
 
-            <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] mt-2 leading-[1.45]">
+            <p className="font-serif italic text-[11.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] mt-0.5 sm:mt-2 leading-snug sm:leading-[1.45]">
               Step into elegance with our latest collection
             </p>
 
             {/* Bottom Gold Hairline with Centered Golden Diamond */}
-            <div className="flex items-center justify-center gap-2.5 mt-3 w-full max-w-[290px]">
+            <div className="hidden sm:flex items-center justify-center gap-2.5 mt-3 w-full max-w-[290px]">
               <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFBE76] to-[#D19E38]" />
               <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#F7DE8C] via-[#D9A33A] to-[#B07B1A]" />
               <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#DFBE76] to-[#D19E38]" />
@@ -2365,7 +2365,7 @@ export default function HomePage() {
 
             {/* Right-Aligned Optional Carousel Arrows */}
             {newArrivalProducts.length > 4 && (
-              <div className="mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[56%] lg:-translate-y-1/2 flex items-center gap-1.5">
+              <div className="mt-2.5 sm:mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[56%] lg:-translate-y-1/2 flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() =>
@@ -2376,7 +2376,7 @@ export default function HomePage() {
                     )
                   }
                   aria-label="Previous new arrivals"
-                  className="w-9 h-9 rounded-full border border-[#DFBE76] bg-white hover:bg-[#720156] hover:border-[#720156] text-[#68074D] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-[#DFBE76] bg-white hover:bg-[#720156] hover:border-[#720156] text-[#68074D] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -2386,7 +2386,7 @@ export default function HomePage() {
                     setProdStartIndex((prev) => (prev + 1) % newArrivalProducts.length)
                   }
                   aria-label="Next new arrivals"
-                  className="w-9 h-9 rounded-full border border-[#DFBE76] bg-white hover:bg-[#720156] hover:border-[#720156] text-[#68074D] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-[#DFBE76] bg-white hover:bg-[#720156] hover:border-[#720156] text-[#68074D] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -2466,7 +2466,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative w-full py-10 sm:py-14 lg:py-16 px-3 sm:px-6 lg:px-8 overflow-hidden border-y border-[#D8A844]/45"
+        className="relative w-full py-6 sm:py-14 lg:py-16 px-3 sm:px-6 lg:px-8 overflow-hidden border-y border-[#D8A844]/45"
         style={{
           background:
             'linear-gradient(108deg, #430133 0%, #74065A 24%, #52023E 52%, #820965 78%, #3D012E 100%)',
@@ -2770,16 +2770,16 @@ export default function HomePage() {
 
               {/* Left Editorial Content Block (Balanced to Fit 450px Card Height Cleanly) */}
               <div
-                className="royal-reveal-left relative z-10 w-full max-w-[640px] lg:max-w-[690px] pl-9 sm:pl-16 lg:pl-24 pr-6 py-8 sm:py-9 lg:py-8"
+                className="royal-reveal-left relative z-10 w-full max-w-[640px] lg:max-w-[690px] pl-5 sm:pl-16 lg:pl-24 pr-4 sm:pr-6 py-5 sm:py-9 lg:py-8"
                 style={{ transitionDelay: '120ms' }}
               >
                 {/* Luxury Eyebrow Pill with Mini Gold Crown + Tapered Hairlines */}
                 <div className="flex items-center gap-3">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/65 backdrop-blur-sm border border-[#DFB85C]/80 shadow-[0_2px_10px_rgba(186,136,36,0.12)]">
+                  <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white/65 backdrop-blur-sm border border-[#DFB85C]/80 shadow-[0_2px_10px_rgba(186,136,36,0.12)]">
                     <svg
                       viewBox="0 0 36 22"
                       fill="none"
-                      className="w-4 sm:w-5 h-auto shrink-0"
+                      className="w-3.5 sm:w-5 h-auto shrink-0"
                       aria-hidden="true"
                     >
                       <path
@@ -2792,7 +2792,7 @@ export default function HomePage() {
                       />
                       <path d="M6.5 19.5H29.5" stroke="#C48D23" strokeWidth="1.4" strokeLinecap="round" />
                     </svg>
-                    <span className="font-sans text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.24em] text-[#5C0848] whitespace-nowrap">
+                    <span className="font-sans text-[9.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.24em] text-[#5C0848] whitespace-nowrap">
                       Trending Styles
                     </span>
                   </div>
@@ -2800,20 +2800,20 @@ export default function HomePage() {
                 </div>
 
                 {/* Dual-Font Title: Playfair Bold "Festive" + Sweeping Script "Collection" */}
-                <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-2.5 sm:mt-3 drop-shadow-[0_2px_12px_rgba(255,250,235,0.85)]">
+                <h2 className="font-serif text-[22px] sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-1.5 sm:mt-3 drop-shadow-[0_2px_12px_rgba(255,250,235,0.85)]">
                   <span>Festive </span>
                   <span className="italic font-semibold text-[#5E0E4F]">Collection</span>
                 </h2>
 
                 {/* Two-Line Editorial Subtitle */}
-                <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] leading-[1.45] mt-2.5 sm:mt-3 max-w-[500px]">
-                  A perfect collection for your festive occasions.
-                  <br />
+                <p className="font-serif italic text-[12px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] leading-snug sm:leading-[1.45] mt-1.5 sm:mt-3 max-w-[500px]">
+                  A perfect collection for your festive occasions.{' '}
+                  <br className="hidden sm:inline" />
                   Adorn yourself with elegance and tradition.
                 </p>
 
                 {/* Curated Festive Quick-Jump Chips */}
-                <div className="mt-3.5 sm:mt-4 flex flex-wrap items-center gap-2">
+                <div className="mt-2.5 sm:mt-4 flex flex-wrap items-center gap-1.5 sm:gap-2">
                   {[
                     { label: 'Saree Collections', href: '/shop?category=sarees' },
                     { label: 'Bridal Lehengas', href: '/shop?category=lehengas' },
@@ -2822,7 +2822,7 @@ export default function HomePage() {
                     <Link
                       key={tag.label}
                       href={tag.href}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 hover:bg-[#5E0547] border border-[#E2C278] hover:border-[#5E0547] text-[11px] sm:text-[12px] font-sans font-semibold text-[#560A44] hover:text-[#FFF8E6] shadow-[0_2px_8px_rgba(166,118,28,0.1)] transition-all duration-200"
+                      className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/75 hover:bg-[#5E0547] border border-[#E2C278] hover:border-[#5E0547] text-[10px] sm:text-[12px] font-sans font-semibold text-[#560A44] hover:text-[#FFF8E6] shadow-[0_2px_8px_rgba(166,118,28,0.1)] transition-all duration-200"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[#CFA03F]" />
                       <span>{tag.label}</span>
@@ -2831,7 +2831,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Primary & Secondary CTA Row with Gold Diamond Accents */}
-                <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-3">
+                <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-2 sm:gap-3">
                   <div className="hidden sm:flex items-center gap-1.5">
                     <span className="h-[1px] w-7 bg-gradient-to-r from-transparent to-[#CFA03F]" />
                     <span className="w-1.5 h-1.5 rotate-45 bg-[#D4A03C]" />
@@ -2839,7 +2839,7 @@ export default function HomePage() {
 
                   <Link
                     href="/shop"
-                    className="royal-btn-shine group/festive inline-flex items-center gap-3 px-7 sm:px-9 py-3 rounded-full bg-gradient-to-b from-[#8A0D6B] via-[#66054E] to-[#3E022F] hover:from-[#9E107C] hover:via-[#78075C] hover:to-[#4D033B] text-white border-[1.5px] border-[#F5DC8E] font-sans text-xs sm:text-[13.5px] font-semibold uppercase tracking-[0.14em] shadow-[0_10px_26px_rgba(92,8,72,0.42),0_0_18px_rgba(245,212,118,0.55),inset_0_1px_1px_rgba(255,255,255,0.34)] hover:-translate-y-0.5 transition-all duration-300"
+                    className="royal-btn-shine group/festive inline-flex items-center gap-3 px-5 sm:px-9 py-2 sm:py-3 rounded-full bg-gradient-to-b from-[#8A0D6B] via-[#66054E] to-[#3E022F] hover:from-[#9E107C] hover:via-[#78075C] hover:to-[#4D033B] text-white border-[1.5px] border-[#F5DC8E] font-sans text-xs sm:text-[13.5px] font-semibold uppercase tracking-[0.14em] shadow-[0_10px_26px_rgba(92,8,72,0.42),0_0_18px_rgba(245,212,118,0.55),inset_0_1px_1px_rgba(255,255,255,0.34)] hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <span>Shop Now</span>
                     <span className="w-5 h-5 rounded-full border border-white/90 flex items-center justify-center group-hover/festive:translate-x-0.5 transition-transform">
@@ -2849,7 +2849,7 @@ export default function HomePage() {
 
                   <Link
                     href="/stitching-services"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/75 hover:bg-white border border-[#D4A441] text-[#5B0847] font-sans text-xs sm:text-[13px] font-semibold tracking-[0.04em] shadow-[0_4px_14px_rgba(166,118,28,0.14)] hover:-translate-y-0.5 transition-all duration-300"
+                    className="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-3 rounded-full bg-white/75 hover:bg-white border border-[#D4A441] text-[#5B0847] font-sans text-xs sm:text-[13px] font-semibold tracking-[0.04em] shadow-[0_4px_14px_rgba(166,118,28,0.14)] hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <Scissors className="w-3.5 h-3.5 text-[#9E6E19]" />
                     <span>Bespoke Stitching</span>
@@ -2857,7 +2857,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Subtle Royal Heritage Micro-Highlights Strip */}
-                <div className="mt-4 sm:mt-5 pt-3 border-t border-[#DFB963]/45 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] sm:text-[12px] font-sans font-semibold text-[#5A2049]">
+                <div className="hidden sm:flex mt-4 sm:mt-5 pt-3 border-t border-[#DFB963]/45 flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] sm:text-[12px] font-sans font-semibold text-[#5A2049]">
                   <span className="inline-flex items-center gap-1.5">
                     <Gem className="w-3.5 h-3.5 text-[#C48D23]" />
                     <span>Pure Handloom Quality</span>
@@ -2884,7 +2884,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative w-full py-12 sm:py-16 lg:py-[72px] overflow-hidden border-y border-[#E9D5AC]"
+        className="relative w-full py-6 sm:py-16 lg:py-[72px] overflow-hidden border-y border-[#E9D5AC]"
         style={{
           background:
             'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
@@ -2947,14 +2947,14 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Royal Crown Header with Right-Aligned Outlined "View All →" Pill */}
-          <div className="relative flex flex-col items-center text-center mb-8 sm:mb-10">
+          <div className="relative flex flex-col items-center text-center mb-4 sm:mb-10">
             {/* Gold Crown Emblem with Delicate Flanking Hairlines */}
-            <div className="flex items-center justify-center gap-3 w-full max-w-[260px] mb-1">
+            <div className="flex items-center justify-center gap-2 sm:gap-3 w-full max-w-[130px] sm:max-w-[260px] mb-0.5 sm:mb-1">
               <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#CFA03F] to-[#B88424]" />
               <svg
                 viewBox="0 0 60 36"
                 fill="none"
-                className="w-8 sm:w-9 h-auto shrink-0 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+                className="w-5 sm:w-9 h-auto shrink-0 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
                 aria-hidden="true"
               >
                 <defs>
@@ -2982,7 +2982,7 @@ export default function HomePage() {
             </div>
 
             {/* Eyebrow Flanked by Long Gold Hairlines & Tiny Dots */}
-            <div className="flex items-center justify-center gap-3 w-full max-w-[540px]">
+            <div className="hidden sm:flex items-center justify-center gap-3 w-full max-w-[540px]">
               <div className="hidden sm:flex items-center flex-1 gap-1.5">
                 <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D1A03D] to-[#C28D28]" />
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C8932E]" />
@@ -2997,7 +2997,7 @@ export default function HomePage() {
             </div>
 
             {/* Calligraphic Italic Display Title */}
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-1">
+            <h2 className="font-serif text-[22px] sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-0.5 sm:mt-1">
               <span>Best </span>
               <span className="italic font-semibold text-[#5E0E4F]">Sellers</span>
             </h2>
@@ -3006,7 +3006,7 @@ export default function HomePage() {
             <svg
               viewBox="0 0 320 22"
               fill="none"
-              className="w-56 sm:w-72 lg:w-80 h-auto mt-1"
+              className="w-32 sm:w-72 lg:w-80 h-auto mt-0.5 sm:mt-1"
               aria-hidden="true"
             >
               <defs>
@@ -3035,7 +3035,7 @@ export default function HomePage() {
 
             {/* Right-Aligned Optional Carousel Arrows */}
             {bestSellerProducts.length > 4 && (
-              <div className="mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[52%] lg:-translate-y-1/2 flex items-center gap-1.5">
+              <div className="mt-2.5 sm:mt-4 lg:mt-0 lg:absolute lg:right-0 lg:top-[52%] lg:-translate-y-1/2 flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() =>
@@ -3046,7 +3046,7 @@ export default function HomePage() {
                     )
                   }
                   aria-label="Previous best sellers"
-                  className="w-9 h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -3058,7 +3058,7 @@ export default function HomePage() {
                     )
                   }
                   aria-label="Next best sellers"
-                  className="w-9 h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-[#C99A3B] bg-white/60 hover:bg-[#5E0A4C] hover:border-[#5E0A4C] text-[#5B0847] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -3123,7 +3123,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative w-full bg-white py-9 sm:py-16 lg:py-20 overflow-hidden"
+        className="relative w-full bg-white py-6 sm:py-16 lg:py-20 overflow-hidden"
       >
         {/* Top-Left Purple & Gold Corner Botanical Sprig */}
         <div
@@ -3168,12 +3168,12 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Royal Centered Editorial Header */}
-          <div className="royal-reveal flex flex-col items-center text-center max-w-3xl mx-auto mb-6 sm:mb-12">
+          <div className="royal-reveal flex flex-col items-center text-center max-w-3xl mx-auto mb-4 sm:mb-12">
             {/* Metallic Gold Crown Emblem */}
             <svg
               viewBox="0 0 60 36"
               fill="none"
-              className="w-8 sm:w-10 h-auto mb-1.5 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+              className="w-5 sm:w-10 h-auto mb-0.5 sm:mb-1.5 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
               aria-hidden="true"
             >
               <defs>
@@ -3199,7 +3199,7 @@ export default function HomePage() {
             </svg>
 
             {/* Eyebrow Flanked by Gold Hairlines & Dots */}
-            <div className="flex items-center justify-center gap-3 w-full max-w-[660px]">
+            <div className="hidden sm:flex items-center justify-center gap-3 w-full max-w-[660px]">
               <div className="hidden sm:flex items-center flex-1 gap-2.5">
                 <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D8AC4C] to-[#C8942D]" />
                 <span className="w-1 h-1 rounded-full bg-[#CFA03F]" />
@@ -3214,7 +3214,7 @@ export default function HomePage() {
             </div>
 
             {/* Dual-Font Display Heading: Playfair Bold "Why Choose" + Script "Us" */}
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-2 sm:mt-2.5">
+            <h2 className="font-serif text-[22px] sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-0.5 sm:mt-2.5">
               <span>Why Choose </span>
               <span className="italic font-semibold text-[#5E0E4F]">Us</span>
             </h2>
@@ -3223,7 +3223,7 @@ export default function HomePage() {
             <svg
               viewBox="0 0 380 34"
               fill="none"
-              className="w-52 sm:w-80 lg:w-[360px] h-auto mt-1.5"
+              className="w-36 sm:w-80 lg:w-[360px] h-auto mt-0.5 sm:mt-1.5"
               aria-hidden="true"
             >
               <defs>
@@ -3413,7 +3413,7 @@ export default function HomePage() {
       {visibleStyleInspiration.length > 0 && (
         <section
           data-royal-section
-          className="relative w-full py-14 sm:py-16 lg:py-20 overflow-hidden border-y border-[#E9D5AC]"
+          className="relative w-full py-6 sm:py-16 lg:py-20 overflow-hidden border-y border-[#E9D5AC]"
           style={{
             background:
               'radial-gradient(ellipse 82% 72% at 50% 44%, #FFFDF8 0%, #FDF5E5 56%, #F6E4C2 100%)',
@@ -3673,15 +3673,15 @@ export default function HomePage() {
 
           <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
             {/* Symmetrical Centered Royal Header (Clean — Without NM Crest Shield) */}
-            <div className="royal-reveal flex flex-col items-center text-center mb-10 sm:mb-12">
+            <div className="royal-reveal flex flex-col items-center text-center mb-4 sm:mb-12">
               {/* Top Crown & @NALMARAFASHION Pill Row */}
-              <div className="flex items-center justify-center gap-3 w-full max-w-[680px] mb-3">
+              <div className="flex items-center justify-center gap-3 w-full max-w-[680px] mb-1.5 sm:mb-3">
                 <span className="hidden sm:block h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D8AC4C] to-[#C8942D]" />
                 <a
                   href="https://www.instagram.com/nalmarafashion"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-white/75 backdrop-blur-sm border border-[#DFBC6D] px-4 py-1.5 rounded-full shadow-[0_3px_12px_rgba(176,123,26,0.12)] hover:border-[#720156] transition-colors"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 bg-white/75 backdrop-blur-sm border border-[#DFBC6D] px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-[0_3px_12px_rgba(176,123,26,0.12)] hover:border-[#720156] transition-colors"
                 >
                   <svg
                     viewBox="0 0 36 22"
@@ -3706,7 +3706,7 @@ export default function HomePage() {
                     <rect x="5.5" y="18.5" width="25" height="2.2" rx="1.1" fill="url(#stylePillCrownGold)" />
                   </svg>
                   <Instagram className="w-3.5 h-3.5 text-[#720156] shrink-0" />
-                  <span className="font-sans text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.22em] text-[#5B0847] whitespace-nowrap">
+                  <span className="font-sans text-[9.5px] sm:text-[12px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#5B0847] whitespace-nowrap">
                     NALMARA FASHION BOUTIQUE
                   </span>
                 </a>
@@ -3714,18 +3714,18 @@ export default function HomePage() {
               </div>
 
               {/* Commanding Dual-Font Title: Playfair Display Bold "Style" + Script "Inspiration" */}
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
+              <h2 className="font-serif text-[22px] sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
                 <span>Style </span>
                 <span className="italic font-semibold text-[#5E0E4F]">Inspiration</span>
               </h2>
 
               {/* Italic Editorial Subtitle */}
-              <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] mt-2 leading-[1.45] max-w-[600px]">
+              <p className="font-serif italic text-[11.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] mt-1 sm:mt-2 leading-snug sm:leading-[1.45] line-clamp-1 sm:line-clamp-none max-w-[300px] sm:max-w-[600px]">
                 Follow @nalmarafashion for daily sarees, bridal drops &amp; latest boutique styles
               </p>
 
               {/* Triple-Diamond Gold Divider */}
-              <div className="flex items-center justify-center gap-2 mt-3 w-full max-w-[260px]">
+              <div className="hidden sm:flex items-center justify-center gap-2 mt-3 w-full max-w-[260px]">
                 <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D4A43F]" />
                 <span className="w-1.5 h-1.5 rotate-45 bg-[#CFA03F]" />
                 <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#FFF0B8] via-[#DDA63A] to-[#A67115]" />
@@ -3987,7 +3987,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative w-full bg-white py-9 sm:py-16 lg:py-20 overflow-hidden"
+        className="relative w-full bg-white py-6 sm:py-16 lg:py-20 overflow-hidden"
       >
         {/* Subtle Warm Corner Ambient Glows */}
         <div
@@ -4033,9 +4033,9 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Royal Header + Right-Aligned Controls */}
-          <div className="royal-reveal relative flex flex-col items-center text-center mb-10 sm:mb-12">
+          <div className="royal-reveal relative flex flex-col items-center text-center mb-4 sm:mb-12">
             {/* Row 1: Eyebrow Capsule Flanked by Gold 4-Point Sparkles */}
-            <div className="flex items-center justify-center gap-2 sm:gap-2.5">
+            <div className="hidden sm:flex items-center justify-center gap-2 sm:gap-2.5">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -4088,15 +4088,15 @@ export default function HomePage() {
             </div>
 
             {/* Row 2: Headline + Sweeping Royal Purple Heart & Gold Ribbon Tail */}
-            <div className="mt-3 flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
+            <div className="mt-0 sm:mt-3 flex items-center justify-center gap-1.5 sm:gap-3 flex-nowrap sm:flex-wrap">
+              <h2 className="font-serif text-[22px] sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F]">
                 <span>Loved by Our </span>
                 <span className="italic font-semibold text-[#5E0E4F]">Customers</span>
               </h2>
               <svg
                 viewBox="0 0 88 54"
                 fill="none"
-                className="w-12 sm:w-16 lg:w-[74px] h-auto -mt-2 shrink-0 animate-heart-beat"
+                className="w-8 sm:w-16 lg:w-[74px] h-auto -mt-0.5 sm:-mt-2 shrink-0 animate-heart-beat"
                 aria-hidden="true"
               >
                 <defs>
@@ -4129,7 +4129,7 @@ export default function HomePage() {
             <svg
               viewBox="0 0 380 14"
               fill="none"
-              className="w-64 sm:w-80 lg:w-[380px] h-3 -mt-1"
+              className="hidden sm:block w-64 sm:w-80 lg:w-[380px] h-3 -mt-1"
               aria-hidden="true"
             >
               <defs>
@@ -4150,9 +4150,9 @@ export default function HomePage() {
             </svg>
 
             {/* Row 3: Subtitle Flanked by Long Gold Hairlines */}
-            <div className="flex items-center justify-center gap-3 sm:gap-4 mt-1 w-full max-w-[540px]">
+            <div className="flex items-center justify-center gap-2 sm:gap-4 mt-0.5 sm:mt-1 w-full max-w-[240px] sm:max-w-[540px]">
               <span className="h-[1.2px] flex-1 bg-gradient-to-r from-transparent via-[#DFB75B] to-[#C8942D]" />
-              <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] leading-[1.45] whitespace-nowrap">
+              <p className="font-serif italic text-[11.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] leading-[1.45] whitespace-nowrap">
                 Real People. Real Reviews.
               </p>
               <span className="h-[1.2px] flex-1 bg-gradient-to-l from-transparent via-[#DFB75B] to-[#C8942D]" />
@@ -4509,7 +4509,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative overflow-hidden border-t border-[#E9D5AC] pt-14 sm:pt-20 pb-20 sm:pb-24 lg:pb-32 xl:pb-36"
+        className="relative overflow-hidden border-t border-[#E9D5AC] pt-7 pb-10 sm:pt-20 sm:pb-24 lg:pb-32 xl:pb-36"
         style={{
           background:
             'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
@@ -4725,7 +4725,7 @@ export default function HomePage() {
             <svg
               viewBox="0 0 60 34"
               fill="none"
-              className="w-7 sm:w-8 h-auto -mb-1 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
+              className="w-5 sm:w-8 h-auto mb-0.5 sm:-mb-1 animate-crown-float drop-shadow-[0_2px_4px_rgba(176,123,26,0.28)]"
               aria-hidden="true"
             >
               <defs>
@@ -4751,7 +4751,7 @@ export default function HomePage() {
             </svg>
 
             {/* Top Row: HELP & SUPPORT Capsule Flanked by Tapering Gold Hairlines, Diamonds & Dots */}
-            <div className="flex items-center justify-center gap-2 sm:gap-2.5 w-full max-w-[780px]">
+            <div className="hidden sm:flex items-center justify-center gap-2 sm:gap-2.5 w-full max-w-[780px]">
               <div className="hidden sm:flex items-center flex-1 gap-1.5">
                 <span className="h-[1.2px] flex-1 bg-gradient-to-r from-transparent via-[#DFB557] to-[#C8922A]" />
                 <span className="w-1.5 h-1.5 rotate-45 bg-[#E0B14B] shrink-0" />
@@ -4772,18 +4772,18 @@ export default function HomePage() {
             </div>
 
             {/* Dual-Font Main Heading */}
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-2.5">
+            <h2 className="font-serif text-[22px] sm:text-4xl md:text-[46px] lg:text-[52px] font-bold tracking-[-0.015em] leading-[1.08] text-[#4A0D3F] mt-0.5 sm:mt-2.5">
               <span>Frequently Asked </span>
               <span className="italic font-semibold text-[#5E0E4F]">Questions</span>
             </h2>
 
             {/* Subtitle Row Flanked by Gold Hairlines Ending in Diamonds */}
-            <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 mt-2 w-full max-w-[660px]">
+            <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 mt-1 sm:mt-2 w-full max-w-[660px]">
               <div className="hidden sm:flex items-center flex-1 gap-1.5">
                 <span className="h-[1.2px] flex-1 bg-gradient-to-r from-transparent via-[#DFB75B] to-[#C8942D]" />
                 <span className="w-2 h-2 rotate-45 bg-[#D8A338] shrink-0" />
               </div>
-              <p className="font-serif italic text-[14.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] leading-[1.45]">
+              <p className="font-serif italic text-[11.5px] sm:text-[16.5px] lg:text-[18px] font-medium text-[#2E1420] leading-snug sm:leading-[1.45]">
                 Custom tailoring, saree finishing &amp; premium fashion delivery.
               </p>
               <div className="hidden sm:flex items-center flex-1 gap-1.5">
@@ -4794,7 +4794,7 @@ export default function HomePage() {
           </div>
 
           {/* 2-Column Grid: Concierge Card + Gold-Bordered Accordion */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start mt-8 sm:mt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start mt-5 sm:mt-10">
             {/* Left Column: Sculpted Concierge Support Card */}
             <div className="royal-reveal-left lg:col-span-4 relative pt-10" style={{ transitionDelay: '80ms' }}>
               {/* Floating Centered Circular Medallion with Flanking 3-Ray Spark Fans */}
@@ -5018,53 +5018,6 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4 text-[#FCE8A8] group-hover/view:translate-x-0.5 transition-transform" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* 11. LOCAL SEO DIRECTORY — THOOTHUKUDI BOUTIQUE & TAILORING LINKS  */}
-      {/* ================================================================= */}
-      <section
-        aria-label="Boutique Collections and Custom Tailoring Services in Thoothukudi"
-        className="relative w-full py-7 sm:py-9 px-4 sm:px-6 lg:px-8 border-t border-[#E6CA89]/65 bg-gradient-to-b from-[#FFFDF8] to-[#FAF0DC]"
-      >
-        <div className="max-w-[1280px] mx-auto text-center space-y-3.5">
-          <div className="space-y-1">
-            <h2 className="font-serif font-bold text-base sm:text-lg text-[#4A0D3F]">
-              Nalmara Fashion — Best Boutique, Ladies Tailor &amp; Saree Collection in Thoothukudi
-            </h2>
-            <p className="text-[11.5px] sm:text-xs text-[#5B4152] max-w-4xl mx-auto leading-relaxed">
-              Visit us at Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi 628008 for trending sarees collections in Thoothukudi, new model saree collections, latest saree collections, bridal Aari work blouses, ladies chudithar, long top, maxi, kids pattu pavadai, and saree pre-pleating &amp; box folding.
-            </p>
-          </div>
-
-          <nav
-            aria-label="Popular Boutique Services in Thoothukudi"
-            className="flex flex-wrap items-center justify-center gap-2 pt-1"
-          >
-            {[
-              { label: 'Best Saree Collection in Thoothukudi', href: '/shop' },
-              { label: 'Trending Sarees Collections in Thoothukudi', href: '/best-sellers' },
-              { label: 'New Model & Latest Saree Collections', href: '/new-arrivals' },
-              { label: 'Best Tailoring Shop in Thoothukudi', href: '/stitching-services' },
-              { label: 'Saree Pre-Pleating & Box Folding', href: '/stitching-services/saree-pre-pleating' },
-              { label: 'Bridal Aari Work Blouses', href: '/stitching-services/embroidery-aari-work-blouse' },
-              { label: 'Trending & Princess Cut Blouses', href: '/stitching-services/trending-blouse' },
-              { label: 'Saree Converted Long Top & Chudithar', href: '/stitching-services/saree-converted-long-top-chudithar' },
-              { label: 'Chudithar & Long Top Tailoring', href: '/stitching-services/chudithar' },
-              { label: 'Kids Pattu Pavadai & Gowns', href: '/stitching-services/pattu-pavadai' },
-              { label: 'Lehenga Choli & Half Saree', href: '/stitching-services/lehenga' },
-              { label: 'Visit Thoothukudi Boutique Map', href: '/contact#boutique-map' },
-            ].map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="px-3 py-1.5 rounded-full bg-white/90 hover:bg-[#720156] border border-[#E2BF71]/80 hover:border-[#E7C065] text-[#4A0D3F] hover:text-[#FFF8E8] text-[11px] font-sans font-semibold transition-colors shadow-2xs"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
         </div>
       </section>
     </div>

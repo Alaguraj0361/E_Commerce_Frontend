@@ -44,17 +44,17 @@ export default function CareersPage() {
         breadcrumb={[{ label: 'Careers' }]}
       />
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 pb-24 lg:pb-32 space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white border border-[#E2BF71] text-[11px] font-bold uppercase tracking-[0.2em] text-[#720156] shadow-xs">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-20 pb-14 lg:pb-32 space-y-7 sm:space-y-12">
+        <div className="text-center max-w-2xl mx-auto space-y-1.5 sm:space-y-3">
+          <span className="inline-flex items-center gap-2 px-2.5 sm:px-4 py-0.5 sm:py-1 rounded-full bg-white border border-[#E2BF71] text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#720156] shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-[#C8942D]" />
             <span>Craft &amp; Culture</span>
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A0D3F]">
+          <h2 className="font-serif text-[22px] sm:text-4xl font-bold text-[#4A0D3F]">
             Open Positions at{' '}
             <span className="italic font-semibold text-[#5E0E4F]">Nalmara Fashion</span>
           </h2>
-          <p className="font-serif italic text-sm sm:text-base text-[#4A3243]">
+          <p className="font-serif italic text-xs sm:text-base text-[#4A3243]">
             We welcome dedicated tailors, Aari artists, and fashion advisors at our Thoothukudi studio.
           </p>
         </div>

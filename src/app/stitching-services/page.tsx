@@ -267,17 +267,17 @@ function StitchingServicesContent() {
       {/* =================================================================== */}
       {/* 02. ALL 15 SECTION-BASED STITCHING SUB-PAGES (GROUPED)             */}
       {/* =================================================================== */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[10px] font-bold uppercase tracking-[0.24em] text-[#FCE8A8] mb-2.5">
+      <section className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-16">
+        <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-8">
+          <span className="inline-flex items-center gap-2 px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.24em] text-[#FCE8A8] mb-1.5 sm:mb-2.5">
             <Sparkles className="w-3 h-3" />
             <span>15 DEDICATED TAILORING STUDIOS</span>
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4A0D3F]">
+          <h2 className="font-serif text-[22px] sm:text-4xl font-bold text-[#4A0D3F]">
             Bespoke Tailoring{' '}
             <span className="italic font-semibold text-[#5E0E4F]">Sub-Pages</span>
           </h2>
-          <p className="font-serif italic text-sm text-[#4A3243] mt-1.5">
+          <p className="font-serif italic text-xs sm:text-sm text-[#4A3243] mt-1 sm:mt-1.5 line-clamp-2 sm:line-clamp-none">
             Select any category or outfit style below to open its dedicated page with custom options and measurements
           </p>
         </div>

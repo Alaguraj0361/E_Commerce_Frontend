@@ -127,22 +127,22 @@ function CrownSectionHeader({
   subtitle?: string;
 }) {
   return (
-    <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-      <div className="flex items-center justify-center gap-3 w-full max-w-[260px] mb-2">
+    <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-5 sm:mb-12">
+      <div className="hidden sm:flex items-center justify-center gap-3 w-full max-w-[260px] mb-2">
         <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D8B460] to-[#C89428]" />
         <NalmaraEmblem className="w-6 h-6 shrink-0" />
         <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#D8B460] to-[#C89428]" />
       </div>
-      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#E2BF71] text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156] shadow-2xs">
+      <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white border border-[#E2BF71] text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156] shadow-2xs">
         <span className="w-1.5 h-1.5 rotate-45 bg-[#C89428]" />
         <span>{eyebrow}</span>
       </span>
-      <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.015em] text-[#4A0D3F] leading-[1.12] mt-3">
+      <h2 className="font-serif text-[22px] sm:text-4xl lg:text-[44px] font-bold tracking-[-0.015em] text-[#4A0D3F] leading-[1.12] mt-1.5 sm:mt-3">
         {titleLead}{' '}
         <span className="italic font-semibold text-[#5E0E4F]">{titleAccent}</span>
       </h2>
       {subtitle && (
-        <p className="font-serif italic text-sm sm:text-base text-[#5B4152] mt-2 leading-relaxed">
+        <p className="font-serif italic text-xs sm:text-base text-[#5B4152] mt-1 sm:mt-2 leading-relaxed">
           {subtitle}
         </p>
       )}
@@ -268,11 +268,11 @@ export default function AboutPage() {
           {/* Right Editorial Narrative */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E2BF71] text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156] shadow-2xs">
+              <span className="inline-flex items-center gap-2 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white border border-[#E2BF71] text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156] shadow-2xs">
                 <span className="w-1.5 h-1.5 rotate-45 bg-[#C89428]" />
                 <span>From Thoothukudi to All of Tamil Nadu</span>
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.015em] text-[#4A0D3F] leading-[1.12] mt-3">
+              <h2 className="font-serif text-[22px] sm:text-4xl lg:text-[44px] font-bold tracking-[-0.015em] text-[#4A0D3F] leading-[1.12] mt-2 sm:mt-3">
                 Where South Indian Loom Tradition Meets{' '}
                 <span className="italic font-semibold text-[#5E0E4F]">Bespoke Couture</span>
               </h2>

@@ -100,18 +100,18 @@ export default function ReturnsPage() {
       </section>
 
       {/* 3. STEP BY STEP PROCESS */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-16 sm:py-20 space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-block px-4 py-1 rounded-full bg-white border-[1.5px] border-[#DFB658] text-[#5B0847] text-[11px] font-sans font-bold uppercase tracking-[0.2em]">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-20 space-y-6 sm:space-y-12">
+        <div className="text-center max-w-2xl mx-auto space-y-1 sm:space-y-2">
+          <span className="inline-block px-2.5 sm:px-4 py-0.5 sm:py-1 rounded-full bg-white border-[1.5px] border-[#DFB658] text-[#5B0847] text-[9.5px] sm:text-[11px] font-sans font-bold uppercase tracking-[0.2em]">
             HOW IT WORKS
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[48px] text-[#4A0D3F] font-bold leading-tight">
+          <h2 className="font-serif text-[22px] sm:text-4xl lg:text-[48px] text-[#4A0D3F] font-bold leading-tight">
             4 Simple Steps to{' '}
             <span className="italic font-semibold text-[#5E0E4F]">
               Exchange or Return
             </span>
           </h2>
-          <p className="font-serif italic text-sm sm:text-base text-[#2E1420] font-medium">
+          <p className="font-serif italic text-xs sm:text-base text-[#2E1420] font-medium">
             Simple, clear, and worry-free shopping for your whole family.
           </p>
         </div>
