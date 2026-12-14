@@ -15,7 +15,7 @@ export interface BlogArticle {
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'sacred-heritage-of-kanchipuram-pure-silk',
-    title: 'How to Choose the Best Kanchipuram & Soft Silk Sarees for Weddings',
+    title: 'How to Choose the Best Bridal & Soft Silk Saree Collections for Weddings',
     category: 'Saree Guide',
     readTime: '4 min read',
     date: 'September 28, 2026',
@@ -24,7 +24,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     image: '/images/banners/royal_handlooms_hero.png',
     content: [
       'A South Indian wedding saree is far more than an outfit — it is a memory woven in glowing zari threads and rich Mulberry silk. When selecting a saree for a muhurtham, reception, or family ceremony, start by checking the drape weight and the contrast between the body and pallu.',
-      'Traditional Korvai borders pair luminous temple motifs with deep royal plum, Kumkum red, peacock teal, and mango yellow bodies. For long ceremonies, our soft silk and semi-Kanchipuram weaves give you crisp pleat structure without feeling heavy.',
+      'Traditional Korvai borders pair luminous temple motifs with deep royal plum, Kumkum red, peacock teal, and mango yellow bodies. For long ceremonies, our soft silk and bridal weaves give you crisp pleat structure without feeling heavy.',
       'Always request custom fall-pico and an unstitched or tailored princess-cut blouse with pre-washed pure mulmul cotton lining so your saree sits cleanly across the shoulder and waist throughout the day.',
     ],
     tips: [
@@ -78,6 +78,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     relatedCategoryHref: '/shop',
     relatedCategoryLabel: 'Shop All Collections',
+  },
+  {
+    slug: 'best-boutique-tailoring-saree-pre-pleating-thoothukudi',
+    title: 'Thoothukudi’s Complete Guide to Saree Collections, Bridal Blouses & Saree Pre-Pleating',
+    category: 'Thoothukudi Boutique Guide',
+    readTime: '4 min read',
+    date: 'December 10, 2026',
+    excerpt:
+      'Discover why brides and families across Thoothukudi choose NALMARA FASHION at 3rd Mile for curated saree collections, Aari blouse tailoring, and 2-minute saree pre-pleating & box folding.',
+    image: '/images/nalmara/hero_slide_4_silk_sarees.jpg',
+    content: [
+      'When shopping for weddings, engagements, or festive celebrations in Thoothukudi, finding a trusted boutique that pairs an authentic saree collection with master custom tailoring in one place saves time and guarantees a cohesive final look.',
+      'At NALMARA FASHION (3rd Mile, Near Bus Stop, Thoothukudi), every pattu saree, soft silk, cotton weave, and designer saree in our saree collections is handpicked directly from heritage weaving clusters and paired with our in-house bespoke tailoring studio for bridal Aari work blouses, princess-cut blouses, chudithars, long tops, maxis, gowns, and kids pattu pavadai.',
+      'Our Saree Pre-Pleating & Box Folding service lets brides and working women steam-set shoulder pallu pleats and waist pleats cleanly in advance, folded neatly into a travel-ready box so your silk saree drapes effortlessly in under two minutes.',
+    ],
+    tips: [
+      'Book Saree Pre-Pleating and custom blouse stitching together before Muhurtham week for stress-free bridal dressing.',
+      'Share your height (in inches with heels) and hip round so both waist and pallu pleats fall to exact floor length.',
+      'Visit our 3rd Mile, Thoothukudi boutique or WhatsApp +91 63831 63609 for live saree video selection and express box delivery.',
+    ],
+    relatedCategoryHref: '/stitching-services/saree-pre-pleating',
+    relatedCategoryLabel: 'Book Saree Pre-Pleating',
   },
 ];
 

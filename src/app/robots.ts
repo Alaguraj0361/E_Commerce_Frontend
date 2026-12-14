@@ -1,15 +1,28 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '../lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://nalmarafashion.vercel.app';
-
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/admin', '/account', '/checkout'],
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: [
+          '/admin',
+          '/account',
+          '/checkout',
+          '/cart',
+          '/wishlist',
+          '/login',
+          '/signup',
+          '/forgot-password',
+          '/reset-password',
+          '/change-password',
+          '/api/',
+        ],
+      },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

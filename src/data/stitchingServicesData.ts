@@ -109,6 +109,11 @@ export const STITCHING_MENU_GROUPS: StitchingMenuGroup[] = [
         slug: 'saree-converted-long-top-chudithar',
         href: '/stitching-services/saree-converted-long-top-chudithar',
       },
+      {
+        label: 'Saree Pre-Pleating & Box Folding',
+        slug: 'saree-pre-pleating',
+        href: '/stitching-services/saree-pre-pleating',
+      },
     ],
   },
   {
@@ -274,7 +279,7 @@ export const STITCHING_SERVICES_CONFIG: StitchingServiceConfig[] = [
         subtitle: 'Instagram-Loved Statement Sleeves',
         tag: 'DESIGNER PICK',
         description:
-          'Structured gathered puff sleeves and subtle ruffle edging tailored cleanly to balance Kanchipuram and organza sarees.',
+          'Structured gathered puff sleeves and subtle ruffle edging tailored cleanly to balance bridal silk and organza saree collections.',
         image: '/images/nalmara/hd/prod_blouse_piece_hd.jpg',
         specs: ['Structured Puff Pleats', 'Saree Border Cuff', 'Soft Cotton Lining'],
       },
@@ -337,7 +342,7 @@ export const STITCHING_SERVICES_CONFIG: StitchingServiceConfig[] = [
         subtitle: 'Custom Scalloped Bridal Back',
         tag: 'BRIDAL SIGNATURE',
         description:
-          'Tailored specifically for pure Kanchipuram muhurtham sarees with reinforced seams, double cotton lining, and ornate temple back shaping.',
+          'Tailored specifically for bridal muhurtham sarees with reinforced seams, double cotton lining, and ornate temple back shaping.',
         image: '/images/nalmara/hd/stitching_blouse_hd.jpg',
         specs: ['Double Mulmul Lining', 'Heavy Bridal Tassels', 'Trial Margin Ready'],
       },
@@ -843,7 +848,7 @@ export const STITCHING_SERVICES_CONFIG: StitchingServiceConfig[] = [
     lookbookSlides: [
       {
         id: 'sc-1',
-        name: 'Kanchipuram Saree to Kalidar Long Top',
+        name: 'Silk Saree to Kalidar Long Top',
         subtitle: 'Zari Pallu Framed Perfectly on Yoke & Hem',
         tag: 'HERITAGE REUSE',
         description:
@@ -886,6 +891,95 @@ export const STITCHING_SERVICES_CONFIG: StitchingServiceConfig[] = [
     measurementTitle: '6. Saree Conversion Measurements (Inches)',
     measurementSubtitle: 'Send your saree photo on WhatsApp after submitting so our cutter plans pallu placement.',
     measurementFields: WOMEN_ETHNIC_MEASUREMENT_FIELDS,
+  },
+
+  {
+    slug: 'saree-pre-pleating',
+    groupId: 'traditional-party-wear',
+    groupTitle: '02 • Traditional & Party Wear',
+    name: 'Saree Pre-Pleating & Box Folding',
+    shortName: 'Saree Pre-Pleating',
+    titleLine1: 'SAREE PRE-PLEATING',
+    titleLine2: '& BOX FOLDING',
+    shortTag: 'READY-TO-DRAPE IN 2 MINUTES • THOOTHUKUDI STUDIO',
+    turnaround: '1–2 Business Days',
+    description:
+      'Thoothukudi’s premier saree pre-pleating, steam-iron box folding, fall & pico, and bridal kuchu finishing service — pre-set to your exact waist-to-floor height so silk and designer sarees drape effortlessly in under two minutes.',
+    image: '/images/nalmara/hero_slide_4_silk_sarees.jpg',
+    highlights: ['2-Minute Easy Bridal Drape', 'Steam-Ironed Razor-Crisp Pleats', 'Travel-Safe Box Folding'],
+    popularStyles: [
+      'Bridal Silk Saree Pre-Pleat',
+      'Floating Pallu Box Fold',
+      'Mermaid & Slim Fit Pre-Pleat',
+      'Fall, Pico & Kuchu Combo',
+    ],
+    lookbookSlides: [
+      {
+        id: 'spp-1',
+        name: 'Bridal Silk Saree Pre-Pleating',
+        subtitle: 'Precision Shoulder Pallu & Crisp Center Pleats',
+        tag: 'MOST BOOKED',
+        description:
+          'Heavy Muhurtham and Reception pattu sarees pre-pleated to your exact height and heel drop, finished with safety-pin markers for instant 2-minute wearing.',
+        image: '/images/nalmara/hero_slide_4_silk_sarees.jpg',
+        specs: ['Zero-Damage Steam Press', 'Custom Waist Tuck & Height', 'Pinned Shoulder Pallu'],
+      },
+      {
+        id: 'spp-2',
+        name: 'Compact Travel-Safe Saree Box Folding',
+        subtitle: 'Crease-Free Packing for Destination Weddings',
+        tag: 'TRAVEL READY',
+        description:
+          'Folded neatly in acid-free protective butter paper inside a bridal gift box so pleats remain razor-sharp even after long-distance travel.',
+        image: '/images/nalmara/hd/prod_designer_saree_hd.jpg',
+        specs: ['Moisture-Safe Butter Paper', 'Ready-to-Wear Tags', '1–2 Days Express Turnaround'],
+      },
+    ],
+    step1Label: '1. Select Pre-Pleating & Pallu Style',
+    step1Options: [
+      'Classic Box-Folded Bridal Pre-Pleat',
+      'Narrow Modern Silhouette Pallu',
+      'Wide Floating Pallu Style',
+      'Ulta / Bengali / Seedha Pallu Drape',
+    ],
+    step2Label: '2. Finishing & Edging Required',
+    step2Options: [
+      'Pre-Pleating + Box Folding Only',
+      'Pre-Pleating + Saree Fall & Pico',
+      'Pre-Pleating + Bridal Tassels (Kuchu)',
+      'Complete Bridal Prep (Fall, Pico, Kuchu & Box Fold)',
+    ],
+    step3Label: '3. Saree Fabric Type',
+    step3Options: [
+      'Pure Silk / Pattu Saree',
+      'Soft Silk / Tissue / Organza',
+      'Festive / Designer Embroidered',
+      'Cotton / Linen Saree Collection',
+    ],
+    step4SectionTitle: '4. Height, Heel Allowance & Drape Side',
+    step4ChoiceLabel: 'Preferred Pallu Side',
+    step4Choices: ['Standard Left Shoulder Pallu', 'Seedha / Gujarati Right Pallu', 'Both Pallu & Waist Pins Included'],
+    customInfoFields: [
+      { key: 'heelHeight', label: 'Heel / Footwear Height', placeholder: 'Select option', type: 'select', options: ['Flat Sandals (0 in)', 'Low Heels (1.5 in)', 'Medium Heels (2.5 in)', 'High Wedges (3+ in)'] },
+      { key: 'sareeCount', label: 'Number of Sarees', placeholder: 'e.g. 2 bridal sarees', type: 'text' },
+      { key: 'occasionDate', label: 'Ceremony / Function Date', placeholder: 'Select date', type: 'date' },
+    ],
+    step5Label: '5. Saree Pre-Pleating Studio Add-ons',
+    addons: [
+      'Steam Press & Starch-Free Silk Conditioning',
+      'Hand-Knotted Silk Thread Tassels (Kuchu)',
+      'Matched Cotton Saree Fall & Neat Pico Edging',
+      'Travel Gift Box with Labelled Wearing Sequence',
+    ],
+    measurementTitle: '6. Exact Height & Waist Measurements (Inches)',
+    measurementSubtitle: 'Measure waist-to-floor while wearing your event footwear for crisp ground-skimming pleats.',
+    measurementFields: [
+      { key: 'waistToFloor', label: 'Navel / Waist to Floor (in)', placeholder: 'e.g. 40.5', hint: 'Measure with event footwear on' },
+      { key: 'waistRound', label: 'Waist Round (in)', placeholder: 'e.g. 31', hint: 'Where saree skirt is tucked' },
+      { key: 'hipRound', label: 'Hip Round (in)', placeholder: 'e.g. 39', hint: 'Around fullest hip' },
+      { key: 'shoulderToWaist', label: 'Shoulder to Pallu Drop (in)', placeholder: 'e.g. 36', hint: 'Desired back pallu length' },
+      { key: 'blouseBust', label: 'Bust Round for Pallu Width (in)', placeholder: 'e.g. 36', hint: 'Helps size shoulder pleats' },
+    ],
   },
 
   // =====================================================================
@@ -972,7 +1066,7 @@ export const STITCHING_SERVICES_CONFIG: StitchingServiceConfig[] = [
     lookbookSlides: [
       {
         id: 'pp-1',
-        name: 'Traditional Kanchipuram Pattu Pavadai Sattai',
+        name: 'Traditional Pattu Pavadai Sattai',
         subtitle: 'Crisp Zari Border Box Pleats & Velvet Yoke',
         tag: 'TEMPLE & FESTIVE',
         description:
@@ -1156,6 +1250,8 @@ const SLUG_ALIAS_MAP: Record<string, string> = {
   'pavadai-sattai-pattu-pavadai': 'pattu-pavadai',
   'lehenga-choli-half-saree': 'lehenga',
   'kurti-salwar-stitching': 'chudithar',
+  'saree-prepleating': 'saree-pre-pleating',
+  'saree-box-folding': 'saree-pre-pleating',
 };
 
 export function getStitchingServiceBySlug(

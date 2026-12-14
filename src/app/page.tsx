@@ -149,7 +149,7 @@ const HERO_SHOWCASE_ITEMS = [
     titleAccent: 'Silk Sarees',
     price: 1999,
     description:
-      'Authentic Kanchipuram & festive silk sarees hand-selected and gift-packed fresh from our Thoothukudi boutique.',
+      'Curated designer & festive saree collections hand-selected and gift-packed fresh from our Thoothukudi boutique.',
     sizes: ['S', 'M', 'L', 'XL'],
     image: '/images/nalmara/hero_slide_4_silk_sarees.jpg',
     imagePosition: 'object-[center_14%]',
@@ -465,6 +465,20 @@ const FAQ_ITEMS = [
     answer:
       'Every kidswear outfit is lined with 100% breathable, hypoallergenic soft cotton so zari borders never touch delicate skin. We also include extra inner seam allowance (growth tuck) so the outfit grows with your child.',
     highlights: ['Soft Cotton Lining', 'Growth Seam Margin', 'Featherlight Cancan'],
+  },
+  {
+    id: 6,
+    question: 'Do you offer Saree Pre-Pleating and Box Folding in Thoothukudi?',
+    answer:
+      'Yes! Nalmara Fashion provides professional saree pre-pleating, steam-pressed crisp box folding, fall & pico edging, and bridal kuchu tassels in Thoothukudi so your bridal or festive saree is ready to drape in just 2 minutes.',
+    highlights: ['2-Min Easy Drape', 'Steam-Ironed Pleats', 'Travel Box Folding'],
+  },
+  {
+    id: 7,
+    question: 'Where is Nalmara Fashion boutique & tailoring shop located in Thoothukudi?',
+    answer:
+      'Visit our Thoothukudi flagship boutique & ladies tailoring studio at Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi 628008 (Open daily 10 AM – 9 PM) for curated saree collections, bridal Aari blouses, chudithars, kids wear & saree pre-pleating.',
+    highlights: ['3rd Mile, Thoothukudi', 'Best Saree Collection', 'Custom Ladies Tailor'],
   },
 ];
 
@@ -2746,7 +2760,7 @@ export default function HomePage() {
                 </span>
                 <div className="leading-tight">
                   <p className="font-serif text-[13px] font-bold text-[#480B3D]">
-                    Pure Kanchipuram Silk
+                    Curated Saree Collections
                   </p>
                   <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9A7125] mt-0.5">
                     Handwoven Zari Edition
@@ -2801,7 +2815,7 @@ export default function HomePage() {
                 {/* Curated Festive Quick-Jump Chips */}
                 <div className="mt-3.5 sm:mt-4 flex flex-wrap items-center gap-2">
                   {[
-                    { label: 'Kanchipuram Silks', href: '/shop?category=sarees' },
+                    { label: 'Saree Collections', href: '/shop?category=sarees' },
                     { label: 'Bridal Lehengas', href: '/shop?category=lehengas' },
                     { label: 'Aari Work Blouses', href: '/stitching-services/bridal-designer-blouses' },
                   ].map((tag) => (
@@ -5004,6 +5018,53 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4 text-[#FCE8A8] group-hover/view:translate-x-0.5 transition-transform" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 11. LOCAL SEO DIRECTORY — THOOTHUKUDI BOUTIQUE & TAILORING LINKS  */}
+      {/* ================================================================= */}
+      <section
+        aria-label="Boutique Collections and Custom Tailoring Services in Thoothukudi"
+        className="relative w-full py-7 sm:py-9 px-4 sm:px-6 lg:px-8 border-t border-[#E6CA89]/65 bg-gradient-to-b from-[#FFFDF8] to-[#FAF0DC]"
+      >
+        <div className="max-w-[1280px] mx-auto text-center space-y-3.5">
+          <div className="space-y-1">
+            <h2 className="font-serif font-bold text-base sm:text-lg text-[#4A0D3F]">
+              Nalmara Fashion — Best Boutique, Ladies Tailor &amp; Saree Collection in Thoothukudi
+            </h2>
+            <p className="text-[11.5px] sm:text-xs text-[#5B4152] max-w-4xl mx-auto leading-relaxed">
+              Visit us at Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi 628008 for trending sarees collections in Thoothukudi, new model saree collections, latest saree collections, bridal Aari work blouses, ladies chudithar, long top, maxi, kids pattu pavadai, and saree pre-pleating &amp; box folding.
+            </p>
+          </div>
+
+          <nav
+            aria-label="Popular Boutique Services in Thoothukudi"
+            className="flex flex-wrap items-center justify-center gap-2 pt-1"
+          >
+            {[
+              { label: 'Best Saree Collection in Thoothukudi', href: '/shop' },
+              { label: 'Trending Sarees Collections in Thoothukudi', href: '/best-sellers' },
+              { label: 'New Model & Latest Saree Collections', href: '/new-arrivals' },
+              { label: 'Best Tailoring Shop in Thoothukudi', href: '/stitching-services' },
+              { label: 'Saree Pre-Pleating & Box Folding', href: '/stitching-services/saree-pre-pleating' },
+              { label: 'Bridal Aari Work Blouses', href: '/stitching-services/embroidery-aari-work-blouse' },
+              { label: 'Trending & Princess Cut Blouses', href: '/stitching-services/trending-blouse' },
+              { label: 'Saree Converted Long Top & Chudithar', href: '/stitching-services/saree-converted-long-top-chudithar' },
+              { label: 'Chudithar & Long Top Tailoring', href: '/stitching-services/chudithar' },
+              { label: 'Kids Pattu Pavadai & Gowns', href: '/stitching-services/pattu-pavadai' },
+              { label: 'Lehenga Choli & Half Saree', href: '/stitching-services/lehenga' },
+              { label: 'Visit Thoothukudi Boutique Map', href: '/contact#boutique-map' },
+            ].map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="px-3 py-1.5 rounded-full bg-white/90 hover:bg-[#720156] border border-[#E2BF71]/80 hover:border-[#E7C065] text-[#4A0D3F] hover:text-[#FFF8E8] text-[11px] font-sans font-semibold transition-colors shadow-2xs"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
     </div>

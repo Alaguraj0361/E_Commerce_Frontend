@@ -66,7 +66,7 @@ export function SizeChartModal({
               <Sparkles className="w-4 h-4 text-[#D6B676]" /> Handloom Saree Dimensions (Free Size)
             </div>
             <p className="text-xs text-[#4A3B2C] leading-relaxed font-medium">
-              All Nalmara Kanchipuram, Banarasi, and Designer sarees are woven to royal full-length specifications:{" "}
+              All Nalmara Silk, Bridal, and Designer saree collections are woven to royal full-length specifications:{" "}
               <strong className="text-[#1E1326]">5.5 Meters</strong> drape length +{" "}
               <strong className="text-[#1E1326]">0.8 Meters</strong> unstitched matching Zari blouse piece (Total 6.3 Meters, Width 44&quot;–45&quot;).
             </p>

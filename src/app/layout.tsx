@@ -9,6 +9,12 @@ import { WhatsAppButton } from '../components/ui/WhatsAppButton';
 import { BottomNav } from '../components/layout/BottomNav';
 import { SmoothScrollProvider } from '../components/layout/SmoothScrollProvider';
 import { BoutiqueCursor } from '../components/layout/BoutiqueCursor';
+import {
+  BUSINESS_INFO,
+  CORE_SEO_KEYWORDS,
+  SITE_URL,
+  buildGlobalJsonLd,
+} from '../lib/seo';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -33,31 +39,65 @@ const alexBrush = Alex_Brush({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://nalmarafashion.vercel.app'
-  ),
-  title: 'NALMARA FASHION • Tradition Woven in Elegance | Luxury Sarees & Ethnic Couture',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${BUSINESS_INFO.name} | Best Boutique, Tailoring Shop & Saree Collection in Thoothukudi`,
+    template: `%s | ${BUSINESS_INFO.name} Thoothukudi`,
+  },
   description:
-    'Discover beautiful sarees and timeless ethnic styles for every special moment. Curated collections of Kanchivaram silks, cotton sarees, festive wear, and bespoke party ensembles.',
-  keywords: [
-    'nalmara fashion',
-    'sarees',
-    'kanchivaram silk saree',
-    'semi kanchivaram',
-    'cotton sarees',
-    'festive collection',
-    'party wear saree',
-    'kidswear ethnic',
-  ],
+    'Visit NALMARA FASHION — Thoothukudi’s best boutique, ladies tailoring shop & saree collection spot at 3rd Mile. Shop trending sarees collections in Thoothukudi, new model saree collections & latest saree collections in Thoothukudi, or book bridal Aari blouse stitching, custom chudithar, long top, kids pattu pavadai, and saree pre-pleating & box folding.',
+  keywords: CORE_SEO_KEYWORDS,
+  authors: [{ name: BUSINESS_INFO.name, url: SITE_URL }],
+  creator: BUSINESS_INFO.name,
+  publisher: BUSINESS_INFO.name,
+  category: 'fashion',
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: '/images/nalmara-logo.jpg',
     apple: '/images/nalmara-logo.jpg',
   },
   openGraph: {
-    title: 'NALMARA FASHION • Tradition Woven in Elegance',
-    description: 'Discover beautiful sarees and timeless ethnic styles for every special moment.',
+    title: `${BUSINESS_INFO.name} | Best Boutique, Tailoring Shop & Saree Collection in Thoothukudi`,
+    description:
+      'Thoothukudi’s premier boutique & bespoke ladies tailoring studio — trending sarees collections in Thoothukudi, new model & latest saree collections, bridal Aari blouses, chudithar, kids pattu pavadai, and saree pre-pleating.',
+    url: SITE_URL,
+    siteName: BUSINESS_INFO.name,
+    locale: 'en_IN',
     type: 'website',
-    images: ['/images/nalmara-logo.jpg'],
+    images: [
+      {
+        url: '/images/nalmara/hero_slide_1_purple_gown.jpg',
+        width: 1024,
+        height: 576,
+        alt: 'NALMARA FASHION — Best Boutique & Saree Collection in Thoothukudi',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${BUSINESS_INFO.name} | Best Boutique & Tailoring Shop in Thoothukudi`,
+    description:
+      'Best saree collections, bridal Aari work blouses, custom ladies tailoring & saree pre-pleating in Thoothukudi.',
+    images: ['/images/nalmara/hero_slide_1_purple_gown.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  other: {
+    'geo.region': 'IN-TN',
+    'geo.placename': 'Thoothukudi, Tamil Nadu',
+    'geo.position': `${BUSINESS_INFO.latitude};${BUSINESS_INFO.longitude}`,
+    ICBM: `${BUSINESS_INFO.latitude}, ${BUSINESS_INFO.longitude}`,
   },
 };
 
@@ -66,9 +106,15 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const globalSchema = buildGlobalJsonLd();
+
   return (
-    <html lang="en" className={`${playfair.variable} ${plusJakarta.variable} ${alexBrush.variable}`}>
+    <html lang="en-IN" className={`${playfair.variable} ${plusJakarta.variable} ${alexBrush.variable}`}>
       <body className="font-sans min-h-screen flex flex-col bg-[#FCFBFD] text-[#1E1326] selection:bg-[#720156] selection:text-[#F7EED7] w-full max-w-full overflow-x-clip relative antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalSchema) }}
+        />
         <SmoothScrollProvider />
         <BoutiqueCursor />
         <ToastProvider />

@@ -9,11 +9,11 @@ import { Product } from '../types';
 export const NEW_ARRIVALS_FALLBACK_PRODUCTS: Product[] = [
   {
     _id: 'nalmara-new-1',
-    name: 'Royal Kanchipuram Zari Silk Saree',
+    name: 'Royal Zari Bridal Silk Saree',
     slug: 'royal-kanchipuram-bridal-silk-saree',
     description:
-      'Pure handwoven Kanchipuram silk saree featuring rich temple zari borders, a grand contrast pallu, and an unstitched matching silk blouse piece. Ideal for weddings and auspicious muhurthams.',
-    shortDescription: 'Handwoven Kanchipuram silk with temple zari border & contrast blouse piece.',
+      'Pure handwoven silk saree featuring rich temple zari borders, a grand contrast pallu, and an unstitched matching silk blouse piece. Ideal for weddings and auspicious muhurthams.',
+    shortDescription: 'Handwoven silk saree with temple zari border & contrast blouse piece.',
     category: {
       _id: 'cat-sarees',
       name: 'Silk Saree',
@@ -23,12 +23,12 @@ export const NEW_ARRIVALS_FALLBACK_PRODUCTS: Product[] = [
     images: [
       {
         url: '/images/nalmara/hd/prod_designer_saree_hd.jpg',
-        alt: 'Royal Kanchipuram Zari Silk Saree',
+        alt: 'Royal Zari Bridal Silk Saree',
         isMain: true,
       },
       {
         url: '/images/nalmara/hd/cat_sarees_hd.jpg',
-        alt: 'Royal Kanchipuram Silk Weave Detail',
+        alt: 'Royal Silk Saree Weave Detail',
       },
     ],
     price: 1499,
@@ -36,7 +36,7 @@ export const NEW_ARRIVALS_FALLBACK_PRODUCTS: Product[] = [
     sku: 'NLM-NEW-101',
     stock: 15,
     variants: [],
-    tags: ['Silk Saree', 'Kanchipuram', 'Bridal', 'New Arrival'],
+    tags: ['Silk Saree', 'Saree Collection', 'Bridal', 'New Arrival'],
     featured: true,
     bestSeller: false,
     newArrival: true,

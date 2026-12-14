@@ -22,7 +22,7 @@ const SECTIONS = [
     content: [
       "Order Fulfillment & Insured Transit: Coordinating artisan verification, custom tailoring, and BlueDart / DHL express delivery to your doorstep.",
       "Concierge Communication: Sending real-time order updates, dispatch tracking links, and responding to WhatsApp or email styling consultations.",
-      "Private Archive Invitations: With your explicit consent, notifying you of limited-edition Kanchipuram and Banarasi handloom releases.",
+      "Private Archive Invitations: With your explicit consent, notifying you of limited-edition festive and handloom saree collections.",
       "Platform Integrity: Detecting fraud, securing patron accounts, and maintaining compliance with Indian and international e-commerce regulations.",
     ],
   },

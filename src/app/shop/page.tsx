@@ -52,7 +52,7 @@ function getCategoryHeroDetails(slug: string, categories: Category[]) {
       line1: 'ALL COLLECTIONS',
       line2: 'Exclusive Edit',
       description:
-        'Explore our complete catalog of handpicked Kanchipuram silk sarees, designer blouses, flared party gowns, lehengas, kurti sets, and traditional kids pattu wear.',
+        'Explore our complete catalog of handpicked saree collections, designer blouses, flared party gowns, lehengas, kurti sets, and traditional kids pattu wear.',
       pills: ['100% Quality Checked', 'Custom Stitching Available', 'Express TN Delivery'],
       image: '/images/nalmara/hd/prod_designer_saree_hd.jpg',
     };
@@ -131,7 +131,7 @@ function getCategoryHeroDetails(slug: string, categories: Category[]) {
     line2: 'Collection',
     description:
       matchedCat?.description ||
-      'Authentic Kanchipuram silks, soft silk weaves, and festive drapes handpicked for vibrant zari luster, rich pallus, and heirloom durability.',
+      'Curated silk, festive, and handwoven saree collections handpicked for vibrant zari luster, rich pallus, and heirloom durability.',
     pills: ['6.3m with Blouse Piece', 'Pure Zari Weave', 'Custom Blouse Stitching'],
     image: resolveCategoryImageUrl(matchedCat?.image) || '/images/nalmara/hd/cat_sarees_hd.jpg',
   };

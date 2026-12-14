@@ -51,7 +51,7 @@ const CRAFT_JOURNEY_STEPS = [
     tag: 'Loom Selection',
     title: 'Direct Weaver Partnerships',
     description:
-      'We partner directly with weaving families in Kanchipuram, Elampillai, Madurai, and Chettinad to hand-select authentic weaves without middlemen.',
+      'We partner directly with heritage weaving families across Tamil Nadu to hand-select authentic saree collections without middlemen.',
     highlight: 'Honest Weaver-Direct Pricing',
   },
   {
@@ -82,8 +82,8 @@ const CRAFT_JOURNEY_STEPS = [
 
 const SIGNATURE_ATELIER_PILLARS = [
   {
-    title: 'Kanchipuram & Bridal Silks',
-    subtitle: 'Rich Korvai Borders & Temple Zari Weaves',
+    title: 'Signature Saree Collections',
+    subtitle: 'Rich Zari Borders, Soft Silks & Festive Drapes',
     image: '/images/nalmara/hd/prod_designer_saree_hd.jpg',
     href: '/shop',
     cta: 'Explore Sarees',
@@ -206,7 +206,7 @@ export default function AboutPage() {
         titleHighlight="Heritage"
         badge="ABOUT US • THOOTHUKUDI, TAMIL NADU"
         image="/images/nalmara/hd/festive_panoramic_master.jpg"
-        subtitle="Born in Thoothukudi, NALMARA FASHION curates authentic Kanchipuram pattu sarees, soft silks, Chettinad cottons, and bespoke Aari tailoring at honest boutique prices."
+        subtitle="Born in Thoothukudi, NALMARA FASHION curates authentic saree collections, soft silks, cotton sarees, and bespoke Aari tailoring at honest boutique prices."
         breadcrumb={[{ label: 'About Us' }]}
       />
 
@@ -283,7 +283,7 @@ export default function AboutPage() {
             </p>
 
             <p className="text-sm sm:text-base text-[#4A3243] leading-relaxed">
-              We partner directly with heritage weaving families across Kanchipuram, Elampillai, Madurai, and Chettinad, paired with our own in-house Master Tailoring &amp; Aari Embroidery studio so every outfit arrives ready to wear with an effortless fit.
+              We partner directly with heritage weaving families across Tamil Nadu for our saree collections, paired with our own in-house Master Tailoring &amp; Aari Embroidery studio so every outfit arrives ready to wear with an effortless fit.
             </p>
 
             <blockquote className="relative overflow-hidden rounded-[22px] bg-gradient-to-r from-[#4A0238] via-[#66044E] to-[#3D0231] text-[#FCE8A8] p-6 sm:p-7 border-[1.5px] border-[#E7C065] shadow-[0_16px_38px_-8px_rgba(74,2,56,0.28)]">
@@ -441,7 +441,7 @@ export default function AboutPage() {
             {
               icon: Gem,
               title: 'Handpicked Loom Purity',
-              desc: 'Verified soft silk, semi-Kanchipuram, pure cotton, and festive weaves selected for all-day comfort.',
+              desc: 'Verified silk sarees, festive drapes, pure cottons, and boutique weaves selected for all-day comfort.',
             },
             {
               icon: HeartHandshake,

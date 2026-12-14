@@ -96,7 +96,7 @@ const FAQ_DATA = [
     icon: Sparkle,
     question: 'How should I wash my silk and cotton sarees?',
     answer:
-      'For Kanchipuram silk, soft silk, and grand zari sarees, we recommend dry cleaning to keep the zari shining like new. Cotton sarees and daily wear kurtis can be gently hand-washed in cold water.',
+      'For bridal silk, soft silk, and grand zari sarees from our saree collections, we recommend dry cleaning to keep the zari shining like new. Cotton sarees and daily wear kurtis can be gently hand-washed in cold water.',
   },
 ];
 

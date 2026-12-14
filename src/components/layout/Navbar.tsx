@@ -45,7 +45,7 @@ const STITCHING_GROUP_VISUALS: Record<
 const ANNOUNCEMENTS = [
   'Free Pan-India Delivery Above ₹2,999 • Express Tamil Nadu Shipping',
   'Custom Boutique Stitching, Bridal Aari & Designer Blouses',
-  'Handpicked Kanchipuram Silks, Festive Lehengas & Kids Pattu Wear',
+  'Handpicked Saree Collections, Festive Lehengas & Kids Pattu Wear',
   '100% Quality Checked Fabrics • Crafted with Love in Thoothukudi',
 ];
 

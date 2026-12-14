@@ -19,10 +19,10 @@ export interface InstagramPostItem {
 const FALLBACK_NALMARA_POSTS: InstagramPostItem[] = [
   {
     id: 'ig-post-1',
-    title: 'Royal Kanchivaram Silk',
+    title: 'Royal Zari Silk Saree',
     subtitle: 'Grace in Every Drape',
     caption:
-      'Handpicked bridal magenta & gold zari Kanchivaram silk drape for timeless celebrations ✨ #nalmarafashion #kanchipuramsilk',
+      'Handpicked bridal magenta & gold zari silk saree drape for timeless celebrations ✨ #nalmarafashion #sareecollections',
     image: '/images/nalmara/card_kanchivaram.jpg',
     permalink: 'https://www.instagram.com/nalmarafashion',
     shopLink: '/shop?category=sarees',
@@ -38,7 +38,7 @@ const FALLBACK_NALMARA_POSTS: InstagramPostItem[] = [
       'Rich maroon heirloom silk saree woven with intricate temple borders & pure zari work 👑 #nalmarafashion #silksarees',
     image: '/images/nalmara/hero_maroon_saree.jpg',
     permalink: 'https://www.instagram.com/nalmarafashion',
-    shopLink: '/shop?category=semi-kanchivaram',
+    shopLink: '/shop?category=sarees',
     likes: '982',
     isReel: false,
     postedAgo: 'Recent Post',
