@@ -6,21 +6,27 @@ import { useParams, useRouter } from 'next/navigation';
 import {
   Scissors,
   Sparkles,
-  CheckCircle2,
   ArrowRight,
   Ruler,
   Clock,
   ShieldCheck,
-  MessageCircle,
-  ChevronRight,
-  ChevronLeft,
   Send,
-  Layers,
-  HeartHandshake,
+  User,
+  Phone,
+  MapPin,
+  Calendar,
+  FileText,
+  ChevronDown,
+  X,
+  ZoomIn,
+  ChevronLeft,
+  ChevronRight,
+  Check,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   STITCHING_SERVICES_CONFIG,
+  STITCHING_MENU_GROUPS,
   getStitchingServiceBySlug,
 } from '../../../data/stitchingServicesData';
 import { InnerPageBanner } from '../../../components/layout/InnerPageBanner';
@@ -40,47 +46,66 @@ export default function IndividualStitchingServicePage() {
   const [animTick, setAnimTick] = useState(0);
   const [isHeroHovered, setIsHeroHovered] = useState(false);
 
-  // Reset form & hero slide whenever user navigates to a different service page
-  const [step1Value, setStep1Value] = useState(serviceConfig.step1Options[0]);
-  const [step2Value, setStep2Value] = useState(serviceConfig.step2Options[0]);
-  const [step3Value, setStep3Value] = useState(serviceConfig.step3Options[0]);
-  const [step4Choice, setStep4Choice] = useState(serviceConfig.step4Choices[0]);
-  const [customInfoValues, setCustomInfoValues] = useState<Record<string, string>>({});
-  const [selectedAddons, setSelectedAddons] = useState<string[]>(
-    serviceConfig.addons.slice(0, 2)
-  );
-  const [measurementMode, setMeasurementMode] = useState<'online' | 'whatsapp'>('online');
-  const [measurements, setMeasurements] = useState<Record<string, string>>({});
+  // Reset form & selected service whenever user navigates to a different service page
+  const [selectedServiceSlug, setSelectedServiceSlug] = useState(serviceConfig.slug);
   const [customerInfo, setCustomerInfo] = useState({
     name: '',
     phone: '',
     pickupCity: 'Thoothukudi',
+    neededByDate: '',
     notes: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const [galleryItems, setGalleryItems] = useState<
+    Array<{ _id: string; modelName: string; imageUrl: string }>
+  >([]);
+  const [isGalleryLoading, setIsGalleryLoading] = useState(false);
+  const [selectedModelName, setSelectedModelName] = useState<string>('');
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  const selectedService =
+    getStitchingServiceBySlug(selectedServiceSlug) || serviceConfig;
+
   useEffect(() => {
     setSlideIdx(0);
     setPrevSlideIdx(null);
-    setStep1Value(serviceConfig.step1Options[0]);
-    setStep2Value(serviceConfig.step2Options[0]);
-    setStep3Value(serviceConfig.step3Options[0]);
-    setStep4Choice(serviceConfig.step4Choices[0]);
-
-    const initialInfo: Record<string, string> = {};
-    serviceConfig.customInfoFields.forEach((f) => {
-      initialInfo[f.key] = f.options && f.options.length > 0 ? f.options[0] : '';
-    });
-    setCustomInfoValues(initialInfo);
-
-    setSelectedAddons(serviceConfig.addons.slice(0, 2));
-
-    const initialMeas: Record<string, string> = {};
-    serviceConfig.measurementFields.forEach((m) => {
-      initialMeas[m.key] = '';
-    });
-    setMeasurements(initialMeas);
+    setSelectedServiceSlug(serviceConfig.slug);
+    setSelectedModelName('');
+    setLightboxIdx(null);
   }, [serviceConfig]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const fetchServiceGallery = async () => {
+      try {
+        setIsGalleryLoading(true);
+        const apiUrl =
+          process.env.NEXT_PUBLIC_API_URL ||
+          'https://e-commerce-backend-4c4d.onrender.com/api';
+        const res = await fetch(
+          `${apiUrl}/stitching/gallery?serviceSlug=${encodeURIComponent(serviceConfig.slug)}`
+        );
+        if (!res.ok) {
+          if (!cancelled) setGalleryItems([]);
+          return;
+        }
+        const json = await res.json();
+        if (!cancelled && json?.success && Array.isArray(json.data)) {
+          setGalleryItems(json.data);
+        }
+      } catch {
+        if (!cancelled) setGalleryItems([]);
+      } finally {
+        if (!cancelled) setIsGalleryLoading(false);
+      }
+    };
+
+    fetchServiceGallery();
+    return () => {
+      cancelled = true;
+    };
+  }, [serviceConfig.slug]);
 
   // Clear outgoing 3D arc-out slide after animation
   useEffect(() => {
@@ -113,72 +138,82 @@ export default function IndividualStitchingServicePage() {
   };
 
   const activeSlide = slides[slideIdx] || slides[0];
-  const outgoingSlide = prevSlideIdx !== null ? slides[prevSlideIdx] : null;
+  const displayGallery =
+    galleryItems.length > 0
+      ? galleryItems
+      : slides.map((sl) => ({
+          _id: sl.id,
+          modelName: sl.name,
+          imageUrl: sl.image,
+        }));
 
-  const toggleAddon = (addon: string) => {
-    setSelectedAddons((prev) =>
-      prev.includes(addon) ? prev.filter((a) => a !== addon) : [...prev, addon]
-    );
-  };
-
-  const formatCustomInfoSummary = () => {
-    return serviceConfig.customInfoFields
-      .map((field) => {
-        const val = customInfoValues[field.key]?.trim();
-        return val ? `${field.label}: ${val}` : null;
-      })
-      .filter(Boolean)
-      .join(' | ');
-  };
-
-  const formatMeasurementsSummary = () => {
-    if (measurementMode === 'whatsapp') {
-      return 'Will share measurements on WhatsApp / Sample Garment Pickup';
+  const handleSelectGalleryModel = (modelName: string, idx: number) => {
+    setSelectedModelName(modelName);
+    if (slides[idx]) {
+      goToLookbookSlide(idx);
     }
-    const filled = serviceConfig.measurementFields
-      .map((m) => {
-        const val = measurements[m.key]?.trim();
-        return val ? `${m.label}: ${val}"` : null;
-      })
-      .filter(Boolean);
-    return filled.length > 0
-      ? filled.join(', ')
-      : 'Measurements to be confirmed with Master Tailor';
+    setCustomerInfo((prev) => {
+      const cleaned = prev.notes
+        .replace(/^Reference Model:.*(\r?\n)?/im, '')
+        .trim();
+      return {
+        ...prev,
+        notes: cleaned
+          ? `Reference Model: ${modelName}\n${cleaned}`
+          : `Reference Model: ${modelName}`,
+      };
+    });
+    setLightboxIdx(null);
+    toast.success(`Selected model: ${modelName}`);
+    const el = document.getElementById('custom-stitching-booking');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleBookViaWhatsApp = () => {
-    const customInfoStr = formatCustomInfoSummary();
-    const measStr = formatMeasurementsSummary();
+  useEffect(() => {
+    if (lightboxIdx === null || displayGallery.length === 0) return;
 
-    const message = [
-      `Hello NALMARA FASHION, I would like to book *${serviceConfig.name}*:`,
-      `• Selected Lookbook Style: ${activeSlide.name}`,
-      `• ${serviceConfig.step1Label.replace(/^\d+\.\s*/, '')}: ${step1Value}`,
-      `• ${serviceConfig.step2Label.replace(/^\d+\.\s*/, '')}: ${step2Value}`,
-      `• ${serviceConfig.step3Label.replace(/^\d+\.\s*/, '')}: ${step3Value}`,
-      `• ${serviceConfig.step4ChoiceLabel}: ${step4Choice}`,
-      customInfoStr ? `• Collection Info: ${customInfoStr}` : '',
-      `• Add-ons: ${selectedAddons.length > 0 ? selectedAddons.join(', ') : 'Standard Finishing'}`,
-      `• Measurements: ${measStr}`,
-      customerInfo.name
-        ? `• Customer: ${customerInfo.name} (${customerInfo.phone}) — ${customerInfo.pickupCity}`
-        : '',
-      customerInfo.notes ? `• Special Notes: ${customerInfo.notes}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
-    window.open(
-      `https://wa.me/916383163609?text=${encodeURIComponent(message)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
-  };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxIdx(null);
+      } else if (e.key === 'ArrowRight') {
+        setLightboxIdx((curr) =>
+          curr === null ? null : (curr + 1) % displayGallery.length
+        );
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIdx((curr) =>
+          curr === null
+            ? null
+            : (curr - 1 + displayGallery.length) % displayGallery.length
+        );
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxIdx, displayGallery.length]);
+
+  const activeLightboxItem =
+    lightboxIdx !== null ? displayGallery[lightboxIdx] || null : null;
+
+  const galleryGridClass =
+    displayGallery.length === 1
+      ? 'max-w-md mx-auto grid-cols-1'
+      : displayGallery.length === 2
+        ? 'max-w-3xl mx-auto grid-cols-2'
+        : displayGallery.length === 3
+          ? 'max-w-[1140px] mx-auto grid-cols-2 sm:grid-cols-3'
+          : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
 
   const handleOnlineBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!customerInfo.name.trim() || !customerInfo.phone.trim()) {
-      toast.error('Please enter your name and mobile number.');
+      toast.error('Please enter your name and phone number.');
       return;
     }
 
@@ -195,30 +230,23 @@ export default function IndividualStitchingServicePage() {
           customerName: customerInfo.name.trim(),
           customerPhone: customerInfo.phone.trim(),
           customerEmail: 'stitching@nalmarafashion.com',
-          customerCity: customerInfo.pickupCity,
-          customerAddress: customerInfo.pickupCity,
-          categorySlug: serviceConfig.slug,
-          categoryName: serviceConfig.name,
-          styleName: activeSlide.name,
-          step1Value,
-          step2Value,
-          step3Value,
-          step4Choice,
-          customInfoSummary: formatCustomInfoSummary(),
-          addons: selectedAddons,
-          measurementMode,
-          measurements,
+          customerCity: customerInfo.pickupCity.trim() || 'Thoothukudi',
+          customerAddress: customerInfo.pickupCity.trim() || 'Thoothukudi',
+          categorySlug: selectedService.slug,
+          categoryName: selectedService.name,
+          styleName: selectedModelName || activeSlide.name,
+          neededByDate: customerInfo.neededByDate || undefined,
           specialInstructions: [
-            formatCustomInfoSummary(),
-            selectedAddons.length > 0 ? `Add-ons: ${selectedAddons.join(', ')}` : '',
-            customerInfo.notes,
+            selectedModelName ? `Model: ${selectedModelName}` : '',
+            customerInfo.neededByDate ? `Needed By: ${customerInfo.neededByDate}` : '',
+            customerInfo.notes.trim(),
           ]
             .filter(Boolean)
             .join(' | '),
           fitPreference: 'Comfort Fit',
           unit: 'inches',
           stitchingCharge: 450,
-          notes: customerInfo.notes,
+          notes: customerInfo.notes.trim(),
         }),
       });
 
@@ -230,13 +258,19 @@ export default function IndividualStitchingServicePage() {
         );
       } else {
         toast.success(
-          `Your ${serviceConfig.name} booking & measurement details have been submitted!`
+          `Your ${selectedService.name} booking details have been submitted!`
         );
       }
-      setCustomerInfo((prev) => ({ ...prev, name: '', phone: '', notes: '' }));
+      setCustomerInfo((prev) => ({
+        ...prev,
+        name: '',
+        phone: '',
+        neededByDate: '',
+        notes: '',
+      }));
+      setSelectedModelName('');
     } catch {
-      toast.success('Opening WhatsApp Master Tailor Concierge with your details...');
-      handleBookViaWhatsApp();
+      toast.error('Could not submit booking right now. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -317,495 +351,403 @@ export default function IndividualStitchingServicePage() {
       />
 
       {/* =================================================================== */}
-      {/* 02. COLLECTION SIGNATURE STYLES FOR THIS SPECIFIC SERVICE           */}
+      {/* 02. BOUTIQUE PHOTO GALLERY SECTION (FULL-BLEED + LIGHTBOX)          */}
       {/* =================================================================== */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-[#720156] via-[#5B0E3D] to-[#720156] border border-[#EFE1BD] text-[10px] font-bold uppercase tracking-[0.22em] text-[#EFE1BD] mb-2.5">
+      <section className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-16">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
+          <span className="inline-flex items-center gap-2 px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-gradient-to-r from-[#720156] via-[#5B0E3D] to-[#720156] border border-[#EFE1BD] text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#EFE1BD] mb-2">
             <Sparkles className="w-3 h-3" />
-            <span>{serviceConfig.name.toUpperCase()} COLLECTION</span>
+            <span>{serviceConfig.name.toUpperCase()} GALLERY</span>
           </span>
-          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#4D013A]">
-            Signature {serviceConfig.shortName} Styles
+          <h2 className="font-serif text-[22px] sm:text-4xl font-bold text-[#4A0D3F]">
+            {serviceConfig.shortName} Design Gallery
           </h2>
-          <p className="text-xs sm:text-sm text-[#5C3D1E] mt-1.5">
-            Click any signature design below to load its specifications into the bespoke tailoring form
+          <p className="text-xs sm:text-sm text-[#5B4152] mt-1">
+            Tap any photo to view full-screen or select a model for your custom tailoring order
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {slides.map((sl, idx) => {
-            const isSelected = idx === slideIdx;
-            return (
+        {isGalleryLoading && galleryItems.length === 0 ? (
+          <div className="max-w-[1140px] mx-auto grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+            {Array.from({ length: 3 }).map((_, i) => (
               <div
-                key={sl.id}
-                onClick={() => {
-                  goToLookbookSlide(idx);
-                  if (serviceConfig.step1Options[idx]) {
-                    setStep1Value(serviceConfig.step1Options[idx]);
-                  }
-                  const el = document.getElementById('custom-stitching-booking');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className={`group rounded-2xl p-[2.5px] cursor-pointer transition-all duration-300 ${
-                  isSelected
-                    ? 'bg-gradient-to-b from-[#FFF4C2] via-[#D6B676] to-[#8C5818] shadow-[0_18px_40px_rgba(56,7,37,0.22)] -translate-y-1.5'
-                    : 'bg-gradient-to-b from-[#EFE1BD]/70 via-[#D6B676]/60 to-[#8C5818]/60 hover:-translate-y-1 shadow-md'
-                }`}
-              >
-                <div className="h-full rounded-[14px] bg-gradient-to-b from-[#FFFFFF] via-[#F7F3FA] to-[#EFE0C2] p-3.5 flex flex-col justify-between">
-                  <div>
-                    <div className="relative h-52 rounded-xl overflow-hidden bg-[#4D013A] border border-[#D6B676]/50 mb-3.5">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={sl.image}
-                        alt={sl.name}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-[#720156]/90 border border-[#EFE1BD]/80 text-[9px] font-bold uppercase tracking-wider text-[#EFE1BD]">
-                        {sl.tag}
-                      </span>
+                key={i}
+                className="aspect-[3/4] rounded-[22px] bg-[#FAF3E6] border-[1.5px] border-[#E2BF71]/60 overflow-hidden animate-pulse"
+              />
+            ))}
+          </div>
+        ) : (
+          <div className={`grid gap-4 sm:gap-6 ${galleryGridClass}`}>
+            {displayGallery.map((item, idx) => {
+              const isSelected = selectedModelName === item.modelName;
+              return (
+                <div
+                  key={item._id || `${item.modelName}-${idx}`}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setLightboxIdx(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setLightboxIdx(idx);
+                    }
+                  }}
+                  aria-label={`View ${item.modelName} in gallery`}
+                  className={`aspect-[3/4] rounded-[22px] overflow-hidden relative group cursor-pointer bg-[#2B0120] transition-all duration-500 ${
+                    isSelected
+                      ? 'border-2 border-[#720156] ring-2 ring-[#E7C065] shadow-[0_22px_45px_-12px_rgba(114,1,86,0.38)] -translate-y-1'
+                      : 'border-[1.5px] border-[#E2BF71]/85 hover:border-[#C8942D] shadow-[0_16px_36px_-10px_rgba(88,52,20,0.22)] hover:-translate-y-1'
+                  }`}
+                >
+                  {/* Full-bleed Gallery Photograph */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.imageUrl}
+                    alt={item.modelName}
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.08] transition-transform duration-700 ease-out"
+                  />
+
+                  {/* Delicate Inner Golden Hairline Frame */}
+                  <div className="absolute inset-2.5 rounded-[14px] border border-[#FCE8A8]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                  {/* Top Badges */}
+                  {isSelected ? (
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-[#720156] to-[#4A0238] border border-[#E7C065] text-[10px] font-bold uppercase tracking-wider text-[#FCE8A8] shadow-md">
+                      <Check className="w-3 h-3" />
+                      <span>Selected</span>
+                    </span>
+                  ) : null}
+
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#24011A]/60 backdrop-blur-md border border-[#E7C065]/55 text-[#FCE8A8] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#720156] transition-all shadow-md"
+                  >
+                    <ZoomIn className="w-4 h-4" />
+                  </span>
+
+                  {/* Bottom Editorial Gradient + Model Name + Quick Select Pill */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A0013]/95 via-[#2A0120]/55 to-transparent pt-16 pb-4 px-4 sm:px-5 flex flex-col justify-end">
+                    <div className="w-8 group-hover:w-14 h-[1.5px] bg-gradient-to-r from-[#FCE8A8] to-[#C8942D] transition-all duration-500 mb-2" />
+                    <div className="flex items-end justify-between gap-2.5">
+                      <h3 className="font-serif font-bold text-sm sm:text-lg text-[#FFF9EC] leading-snug line-clamp-2 drop-shadow-sm">
+                        {item.modelName}
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSelectGalleryModel(item.modelName, idx);
+                        }}
+                        className={`shrink-0 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10.5px] font-serif font-bold border transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#E7C065] text-[#3A012C] border-[#FFF3C4]'
+                            : 'bg-white/15 hover:bg-[#E7C065] text-[#FCE8A8] hover:text-[#3A012C] border-[#E7C065]/65 backdrop-blur-xs opacity-100 sm:opacity-0 sm:group-hover:opacity-100'
+                        }`}
+                      >
+                        {isSelected ? <Check className="w-3 h-3" /> : null}
+                        <span>{isSelected ? 'Selected' : 'Select'}</span>
+                      </button>
                     </div>
-
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-[#4D013A] leading-snug">
-                      {sl.name}
-                    </h3>
-                    <p className="text-[11px] font-semibold text-[#9E1946] mt-0.5">
-                      {sl.subtitle}
-                    </p>
-                    <p className="text-xs text-[#5C3D1E] mt-1.5 leading-relaxed line-clamp-2">
-                      {sl.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-3.5 pt-2.5 border-t border-[#D6B676]/30 flex items-center justify-between">
-                    <span className="text-[10.5px] font-bold text-[#8C5818]">
-                      {serviceConfig.turnaround}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-serif font-bold text-[#720156] group-hover:translate-x-1 transition-transform">
-                      <span>Select &amp; Customize</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* =================================================================== */}
-      {/* 03. COLLECTION-SPECIFIC BESPOKE TAILORING & MEASUREMENT FORM        */}
+      {/* 03. COUTURE ATELIER SPLIT BOOKING FORM                              */}
       {/* =================================================================== */}
       <section
         id="custom-stitching-booking"
-        className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pb-16 sm:pb-24"
+        className="max-w-[1160px] mx-auto px-4 sm:px-8 lg:px-10 pb-16 sm:pb-24"
       >
-        <div className="rounded-3xl p-[3px] bg-gradient-to-r from-[#B88228] via-[#FFF2B8] to-[#B88228] shadow-[0_22px_55px_rgba(40,6,25,0.18)]">
-          <div className="rounded-[22px] bg-gradient-to-br from-[#FFFFFF] via-[#F7F3FA] to-[#F3E0C0] p-5 sm:p-9 lg:p-12">
-            {/* Form Header */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#D6B676]/45 mb-8">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#720156] text-[#EFE1BD] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
-                  <Layers className="w-3 h-3" />
-                  <span>COLLECTION-SPECIFIC TAILORING FORM</span>
-                </div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4D013A]">
-                  {serviceConfig.name} — Custom Specification &amp; Fit Form
-                </h2>
-                <p className="text-xs sm:text-sm text-[#5C3D1E] mt-1">
-                  All style choices, fabric specifications, and measurement fields below are tailored specifically for{' '}
-                  <strong className="text-[#720156]">{serviceConfig.name}</strong>.
-                </p>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-[#720156] bg-[#FFFFFF] px-4 py-2.5 rounded-full border border-[#D6B676] shrink-0 self-start lg:self-center">
-                <ShieldCheck className="w-4 h-4 text-[#B88228] shrink-0" />
-                <span>Free Alteration Guarantee • Thoothukudi Atelier</span>
-              </div>
-            </div>
+        <div className="rounded-[30px] p-[2px] bg-gradient-to-br from-[#D6A645] via-[#FFF3C4] to-[#9E6B1E] shadow-[0_28px_70px_-14px_rgba(61,2,49,0.26)]">
+          <div className="rounded-[28px] overflow-hidden bg-white grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Editorial Atelier Panel */}
+            <aside className="lg:col-span-5 bg-gradient-to-br from-[#520340] via-[#3A012C] to-[#23001A] text-[#FFF8E8] relative p-6 sm:p-8 lg:p-9 flex flex-col justify-between overflow-hidden">
+              <div
+                className="absolute -top-24 -right-24 w-72 h-72 rounded-full pointer-events-none"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(231,192,101,0.22) 0%, rgba(231,192,101,0) 70%)',
+                }}
+              />
+              <div
+                className="absolute -bottom-24 -left-20 w-64 h-64 rounded-full pointer-events-none"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(145,25,115,0.35) 0%, rgba(145,25,115,0) 70%)',
+                }}
+              />
+              <div className="absolute inset-3.5 rounded-[20px] border border-[#E7C065]/25 pointer-events-none" />
 
-            <form
-              onSubmit={handleOnlineBookingSubmit}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8"
-            >
-              {/* LEFT 7 COLS: Collection-Specific Steps 1 to 6 */}
-              <div className="lg:col-span-7 space-y-7">
-                {/* STEP 1: Silhouette / Cut / Craft */}
+              <div className="relative z-10 space-y-6">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A] mb-2.5">
-                    {serviceConfig.step1Label}
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {serviceConfig.step1Options.map((opt) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setStep1Value(opt)}
-                        className={`px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all cursor-pointer border ${
-                          step1Value === opt
-                            ? 'bg-gradient-to-r from-[#720156] to-[#5B0E3D] text-[#EFE1BD] border-[#D6B676] shadow-md'
-                            : 'bg-[#FFFFFF] text-[#4D013A] border-[#D6B676]/50 hover:border-[#720156]'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* STEP 2: Neckline / Yoke / Skirt / Bottom Style */}
-                <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A] mb-2.5">
-                    {serviceConfig.step2Label}
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {serviceConfig.step2Options.map((opt) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setStep2Value(opt)}
-                        className={`px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all cursor-pointer border ${
-                          step2Value === opt
-                            ? 'bg-gradient-to-r from-[#720156] to-[#5B0E3D] text-[#EFE1BD] border-[#D6B676] shadow-md'
-                            : 'bg-[#FFFFFF] text-[#4D013A] border-[#D6B676]/50 hover:border-[#720156]'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* STEP 3: Sleeve / Dupatta / Neck Detailing */}
-                <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A] mb-2.5">
-                    {serviceConfig.step3Label}
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {serviceConfig.step3Options.map((opt) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setStep3Value(opt)}
-                        className={`px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all cursor-pointer border ${
-                          step3Value === opt
-                            ? 'bg-gradient-to-r from-[#720156] to-[#5B0E3D] text-[#EFE1BD] border-[#D6B676] shadow-md'
-                            : 'bg-[#FFFFFF] text-[#4D013A] border-[#D6B676]/50 hover:border-[#720156]'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* STEP 4: COLLECTION-RELATED INFORMATION FIELDS */}
-                <div className="rounded-2xl bg-[#FFFFFF]/90 border border-[#D6B676]/65 p-4 sm:p-5 space-y-4 shadow-xs">
-                  <div className="border-b border-[#D6B676]/30 pb-2.5">
-                    <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#720156]">
-                      {serviceConfig.step4SectionTitle}
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#E7C065]/50 text-[10px] font-bold uppercase tracking-[0.22em] text-[#FCE8A8]">
+                    <Sparkles className="w-3 h-3" />
+                    <span>NALMARA COUTURE ATELIER</span>
+                  </span>
+                  <h2 className="font-serif text-[26px] sm:text-[32px] font-bold leading-tight mt-4 text-white">
+                    Crafted to Your{' '}
+                    <span className="italic font-semibold bg-gradient-to-r from-[#FFF5CC] via-[#E7C065] to-[#FCE8A8] bg-clip-text text-transparent">
+                      Exact Fit
                     </span>
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#EFE1BD]/85 leading-relaxed mt-2">
+                    Hand-cut patterns, pure cotton lining, and master artisan finishing tailored at our Thoothukudi studio.
+                  </p>
+                </div>
+
+                {/* Selected Service Showcase Mini-Card */}
+                <div className="space-y-2.5">
+                  <div className="rounded-2xl bg-white/[0.07] border border-[#E7C065]/35 p-3.5 backdrop-blur-xs flex items-center gap-3.5">
+                    <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#E7C065]/70 bg-[#2E0123] shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={selectedService.image}
+                        alt={selectedService.name}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#E7C065]">
+                        {selectedService.groupTitle}
+                      </span>
+                      <p className="font-serif text-base font-bold text-white truncate mt-0.5">
+                        {selectedService.name}
+                      </p>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-[#EFE1BD]/85 mt-1">
+                        <Clock className="w-3 h-3 text-[#E7C065]" />
+                        <span>{selectedService.turnaround}</span>
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Choice Pills for Step 4 */}
+                  {selectedModelName ? (
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E7C065]/15 border border-[#E7C065]/60 text-[11px] font-semibold text-[#FCE8A8] max-w-full">
+                      <Sparkles className="w-3 h-3 shrink-0 text-[#E7C065]" />
+                      <span className="truncate">Selected Model: {selectedModelName}</span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedModelName('')}
+                        aria-label="Clear selected model"
+                        className="ml-0.5 p-0.5 rounded-full hover:bg-white/15 text-[#FCE8A8] transition-colors cursor-pointer shrink-0"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+
+              {/* 3 Boutique Craft Promises */}
+              <div className="relative z-10 mt-8 pt-6 border-t border-[#E7C065]/25 space-y-4">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#720156] border border-[#E7C065]/70 flex items-center justify-center shrink-0 text-[#FCE8A8] shadow-sm">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#5C3D1E] mb-2">
-                      {serviceConfig.step4ChoiceLabel}
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                      {serviceConfig.step4Choices.map((ch) => (
-                        <button
-                          key={ch}
-                          type="button"
-                          onClick={() => setStep4Choice(ch)}
-                          className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
-                            step4Choice === ch
-                              ? 'bg-[#720156] text-[#EFE1BD] border-[#D6B676] shadow-xs'
-                              : 'bg-[#F7F3FA]/70 text-[#4D013A] border-[#D6B676]/50 hover:border-[#720156]'
-                          }`}
-                        >
-                          {ch}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Collection-Specific Information Inputs (Selects / Dates / Text) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
-                    {serviceConfig.customInfoFields.map((field) => (
-                      <div key={field.key}>
-                        <label className="block text-[11px] font-bold text-[#4D013A] mb-1">
-                          {field.label}
-                        </label>
-                        {field.type === 'select' && field.options ? (
-                          <select
-                            value={customInfoValues[field.key] || ''}
-                            onChange={(e) =>
-                              setCustomInfoValues({
-                                ...customInfoValues,
-                                [field.key]: e.target.value,
-                              })
-                            }
-                            className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D6B676]/75 text-xs font-semibold text-[#4D013A] focus:outline-none focus:border-[#720156]"
-                          >
-                            {field.options.map((op) => (
-                              <option key={op} value={op}>
-                                {op}
-                              </option>
-                            ))}
-                          </select>
-                        ) : (
-                          <input
-                            type={field.type === 'date' ? 'date' : 'text'}
-                            placeholder={field.placeholder}
-                            value={customInfoValues[field.key] || ''}
-                            onChange={(e) =>
-                              setCustomInfoValues({
-                                ...customInfoValues,
-                                [field.key]: e.target.value,
-                              })
-                            }
-                            className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D6B676]/75 text-xs font-semibold text-[#4D013A] placeholder:text-[#8C5818]/55 focus:outline-none focus:border-[#720156]"
-                          />
-                        )}
-                      </div>
-                    ))}
+                    <p className="font-serif text-xs sm:text-sm font-bold text-[#FFF5D6]">
+                      Free Alteration Guarantee
+                    </p>
+                    <p className="text-[11px] text-[#EFE1BD]/75">
+                      Complimentary trial &amp; fine fit adjustments
+                    </p>
                   </div>
                 </div>
 
-                {/* STEP 5: Service-Specific Add-ons */}
-                <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A] mb-2.5">
-                    {serviceConfig.step5Label}
-                  </label>
-                  <div className="flex flex-wrap gap-2.5">
-                    {serviceConfig.addons.map((addon) => {
-                      const active = selectedAddons.includes(addon);
-                      return (
-                        <button
-                          key={addon}
-                          type="button"
-                          onClick={() => toggleAddon(addon)}
-                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer border ${
-                            active
-                              ? 'bg-[#720156] text-[#EFE1BD] border-[#D6B676] shadow-xs'
-                              : 'bg-[#FFFFFF] text-[#4E3629] border-[#D6B676]/50 hover:border-[#720156]'
-                          }`}
-                        >
-                          <CheckCircle2
-                            className={`w-3.5 h-3.5 shrink-0 ${
-                              active ? 'text-[#EFE1BD]' : 'text-[#D6B676]'
-                            }`}
-                          />
-                          <span>{addon}</span>
-                        </button>
-                      );
-                    })}
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#720156] border border-[#E7C065]/70 flex items-center justify-center shrink-0 text-[#FCE8A8] shadow-sm">
+                    <Ruler className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="font-serif text-xs sm:text-sm font-bold text-[#FFF5D6]">
+                      Master Tailor Precision
+                    </p>
+                    <p className="text-[11px] text-[#EFE1BD]/75">
+                      Hand-cut patterns &amp; soft pure cotton lining
+                    </p>
                   </div>
                 </div>
 
-                {/* STEP 6: COLLECTION-SPECIFIC MEASUREMENT FIELDS */}
-                <div className="rounded-2xl bg-[#FFFFFF]/95 border border-[#D6B676]/70 p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div>
-                      <label className="block text-xs font-extrabold uppercase tracking-[0.16em] text-[#4D013A]">
-                        {serviceConfig.measurementTitle}
-                      </label>
-                      <p className="text-[11px] text-[#5C3D1E] mt-0.5">
-                        {serviceConfig.measurementSubtitle}
-                      </p>
-                    </div>
-                    <div className="inline-flex rounded-full p-0.5 bg-[#EFE0C2] border border-[#D6B676]/60">
-                      <button
-                        type="button"
-                        onClick={() => setMeasurementMode('online')}
-                        className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all ${
-                          measurementMode === 'online'
-                            ? 'bg-[#720156] text-[#EFE1BD]'
-                            : 'text-[#4E3629]'
-                        }`}
-                      >
-                        Enter Measurements (in)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setMeasurementMode('whatsapp')}
-                        className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all ${
-                          measurementMode === 'whatsapp'
-                            ? 'bg-[#720156] text-[#EFE1BD]'
-                            : 'text-[#4E3629]'
-                        }`}
-                      >
-                        WhatsApp Call / Sample Pickup
-                      </button>
-                    </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#720156] border border-[#E7C065]/70 flex items-center justify-center shrink-0 text-[#FCE8A8] shadow-sm">
+                    <Clock className="w-4 h-4" />
                   </div>
-
-                  {measurementMode === 'online' ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                      {serviceConfig.measurementFields.map((field) => (
-                        <div
-                          key={field.key}
-                          className="bg-[#F7F3FA]/55 rounded-xl p-2.5 border border-[#D6B676]/45"
-                        >
-                          <span className="block text-[10.5px] font-bold text-[#4D013A] leading-tight">
-                            {field.label}
-                          </span>
-                          <span className="block text-[9.5px] text-[#7A542E] mb-1.5">
-                            {field.hint}
-                          </span>
-                          <input
-                            type="text"
-                            placeholder={field.placeholder}
-                            value={measurements[field.key] || ''}
-                            onChange={(e) =>
-                              setMeasurements({
-                                ...measurements,
-                                [field.key]: e.target.value,
-                              })
-                            }
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#D6B676]/70 text-xs font-bold text-[#4D013A] focus:outline-none focus:border-[#720156]"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="rounded-xl bg-[#F7F3FA]/70 border border-[#D6B676]/60 p-4 text-xs text-[#4E3629] flex items-start gap-3">
-                      <HeartHandshake className="w-5 h-5 text-[#9E1946] shrink-0 mt-0.5" />
-                      <div>
-                        <p className="font-bold text-[#4D013A]">
-                          Guided Master Tailor Measurement Support
-                        </p>
-                        <p className="mt-1 leading-relaxed">
-                          Once you submit your booking, our Master Tailor will connect with you on WhatsApp to guide you through taking measurements at home or arrange a sample garment pickup from your doorstep.
-                        </p>
-                      </div>
-                    </div>
-                  )}
+                  <div>
+                    <p className="font-serif text-xs sm:text-sm font-bold text-[#FFF5D6]">
+                      Open Daily • 9:30 AM – 10:00 PM
+                    </p>
+                    <p className="text-[11px] text-[#EFE1BD]/75">
+                      Thoothukudi Atelier • +91 63831 63609
+                    </p>
+                  </div>
                 </div>
               </div>
+            </aside>
 
-              {/* RIGHT 5 COLS: Live Collection Summary & Customer Booking Card */}
-              <div className="lg:col-span-5">
-                <div className="sticky top-28 rounded-2xl bg-gradient-to-b from-[#4D013A] via-[#720156] to-[#240415] text-[#F7F3FA] p-6 sm:p-7 border-2 border-[#D6B676] shadow-xl space-y-4">
-                  <div className="border-b border-[#D6B676]/35 pb-3.5">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#EFE1BD]">
-                      BESPOKE SPECIFICATION SUMMARY
-                    </span>
-                    <h3 className="font-serif text-xl font-bold text-[#FFFFFF] mt-0.5">
-                      {serviceConfig.name}
-                    </h3>
-                    <div className="mt-2.5 space-y-1 text-[11px] text-[#EFE1BD]/90">
-                      <p>
-                        <span className="text-[#D6B676] font-bold">Style:</span> {step1Value}
-                      </p>
-                      <p>
-                        <span className="text-[#D6B676] font-bold">Design:</span> {step2Value}
-                      </p>
-                      <p>
-                        <span className="text-[#D6B676] font-bold">Detail:</span> {step3Value}
-                      </p>
-                      <p>
-                        <span className="text-[#D6B676] font-bold">Option:</span> {step4Choice}
-                      </p>
-                    </div>
-                  </div>
+            {/* Right Silk-Ivory Form Panel */}
+            <div className="lg:col-span-7 bg-gradient-to-br from-[#FFFFFF] via-[#FFFDF9] to-[#FAF1DF] p-6 sm:p-9 lg:p-11">
+              <div className="mb-6">
+                <div className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#9A7228]">
+                  <Scissors className="w-3.5 h-3.5 text-[#720156]" />
+                  <span>BESPOKE RESERVATION</span>
+                </div>
+                <h3 className="font-serif text-[22px] sm:text-[30px] font-bold text-[#4A0D3F] leading-tight mt-1.5">
+                  Book Your {selectedService.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#5B4152] mt-1.5">
+                  Fill in your details below to reserve your custom tailoring slot at our Thoothukudi atelier.
+                </p>
+                <div className="h-[1px] mt-5 bg-gradient-to-r from-[#E2BF71] via-[#E2BF71]/45 to-transparent" />
+              </div>
 
-                  <div className="space-y-3">
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#EFE1BD] mb-1">
-                        Your Full Name *
-                      </label>
+              <form onSubmit={handleOnlineBookingSubmit} className="space-y-4 sm:space-y-5">
+                {/* Row 1: Name & Phone Number */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#720156] mb-1.5">
+                      Your Name *
+                    </label>
+                    <div className="relative group">
+                      <User className="w-4 h-4 text-[#9A7228] group-focus-within:text-[#720156] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
                         required
-                        placeholder="Enter your full name"
+                        placeholder="Enter your name"
                         value={customerInfo.name}
                         onChange={(e) =>
                           setCustomerInfo({ ...customerInfo, name: e.target.value })
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] text-[#4D013A] text-xs font-semibold border border-[#D6B676] focus:outline-none"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#EFE1BD] mb-1">
-                          WhatsApp / Mobile *
-                        </label>
-                        <input
-                          type="tel"
-                          required
-                          placeholder="+91 98765 43210"
-                          value={customerInfo.phone}
-                          onChange={(e) =>
-                            setCustomerInfo({ ...customerInfo, phone: e.target.value })
-                          }
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] text-[#4D013A] text-xs font-semibold border border-[#D6B676] focus:outline-none"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#EFE1BD] mb-1">
-                          City / Location
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="Thoothukudi / Chennai..."
-                          value={customerInfo.pickupCity}
-                          onChange={(e) =>
-                            setCustomerInfo({
-                              ...customerInfo,
-                              pickupCity: e.target.value,
-                            })
-                          }
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] text-[#4D013A] text-xs font-semibold border border-[#D6B676] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#EFE1BD] mb-1">
-                        Additional Design / Reference Notes
-                      </label>
-                      <textarea
-                        rows={2}
-                        placeholder="Mention contrast border shade, custom neck dip, or delivery date..."
-                        value={customerInfo.notes}
-                        onChange={(e) =>
-                          setCustomerInfo({ ...customerInfo, notes: e.target.value })
-                        }
-                        className="w-full px-3.5 py-2 rounded-xl bg-[#FFFFFF] text-[#4D013A] text-xs font-semibold border border-[#D6B676] focus:outline-none"
+                        className="select-text w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white/95 text-[#2B1726] text-sm font-medium border-[1.5px] border-[#E6CA88] hover:border-[#C8942D] focus:outline-none focus:border-[#720156] focus:ring-4 focus:ring-[#720156]/10 placeholder:text-[#8A7582] transition-all"
                       />
                     </div>
                   </div>
 
-                  <div className="pt-2 space-y-2.5">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-3 rounded-full bg-gradient-to-r from-[#FFF4C2] via-[#EFE1BD] to-[#D6B676] text-[#4D013A] font-serif font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-[1.02] transition-all cursor-pointer flex items-center justify-center gap-2"
-                    >
-                      <Send className="w-4 h-4" />
-                      <span>
-                        {isSubmitting
-                          ? 'Submitting Request...'
-                          : `Book ${serviceConfig.shortName} Stitching`}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleBookViaWhatsApp}
-                      className="w-full py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-serif font-bold text-xs sm:text-sm uppercase tracking-wider border border-[#EFE1BD]/50 shadow-md hover:scale-[1.02] transition-all cursor-pointer flex items-center justify-center gap-2"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Send Specifications on WhatsApp</span>
-                    </button>
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#720156] mb-1.5">
+                      Phone Number *
+                    </label>
+                    <div className="relative group">
+                      <Phone className="w-4 h-4 text-[#9A7228] group-focus-within:text-[#720156] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="tel"
+                        required
+                        placeholder="Enter your phone number"
+                        value={customerInfo.phone}
+                        onChange={(e) =>
+                          setCustomerInfo({ ...customerInfo, phone: e.target.value })
+                        }
+                        className="select-text w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white/95 text-[#2B1726] text-sm font-medium border-[1.5px] border-[#E6CA88] hover:border-[#C8942D] focus:outline-none focus:border-[#720156] focus:ring-4 focus:ring-[#720156]/10 placeholder:text-[#8A7582] transition-all"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </form>
+
+                {/* Row 2: Location & Needed By Date */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#720156] mb-1.5">
+                      Location *
+                    </label>
+                    <div className="relative group">
+                      <MapPin className="w-4 h-4 text-[#9A7228] group-focus-within:text-[#720156] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        required
+                        placeholder="Enter your city / location"
+                        value={customerInfo.pickupCity}
+                        onChange={(e) =>
+                          setCustomerInfo({ ...customerInfo, pickupCity: e.target.value })
+                        }
+                        className="select-text w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white/95 text-[#2B1726] text-sm font-medium border-[1.5px] border-[#E6CA88] hover:border-[#C8942D] focus:outline-none focus:border-[#720156] focus:ring-4 focus:ring-[#720156]/10 placeholder:text-[#8A7582] transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#720156] mb-1.5">
+                      Needed By Date
+                    </label>
+                    <div className="relative group">
+                      <Calendar className="w-4 h-4 text-[#9A7228] group-focus-within:text-[#720156] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="date"
+                        value={customerInfo.neededByDate}
+                        onChange={(e) =>
+                          setCustomerInfo({ ...customerInfo, neededByDate: e.target.value })
+                        }
+                        className="select-text w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white/95 text-[#2B1726] text-sm font-medium border-[1.5px] border-[#E6CA88] hover:border-[#C8942D] focus:outline-none focus:border-[#720156] focus:ring-4 focus:ring-[#720156]/10 transition-all"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Row 3: Service Type (Auto-Selected from Current Page) */}
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#720156] mb-1.5">
+                    Service Type *
+                  </label>
+                  <div className="relative group">
+                    <Scissors className="w-4 h-4 text-[#9A7228] group-focus-within:text-[#720156] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <select
+                      required
+                      value={selectedServiceSlug}
+                      onChange={(e) => setSelectedServiceSlug(e.target.value)}
+                      className="select-text w-full appearance-none pl-11 pr-10 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFFDF7] to-[#FAF1DF]/75 text-[#4A0D3F] text-sm font-semibold border-[1.5px] border-[#E6CA88] hover:border-[#C8942D] focus:outline-none focus:border-[#720156] focus:ring-4 focus:ring-[#720156]/10 cursor-pointer transition-all"
+                    >
+                      {STITCHING_MENU_GROUPS.map((group) => (
+                        <optgroup key={group.groupId} label={group.title}>
+                          {group.items.map((item) => (
+                            <option key={item.slug} value={item.slug}>
+                              {item.label}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-[#720156] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  </div>
+                </div>
+
+                {/* Row 4: Additional Design / Reference Notes */}
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#720156] mb-1.5">
+                    Additional Design / Reference Notes
+                  </label>
+                  <div className="relative group">
+                    <FileText className="w-4 h-4 text-[#9A7228] group-focus-within:text-[#720156] transition-colors absolute left-3.5 top-4 pointer-events-none" />
+                    <textarea
+                      rows={3}
+                      placeholder="Mention model reference, neck/sleeve preference, piping shade, or measurement notes..."
+                      value={customerInfo.notes}
+                      onChange={(e) =>
+                        setCustomerInfo({ ...customerInfo, notes: e.target.value })
+                      }
+                      className="select-text w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white/95 text-[#2B1726] text-sm font-medium border-[1.5px] border-[#E6CA88] hover:border-[#C8942D] focus:outline-none focus:border-[#720156] focus:ring-4 focus:ring-[#720156]/10 placeholder:text-[#8A7582] transition-all resize-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Action: Book Now */}
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="royal-btn-shine w-full py-4 px-8 rounded-full bg-gradient-to-r from-[#5B0446] via-[#7B0A60] to-[#4A0238] hover:brightness-110 hover:-translate-y-0.5 text-white border-[1.5px] border-[#E7C065] font-serif font-bold text-xs sm:text-sm uppercase tracking-[0.18em] shadow-[0_14px_32px_rgba(92,8,72,0.3)] transition-all cursor-pointer flex items-center justify-center gap-2.5 disabled:opacity-60"
+                  >
+                    <Send className="w-4 h-4 text-[#FCE8A8]" />
+                    <span>{isSubmitting ? 'Submitting Request...' : 'Book Now'}</span>
+                    <ArrowRight className="w-4 h-4 text-[#FCE8A8]" />
+                  </button>
+                  <p className="text-center text-[11px] text-[#7A5D6F] mt-2.5">
+                    Instant atelier confirmation • Our master tailor will reach out shortly.
+                  </p>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </section>
@@ -878,6 +820,139 @@ export default function IndividualStitchingServicePage() {
           </div>
         </div>
       </section>
+
+      {/* =================================================================== */}
+      {/* 05. FULL-SCREEN BOUTIQUE GALLERY LIGHTBOX MODAL                     */}
+      {/* =================================================================== */}
+      {lightboxIdx !== null && activeLightboxItem ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeLightboxItem.modelName} full-screen preview`}
+          onClick={() => setLightboxIdx(null)}
+          className="fixed inset-0 z-[100] bg-[#160011]/92 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+        >
+          {/* Top Bar */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-5xl flex items-center justify-between gap-4 mb-4"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="px-3 py-1 rounded-full bg-white/10 border border-[#E7C065]/50 text-xs font-serif font-bold text-[#FCE8A8] shrink-0">
+                {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
+                {String(displayGallery.length).padStart(2, '0')}
+              </span>
+              <span className="text-xs sm:text-sm font-medium text-[#EFE1BD]/90 truncate">
+                {serviceConfig.name}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setLightboxIdx(null)}
+              aria-label="Close gallery preview"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#720156] border border-[#E7C065]/60 text-[#FCE8A8] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Center Image & Navigation Arrows */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-5xl flex items-center justify-center gap-2 sm:gap-5"
+          >
+            {displayGallery.length > 1 ? (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIdx(
+                    (lightboxIdx - 1 + displayGallery.length) % displayGallery.length
+                  )
+                }
+                aria-label="Previous photo"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-[#720156] border border-[#E7C065]/60 text-[#FCE8A8] flex items-center justify-center transition-all cursor-pointer shrink-0"
+              >
+                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
+            ) : null}
+
+            <div className="flex-1 flex justify-center min-w-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={activeLightboxItem.imageUrl}
+                alt={activeLightboxItem.modelName}
+                className="max-h-[60vh] sm:max-h-[68vh] max-w-full object-contain rounded-2xl border border-[#E7C065]/60 shadow-[0_28px_70px_rgba(0,0,0,0.65)] bg-[#24011A]"
+              />
+            </div>
+
+            {displayGallery.length > 1 ? (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIdx((lightboxIdx + 1) % displayGallery.length)
+                }
+                aria-label="Next photo"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-[#720156] border border-[#E7C065]/60 text-[#FCE8A8] flex items-center justify-center transition-all cursor-pointer shrink-0"
+              >
+                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
+            ) : null}
+          </div>
+
+          {/* Bottom Caption & Select Model CTA */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-3xl mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-[#2A0120]/90 border border-[#E7C065]/45"
+          >
+            <h3 className="font-serif text-base sm:text-xl font-bold text-[#FFF9EC] text-center sm:text-left">
+              {activeLightboxItem.modelName}
+            </h3>
+            <button
+              type="button"
+              onClick={() =>
+                handleSelectGalleryModel(activeLightboxItem.modelName, lightboxIdx)
+              }
+              className="royal-btn-shine shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:brightness-110 border border-[#E7C065] text-xs font-serif font-bold uppercase tracking-wider text-[#FCE8A8] shadow-lg cursor-pointer transition-all"
+            >
+              <Check className="w-4 h-4" />
+              <span>Select This Model &amp; Book</span>
+            </button>
+          </div>
+
+          {/* Thumbnail Strip */}
+          {displayGallery.length > 1 ? (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="mt-3 flex items-center gap-2.5 overflow-x-auto max-w-full py-1 px-2 no-scrollbar"
+            >
+              {displayGallery.map((thumb, tIdx) => {
+                const isActiveThumb = tIdx === lightboxIdx;
+                return (
+                  <button
+                    key={thumb._id || `thumb-${tIdx}`}
+                    type="button"
+                    onClick={() => setLightboxIdx(tIdx)}
+                    aria-label={`View ${thumb.modelName}`}
+                    className={`w-12 h-14 sm:w-14 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
+                      isActiveThumb
+                        ? 'border-[#E7C065] scale-105 ring-2 ring-[#E7C065]/45'
+                        : 'border-white/20 opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={thumb.imageUrl}
+                      alt={thumb.modelName}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
