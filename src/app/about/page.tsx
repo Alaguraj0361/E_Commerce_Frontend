@@ -503,7 +503,7 @@ export default function AboutPage() {
             </p>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#E7C065]/55 text-[11px] font-semibold text-[#FCE8A8]">
               <MapPin className="w-3.5 h-3.5 text-[#E7C065] shrink-0" />
-              <span>3rd Mile, Near Bus Stop, Thoothukudi • Open 10 AM – 9 PM</span>
+              <span>3rd Mile, Near Bus Stop, Thoothukudi • Open Monday – Sunday, 9:30 AM – 10:00 PM</span>
             </div>
           </div>
 

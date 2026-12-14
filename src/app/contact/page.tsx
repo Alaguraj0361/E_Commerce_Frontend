@@ -231,7 +231,7 @@ export default function ContactPage() {
                     Store Hours
                   </p>
                   <p className="text-sm text-[#4A0D3F] font-bold">
-                    Monday – Sunday: 9:30 AM – 9:00 PM IST
+                    Monday – Sunday: 9:30 AM – 10:00 PM IST
                   </p>
                   <p className="text-xs text-[#4A3243]">
                     Live WhatsApp Video Call Saree Selection Available Daily
@@ -443,7 +443,7 @@ export default function ContactPage() {
                     NALMARA FASHION — <span className="text-[#F6D782] italic">Thoothukudi Boutique</span>
                   </p>
                   <p className="text-xs text-[#EFE1BD] mt-0.5">
-                    Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi, Tamil Nadu 628008 • Open Daily 9:30 AM – 9:00 PM
+                    Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi, Tamil Nadu 628008 • Open Monday – Sunday, 9:30 AM – 10:00 PM
                   </p>
                 </div>
               </div>

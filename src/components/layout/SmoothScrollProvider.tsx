@@ -49,7 +49,9 @@ export function SmoothScrollProvider() {
   const progressRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const updateProgress = () => {
+    let progressRafId: number | null = null;
+    const syncProgressBar = () => {
+      progressRafId = null;
       const bar = progressRef.current;
       if (!bar) return;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -57,7 +59,12 @@ export function SmoothScrollProvider() {
       bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     };
 
-    updateProgress();
+    const updateProgress = () => {
+      if (progressRafId !== null) return;
+      progressRafId = window.requestAnimationFrame(syncProgressBar);
+    };
+
+    syncProgressBar();
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress, { passive: true });
 
@@ -66,6 +73,7 @@ export function SmoothScrollProvider() {
 
     if (reducedMotion || coarsePointer) {
       return () => {
+        if (progressRafId !== null) window.cancelAnimationFrame(progressRafId);
         window.removeEventListener('scroll', updateProgress);
         window.removeEventListener('resize', updateProgress);
       };
@@ -73,6 +81,7 @@ export function SmoothScrollProvider() {
 
     let currentY = window.scrollY;
     let targetY = window.scrollY;
+    let lastProgrammaticY = window.scrollY;
     let rafId: number | null = null;
     let lastTime = 0;
 
@@ -82,16 +91,28 @@ export function SmoothScrollProvider() {
     const clamp = (val: number, min: number, max: number) =>
       Math.min(max, Math.max(min, val));
 
+    const cancelInertia = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastTime = 0;
+      currentY = window.scrollY;
+      targetY = window.scrollY;
+      lastProgrammaticY = window.scrollY;
+    };
+
     const tick = (now: number) => {
       if (!lastTime) lastTime = now;
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
-      const ease = 1 - Math.exp(-6.2 * dt);
+      const ease = 1 - Math.exp(-11.5 * dt);
       const diff = targetY - currentY;
 
-      if (Math.abs(diff) < 0.25) {
+      if (Math.abs(diff) < 0.5) {
         currentY = targetY;
+        lastProgrammaticY = currentY;
         window.scrollTo({ top: currentY, left: window.scrollX, behavior: 'instant' as ScrollBehavior });
         rafId = null;
         lastTime = 0;
@@ -99,6 +120,7 @@ export function SmoothScrollProvider() {
       }
 
       currentY += diff * ease;
+      lastProgrammaticY = currentY;
       window.scrollTo({ top: currentY, left: window.scrollX, behavior: 'instant' as ScrollBehavior });
       rafId = window.requestAnimationFrame(tick);
     };
@@ -113,23 +135,45 @@ export function SmoothScrollProvider() {
     const handleWheel = (e: WheelEvent) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
       if (document.body.style.overflow === 'hidden') return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
       let deltaY = e.deltaY;
       if (e.deltaMode === 1) deltaY *= 32;
       else if (e.deltaMode === 2) deltaY *= window.innerHeight;
 
       if (Math.abs(deltaY) < 0.5) return;
+
+      // Let OS precision trackpad / native smooth wheel events run natively without interception
+      if (e.deltaMode === 0 && Math.abs(e.deltaY) < 40) {
+        cancelInertia();
+        return;
+      }
+
       if (hasScrollableParent(e.target, deltaY)) return;
+
+      const maxScroll = getMaxScroll();
+      if (
+        rafId === null &&
+        ((window.scrollY <= 0 && deltaY < 0) || (window.scrollY >= maxScroll && deltaY > 0))
+      ) {
+        return;
+      }
 
       e.preventDefault();
 
       if (rafId === null) {
         currentY = window.scrollY;
         targetY = window.scrollY;
+      } else if (
+        (deltaY > 0 && targetY < currentY) ||
+        (deltaY < 0 && targetY > currentY)
+      ) {
+        // Yield immediately when reversing scroll direction so it never fights prior momentum
+        targetY = currentY;
       }
 
-      const clampedDelta = clamp(deltaY * 1.15, -320, 320);
-      targetY = clamp(targetY + clampedDelta, 0, getMaxScroll());
+      const clampedDelta = clamp(deltaY * 1.05, -280, 280);
+      targetY = clamp(targetY + clampedDelta, 0, maxScroll);
       startLoop();
     };
 
@@ -182,9 +226,23 @@ export function SmoothScrollProvider() {
     };
 
     const handleNativeScroll = () => {
-      if (rafId === null) {
+      if (rafId !== null) {
+        if (Math.abs(window.scrollY - lastProgrammaticY) > 4) {
+          cancelInertia();
+        }
+      } else {
         currentY = window.scrollY;
         targetY = window.scrollY;
+      }
+    };
+
+    const handleTouchStart = () => {
+      cancelInertia();
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (e.clientX >= document.documentElement.clientWidth - 20) {
+        cancelInertia();
       }
     };
 
@@ -206,13 +264,18 @@ export function SmoothScrollProvider() {
     window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('scroll', handleNativeScroll, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
     document.addEventListener('click', handleAnchorClick);
 
     return () => {
+      if (progressRafId !== null) window.cancelAnimationFrame(progressRafId);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener('wheel', handleWheel);
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('scroll', handleNativeScroll);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('resize', updateProgress);
       document.removeEventListener('click', handleAnchorClick);
     };

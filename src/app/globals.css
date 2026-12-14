@@ -270,17 +270,14 @@
 .atelier-reveal {
   opacity: 0;
   transform: translate3d(0, 26px, 0) scale(0.975);
-  filter: blur(6px);
   transition:
     opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .atelier-in-view .atelier-reveal {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0px);
 }
 
 /* Liquid Gold Foil Sheen Sweep Across Couture Cards on Hover */
@@ -540,11 +537,9 @@
 .royal-reveal-right,
 .royal-reveal-zoom {
   opacity: 0;
-  filter: blur(4px);
   transition:
     opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .royal-reveal {
@@ -561,7 +556,6 @@
 
 .royal-reveal-zoom {
   transform: translate3d(0, 14px, 0) scale(0.92);
-  filter: blur(5px);
 }
 
 .royal-in-view .royal-reveal,
@@ -570,7 +564,6 @@
 .royal-in-view .royal-reveal-zoom {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0px);
 }
 
 /* Boutique Cursor Elementor Trail Sparkle, Ripple & Orbit Spin */
@@ -883,11 +876,9 @@
 @keyframes bestsellerAuraPulse {
   0%, 100% {
     transform: translate3d(0, 0, 0);
-    box-shadow: 0 8px 22px -10px rgba(216, 162, 56, 0.18);
   }
   50% {
     transform: translate3d(0, -4px, 0);
-    box-shadow: 0 16px 32px -8px rgba(216, 162, 56, 0.36);
   }
 }
 

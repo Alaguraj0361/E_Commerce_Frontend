@@ -107,9 +107,9 @@ export function BoutiqueCursor() {
       el.style.left = `${x + offsetX}px`;
       el.style.top = `${y + offsetY}px`;
       el.classList.remove('boutique-sparkle-pop');
-      // Force reflow to restart pooled CSS keyframe cleanly without DOM allocations
-      void el.offsetWidth;
-      el.classList.add('boutique-sparkle-pop');
+      window.requestAnimationFrame(() => {
+        el.classList.add('boutique-sparkle-pop');
+      });
     };
 
     const tick = () => {
@@ -187,8 +187,9 @@ export function BoutiqueCursor() {
       ripple.style.left = `${e.clientX}px`;
       ripple.style.top = `${e.clientY}px`;
       ripple.classList.remove('boutique-ripple-pop');
-      void ripple.offsetWidth;
-      ripple.classList.add('boutique-ripple-pop');
+      window.requestAnimationFrame(() => {
+        ripple.classList.add('boutique-ripple-pop');
+      });
     };
 
     const handleLeave = () => {

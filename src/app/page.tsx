@@ -477,7 +477,7 @@ const FAQ_ITEMS = [
     id: 7,
     question: 'Where is Nalmara Fashion boutique & tailoring shop located in Thoothukudi?',
     answer:
-      'Visit our Thoothukudi flagship boutique & ladies tailoring studio at Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi 628008 (Open daily 10 AM – 9 PM) for curated saree collections, bridal Aari blouses, chudithars, kids wear & saree pre-pleating.',
+      'Visit our Thoothukudi flagship boutique & ladies tailoring studio at Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi 628008 (Open Monday – Sunday, 9:30 AM – 10:00 PM) for curated saree collections, bridal Aari blouses, chudithars, kids wear & saree pre-pleating.',
     highlights: ['3rd Mile, Thoothukudi', 'Best Saree Collection', 'Custom Ladies Tailor'],
   },
 ];
@@ -1948,7 +1948,7 @@ export default function HomePage() {
           <div
             ref={stitchingTrackRef}
             onScroll={handleStitchingTrackScroll}
-            className="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 xl:gap-7 items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 py-2 lg:mx-0 lg:px-0 lg:py-0 scroll-smooth touch-pan-x"
+            className="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 xl:gap-7 items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 py-2 lg:mx-0 lg:px-0 lg:py-0 scroll-smooth"
           >
             {STITCHING_SERVICE_GROUPS.map((group, groupIdx) => (
               <div

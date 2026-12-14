@@ -54,11 +54,11 @@ export const Navbar = () => {
   const router = useRouter();
   const [mobileSearchQuery, setMobileSearchQuery] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
+  const scrollProgressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && pathname === '/shop') {
@@ -100,17 +100,32 @@ export const Navbar = () => {
   }, [isAuthenticated, mergeGuestCart]);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+    const syncScroll = () => {
+      rafId = null;
       const scrollTop = window.scrollY;
-      setIsScrolled(scrollTop > 12);
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(
-        docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0
-      );
+      const nextScrolled = scrollTop > 12;
+      setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+
+      const bar = scrollProgressRef.current;
+      if (bar) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
     };
-    handleScroll();
+
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(syncScroll);
+    };
+
+    syncScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -616,9 +631,10 @@ export const Navbar = () => {
           className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-[#EEDBB3]/35 overflow-hidden"
         >
           <div
-            className="h-full transition-[width] duration-150 ease-out"
+            ref={scrollProgressRef}
+            className="h-full w-full origin-left will-change-transform"
             style={{
-              width: `${scrollProgress}%`,
+              transform: 'scaleX(0)',
               background: 'linear-gradient(90deg, #A4731E 0%, #ECC972 52%, #720156 100%)',
             }}
           />
