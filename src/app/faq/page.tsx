@@ -163,13 +163,13 @@ export default function FAQPage() {
       </InnerPageBanner>
 
       {/* 2. CATEGORY PILLS BAR */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-5 relative z-20">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-5 relative z-20">
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none justify-start sm:justify-center">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-sans font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-md cursor-pointer ${
+              className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-md cursor-pointer ${
                 selectedCategory === cat
                   ? 'bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] text-white border-[1.5px] border-[#E7C065]'
                   : 'bg-white text-[#4A0D3F] hover:border-[#C9942D] border-[1.5px] border-[#DFB658]'
@@ -182,7 +182,7 @@ export default function FAQPage() {
       </section>
 
       {/* 3. ACCORDION LIST */}
-      <section className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-3.5">
+      <section className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-16 space-y-2.5 sm:space-y-3.5">
         {filteredFaqs.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-[24px] border-[1.5px] border-[#E2BF71] p-8 space-y-3 shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)]">
             <HelpCircle className="w-10 h-10 text-[#720156] mx-auto" />
@@ -210,29 +210,31 @@ export default function FAQPage() {
               return (
                 <div
                   key={index}
-                  className="rounded-[22px] bg-white border-[1.5px] border-[#DFAF4B] shadow-[0_14px_30px_-6px_rgba(128,88,32,0.18)] overflow-hidden transition-all duration-300"
+                  className="rounded-[18px] sm:rounded-[22px] bg-white border-[1.5px] border-[#DFAF4B] shadow-[0_14px_30px_-6px_rgba(128,88,32,0.18)] overflow-hidden transition-all duration-300"
                 >
                   <button
                     type="button"
                     onClick={() => toggleAccordion(index)}
-                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer bg-gradient-to-r from-[#580344] via-[#7A095F] to-[#4A0238] rounded-b-[18px] shadow-[0_4px_12px_rgba(74,2,56,0.22)]"
+                    className="w-full px-3.5 sm:px-5 py-3 sm:py-4 flex items-center justify-between gap-2.5 sm:gap-4 text-left cursor-pointer bg-gradient-to-r from-[#580344] via-[#7A095F] to-[#4A0238] rounded-b-[14px] sm:rounded-b-[18px] shadow-[0_4px_12px_rgba(74,2,56,0.22)]"
                     aria-expanded={true}
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <span className="w-9 h-9 rounded-full bg-white text-[#4A053A] font-sans font-extrabold text-[13px] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.18)]">
+                    <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                      <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#4A053A] font-sans font-extrabold text-[11px] sm:text-[13px] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.18)]">
                         {badgeLabel}
                       </span>
-                      <span className="font-serif text-[15.5px] sm:text-lg font-semibold text-white leading-snug">
+                      <span className="font-serif text-[13.5px] sm:text-lg font-semibold text-white leading-[1.35] sm:leading-snug">
                         {faq.question}
                       </span>
                     </div>
-                    <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_3px_8px_rgba(0,0,0,0.2)]">
-                      <Minus className="w-4 h-4 stroke-[2.8]" />
+                    <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_3px_8px_rgba(0,0,0,0.2)]">
+                      <Minus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.8]" />
                     </span>
                   </button>
 
-                  <div className="px-5 sm:pl-[68px] sm:pr-6 pt-4 pb-5 text-xs sm:text-sm text-[#351B2E] font-normal leading-relaxed bg-white">
-                    {faq.answer}
+                  <div className="px-3.5 pt-3.5 pb-4 sm:pl-[68px] sm:pr-6 sm:pt-4 sm:pb-5 bg-white">
+                    <p className="border-l-2 border-[#E2BF71]/75 pl-3 sm:border-l-0 sm:pl-0 text-[12.5px] sm:text-sm text-[#351B2E] font-normal leading-relaxed">
+                      {faq.answer}
+                    </p>
                   </div>
                 </div>
               );
@@ -241,26 +243,26 @@ export default function FAQPage() {
             return (
               <div
                 key={index}
-                className="rounded-[26px] bg-gradient-to-r from-[#FFFDF7] via-[#FDF5E3] to-[#F9EBC9] border-[1.5px] border-[#DFB150] hover:border-[#B9821E] shadow-[0_6px_16px_-4px_rgba(148,104,28,0.14)] overflow-hidden transition-all duration-300"
+                className="rounded-[18px] sm:rounded-[26px] bg-gradient-to-r from-[#FFFDF7] via-[#FDF5E3] to-[#F9EBC9] border-[1.5px] border-[#DFB150] hover:border-[#B9821E] shadow-[0_6px_16px_-4px_rgba(148,104,28,0.14)] overflow-hidden transition-all duration-300"
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(index)}
-                  className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 sm:gap-4 text-left focus:outline-none cursor-pointer group"
+                  className="w-full px-3.5 sm:px-5 py-2.5 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-4 text-left focus:outline-none cursor-pointer group"
                   aria-expanded={false}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="flex items-center pr-3.5 border-r border-[#E4BE6A]/75 shrink-0">
-                      <span className="w-9 h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] font-sans font-extrabold text-[13px] flex items-center justify-center shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
+                  <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                    <span className="flex items-center pr-2.5 sm:pr-3.5 border-r border-[#E4BE6A]/75 shrink-0">
+                      <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] font-sans font-extrabold text-[11px] sm:text-[13px] flex items-center justify-center shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
                         {badgeLabel}
                       </span>
                     </span>
-                    <span className="font-serif text-[15.5px] sm:text-lg font-semibold text-[#46073A] group-hover:text-[#6E0754] leading-snug transition-colors">
+                    <span className="font-serif text-[13.5px] sm:text-lg font-semibold text-[#46073A] group-hover:text-[#6E0754] leading-[1.35] sm:leading-snug transition-colors">
                       {faq.question}
                     </span>
                   </div>
-                  <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
-                    <Plus className="w-4 h-4 stroke-[2.8]" />
+                  <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
+                    <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.8]" />
                   </span>
                 </button>
               </div>
@@ -270,18 +272,18 @@ export default function FAQPage() {
       </section>
 
       {/* 4. HELP DESK FOOTER CARD (Imperial Plum & 24K Gold) */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 lg:pb-24">
-        <div className="p-8 rounded-[26px] bg-gradient-to-r from-[#4D013A] via-[#680651] to-[#3B012C] text-white border-[1.5px] border-[#E7C065] shadow-[0_20px_50px_rgba(74,2,56,0.28)] relative overflow-hidden">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 lg:pb-24">
+        <div className="p-5 sm:p-8 rounded-[22px] sm:rounded-[26px] bg-gradient-to-r from-[#4D013A] via-[#680651] to-[#3B012C] text-white border-[1.5px] border-[#E7C065] shadow-[0_20px_50px_rgba(74,2,56,0.28)] relative overflow-hidden">
           <div className="absolute -right-10 -bottom-10 opacity-12 pointer-events-none">
-            <LotusIcon className="w-64 h-64 text-[#F3CF7B]" />
+            <LotusIcon className="w-48 h-48 sm:w-64 sm:h-64 text-[#F3CF7B]" />
           </div>
 
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div className="space-y-3">
-              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-[#FCE8A8] px-3.5 py-1 rounded-full bg-white/10 border border-[#DFBE76]/75">
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8 items-center">
+            <div className="space-y-2.5 sm:space-y-3 text-center md:text-left">
+              <span className="inline-block text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#FCE8A8] px-3 py-1 rounded-full bg-white/10 border border-[#DFBE76]/75">
                 Thoothukudi Customer Support
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+              <h3 className="font-serif text-xl sm:text-3xl font-bold text-white">
                 Still Have a <span className="italic font-semibold text-[#F6D782]">Question?</span>
               </h3>
               <p className="text-xs sm:text-sm text-[#EFE1BD] font-normal leading-relaxed">
@@ -290,22 +292,22 @@ export default function FAQPage() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row md:flex-col gap-3 justify-end">
+            <div className="grid grid-cols-2 sm:flex md:flex-col gap-2.5 sm:gap-3 justify-end">
               <a
                 href="https://wa.me/917871207631"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-b from-[#FCE69B] via-[#E2AE42] to-[#BE851E] text-[#2B0021] border border-[#FFF4C4] text-xs font-extrabold uppercase tracking-wider shadow-lg hover:brightness-105 transition-all"
+                className="flex items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-b from-[#FCE69B] via-[#E2AE42] to-[#BE851E] text-[#2B0021] border border-[#FFF4C4] text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shadow-lg hover:brightness-105 transition-all whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4" />
-                Chat on WhatsApp
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>WhatsApp</span>
               </a>
               <Link
                 href="/contact"
-                className="flex items-center justify-center gap-2.5 px-6 py-3 rounded-full border-[1.5px] border-[#DFBE76] text-[#FCE8A8] hover:bg-white/10 text-xs font-extrabold uppercase tracking-wider transition-all"
+                className="flex items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-6 py-3 sm:py-3.5 rounded-full border-[1.5px] border-[#DFBE76] text-[#FCE8A8] hover:bg-white/10 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider transition-all whitespace-nowrap"
               >
-                <Mail className="w-4 h-4" />
-                Contact Our Store
+                <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Contact Store</span>
               </Link>
             </div>
           </div>

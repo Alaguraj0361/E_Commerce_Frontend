@@ -166,8 +166,8 @@ const STITCHING_SERVICE_GROUPS = [
     title: 'Blouse Varieties',
     subtitle: 'FOR EVERY STYLE',
     layout: 'single' as const,
-    image: '/images/nalmara/stitching_card_blouse.jpg',
-    imagePosition: 'object-[center_20%]',
+    image: '/images/nalmara/stitching_card_blouse_v3.jpg',
+    imagePosition: 'object-center',
     href: '/stitching-services/normal-blouse',
     items: [
       { label: 'Normal Blouse', icon: 'blouse' as const, href: '/stitching-services/normal-blouse' },
@@ -187,8 +187,8 @@ const STITCHING_SERVICE_GROUPS = [
     title: 'Traditional & Party Wear',
     subtitle: 'DRESS YOUR DREAMS',
     layout: 'two-col' as const,
-    image: '/images/nalmara/stitching_card_ethnic.jpg',
-    imagePosition: 'object-[center_14%]',
+    image: '/images/nalmara/stitching_card_ethnic_v2.jpg',
+    imagePosition: 'object-center',
     href: '/stitching-services/long-top',
     items: [
       { label: 'Long Top', icon: 'top' as const, href: '/stitching-services/long-top' },
@@ -209,8 +209,8 @@ const STITCHING_SERVICE_GROUPS = [
     title: "Children's Wear",
     subtitle: 'LITTLE DREAMS, BIG STYLE',
     layout: 'single' as const,
-    image: '/images/nalmara/stitching_card_kids.jpg',
-    imagePosition: 'object-[center_12%]',
+    image: '/images/nalmara/stitching_card_kids_v4.jpg',
+    imagePosition: 'object-[center_18%]',
     href: '/stitching-services/kids-gown',
     items: [
       { label: 'Gown', icon: 'kids-gown' as const, href: '/stitching-services/kids-gown' },
@@ -1960,7 +1960,7 @@ export default function HomePage() {
                   {/* Top Editorial Photo with Graceful Gold-Trimmed Curve */}
                   <Link
                     href={group.href}
-                    className="relative h-[210px] sm:h-[228px] xl:h-[236px] w-full overflow-hidden bg-[#F5E7DC] block shrink-0"
+                    className="relative h-[260px] sm:h-[280px] xl:h-[296px] w-full overflow-hidden bg-[#F5E7DC] block shrink-0"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -4600,7 +4600,7 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         data-royal-section
-        className="relative overflow-hidden border-t border-[#E9D5AC] pt-7 pb-10 sm:pt-20 sm:pb-24 lg:pb-32 xl:pb-36"
+        className="relative overflow-hidden border-t border-[#E9D5AC] pt-8 pb-16 sm:pt-20 sm:pb-24 lg:pb-32 xl:pb-36"
         style={{
           background:
             'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
@@ -4741,7 +4741,7 @@ export default function HomePage() {
           preserveAspectRatio="none"
           fill="none"
           aria-hidden="true"
-          className="pointer-events-none select-none lg:hidden absolute bottom-0 inset-x-0 z-[2] w-full h-[46px] sm:h-[62px]"
+          className="pointer-events-none select-none lg:hidden absolute bottom-0 inset-x-0 z-[2] w-full h-[34px] sm:h-[62px]"
         >
           <defs>
             <linearGradient id="faqSectionWavePurple" x1="0" y1="40" x2="1440" y2="40" gradientUnits="userSpaceOnUse">
@@ -4842,6 +4842,10 @@ export default function HomePage() {
             </svg>
 
             {/* Top Row: HELP & SUPPORT Capsule Flanked by Tapering Gold Hairlines, Diamonds & Dots */}
+            <span className="inline-flex sm:hidden items-center px-3 py-0.5 rounded-full bg-white/95 border border-[#DFB557] text-[#4E0740] text-[9.5px] font-sans font-bold uppercase tracking-[0.18em] shadow-[0_2px_8px_rgba(184,132,36,0.12)] mt-1">
+              HELP &amp; SUPPORT
+            </span>
+
             <div className="hidden sm:flex items-center justify-center gap-2 sm:gap-2.5 w-full max-w-[780px]">
               <div className="hidden sm:flex items-center flex-1 gap-1.5">
                 <span className="h-[1.2px] flex-1 bg-gradient-to-r from-transparent via-[#DFB557] to-[#C8922A]" />
@@ -4882,29 +4886,38 @@ export default function HomePage() {
                 <span className="h-[1.2px] flex-1 bg-gradient-to-l from-transparent via-[#DFB75B] to-[#C8942D]" />
               </div>
             </div>
+
+            {/* Delicate Mobile-Only Gold Diamond Divider */}
+            <div className="flex sm:hidden items-center justify-center gap-1.5 w-32 mt-2" aria-hidden="true">
+              <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#DFB75B]" />
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#D8A338] shrink-0" />
+              <span className="w-2 h-2 rotate-45 bg-[#C8922A] shrink-0" />
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#D8A338] shrink-0" />
+              <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#DFB75B]" />
+            </div>
           </div>
 
           {/* 2-Column Grid: Concierge Card + Gold-Bordered Accordion */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start mt-5 sm:mt-10">
-            {/* Left Column: Sculpted Concierge Support Card */}
-            <div className="royal-reveal-left lg:col-span-4 relative pt-10" style={{ transitionDelay: '80ms' }}>
+            {/* Left Column (Below Accordion on Mobile): Sculpted Concierge Support Card */}
+            <div className="royal-reveal-left order-2 lg:order-1 lg:col-span-4 relative pt-7 sm:pt-10 mt-1 lg:mt-0" style={{ transitionDelay: '80ms' }}>
               {/* Floating Centered Circular Medallion with Flanking 3-Ray Spark Fans */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-1.5 sm:gap-2">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 rounded-full bg-[#F5CF74]/35 blur-md animate-royal-halo"
                 />
                 {/* Left 3-Ray Golden Spark Fan */}
-                <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#D9A234] animate-faq-spark-left" aria-hidden="true">
+                <svg viewBox="0 0 28 24" fill="none" className="w-5 h-4 sm:w-6 sm:h-5 text-[#D9A234] animate-faq-spark-left" aria-hidden="true">
                   <path d="M26 20 L8 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                   <path d="M25 14 L2 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   <path d="M26 21 L12 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                 </svg>
 
                 {/* Metallic 24K Gold-Rimmed Royal Purple Speech-Bubble '?' Medallion */}
-                <div className="w-[76px] h-[76px] rounded-full p-[3.5px] bg-gradient-to-br from-[#FFF1BA] via-[#DFA83B] to-[#9E6B12] shadow-[0_8px_22px_rgba(92,8,72,0.34)] animate-faq-medallion">
+                <div className="w-14 h-14 sm:w-[76px] sm:h-[76px] rounded-full p-[3px] sm:p-[3.5px] bg-gradient-to-br from-[#FFF1BA] via-[#DFA83B] to-[#9E6B12] shadow-[0_8px_22px_rgba(92,8,72,0.34)] animate-faq-medallion">
                   <div className="w-full h-full rounded-full bg-gradient-to-b from-[#7E0B63] via-[#5B0446] to-[#3B012D] flex items-center justify-center">
-                    <svg viewBox="0 0 36 36" fill="none" className="w-9 h-9 text-white" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none" className="w-7 h-7 sm:w-9 sm:h-9 text-white" aria-hidden="true">
                       <path
                         d="M18 5.5C11.1 5.5 5.5 10.6 5.5 16.9C5.5 19.7 6.6 22.3 8.5 24.3L6.8 30.2L13 27.9C14.6 28.4 16.3 28.6 18 28.6C24.9 28.6 30.5 23.4 30.5 17C30.5 10.6 24.9 5.5 18 5.5Z"
                         stroke="currentColor"
@@ -4923,7 +4936,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Right 3-Ray Golden Spark Fan */}
-                <svg viewBox="0 0 28 24" fill="none" className="w-6 h-5 text-[#D9A234] scale-x-[-1] animate-faq-spark-right" aria-hidden="true">
+                <svg viewBox="0 0 28 24" fill="none" className="w-5 h-4 sm:w-6 sm:h-5 text-[#D9A234] scale-x-[-1] animate-faq-spark-right" aria-hidden="true">
                   <path d="M26 20 L8 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                   <path d="M25 14 L2 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   <path d="M26 21 L12 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -4931,20 +4944,39 @@ export default function HomePage() {
               </div>
 
               {/* Card Body */}
-              <div className="relative bg-[#FFFDF9] rounded-[22px] border-[1.5px] border-[#DDA83E] shadow-[0_14px_34px_-6px_rgba(128,88,32,0.18)] overflow-hidden text-center">
-                <div className="px-5 sm:px-6 pt-12 pb-12 space-y-4">
-                  <h3 className="font-serif font-bold text-[21px] sm:text-[23px] text-[#4B083F] leading-[1.22]">
+              <div className="relative bg-[#FFFDF9] rounded-[20px] sm:rounded-[22px] border-[1.5px] border-[#DDA83E] shadow-[0_14px_34px_-6px_rgba(128,88,32,0.18)] overflow-hidden text-center">
+                <div className="px-4 pt-9 pb-10 sm:px-6 sm:pt-12 sm:pb-12 space-y-3 sm:space-y-4">
+                  <h3 className="font-serif font-bold text-[18px] sm:text-[23px] text-[#4B083F] leading-[1.22]">
                     Need Personal Styling or
                     <br />
                     Stitching Advice?
                   </h3>
 
-                  <p className="text-[13px] sm:text-[13.5px] text-[#351B2E] leading-[1.55]">
+                  <p className="text-[12px] sm:text-[13.5px] text-[#351B2E] leading-[1.55]">
                     Everything you need to know about our custom tailoring, saree finishing, and premium clothing. Speak with our fashion experts today!
                   </p>
 
-                  {/* 3 Gold-Check Trust Bullets */}
-                  <ul className="mx-auto w-fit text-left space-y-2 pt-0.5">
+                  {/* Mobile Compact Trust Pills */}
+                  <div className="flex sm:hidden flex-wrap justify-center gap-1.5 pt-0.5">
+                    {[
+                      'Premium Quality',
+                      'Perfect Tailored Fit',
+                      'Fast Delivery',
+                    ].map((pill) => (
+                      <span
+                        key={pill}
+                        className="inline-flex items-center gap-1 text-[10.5px] font-semibold px-2.5 py-1 rounded-full bg-[#FAF2E1] border border-[#E4C276]/80 text-[#3B0C31]"
+                      >
+                        <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#B9821E] text-[#2C0823] flex items-center justify-center shrink-0">
+                          <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        </span>
+                        <span>{pill}</span>
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Desktop/Tablet 3 Gold-Check Trust Bullets */}
+                  <ul className="hidden sm:block mx-auto w-fit text-left space-y-2 pt-0.5">
                     {[
                       'Variety of Designs & Premium Quality',
                       'Tailoring with Perfect Fit',
@@ -4960,10 +4992,10 @@ export default function HomePage() {
                   </ul>
 
                   {/* Side-by-Side Pill CTAs */}
-                  <div className="grid grid-cols-2 gap-2.5 pt-1.5">
+                  <div className="grid grid-cols-2 gap-2.5 pt-1 sm:pt-1.5">
                     <Link
                       href="/contact"
-                      className="royal-btn-shine px-3.5 py-2.5 rounded-full bg-gradient-to-b from-[#7D0A62] via-[#590345] to-[#39012B] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E4BA5E] text-white text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_6px_14px_rgba(88,4,66,0.28)] transition-all whitespace-nowrap"
+                      className="royal-btn-shine px-3 sm:px-3.5 py-2.5 rounded-full bg-gradient-to-b from-[#7D0A62] via-[#590345] to-[#39012B] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E4BA5E] text-white text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_6px_14px_rgba(88,4,66,0.28)] transition-all whitespace-nowrap"
                     >
                       <Phone className="w-3.5 h-3.5 shrink-0" />
                       <span>Contact Us</span>
@@ -4974,9 +5006,9 @@ export default function HomePage() {
                       href="https://wa.me/917871207631"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2.5 rounded-full bg-[#FFFDF8] border-[1.5px] border-[#DFB352] hover:bg-[#FDF3DC] text-[#2E1327] text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                      className="px-3 sm:px-3.5 py-2.5 rounded-full bg-[#FFFDF8] border-[1.5px] border-[#DFB352] hover:bg-[#FDF3DC] text-[#2E1327] text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 text-[#3B0C31] shrink-0" />
+                      <MessageCircle className="w-3.5 h-3.5 text-[#15803D] sm:text-[#3B0C31] shrink-0" />
                       <span>WhatsApp</span>
                     </a>
                   </div>
@@ -4987,7 +5019,7 @@ export default function HomePage() {
                   viewBox="0 0 360 36"
                   preserveAspectRatio="none"
                   fill="none"
-                  className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-[32px]"
+                  className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-[24px] sm:h-[32px]"
                   aria-hidden="true"
                 >
                   <defs>
@@ -5016,8 +5048,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Royal Gold-Bordered Accordion */}
-            <div className="royal-reveal-right lg:col-span-8 space-y-3 lg:pt-10" style={{ transitionDelay: '160ms' }}>
+            {/* Right Column (First on Mobile): Royal Gold-Bordered Accordion */}
+            <div className="royal-reveal-right order-1 lg:order-2 lg:col-span-8 space-y-2.5 sm:space-y-3 lg:pt-10" style={{ transitionDelay: '160ms' }}>
               {FAQ_ITEMS.map((item, index) => {
                 const isOpen = openFaq === item.id;
                 const badgeLabel = `Q${index + 1}`;
@@ -5026,39 +5058,39 @@ export default function HomePage() {
                   return (
                     <div
                       key={item.id}
-                      className="rounded-[22px] bg-white border-[1.5px] border-[#DFAF4B] shadow-[0_14px_30px_-6px_rgba(128,88,32,0.18)] overflow-hidden transition-all duration-300"
+                      className="rounded-[18px] sm:rounded-[22px] bg-white border-[1.5px] border-[#DFAF4B] shadow-[0_14px_30px_-6px_rgba(128,88,32,0.18)] overflow-hidden transition-all duration-300"
                     >
                       <button
                         type="button"
                         aria-expanded={true}
                         onClick={() => setOpenFaq(null)}
-                        className="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer bg-gradient-to-r from-[#580344] via-[#7A095F] to-[#4A0238] rounded-b-[18px] shadow-[0_4px_12px_rgba(74,2,56,0.22)]"
+                        className="w-full px-3.5 sm:px-5 py-3 sm:py-4 flex items-center justify-between gap-2.5 sm:gap-4 text-left cursor-pointer bg-gradient-to-r from-[#580344] via-[#7A095F] to-[#4A0238] rounded-b-[14px] sm:rounded-b-[18px] shadow-[0_4px_12px_rgba(74,2,56,0.22)]"
                       >
-                        <div className="flex items-center gap-3.5 min-w-0">
-                          <span className="w-9 h-9 rounded-full bg-white text-[#4A053A] font-sans font-extrabold text-[13px] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.18)]">
+                        <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                          <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#4A053A] font-sans font-extrabold text-[11px] sm:text-[13px] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.18)]">
                             {badgeLabel}
                           </span>
-                          <span className="font-serif font-semibold text-[15.5px] sm:text-[18.5px] text-white leading-snug">
+                          <span className="font-serif font-semibold text-[13.5px] sm:text-[18.5px] text-white leading-[1.35] sm:leading-snug">
                             {item.question}
                           </span>
                         </div>
 
-                        <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_3px_8px_rgba(0,0,0,0.2)]">
-                          <Minus className="w-4 h-4 stroke-[2.8]" />
+                        <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_3px_8px_rgba(0,0,0,0.2)]">
+                          <Minus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.8]" />
                         </span>
                       </button>
 
-                      <div className="animate-faq-unfold px-5 sm:pl-[68px] sm:pr-6 pt-4 pb-5 space-y-3.5 bg-white">
-                        <p className="text-[13.5px] sm:text-[14.5px] text-[#2B1726] leading-[1.65]">
+                      <div className="animate-faq-unfold px-3.5 pt-3.5 pb-4 sm:pl-[68px] sm:pr-6 sm:pt-4 sm:pb-5 space-y-3 sm:space-y-3.5 bg-white">
+                        <p className="border-l-2 border-[#E2BF71]/75 pl-3 sm:border-l-0 sm:pl-0 text-[12.5px] sm:text-[14.5px] text-[#2B1726] leading-[1.65]">
                           {item.answer}
                         </p>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2">
                           {item.highlights.map((tag) => (
                             <span
                               key={tag}
-                              className="px-3.5 py-1 rounded-full bg-[#F6E9F2] border border-[#EAD4E4]/70 text-[#5B0847] text-[12px] font-sans font-semibold inline-flex items-center gap-1.5"
+                              className="px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#F6E9F2] border border-[#EAD4E4]/70 text-[#5B0847] text-[10.5px] sm:text-[12px] font-sans font-semibold inline-flex items-center gap-1 sm:gap-1.5"
                             >
-                              <Check className="w-3.5 h-3.5 stroke-[2.7] text-[#6B0754] shrink-0" />
+                              <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.7] text-[#6B0754] shrink-0" />
                               <span>{tag}</span>
                             </span>
                           ))}
@@ -5071,27 +5103,27 @@ export default function HomePage() {
                 return (
                   <div
                     key={item.id}
-                    className="rounded-[28px] bg-gradient-to-r from-[#FFFDF7] via-[#FDF5E3] to-[#F9EBC9] border-[1.5px] border-[#DFB150] hover:border-[#B9821E] shadow-[0_6px_16px_-4px_rgba(148,104,28,0.14)] hover:shadow-[0_10px_22px_-4px_rgba(110,12,86,0.16)] overflow-hidden transition-all duration-300"
+                    className="rounded-[18px] sm:rounded-[28px] bg-gradient-to-r from-[#FFFDF7] via-[#FDF5E3] to-[#F9EBC9] border-[1.5px] border-[#DFB150] hover:border-[#B9821E] shadow-[0_6px_16px_-4px_rgba(148,104,28,0.14)] hover:shadow-[0_10px_22px_-4px_rgba(110,12,86,0.16)] overflow-hidden transition-all duration-300"
                   >
                     <button
                       type="button"
                       aria-expanded={false}
                       onClick={() => setOpenFaq(item.id)}
-                      className="w-full px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group"
+                      className="w-full px-3.5 sm:px-5 py-2.5 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-4 text-left cursor-pointer group"
                     >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <span className="flex items-center pr-3.5 border-r border-[#E4BE6A]/75 shrink-0">
-                          <span className="w-9 h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] font-sans font-extrabold text-[13px] flex items-center justify-center shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
+                      <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                        <span className="flex items-center pr-2.5 sm:pr-3.5 border-r border-[#E4BE6A]/75 shrink-0">
+                          <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] font-sans font-extrabold text-[11px] sm:text-[13px] flex items-center justify-center shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
                             {badgeLabel}
                           </span>
                         </span>
-                        <span className="font-serif font-semibold text-[15.5px] sm:text-[18.5px] text-[#46073A] group-hover:text-[#6E0754] leading-snug transition-colors">
+                        <span className="font-serif font-semibold text-[13.5px] sm:text-[18.5px] text-[#46073A] group-hover:text-[#6E0754] leading-[1.35] sm:leading-snug transition-colors">
                           {item.question}
                         </span>
                       </div>
 
-                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)] transition-transform duration-300 group-hover:rotate-90 group-hover:scale-110">
-                        <Plus className="w-4 h-4 stroke-[2.8]" />
+                      <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)] transition-transform duration-300 group-hover:rotate-90 group-hover:scale-110">
+                        <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.8]" />
                       </span>
                     </button>
                   </div>
@@ -5100,7 +5132,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="royal-reveal mt-8 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
+          <div className="royal-reveal mt-6 sm:mt-10 flex justify-center" style={{ transitionDelay: '220ms' }}>
             <Link
               href="/faq"
               className="royal-btn-shine group/view inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:from-[#8F0D70] hover:to-[#4B0239] border-[1.5px] border-[#E7C065] text-white text-[13px] sm:text-sm font-sans font-semibold shadow-[0_10px_26px_-6px_rgba(114,1,86,0.28)] hover:-translate-y-0.5 transition-all duration-200"
