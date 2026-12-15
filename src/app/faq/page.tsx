@@ -15,7 +15,6 @@ import {
   RotateCcw,
   Sparkle,
   Plus,
-  Minus,
 } from 'lucide-react';
 import { LotusIcon, NalmaraEmblem } from '@/components/ui/BrandLogo';
 import { InnerPageBanner } from '@/components/layout/InnerPageBanner';
@@ -205,66 +204,78 @@ export default function FAQPage() {
         ) : (
           filteredFaqs.map((faq, index) => {
             const isOpen = openIndex === index;
-            const badgeLabel = `Q${index + 1}`;
-            if (isOpen) {
-              return (
-                <div
-                  key={index}
-                  className="rounded-[18px] sm:rounded-[22px] bg-white border-[1.5px] border-[#DFAF4B] shadow-[0_14px_30px_-6px_rgba(128,88,32,0.18)] overflow-hidden transition-all duration-300"
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleAccordion(index)}
-                    className="w-full px-3.5 sm:px-5 py-3 sm:py-4 flex items-center justify-between gap-2.5 sm:gap-4 text-left cursor-pointer bg-gradient-to-r from-[#580344] via-[#7A095F] to-[#4A0238] rounded-b-[14px] sm:rounded-b-[18px] shadow-[0_4px_12px_rgba(74,2,56,0.22)]"
-                    aria-expanded={true}
-                  >
-                    <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-                      <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#4A053A] font-sans font-extrabold text-[11px] sm:text-[13px] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.18)]">
-                        {badgeLabel}
-                      </span>
-                      <span className="font-serif text-[13.5px] sm:text-lg font-semibold text-white leading-[1.35] sm:leading-snug">
-                        {faq.question}
-                      </span>
-                    </div>
-                    <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_3px_8px_rgba(0,0,0,0.2)]">
-                      <Minus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.8]" />
-                    </span>
-                  </button>
-
-                  <div className="px-3.5 pt-3.5 pb-4 sm:pl-[68px] sm:pr-6 sm:pt-4 sm:pb-5 bg-white">
-                    <p className="border-l-2 border-[#E2BF71]/75 pl-3 sm:border-l-0 sm:pl-0 text-[12.5px] sm:text-sm text-[#351B2E] font-normal leading-relaxed">
-                      {faq.answer}
-                    </p>
-                  </div>
-                </div>
-              );
-            }
+            const numBadge = String(index + 1).padStart(2, '0');
 
             return (
               <div
                 key={index}
-                className="rounded-[18px] sm:rounded-[26px] bg-gradient-to-r from-[#FFFDF7] via-[#FDF5E3] to-[#F9EBC9] border-[1.5px] border-[#DFB150] hover:border-[#B9821E] shadow-[0_6px_16px_-4px_rgba(148,104,28,0.14)] overflow-hidden transition-all duration-300"
+                className={`relative rounded-[18px] sm:rounded-[22px] bg-white/95 backdrop-blur-sm border overflow-hidden transition-all duration-300 ${
+                  isOpen
+                    ? 'border-[#720156]/40 ring-1 ring-[#E2BF71]/65 shadow-[0_18px_42px_-12px_rgba(74,13,63,0.18)]'
+                    : 'border-[#EAD7B0] hover:border-[#C8942D] shadow-[0_6px_18px_-6px_rgba(128,88,32,0.10)]'
+                }`}
               >
+                {isOpen && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#720156] via-[#C8922A] to-[#E2BF71]"
+                  />
+                )}
+
                 <button
                   type="button"
                   onClick={() => toggleAccordion(index)}
-                  className="w-full px-3.5 sm:px-5 py-2.5 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-4 text-left focus:outline-none cursor-pointer group"
-                  aria-expanded={false}
+                  className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-start sm:items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group"
+                  aria-expanded={isOpen}
                 >
-                  <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-                    <span className="flex items-center pr-2.5 sm:pr-3.5 border-r border-[#E4BE6A]/75 shrink-0">
-                      <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] font-sans font-extrabold text-[11px] sm:text-[13px] flex items-center justify-center shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
-                        {badgeLabel}
+                  <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+                    <span
+                      className={`px-2 py-1 rounded-lg font-sans font-bold tabular-nums text-[11px] sm:text-xs tracking-[0.14em] shrink-0 transition-colors duration-200 ${
+                        isOpen
+                          ? 'bg-[#720156] text-[#FCE8A8]'
+                          : 'bg-[#FAF2E1] text-[#9A6B16]'
+                      }`}
+                    >
+                      {numBadge}
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-[9.5px] font-sans font-bold uppercase tracking-[0.16em] text-[#A2741E] mb-0.5">
+                        {faq.category}
                       </span>
-                    </span>
-                    <span className="font-serif text-[13.5px] sm:text-lg font-semibold text-[#46073A] group-hover:text-[#6E0754] leading-[1.35] sm:leading-snug transition-colors">
-                      {faq.question}
-                    </span>
+                      <span className="block font-serif text-[15px] sm:text-lg font-semibold text-[#3B0630] group-hover:text-[#720156] leading-[1.35] transition-colors">
+                        {faq.question}
+                      </span>
+                    </div>
                   </div>
-                  <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#FCE8A0] via-[#E1AD42] to-[#BD851F] text-[#35052B] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(176,123,26,0.22)]">
-                    <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.8]" />
+
+                  <span
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      isOpen
+                        ? 'bg-[#720156] text-[#FCE8A8] shadow-sm'
+                        : 'bg-[#FAF3E6] text-[#5B0847] group-hover:bg-[#F3E2C0]'
+                    }`}
+                  >
+                    <Plus
+                      className={`w-4 h-4 stroke-[2.4] transition-transform duration-300 ${
+                        isOpen ? 'rotate-45' : ''
+                      }`}
+                    />
                   </span>
                 </button>
+
+                <div
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-0">
+                      <p className="border-t border-[#F0E2C5] pt-3.5 sm:pt-4 sm:pl-[52px] font-sans text-[13px] sm:text-sm text-[#351B2E] font-normal leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })
