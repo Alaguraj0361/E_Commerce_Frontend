@@ -2,38 +2,35 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
-type CursorMode = 'default' | 'interactive' | 'product' | 'stitching' | 'shop' | 'input';
+type CursorMode = 'default' | 'interactive' | 'input';
 
-const SPARKLE_POOL_SIZE = 12;
+const INTERACTIVE_SELECTOR = 'a, button, [role="button"], label[for], summary';
 
-function detectCursorMode(target: EventTarget | null): CursorMode {
-  if (!(target instanceof HTMLElement)) return 'default';
+function detectCursorInfo(target: EventTarget | null): {
+  mode: CursorMode;
+  el: HTMLElement | null;
+} {
+  if (!(target instanceof HTMLElement)) {
+    return { mode: 'default', el: null };
+  }
   if (target.closest('input, textarea, select, [contenteditable="true"]')) {
-    return 'input';
+    return { mode: 'input', el: null };
   }
-  if (target.closest('a[href*="/stitching-services"]')) {
-    return 'stitching';
+  const interactiveEl = target.closest<HTMLElement>(INTERACTIVE_SELECTOR);
+  if (interactiveEl) {
+    return { mode: 'interactive', el: interactiveEl };
   }
-  if (target.closest('a[href^="/product/"]')) {
-    return 'product';
-  }
-  if (target.closest('a[href^="/shop"]')) {
-    return 'shop';
-  }
-  if (target.closest('a, button, [role="button"], label[for], summary')) {
-    return 'interactive';
-  }
-  return 'default';
+  return { mode: 'default', el: null };
 }
 
 /**
- * Luxury Couture Desktop Mouse Cursor Companion:
- * - Velocity-reactive fluid 24K gold silk halo with subtle directional stretch
- * - Counter-glinting micro-pearls along the halo rim + crisp faceted diamond core
- * - Context-aware royal plum & gold editorial pills on Product / Tailor / Shop hovers
- * - Tactile press compression + dual concentric click ripples & zari burst
- * - GPU-accelerated pooled golden zari starlight & pearl dust trail
- * Native OS cursor remains 100% responsive; zero React re-renders during pointer movement.
+ * Minimal Luxury Glass Ring Desktop Cursor:
+ * - Thin 1.25px champagne-gold halo ring with soft warm ambient glow
+ * - Crisp 5px royal-plum & gold precision micro-core tracking pointer seamlessly
+ * - Velocity-reactive fluid elongation during fast sweeps
+ * - Subtle magnetic pull & frosted plum-gold expansion over clickable controls
+ * - Single crisp 24K gold click ripple + gentle press squeeze
+ * Native OS cursor remains 100% responsive; zero React re-renders during movement.
  */
 export function BoutiqueCursor() {
   const [isEnabled, setIsEnabled] = useState(false);
@@ -44,13 +41,7 @@ export function BoutiqueCursor() {
   const ringVisualRef = useRef<HTMLDivElement | null>(null);
   const dotRef = useRef<HTMLDivElement | null>(null);
   const dotInnerRef = useRef<HTMLDivElement | null>(null);
-  const pillRef = useRef<HTMLDivElement | null>(null);
-  const pillTextRef = useRef<HTMLSpanElement | null>(null);
-  const pillScissorsRef = useRef<SVGSVGElement | null>(null);
-  const pillSparkleRef = useRef<SVGSVGElement | null>(null);
-  const rippleInnerRef = useRef<HTMLSpanElement | null>(null);
-  const rippleOuterRef = useRef<HTMLSpanElement | null>(null);
-  const sparkleRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const rippleRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -65,51 +56,36 @@ export function BoutiqueCursor() {
 
     let mouseX = -200;
     let mouseY = -200;
+    let ringTargetX = -200;
+    let ringTargetY = -200;
     let ringX = -200;
     let ringY = -200;
     let dotX = -200;
     let dotY = -200;
-    let lastSparkleX = -200;
-    let lastSparkleY = -200;
-    let sparkleCursor = 0;
     let visible = false;
     let isPressed = false;
     let currentMode: CursorMode = 'default';
+    let hoveredEl: HTMLElement | null = null;
     let rafId: number | null = null;
 
-    const triggerAnim = (el: HTMLElement | null, className: string) => {
-      if (!el) return;
-      el.classList.remove(className);
-      void el.offsetWidth;
-      el.classList.add(className);
-    };
+    const clamp = (val: number, min: number, max: number) =>
+      Math.min(max, Math.max(min, val));
 
-    const spawnSparkle = (x: number, y: number, spread = 16, driftY = -16) => {
-      const el = sparkleRefs.current[sparkleCursor];
-      sparkleCursor = (sparkleCursor + 1) % SPARKLE_POOL_SIZE;
-      if (!el) return;
-
-      const offsetX = (Math.random() - 0.5) * spread;
-      const offsetY = (Math.random() - 0.5) * spread;
-      const dx = (Math.random() - 0.5) * 18;
-      const dy = driftY - Math.random() * 10;
-
-      el.style.setProperty('--sx', `${x + offsetX}px`);
-      el.style.setProperty('--sy', `${y + offsetY}px`);
-      el.style.setProperty('--dx', `${dx.toFixed(1)}px`);
-      el.style.setProperty('--dy', `${dy.toFixed(1)}px`);
-      triggerAnim(el, 'boutique-sparkle-pop');
+    const triggerRipple = (x: number, y: number) => {
+      const ripple = rippleRef.current;
+      if (!ripple) return;
+      ripple.style.setProperty('--rx', `${x}px`);
+      ripple.style.setProperty('--ry', `${y}px`);
+      ripple.classList.remove('boutique-ripple-pop');
+      void ripple.offsetWidth;
+      ripple.classList.add('boutique-ripple-pop');
     };
 
     const applyModeStyles = (mode: CursorMode, pressed: boolean) => {
       const root = rootRef.current;
       const ringVisual = ringVisualRef.current;
       const dotInner = dotInnerRef.current;
-      const pill = pillRef.current;
-      const pillText = pillTextRef.current;
-      const pillScissors = pillScissorsRef.current;
-      const pillSparkle = pillSparkleRef.current;
-      if (!root || !ringVisual || !dotInner || !pill) return;
+      if (!root || !ringVisual || !dotInner) return;
 
       if (mode === 'input') {
         root.style.opacity = '0';
@@ -117,81 +93,66 @@ export function BoutiqueCursor() {
         root.style.opacity = '1';
       }
 
-      const hasPill = mode === 'product' || mode === 'stitching' || mode === 'shop';
-      const isInteractive = mode === 'interactive';
-
-      // Ring visual transform & couture glow
       const pressFactor = pressed ? 0.84 : 1;
-      if (hasPill) {
-        ringVisual.style.transform = `scale(${0.65 * pressFactor})`;
-        ringVisual.style.opacity = '0';
-      } else if (isInteractive) {
-        ringVisual.style.transform = `scale(${1.44 * pressFactor})`;
-        ringVisual.style.opacity = '1';
-        ringVisual.style.backgroundColor = 'rgba(114, 1, 86, 0.08)';
+
+      if (mode === 'interactive') {
+        ringVisual.style.transform = `scale(${1.52 * pressFactor})`;
+        ringVisual.style.backgroundColor = 'rgba(114, 1, 86, 0.07)';
+        ringVisual.style.backdropFilter = 'blur(1.5px)';
         ringVisual.style.borderColor = 'rgba(231, 192, 101, 0.95)';
         ringVisual.style.boxShadow =
-          '0 0 22px rgba(231, 192, 101, 0.45), inset 0 0 12px rgba(114, 1, 86, 0.16)';
+          '0 0 22px rgba(226, 184, 75, 0.36), inset 0 0 12px rgba(114, 1, 86, 0.12)';
+        dotInner.style.transform = `scale(${pressed ? 0.5 : 0.6})`;
+        dotInner.style.opacity = '0.85';
       } else {
         ringVisual.style.transform = `scale(${1 * pressFactor})`;
-        ringVisual.style.opacity = '1';
-        ringVisual.style.backgroundColor = 'rgba(255, 248, 228, 0.03)';
-        ringVisual.style.borderColor = 'rgba(223, 178, 77, 0.82)';
-        ringVisual.style.boxShadow = '0 0 12px rgba(223, 178, 77, 0.22)';
-      }
-
-      // Faceted inner diamond core
-      if (hasPill) {
-        dotInner.style.opacity = '0';
-        dotInner.style.transform = 'scale(0.3) rotate(45deg)';
-      } else if (isInteractive) {
+        ringVisual.style.backgroundColor = 'rgba(255, 251, 240, 0.03)';
+        ringVisual.style.backdropFilter = 'none';
+        ringVisual.style.borderColor = 'rgba(216, 168, 68, 0.85)';
+        ringVisual.style.boxShadow = '0 0 14px rgba(216, 168, 68, 0.2)';
+        dotInner.style.transform = `scale(${pressed ? 0.78 : 1})`;
         dotInner.style.opacity = '1';
-        dotInner.style.transform = `scale(${pressed ? 0.8 : 1.15}) rotate(45deg)`;
-      } else {
-        dotInner.style.opacity = '1';
-        dotInner.style.transform = `scale(${pressed ? 0.78 : 1}) rotate(0deg)`;
-      }
-
-      // Luxury editorial pill badge
-      if (hasPill) {
-        pill.style.opacity = '1';
-        pill.style.transform = `translate3d(0, 0, 0) scale(${pressed ? 0.92 : 1})`;
-        if (pillText) {
-          pillText.textContent =
-            mode === 'stitching' ? 'TAILOR' : mode === 'product' ? 'VIEW' : 'EXPLORE';
-        }
-        if (pillScissors) {
-          pillScissors.style.display = mode === 'stitching' ? 'block' : 'none';
-        }
-        if (pillSparkle) {
-          pillSparkle.style.display = mode === 'stitching' ? 'none' : 'block';
-        }
-      } else {
-        pill.style.opacity = '0';
-        pill.style.transform = 'translate3d(0, 4px, 0) scale(0.75)';
       }
     };
 
+    const updateMagneticTarget = () => {
+      if (currentMode === 'interactive' && hoveredEl && hoveredEl.isConnected) {
+        const rect = hoveredEl.getBoundingClientRect();
+        if (rect.width > 0 && rect.width < 260 && rect.height > 0 && rect.height < 120) {
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const pullX = clamp((centerX - mouseX) * 0.2, -6, 6);
+          const pullY = clamp((centerY - mouseY) * 0.2, -6, 6);
+          ringTargetX = mouseX + pullX;
+          ringTargetY = mouseY + pullY;
+          return;
+        }
+      }
+      ringTargetX = mouseX;
+      ringTargetY = mouseY;
+    };
+
     const tick = () => {
-      const dxRing = mouseX - ringX;
-      const dyRing = mouseY - ringY;
+      updateMagneticTarget();
+
+      const dxRing = ringTargetX - ringX;
+      const dyRing = ringTargetY - ringY;
       const dxDot = mouseX - dotX;
       const dyDot = mouseY - dotY;
 
       ringX += dxRing * 0.16;
       ringY += dyRing * 0.16;
-      dotX += dxDot * 0.48;
-      dotY += dyDot * 0.48;
+      dotX += dxDot * 0.55;
+      dotY += dyDot * 0.55;
 
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       }
 
-      // Velocity-reactive fluid silk stretch when moving in default mode
       if (ringShapeRef.current) {
         if (currentMode === 'default') {
           const speed = Math.hypot(dxRing, dyRing);
-          const stretch = Math.min(speed / 95, 0.24);
+          const stretch = Math.min(speed / 95, 0.18);
           if (stretch > 0.01) {
             const angleDeg = (Math.atan2(dyRing, dxRing) * 180) / Math.PI;
             ringShapeRef.current.style.transform = `rotate(${angleDeg.toFixed(1)}deg) scale(${(
@@ -211,10 +172,10 @@ export function BoutiqueCursor() {
 
       if (
         visible &&
-        (Math.abs(dxRing) > 0.2 ||
-          Math.abs(dyRing) > 0.2 ||
-          Math.abs(dxDot) > 0.2 ||
-          Math.abs(dyDot) > 0.2)
+        (Math.abs(dxRing) > 0.18 ||
+          Math.abs(dyRing) > 0.18 ||
+          Math.abs(dxDot) > 0.18 ||
+          Math.abs(dyDot) > 0.18)
       ) {
         rafId = window.requestAnimationFrame(tick);
       } else {
@@ -239,29 +200,23 @@ export function BoutiqueCursor() {
       mouseY = e.clientY;
 
       if (firstReveal) {
+        ringTargetX = mouseX;
+        ringTargetY = mouseY;
         ringX = mouseX;
         ringY = mouseY;
         dotX = mouseX;
         dotY = mouseY;
-        lastSparkleX = mouseX;
-        lastSparkleY = mouseY;
         visible = true;
         if (rootRef.current) {
           rootRef.current.style.opacity = currentMode === 'input' ? '0' : '1';
         }
       }
 
-      const mode = detectCursorMode(e.target);
-      if (mode !== currentMode) {
-        currentMode = mode;
-        applyModeStyles(mode, isPressed);
-      }
-
-      const dist = Math.hypot(mouseX - lastSparkleX, mouseY - lastSparkleY);
-      if (dist >= 24 && currentMode !== 'input') {
-        lastSparkleX = mouseX;
-        lastSparkleY = mouseY;
-        spawnSparkle(mouseX, mouseY);
+      const info = detectCursorInfo(e.target);
+      hoveredEl = info.el;
+      if (info.mode !== currentMode) {
+        currentMode = info.mode;
+        applyModeStyles(info.mode, isPressed);
       }
 
       ensureLoop();
@@ -271,25 +226,8 @@ export function BoutiqueCursor() {
       if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       isPressed = true;
       applyModeStyles(currentMode, true);
-
-      if (currentMode === 'input') return;
-
-      const rx = `${e.clientX}px`;
-      const ry = `${e.clientY}px`;
-      if (rippleInnerRef.current) {
-        rippleInnerRef.current.style.setProperty('--rx', rx);
-        rippleInnerRef.current.style.setProperty('--ry', ry);
-        triggerAnim(rippleInnerRef.current, 'boutique-ripple-pop');
-      }
-      if (rippleOuterRef.current) {
-        rippleOuterRef.current.style.setProperty('--rx', rx);
-        rippleOuterRef.current.style.setProperty('--ry', ry);
-        triggerAnim(rippleOuterRef.current, 'boutique-ripple-outer-pop');
-      }
-
-      // Subtle 3-sparkle click glint burst
-      for (let i = 0; i < 3; i++) {
-        spawnSparkle(e.clientX, e.clientY, 26, -12 - i * 4);
+      if (currentMode !== 'input') {
+        triggerRipple(e.clientX, e.clientY);
       }
     };
 
@@ -302,6 +240,7 @@ export function BoutiqueCursor() {
     const handleLeave = () => {
       visible = false;
       isPressed = false;
+      hoveredEl = null;
       if (rootRef.current) {
         rootRef.current.style.opacity = '0';
       }
@@ -337,47 +276,14 @@ export function BoutiqueCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden opacity-0 transition-opacity duration-200"
     >
-      {/* Pooled GPU-Accelerated Zari Starlight & Golden Pearl Dust Trail */}
-      {Array.from({ length: SPARKLE_POOL_SIZE }).map((_, idx) => {
-        const isPearlDot = idx % 3 === 1;
-        return (
-          <span
-            key={idx}
-            ref={(el) => {
-              sparkleRefs.current[idx] = el;
-            }}
-            className={`fixed top-0 left-0 opacity-0 will-change-transform ${
-              isPearlDot
-                ? '-ml-1 -mt-1 w-2 h-2 rounded-full bg-[#FCE8A8] shadow-[0_0_8px_rgba(226,184,75,0.9)]'
-                : '-ml-1.5 -mt-1.5 w-3 h-3 text-[#E5B84B] drop-shadow-[0_0_4px_rgba(229,184,75,0.65)]'
-            }`}
-            style={{ transform: 'translate3d(-200px, -200px, 0)' }}
-          >
-            {!isPearlDot && (
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-                <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" />
-              </svg>
-            )}
-          </span>
-        );
-      })}
-
-      {/* Dual Concentric Click Ripples */}
+      {/* Crisp Click 24K Gold Ripple */}
       <span
-        ref={rippleOuterRef}
-        className="fixed top-0 left-0 -ml-6 -mt-6 w-12 h-12 rounded-full border border-[#720156]/60 opacity-0 will-change-transform"
-        style={{
-          boxShadow: '0 0 14px rgba(231, 192, 101, 0.35)',
-          transform: 'translate3d(-200px, -200px, 0)',
-        }}
-      />
-      <span
-        ref={rippleInnerRef}
-        className="fixed top-0 left-0 -ml-5 -mt-5 w-10 h-10 rounded-full border-[1.5px] border-[#E7C065] opacity-0 will-change-transform"
+        ref={rippleRef}
+        className="fixed top-0 left-0 -ml-5 -mt-5 w-10 h-10 rounded-full border-[1.25px] border-[#E7C065] opacity-0 will-change-transform"
         style={{ transform: 'translate3d(-200px, -200px, 0)' }}
       />
 
-      {/* Fluid Trailing Halo Ring + Dual Orbiting Micro-Jewels + Editorial Hover Pill */}
+      {/* Minimal Luxury Glass Ring */}
       <div
         ref={ringRef}
         className="fixed top-0 left-0 will-change-transform"
@@ -385,65 +291,27 @@ export function BoutiqueCursor() {
       >
         <div
           ref={ringShapeRef}
-          className="relative -ml-[20px] -mt-[20px] w-[40px] h-[40px] flex items-center justify-center"
+          className="relative -ml-[18px] -mt-[18px] w-9 h-9 flex items-center justify-center"
         >
-          {/* Ambient Soft Golden Aura */}
           <span
-            className="absolute inset-0 rounded-full opacity-55 blur-[4px]"
+            className="absolute inset-0 rounded-full opacity-50 blur-[5px]"
             style={{
               background:
-                'radial-gradient(circle, rgba(231,192,101,0.28) 0%, transparent 72%)',
+                'radial-gradient(circle, rgba(226,184,75,0.28) 0%, transparent 70%)',
             }}
           />
-
-          {/* Fine 24K Gold Silk Ring */}
           <div
             ref={ringVisualRef}
-            className="relative w-full h-full rounded-full border-[1.25px] border-[#DFB24D]/85 transition-all duration-200 ease-out"
-            style={{ boxShadow: '0 0 12px rgba(223, 178, 77, 0.22)' }}
-          >
-            {/* Counter-Positioned Micro Jewels */}
-            <span className="animate-boutique-orbit absolute inset-0 block">
-              <span className="absolute -top-[2.5px] left-1/2 -translate-x-1/2 w-[5px] h-[5px] rounded-full bg-[#720156] border border-[#FCE8A8] shadow-[0_0_6px_rgba(232,193,102,0.9)]" />
-              <span className="absolute -bottom-[2px] left-1/2 -translate-x-1/2 w-[4px] h-[4px] rounded-full bg-[#E7C065] shadow-[0_0_6px_rgba(232,193,102,0.85)]" />
-            </span>
-          </div>
-        </div>
-
-        {/* Luxury Context Pill (VIEW / TAILOR / EXPLORE) */}
-        <div
-          ref={pillRef}
-          className="absolute left-3 top-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#5B0446] via-[#720156] to-[#4A0238] border border-[#E7C065]/90 text-[#FCE8A8] text-[9.5px] font-sans font-extrabold tracking-[0.2em] shadow-[0_10px_24px_-4px_rgba(74,2,56,0.55)] opacity-0 transition-all duration-200 ease-out whitespace-nowrap"
-          style={{ transform: 'translate3d(0, 4px, 0) scale(0.75)' }}
-        >
-          <svg
-            ref={pillScissorsRef}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-3 h-3 text-[#FCE8A8]"
-            style={{ display: 'none' }}
-          >
-            <circle cx="6" cy="6" r="3" />
-            <circle cx="6" cy="18" r="3" />
-            <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12" />
-          </svg>
-          <svg
-            ref={pillSparkleRef}
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="w-2.5 h-2.5 text-[#FCE8A8]"
-          >
-            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
-          </svg>
-          <span ref={pillTextRef}>VIEW</span>
+            className="relative w-full h-full rounded-full border-[1.25px] border-[#D8A844]/85 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out"
+            style={{
+              backgroundColor: 'rgba(255, 251, 240, 0.03)',
+              boxShadow: '0 0 14px rgba(216, 168, 68, 0.2)',
+            }}
+          />
         </div>
       </div>
 
-      {/* Inner Faceted Royal-Plum & 24K Gold Diamond Core */}
+      {/* Precision Royal Plum & Gold Micro-Core */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 will-change-transform"
@@ -451,12 +319,8 @@ export function BoutiqueCursor() {
       >
         <div
           ref={dotInnerRef}
-          className="-ml-[5px] -mt-[5px] w-[10px] h-[10px] text-[#DDA63A] drop-shadow-[0_0_6px_rgba(232,193,102,0.9)] transition-all duration-200 ease-out"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-            <path d="M12 1L15 9L23 12L15 15L12 23L9 15L1 12L9 9L12 1Z" />
-          </svg>
-        </div>
+          className="-ml-[2.5px] -mt-[2.5px] w-[5px] h-[5px] rounded-full bg-[#720156] ring-1 ring-[#FCE8A8]/90 shadow-[0_0_8px_rgba(226,184,75,0.75)] transition-[transform,opacity] duration-150 ease-out"
+        />
       </div>
     </div>
   );
