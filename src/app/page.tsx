@@ -1282,7 +1282,7 @@ export default function HomePage() {
       {/* 01. FULL-BLEED ROYAL HERO BANNER — #720156 & LIGHT GOLD           */}
       {/* ================================================================= */}
       <section
-        className="relative w-full min-h-[260px] sm:aspect-[16/9] sm:max-h-[780px] bg-[#FFF2C8] border-b border-[#E5C682]/80 overflow-hidden touch-pan-y select-none"
+        className="relative w-full h-[270px] sm:h-auto sm:aspect-[16/9] sm:max-h-[780px] bg-[#FFF2C8] border-b border-[#E5C682]/80 overflow-hidden touch-pan-y select-none"
         {...makeSwipeHandlers('hero', handleNextHeroSlide, handlePrevHeroSlide, {
           trackHeroDrag: true,
         })}
@@ -1347,23 +1347,30 @@ export default function HomePage() {
 
           {/* Feather-Light Text-Zone Glow (Preserves 100% Image Clarity & Colors) */}
           <div
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none hidden sm:block absolute inset-0"
             style={{
               background:
                 'radial-gradient(ellipse at 22% 50%, rgba(255, 250, 236, 0.08) 0%, rgba(255, 248, 228, 0.02) 26%, transparent 48%)',
             }}
           />
+          <div
+            className="pointer-events-none sm:hidden absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse at 25% 50%, rgba(255, 250, 236, 0.28) 0%, rgba(255, 248, 228, 0.08) 32%, transparent 56%)',
+            }}
+          />
 
           {/* Centered Editorial Content Overlay inside Open Left Golden Canvas */}
           <div
-            className="relative z-10 w-full h-full pl-[11%] sm:pl-[10%] md:pl-[9%] pr-2 flex items-center transition-transform duration-200"
+            className="relative z-10 w-full h-full pl-[10%] md:pl-[9%] pr-2 flex items-center justify-start transition-transform duration-200"
             style={{
               transform: heroSwipeOffset ? `translateX(${heroSwipeOffset}px)` : undefined,
             }}
           >
             <div
               key={`hero-copy-${activeHeroItem.id}`}
-              className="w-[57%] sm:w-[54%] md:w-[52%] lg:w-[49%] flex flex-col items-center text-center animate-hero-fade"
+              className="w-[56%] sm:w-[54%] md:w-[52%] lg:w-[49%] flex flex-col items-center text-center animate-hero-fade"
             >
               {/* Floating Couture Eyebrow Pill */}
               <div className="hidden sm:inline-flex mb-1.5 md:mb-2 items-center gap-1.5 px-3 py-0.5 md:py-1 rounded-full bg-[#FFFDF8]/88 backdrop-blur-sm border border-[#DFBC6D]/75 shadow-[0_4px_14px_rgba(148,104,28,0.12)]">
@@ -1442,21 +1449,17 @@ export default function HomePage() {
                   className="royal-btn-shine group px-2.5 sm:px-5 md:px-7 py-1 sm:py-2 md:py-3 rounded-full bg-gradient-to-b from-[#8A0269] via-[#720156] to-[#52013D] hover:from-[#9A0375] hover:to-[#450133] text-white text-[8.5px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1 md:gap-2 shadow-[0_6px_16px_rgba(114,1,86,0.3)] transition-all hover:-translate-y-0.5"
                 >
                   <ShoppingBag className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" />
-                  <span>Shop Collection</span>
+                  <span>Shop Now</span>
                   <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
 
-                <button
-                  type="button"
-                  onClick={handleHeroAddClick}
-                  className="px-2.5 sm:px-5 md:px-7 py-1 sm:py-2 md:py-3 rounded-full border border-[#B8862B]/75 hover:border-[#720156] md:border-[1.5px] bg-[#FFFDF8]/90 hover:bg-[#720156] text-[#720156] hover:text-white text-[8.5px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1 md:gap-2 backdrop-blur-xs shadow-[0_4px_14px_rgba(148,104,28,0.14)] transition-all hover:-translate-y-0.5 cursor-pointer"
+                <Link
+                  href="/contact"
+                  className="px-2.5 sm:px-5 md:px-7 py-1 sm:py-2 md:py-3 rounded-full border border-[#B8862B]/75 hover:border-[#720156] md:border-[1.5px] bg-[#FFFDF8]/90 hover:bg-[#720156] text-[#720156] hover:text-white text-[8.5px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1 md:gap-2 backdrop-blur-xs shadow-[0_4px_14px_rgba(148,104,28,0.14)] transition-all hover:-translate-y-0.5"
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4">
-                    <path d="M12 6a2 2 0 1 0-2-2" strokeLinecap="round" />
-                    <path d="M12 6v2l8 6.5a1.5 1.5 0 0 1-.9 2.7H4.9a1.5 1.5 0 0 1-.9-2.7L12 8Z" strokeLinejoin="round" />
-                  </svg>
-                  <span>Add to Bag</span>
-                </button>
+                  <Phone className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" />
+                  <span>Contact Us</span>
+                </Link>
               </div>
             </div>
           </div>
