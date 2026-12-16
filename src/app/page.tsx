@@ -1245,7 +1245,7 @@ export default function HomePage() {
       {
         id: 'curated-kids-fashion',
         title: 'Kids Fashion',
-        image: '/images/nalmara/stitching_card_kids.jpg',
+        image: '/images/nalmara/hd/inspire_kids_fashion.jpg',
         href: '/shop?category=kids-wear',
         external: false,
       },

@@ -14,7 +14,6 @@ import {
   ChevronRight,
   Minus,
   Plus,
-  Loader2,
   Ruler,
   Scissors,
   Sparkles,
@@ -337,14 +336,56 @@ export default function ProductDetailPage() {
             'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
         }}
       >
-        <div className="flex flex-col items-center gap-4 px-8 py-7 rounded-[26px] bg-white/95 border-[1.5px] border-[#E4C684] shadow-[0_18px_46px_-10px_rgba(92,4,68,0.16)]">
-          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#7B0A60] to-[#4A0238] border border-[#E7C065] flex items-center justify-center shadow-md">
-            <NalmaraEmblem className="w-7 h-7" />
+        <div className="flex flex-col items-center text-center gap-5 select-none">
+          {/* Concentric Royal Gold & Plum Orbital Emblem */}
+          <div className="relative flex items-center justify-center w-24 h-24">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full blur-xl opacity-65"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(226,191,113,0.55) 0%, rgba(114,1,86,0.12) 65%, transparent 100%)',
+              }}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full border-2 border-[#E4C684]/35 border-t-[#C89428] border-r-[#E7C065] animate-spin"
+              style={{ animationDuration: '1.6s' }}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-2 rounded-full border-[1.5px] border-[#720156]/15 border-b-[#720156] border-l-[#9A0375] animate-spin"
+              style={{ animationDuration: '1.15s', animationDirection: 'reverse' }}
+            />
+            <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-[#7B0A60] via-[#5E0449] to-[#3B012C] border-[1.5px] border-[#E7C065] flex items-center justify-center shadow-[0_10px_26px_-6px_rgba(92,4,68,0.45)]">
+              <NalmaraEmblem className="w-8 h-8" />
+            </div>
           </div>
-          <Loader2 className="w-7 h-7 text-[#C89428] animate-spin" />
-          <p className="text-sm font-serif font-semibold text-[#4A0D3F] tracking-wide">
-            Unveiling Couture Masterpiece...
-          </p>
+
+          <div className="space-y-2">
+            <div className="flex items-center justify-center gap-2 max-w-[140px] mx-auto">
+              <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#C89428]" />
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#C89428]" />
+              <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#C89428]" />
+            </div>
+            <p className="text-[10px] font-sans font-extrabold uppercase tracking-[0.26em] text-[#9A6B19]">
+              Nalmara Fashion Atelier
+            </p>
+            <p className="text-base sm:text-lg font-serif font-bold text-[#4A0D3F] tracking-wide">
+              Unveiling Couture Masterpiece
+            </p>
+            <div className="flex items-center justify-center gap-1.5 pt-1" aria-hidden="true">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C89428] animate-bounce" />
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-[#720156] animate-bounce"
+                style={{ animationDelay: '0.15s' }}
+              />
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-[#C89428] animate-bounce"
+                style={{ animationDelay: '0.3s' }}
+              />
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -596,34 +637,35 @@ export default function ProductDetailPage() {
             />
           </div>
 
-          {/* Right: Sculpted Ivory Royal Couture Details Card (6 cols) */}
-          <div className="lg:col-span-6 rounded-[28px] bg-white/95 backdrop-blur-xs border-[1.5px] border-[#E4C684] p-5 sm:p-7 lg:p-8 shadow-[0_22px_56px_-14px_rgba(92,4,68,0.14)] space-y-6">
+          {/* Right: Clean Open Editorial Couture Details Column (6 cols) */}
+          <div className="lg:col-span-6 lg:pl-2 space-y-6">
             {/* Brand, SKU & Live Stock Metadata */}
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#5B0446] via-[#7B0A60] to-[#5B0446] border border-[#E7C065] text-[#FCE8A8] text-[10px] font-bold uppercase tracking-[0.18em] shadow-xs">
-                  <LotusIcon className="w-3.5 h-3 text-[#FCE8A8]" />
+                <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#720156]">
+                  <LotusIcon className="w-3.5 h-3 text-[#C89428]" />
                   <span>{categoryName !== 'Couture' ? categoryName : brandName}</span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-3 text-[11px]">
                   {currentSku && (
-                    <span className="px-2.5 py-1 rounded-full bg-[#FAF4EA] border border-[#E6CA89]/70 text-[10.5px] text-[#7A5B3E] font-mono font-semibold">
+                    <span className="text-[#7A5B3E] font-mono font-semibold">
                       SKU: {currentSku}
                     </span>
                   )}
+                  {currentSku && <span className="text-[#D8B460]">•</span>}
                   {isOutOfStock ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10.5px] font-bold">
+                    <span className="inline-flex items-center gap-1.5 text-rose-700 font-bold">
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                       Out of Stock
                     </span>
                   ) : currentStock <= 5 ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10.5px] font-bold">
+                    <span className="inline-flex items-center gap-1.5 text-amber-800 font-bold">
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
                       Only {currentStock} Left
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10.5px] font-bold">
+                    <span className="inline-flex items-center gap-1.5 text-emerald-800 font-bold">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       In Stock • Ready to Ship
                     </span>
@@ -643,13 +685,13 @@ export default function ProductDetailPage() {
 
               {/* Ratings & Interactive Scroll to Reviews */}
               {product.rating > 0 && (
-                <div className="flex flex-wrap items-center gap-3 text-xs pt-0.5">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs pt-0.5">
                   <a
                     href="#patron-reviews"
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#720156] to-[#5B0E3D] border border-[#E7C065] text-[#FCE8A8] font-extrabold shadow-xs hover:brightness-110 transition-all"
+                    className="inline-flex items-center gap-1 text-[#720156] font-extrabold hover:opacity-85 transition-opacity"
                   >
                     <span>{Number(product.rating).toFixed(1)}</span>
-                    <Star className="w-3 h-3 fill-[#FCE8A8] text-[#FCE8A8]" />
+                    <Star className="w-3.5 h-3.5 fill-[#C89428] text-[#C89428]" />
                   </a>
                   {product.reviewCount > 0 && (
                     <>
@@ -666,8 +708,8 @@ export default function ProductDetailPage() {
               )}
             </div>
 
-            {/* Sculpted Champagne-Gold Pricing Plaque */}
-            <div className="atelier-card-sheen relative p-4 sm:p-5 rounded-[20px] bg-gradient-to-br from-[#FFFDF9] via-[#FDF5E7] to-[#F9EBD2] border-[1.5px] border-[#E2BF71] shadow-[0_12px_28px_-8px_rgba(128,88,32,0.16)] space-y-1.5">
+            {/* Clean Open Pricing Section */}
+            <div className="pt-4 border-t border-[#E5C682]/50 space-y-1.5">
               <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
                 <span className="text-3xl sm:text-[38px] font-serif font-extrabold text-[#4A0D3F] leading-none">
                   {formatCurrency(currentPrice)}
@@ -677,16 +719,16 @@ export default function ProductDetailPage() {
                     <span className="text-base sm:text-lg text-[#8C7A65] line-through font-medium">
                       {formatCurrency(comparePrice)}
                     </span>
-                    <span className="bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] border border-[#E7C065] text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#720156]">
                       {discountPercent}% OFF
                     </span>
-                    <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                      Save {formatCurrency(comparePrice - currentPrice)}
+                    <span className="text-xs font-bold text-emerald-700">
+                      • Save {formatCurrency(comparePrice - currentPrice)}
                     </span>
                   </>
                 )}
               </div>
-              <p className="text-[11px] text-[#5D4153] font-semibold">
+              <p className="text-[11.5px] text-[#5D4153] font-semibold">
                 Inclusive of all taxes • Free Delivery on Orders Above ₹2,999
               </p>
             </div>
@@ -726,10 +768,10 @@ export default function ProductDetailPage() {
                         key={opt.name}
                         type="button"
                         onClick={() => handleSelectColor(opt.name)}
-                        className={`group relative flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-bold border transition-all cursor-pointer ${
+                        className={`group relative flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-[#E7C065] bg-gradient-to-r from-[#720156] to-[#4A0238] text-[#FCE8A8] shadow-[0_8px_18px_rgba(114,1,86,0.24)] ring-2 ring-[#E7C065]/45 scale-[1.02]'
-                            : 'border-[#E5C682]/75 bg-[#FFFDF9] text-[#2B1726] hover:border-[#720156]/70'
+                            ? 'border-[#E7C065] bg-gradient-to-r from-[#720156] to-[#4A0238] text-[#FCE8A8] shadow-[0_6px_16px_rgba(114,1,86,0.22)]'
+                            : 'border-[#E5C682]/80 bg-transparent text-[#2B1726] hover:border-[#720156]'
                         } ${isOutOfStock ? 'opacity-60' : ''}`}
                       >
                         <span
@@ -765,9 +807,9 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={() => setIsSizeChartOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF0F6] hover:bg-[#720156] border border-[#E5C682]/75 text-[#5B0847] hover:text-[#FFF8E8] text-[11px] font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-[#5B0847] hover:text-[#720156] text-[11px] font-bold underline decoration-[#E5C682] underline-offset-4 transition-colors cursor-pointer"
                   >
-                    <Ruler className="w-3.5 h-3.5" /> Size Guide
+                    <Ruler className="w-3.5 h-3.5 text-[#C89428]" /> Size Guide
                   </button>
                 </div>
 
@@ -782,10 +824,10 @@ export default function ProductDetailPage() {
                         key={opt.size}
                         type="button"
                         onClick={() => setSelectedSize(opt.size)}
-                        className={`min-w-[50px] px-4 py-2.5 rounded-2xl text-xs font-extrabold border transition-all cursor-pointer ${
+                        className={`min-w-[48px] px-4 py-2 rounded-full text-xs font-extrabold border transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-[#E7C065] bg-gradient-to-r from-[#720156] to-[#4A0238] text-[#FCE8A8] shadow-[0_8px_18px_rgba(114,1,86,0.24)] ring-2 ring-[#E7C065]/40 scale-[1.03]'
-                            : 'border-[#E5C682]/75 text-[#2B1726] hover:border-[#720156] bg-[#FFFDF9]'
+                            ? 'border-[#E7C065] bg-gradient-to-r from-[#720156] to-[#4A0238] text-[#FCE8A8] shadow-[0_6px_16px_rgba(114,1,86,0.22)]'
+                            : 'border-[#E5C682]/80 text-[#2B1726] hover:border-[#720156] bg-transparent'
                         } ${isOutOfStock ? 'opacity-50 line-through' : ''}`}
                       >
                         {opt.size}
@@ -796,20 +838,20 @@ export default function ProductDetailPage() {
               </div>
             )}
 
-            {/* 5. BESPOKE ATELIER TAILORING SUITE */}
+            {/* 5. BESPOKE ATELIER TAILORING SUITE (OPEN LAYOUT) */}
             {Boolean(product.hasBespokeTailoring) && (
-              <div className="rounded-[22px] border-[1.5px] border-[#E2BF71] bg-gradient-to-b from-[#FFFDF9] to-[#FAF1E2] overflow-hidden shadow-sm">
-                <div className="px-5 py-3 bg-gradient-to-r from-[#4A0238] via-[#720156] to-[#4A0238] border-b border-[#E7C065]/65 flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#FCE8A8]">
-                    <Scissors className="w-4 h-4 text-[#FCE8A8]" />
+              <div className="pt-5 border-t border-[#E5C682]/45 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#4A0D3F]">
+                    <Scissors className="w-4 h-4 text-[#C89428]" />
                     <span>Bespoke Atelier Tailoring</span>
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#FFF8E8]/85">
+                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#9A6B19]">
                     Custom Fit
                   </span>
                 </div>
 
-                <div className="p-5 space-y-4">
+                <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
                       <label className="block text-[#5B4E66] font-bold mb-1">
@@ -818,7 +860,7 @@ export default function ProductDetailPage() {
                       <select
                         value={selectedHeight}
                         onChange={(e) => setSelectedHeight(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-[#E2BF71]/70 bg-[#FFFFFF] text-[#4A0D3F] font-semibold focus:ring-1 focus:ring-[#720156] focus:outline-none"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E2BF71]/70 bg-white/75 text-[#4A0D3F] font-semibold focus:ring-1 focus:ring-[#720156] focus:outline-none"
                       >
                         {["4'10\"", "4'11\"", "5'0\"", "5'1\"", "5'2\"", "5'3\"", "5'4\"", "5'5\"", "5'6\"", "5'7\"", "5'8\"+"].map((h) => (
                           <option key={h} value={h}>
@@ -835,7 +877,7 @@ export default function ProductDetailPage() {
                       <select
                         value={selectedNeckDesign}
                         onChange={(e) => setSelectedNeckDesign(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-[#E2BF71]/70 bg-[#FFFFFF] text-[#4A0D3F] font-semibold focus:ring-1 focus:ring-[#720156] focus:outline-none"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E2BF71]/70 bg-white/75 text-[#4A0D3F] font-semibold focus:ring-1 focus:ring-[#720156] focus:outline-none"
                       >
                         <option value="Standard (As shown)">Standard (As shown)</option>
                         <option value="Sweet Heart">Sweet Heart</option>
@@ -853,7 +895,7 @@ export default function ProductDetailPage() {
                       <select
                         value={selectedSleeves}
                         onChange={(e) => setSelectedSleeves(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-[#E2BF71]/70 bg-[#FFFFFF] text-[#4A0D3F] font-semibold focus:ring-1 focus:ring-[#720156] focus:outline-none"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E2BF71]/70 bg-white/75 text-[#4A0D3F] font-semibold focus:ring-1 focus:ring-[#720156] focus:outline-none"
                       >
                         <option value="Standard (As shown)">Standard (As shown)</option>
                         <option value="Sleeveless">Sleeveless</option>
@@ -866,12 +908,12 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Custom Tailoring Add-ons */}
-                  <div className="pt-2 border-t border-[#E2BF71]/40 space-y-2">
+                  <div className="pt-1 space-y-2">
                     <span className="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#9A6B19]">
                       Optional Tailoring Add-ons:
                     </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                      <label className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2BF71]/60 bg-[#FFFFFF] cursor-pointer hover:border-[#720156] transition-colors font-semibold text-[#2B1726]">
+                    <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+                      <label className="flex items-center gap-2 py-1 cursor-pointer hover:text-[#720156] transition-colors font-semibold text-[#2B1726]">
                         <input
                           type="checkbox"
                           checked={addOnCanCan}
@@ -881,7 +923,7 @@ export default function ProductDetailPage() {
                         <span>Can Can (+₹650)</span>
                       </label>
 
-                      <label className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2BF71]/60 bg-[#FFFFFF] cursor-pointer hover:border-[#720156] transition-colors font-semibold text-[#2B1726]">
+                      <label className="flex items-center gap-2 py-1 cursor-pointer hover:text-[#720156] transition-colors font-semibold text-[#2B1726]">
                         <input
                           type="checkbox"
                           checked={addOnFeedingZip}
@@ -891,7 +933,7 @@ export default function ProductDetailPage() {
                         <span>Feeding Zip (+₹250)</span>
                       </label>
 
-                      <label className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2BF71]/60 bg-[#FFFFFF] cursor-pointer hover:border-[#720156] transition-colors font-semibold text-[#2B1726]">
+                      <label className="flex items-center gap-2 py-1 cursor-pointer hover:text-[#720156] transition-colors font-semibold text-[#2B1726]">
                         <input
                           type="checkbox"
                           checked={addOnBlousePad}
@@ -913,17 +955,17 @@ export default function ProductDetailPage() {
                       placeholder="e.g. Bust 35, Waist 29, please add extra margin..."
                       value={customNotes}
                       onChange={(e) => setCustomNotes(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl text-xs border border-[#E2BF71]/70 bg-[#FFFFFF] text-[#4A0D3F] focus:ring-1 focus:ring-[#720156] focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl text-xs border border-[#E2BF71]/70 bg-white/75 text-[#4A0D3F] focus:ring-1 focus:ring-[#720156] focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
             )}
 
-            {/* 6. PINCODE DELIVERY ESTIMATOR */}
-            <div className="p-4 rounded-[20px] border-[1.5px] border-[#E2BF71] bg-[#FFFDF9] space-y-2 shadow-[0_8px_22px_-8px_rgba(128,88,32,0.12)]">
+            {/* 6. PINCODE DELIVERY ESTIMATOR (OPEN LAYOUT) */}
+            <div className="pt-5 border-t border-[#E5C682]/45 space-y-2.5">
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#4A0D3F] flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-[#C8942D]" /> Check Estimated Delivery Date:
+                <Truck className="w-4 h-4 text-[#C8942D]" /> Check Estimated Delivery Date
               </span>
               <form onSubmit={handlePincodeCheck} className="flex gap-2">
                 <input
@@ -932,12 +974,12 @@ export default function ProductDetailPage() {
                   placeholder="Enter 6-digit PIN code..."
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
-                  className="flex-1 px-3.5 py-2.5 rounded-xl text-xs border border-[#DFBE76]/85 bg-white text-[#4A0D3F] focus:outline-none focus:border-[#720156] font-mono font-bold"
+                  className="flex-1 px-3.5 py-2.5 rounded-full text-xs border border-[#DFBE76]/85 bg-white/80 text-[#4A0D3F] focus:outline-none focus:border-[#720156] font-mono font-bold"
                 />
                 <button
                   type="submit"
                   disabled={isCheckingPincode}
-                  className="royal-btn-shine px-5 py-2.5 rounded-xl bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-white text-xs font-extrabold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer"
+                  className="royal-btn-shine px-5 py-2.5 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-white text-xs font-extrabold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer"
                 >
                   {isCheckingPincode ? 'Checking...' : 'Verify'}
                 </button>
@@ -954,9 +996,9 @@ export default function ProductDetailPage() {
             </div>
 
             {/* 7. QUANTITY & ROYAL CTA BUTTONS */}
-            <div className="space-y-3 pt-1">
+            <div className="space-y-3 pt-4 border-t border-[#E5C682]/45">
               {isOutOfStock && (
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                <div className="inline-flex items-center gap-2 text-rose-700 text-xs font-semibold">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>Currently Out of Stock — Enquire on WhatsApp for restock or custom stitching</span>
                 </div>
@@ -965,11 +1007,11 @@ export default function ProductDetailPage() {
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3">
                 {/* Quantity Selector (only when in stock) */}
                 {!isOutOfStock && (
-                  <div className="flex items-center border-[1.5px] border-[#DFBE76] rounded-full bg-[#FFFDF9] p-1 shadow-xs">
+                  <div className="flex items-center border-[1.5px] border-[#DFBE76] rounded-xl bg-[#FFFDF8] p-1">
                     <button
                       type="button"
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="p-2 rounded-full hover:bg-[#FAF0F6] text-[#4A0D3F] disabled:opacity-30 cursor-pointer"
+                      className="p-2 rounded-lg hover:bg-[#FAF0F6] text-[#4A0D3F] disabled:opacity-30 cursor-pointer"
                       disabled={quantity <= 1}
                     >
                       <Minus className="w-3.5 h-3.5" />
@@ -980,7 +1022,7 @@ export default function ProductDetailPage() {
                     <button
                       type="button"
                       onClick={() => setQuantity(quantity + 1)}
-                      className="p-2 rounded-full hover:bg-[#FAF0F6] text-[#4A0D3F] cursor-pointer"
+                      className="p-2 rounded-lg hover:bg-[#FAF0F6] text-[#4A0D3F] cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -993,7 +1035,7 @@ export default function ProductDetailPage() {
                     href={whatsappEnquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="royal-btn-shine flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#15803D] via-[#1FA34F] to-[#15803D] hover:from-[#126B33] hover:to-[#188B42] border-2 border-[#A7F3D0]/70 text-white font-sans font-extrabold py-3.5 px-5 sm:px-6 rounded-full text-xs uppercase tracking-[0.15em] transition-all shadow-[0_10px_24px_rgba(21,128,61,0.32)] active:scale-95"
+                    className="royal-btn-shine flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#15803D] via-[#1FA34F] to-[#15803D] hover:from-[#126B33] hover:to-[#188B42] border-2 border-[#A7F3D0]/70 text-white font-sans font-extrabold py-3.5 px-5 sm:px-6 rounded-xl text-xs uppercase tracking-[0.15em] transition-all shadow-[0_10px_24px_rgba(21,128,61,0.32)] active:scale-95"
                   >
                     <MessageCircle className="w-4 h-4 fill-current shrink-0" /> ENQUIRY ON WHATSAPP
                   </a>
@@ -1001,9 +1043,9 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={handleAddToCart}
-                    className="royal-btn-shine flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#8A0269] via-[#720156] to-[#4A0238] border-[1.5px] border-[#E7C065] text-[#FFFDF8] font-sans font-extrabold py-3.5 px-4 sm:px-6 rounded-full text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] transition-all shadow-[0_12px_28px_rgba(114,1,86,0.32)] hover:brightness-110 active:scale-95 cursor-pointer"
+                    className="group flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 bg-[#FFFDF8] hover:bg-[#720156] border-[1.5px] border-[#720156] text-[#720156] hover:text-[#FFF8E8] font-sans font-extrabold py-3.5 px-4 sm:px-6 rounded-xl text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] transition-all duration-200 shadow-[0_6px_18px_-6px_rgba(114,1,86,0.18)] hover:shadow-[0_12px_26px_-6px_rgba(114,1,86,0.34)] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
                   >
-                    <ShoppingBag className="w-4 h-4 text-[#FCE8A8] shrink-0" /> ADD TO BAG
+                    <ShoppingBag className="w-4 h-4 text-[#720156] group-hover:text-[#FCE8A8] transition-colors shrink-0" /> ADD TO BAG
                   </button>
                 )}
 
@@ -1012,10 +1054,10 @@ export default function ProductDetailPage() {
                   type="button"
                   onClick={() => toggleWishlist(product)}
                   title={isLiked ? 'Remove from Wishlist' : 'Add to Wishlist'}
-                  className={`p-3.5 rounded-full border-[1.5px] transition-all shadow-xs cursor-pointer shrink-0 ${
+                  className={`p-3.5 rounded-xl border-[1.5px] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer shrink-0 ${
                     isLiked
                       ? 'border-[#E7C065] bg-[#720156] text-[#FCE8A8]'
-                      : 'border-[#DFBE76] text-[#4A0D3F] hover:border-[#720156] bg-[#FFFDF9]'
+                      : 'border-[#DFBE76] text-[#4A0D3F] hover:border-[#720156] bg-[#FFFDF8]'
                   }`}
                   aria-label="Wishlist"
                 >
@@ -1027,7 +1069,7 @@ export default function ProductDetailPage() {
                   type="button"
                   onClick={handleShareProduct}
                   title="Share Product"
-                  className="p-3.5 rounded-full border-[1.5px] border-[#DFBE76] text-[#4A0D3F] hover:bg-[#720156] hover:text-[#FCE8A8] hover:border-[#E7C065] bg-[#FFFDF9] transition-all shadow-xs cursor-pointer shrink-0"
+                  className="p-3.5 rounded-xl border-[1.5px] border-[#DFBE76] text-[#4A0D3F] hover:bg-[#720156] hover:text-[#FCE8A8] hover:border-[#E7C065] bg-[#FFFDF8] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer shrink-0"
                   aria-label="Share product"
                 >
                   <Share2 className="w-4 h-4" />
@@ -1040,42 +1082,38 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={handleBuyNow}
-                    className="royal-btn-shine w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#FFF6D6] via-[#EFE1BD] to-[#D8AC4E] hover:brightness-105 text-[#4A0D3F] border border-[#E7C065] font-sans font-extrabold py-4 px-4 sm:px-6 rounded-full text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] transition-all shadow-[0_12px_30px_rgba(212,175,55,0.40)] active:scale-95 cursor-pointer"
+                    className="royal-btn-shine w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#4A0D3F] via-[#5E0A4C] to-[#3B042F] hover:from-[#5C0E4D] hover:via-[#720156] hover:to-[#4A0D3F] text-[#FFF8E8] border border-[#C89428]/85 font-sans font-extrabold py-4 px-4 sm:px-6 rounded-xl text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(74,13,63,0.42)] hover:shadow-[0_16px_34px_-6px_rgba(114,1,86,0.5)] hover:-translate-y-0.5 active:scale-[0.99] cursor-pointer"
                   >
-                    <Zap className="w-4 h-4 text-[#4A0D3F] fill-current shrink-0" /> BUY IT NOW — FAST DELIVERY
+                    <Zap className="w-4 h-4 text-[#F3D584] fill-current shrink-0" /> BUY IT NOW
                   </button>
 
                   <a
                     href={whatsappEnquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full border border-[#DFBE76]/75 bg-[#FFFDF9] hover:bg-[#FAF0F6] text-[#5B0847] text-[11.5px] font-sans font-semibold tracking-wide transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 py-1.5 text-[#5B0847] hover:text-[#720156] text-[12px] font-sans font-semibold tracking-wide transition-colors"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-[#15803D]" />
-                    <span>Questions about sizing or custom blouse stitching? Chat on WhatsApp</span>
+                    <span className="underline decoration-[#E5C682] underline-offset-4">
+                      Questions about sizing or custom blouse stitching? Chat on WhatsApp
+                    </span>
                   </a>
                 </div>
               )}
             </div>
 
-            {/* 8. TRUST HIGHLIGHTS STRIP */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-2 text-center text-[10.5px] text-[#4A0D3F] font-bold">
-              <div className="p-3 rounded-2xl bg-gradient-to-b from-[#FFFDF9] to-[#FAF2E3] border border-[#E2BF71] shadow-2xs flex flex-col items-center">
-                <span className="w-9 h-9 rounded-full bg-[#FAF0F6] border border-[#E5C47B]/75 flex items-center justify-center mb-1.5 text-[#720156]">
-                  <Truck className="w-4 h-4" />
-                </span>
+            {/* 8. TRUST HIGHLIGHTS STRIP (OPEN LAYOUT) */}
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-5 border-t border-[#E5C682]/45 text-center text-[11px] text-[#4A0D3F] font-semibold">
+              <div className="flex flex-col items-center gap-1.5">
+                <Truck className="w-4 h-4 text-[#720156]" />
                 <span>1–3 Days Dispatch</span>
               </div>
-              <div className="p-3 rounded-2xl bg-gradient-to-b from-[#FFFDF9] to-[#FAF2E3] border border-[#E2BF71] shadow-2xs flex flex-col items-center">
-                <span className="w-9 h-9 rounded-full bg-[#FAF0F6] border border-[#E5C47B]/75 flex items-center justify-center mb-1.5 text-[#720156]">
-                  <RotateCcw className="w-4 h-4" />
-                </span>
+              <div className="flex flex-col items-center gap-1.5">
+                <RotateCcw className="w-4 h-4 text-[#720156]" />
                 <span>Easy Size Exchange</span>
               </div>
-              <div className="p-3 rounded-2xl bg-gradient-to-b from-[#FFFDF9] to-[#FAF2E3] border border-[#E2BF71] shadow-2xs flex flex-col items-center">
-                <span className="w-9 h-9 rounded-full bg-[#FAF0F6] border border-[#E5C47B]/75 flex items-center justify-center mb-1.5 text-[#720156]">
-                  <ShieldCheck className="w-4 h-4" />
-                </span>
+              <div className="flex flex-col items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#720156]" />
                 <span>100% Checked</span>
               </div>
             </div>
