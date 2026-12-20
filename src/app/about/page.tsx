@@ -14,6 +14,7 @@ import {
   Truck,
   Award,
   MapPin,
+  Clock,
 } from 'lucide-react';
 import { InnerPageBanner } from '@/components/layout/InnerPageBanner';
 import { NalmaraEmblem } from '@/components/ui/BrandLogo';
@@ -84,7 +85,7 @@ const SIGNATURE_ATELIER_PILLARS = [
   {
     title: 'Signature Saree Collections',
     subtitle: 'Rich Zari Borders, Soft Silks & Festive Drapes',
-    image: '/images/nalmara/hd/prod_designer_saree_hd.jpg',
+    image: '/images/nalmara/hd/signature_saree_collections_hd.jpg',
     href: '/shop',
     cta: 'Explore Sarees',
     tag: 'Ready to Wear',
@@ -236,49 +237,173 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Editorial Story Section */}
-      <section className="relative z-10 py-12 sm:py-18 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Portrait Frame with Overlapping Atelier Inset */}
-          <div className="lg:col-span-5 relative pb-6 sm:pb-10 sm:pr-6">
-            <div className="atelier-card-sheen relative aspect-[4/5] rounded-[26px] overflow-hidden border-[1.5px] border-[#E2BF71] p-2 bg-white shadow-[0_24px_56px_-12px_rgba(92,4,68,0.20)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/nalmara/hd/prod_designer_saree_hd.jpg"
-                alt="Nalmara Fashion Silk Heritage"
-                className="w-full h-full object-cover object-top rounded-[20px]"
-              />
-              <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFDF8]/92 backdrop-blur-md border border-[#E5C682] text-[#4A0D3F] text-[10.5px] font-bold uppercase tracking-[0.14em] shadow-sm">
-                <Sparkles className="w-3 h-3 text-[#C89428]" />
-                <span>Thoothukudi Couture Atelier</span>
+      {/* Editorial Story Section — Royal Heritage Showcase */}
+      <section className="relative z-10 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* Ambient royal glow backdrop */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#E7C065]/20 blur-3xl" />
+          <div className="absolute -bottom-32 -right-20 w-[480px] h-[480px] rounded-full bg-[#720156]/10 blur-3xl" />
+        </div>
+
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center lg:items-stretch">
+          {/* LEFT: Modern Bento Storefront Showcase */}
+          <div className="lg:col-span-6 relative flex flex-col gap-4">
+            {/* Main storefront card — full image, natural 4:3 ratio */}
+            <div className="group relative rounded-[28px] p-[1.5px] bg-gradient-to-br from-[#F6D782] via-[#E2BF71]/60 to-[#720156]/50 shadow-[0_30px_60px_-24px_rgba(74,2,56,0.45)]">
+              <div className="relative aspect-[4/3] rounded-[26.5px] overflow-hidden bg-[#2B0021]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/nalmara/hd/nalmara_boutique_storefront.jpg"
+                  alt="Nalmara Fashion Boutique storefront in Thoothukudi"
+                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+                />
+                {/* Glossy sheen sweep on hover */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[1200ms] ease-out"
+                />
+                {/* Glass chip */}
+                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-white/70 text-[#4A0D3F] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] shadow-sm">
+                  <span className="relative flex w-2 h-2">
+                    <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
+                    <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-500" />
+                  </span>
+                  Our Boutique • Now Open
+                </span>
+              </div>
+
+              {/* Rotating royal seal */}
+              <div className="absolute -top-5 -right-3 sm:-top-6 sm:-right-5 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#5C0444] to-[#2B0021] border-[1.5px] border-[#E7C065] shadow-[0_14px_30px_-8px_rgba(43,0,33,0.55)] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 100 100"
+                  className="absolute inset-0 w-full h-full animate-spin"
+                  style={{ animationDuration: '24s' }}
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <path id="nalmara-seal-path" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+                  </defs>
+                  <text fill="#F6D782" fontSize="8.4" fontWeight="700" letterSpacing="2.2">
+                    <textPath href="#nalmara-seal-path">NALMARA FASHION • BOUTIQUE • THOOTHUKUDI •</textPath>
+                  </text>
+                </svg>
+                <span className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-b from-[#FFF1C4] to-[#D4A03C] flex items-center justify-center shadow-inner">
+                  <Gem className="w-4 h-4 sm:w-5 sm:h-5 text-[#4A0238]" />
+                </span>
               </div>
             </div>
 
-            {/* Overlapping Secondary Couture Inset Card */}
-            <div className="hidden sm:block absolute -bottom-1 right-0 w-36 md:w-44 aspect-[4/5] rounded-[20px] p-1.5 bg-white border-[1.5px] border-[#E2BF71] shadow-[0_18px_36px_-8px_rgba(74,2,56,0.28)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/nalmara/stitching_card_blouse.jpg"
-                alt="Bespoke Aari Blouse Craft"
-                className="w-full h-full object-cover object-top rounded-[15px]"
-              />
+            {/* Bento info tiles — fill remaining height beside the story */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:flex-1 auto-rows-fr">
+              {/* Portrait tile — spans two rows */}
+              <div className="group row-span-2 relative overflow-hidden rounded-[22px] p-[1.5px] bg-gradient-to-b from-[#F6D782] via-[#E2BF71]/60 to-[#720156]/50 shadow-[0_16px_34px_-14px_rgba(74,2,56,0.5)]">
+                <div className="relative h-full min-h-[260px] rounded-[20.5px] overflow-hidden bg-[#2B0021]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/nalmara/hd/nalmara_curator_saree.jpg"
+                    alt="Nalmara Fashion team presenting a purple silk saree with gold elephant border"
+                    className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
+                  />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#2B0021]/85 via-[#2B0021]/40 to-transparent" />
+                  <div className="absolute left-3 right-3 bottom-3">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E7C065] text-[#3D0231] text-[9px] font-extrabold uppercase tracking-[0.16em]">
+                      <Sparkles className="w-2.5 h-2.5" />
+                      Hand-Picked
+                    </span>
+                    <span className="block mt-1.5 font-serif text-sm sm:text-base font-bold leading-tight text-white">
+                      Every saree personally curated
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <Link
+                href="/contact"
+                className="group relative overflow-hidden rounded-[22px] p-4 sm:p-5 bg-gradient-to-br from-[#5C0444] via-[#720156] to-[#2B0021] text-[#FCE8A8] border border-[#E7C065]/60 shadow-[0_16px_34px_-14px_rgba(74,2,56,0.5)] flex flex-col justify-between gap-3 hover:-translate-y-0.5 transition-transform"
+              >
+                <span aria-hidden="true" className="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-[#E7C065]/15 blur-2xl" />
+                <span className="relative w-9 h-9 rounded-xl bg-white/10 border border-[#E7C065]/50 flex items-center justify-center">
+                  <MapPin className="w-4 h-4 text-[#F6D782]" />
+                </span>
+                <span className="relative">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#E7C065]">Visit Us</span>
+                  <span className="block font-serif text-base sm:text-lg font-bold leading-tight text-white">Thoothukudi, Tamil Nadu</span>
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#FCE8A8]/90 group-hover:gap-2 transition-all">
+                    Get directions <ArrowRight className="w-3 h-3" />
+                  </span>
+                </span>
+              </Link>
+
+              <div className="relative overflow-hidden rounded-[22px] p-4 sm:p-5 bg-white/90 backdrop-blur-sm border border-[#E2BF71] shadow-[0_16px_34px_-16px_rgba(92,4,68,0.3)] flex flex-col justify-between gap-3">
+                <span className="w-9 h-9 rounded-xl bg-[#FAF3E6] border border-[#E2BF71] flex items-center justify-center">
+                  <Clock className="w-4 h-4 text-[#720156]" />
+                </span>
+                <span>
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#9B6D1B]">Open Daily</span>
+                  <span className="block font-serif text-base sm:text-lg font-bold leading-tight text-[#3D0231]">9:30 AM – 10 PM</span>
+                  <span className="block mt-1 text-[11px] text-[#7A5A6E]">Monday – Sunday</span>
+                </span>
+              </div>
+
+              <div className="col-span-2 relative overflow-hidden rounded-[22px] p-4 sm:p-5 bg-gradient-to-r from-[#FFF8E7] via-white to-[#FAF0F6] border border-[#E2BF71] shadow-[0_16px_34px_-16px_rgba(92,4,68,0.3)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span className="flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7B0A60] to-[#3D0231] border border-[#E7C065] flex items-center justify-center shrink-0">
+                    <MessageCircle className="w-4 h-4 text-[#FCE8A8]" />
+                  </span>
+                  <span>
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#9B6D1B]">Call / WhatsApp</span>
+                    <span className="block text-xs text-[#7A5A6E]">We reply quickly during shop hours</span>
+                  </span>
+                </span>
+                <span className="flex flex-wrap gap-2">
+                  <a
+                    href="tel:+916383163609"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E2BF71] text-[11px] sm:text-xs font-bold text-[#4A0D3F] hover:bg-[#FAF3E6] transition-colors"
+                  >
+                    <Scissors className="w-3.5 h-3.5 text-[#C89428]" />
+                    Stitching: 63831 63609
+                  </a>
+                  <a
+                    href="tel:+917871207631"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E2BF71] text-[11px] sm:text-xs font-bold text-[#4A0D3F] hover:bg-[#FAF3E6] transition-colors"
+                  >
+                    <Gem className="w-3.5 h-3.5 text-[#C89428]" />
+                    Sarees: 78712 07631
+                  </a>
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Right Editorial Narrative */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* RIGHT: Editorial Royal Narrative */}
+          <div className="lg:col-span-6 space-y-6">
             <div>
-              <span className="inline-flex items-center gap-2 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white border border-[#E2BF71] text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#720156] shadow-2xs">
-                <span className="w-1.5 h-1.5 rotate-45 bg-[#C89428]" />
-                <span>From Thoothukudi to All of Tamil Nadu</span>
-              </span>
-              <h2 className="font-serif text-[22px] sm:text-4xl lg:text-[44px] font-bold tracking-[-0.015em] text-[#4A0D3F] leading-[1.12] mt-2 sm:mt-3">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[#C89428]" />
+                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.28em] text-[#9B6D1B]">
+                  From Thoothukudi to All of Tamil Nadu
+                </span>
+                <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-[#C89428]" />
+              </div>
+              <h2 className="font-serif text-[26px] sm:text-4xl lg:text-[46px] font-bold tracking-[-0.02em] text-[#3D0231] leading-[1.1] mt-3">
                 Where South Indian Loom Tradition Meets{' '}
-                <span className="italic font-semibold text-[#5E0E4F]">Bespoke Couture</span>
+                <span className="italic font-semibold bg-gradient-to-r from-[#720156] via-[#A8781F] to-[#C8942D] bg-clip-text text-transparent">
+                  Bespoke Couture
+                </span>
               </h2>
+
+              {/* Lotus ornamental divider */}
+              <div className="flex items-center gap-2.5 mt-4" aria-hidden="true">
+                <span className="h-[1.5px] w-16 bg-gradient-to-r from-[#C89428] to-[#E7C065]/40" />
+                <svg viewBox="0 0 40 26" fill="none" className="w-7 h-5 shrink-0">
+                  <path d="M20 2C22.8 8.2 22.8 14.5 20 19.5C17.2 14.5 17.2 8.2 20 2Z" fill="#C89428" />
+                  <path d="M18.2 19C12.2 14.6 9.5 8.8 11.4 5.2C14.8 7.5 17.2 12.6 18.2 19Z" fill="#E2BF71" />
+                  <path d="M21.8 19C27.8 14.6 30.5 8.8 28.6 5.2C25.2 7.5 22.8 12.6 21.8 19Z" fill="#E2BF71" />
+                </svg>
+                <span className="h-[1.5px] w-16 bg-gradient-to-l from-[#C89428] to-[#E7C065]/40" />
+              </div>
             </div>
 
-            <p className="text-sm sm:text-base text-[#4A3243] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4A3243] leading-relaxed first-letter:font-serif first-letter:text-5xl first-letter:font-bold first-letter:text-[#720156] first-letter:float-left first-letter:mr-2 first-letter:leading-[0.85] first-letter:mt-1">
               At <strong className="text-[#4A0D3F]">NALMARA FASHION</strong> in Thoothukudi, we began with a clear belief: every woman and child deserves authentic, showroom-grade silk sarees and custom-fitted traditional wear for weddings and family celebrations without inflated showroom markups.
             </p>
 
@@ -286,38 +411,64 @@ export default function AboutPage() {
               We partner directly with heritage weaving families across Tamil Nadu for our saree collections, paired with our own in-house Master Tailoring &amp; Aari Embroidery studio so every outfit arrives ready to wear with an effortless fit.
             </p>
 
-            <blockquote className="relative overflow-hidden rounded-[22px] bg-gradient-to-r from-[#4A0238] via-[#66044E] to-[#3D0231] text-[#FCE8A8] p-6 sm:p-7 border-[1.5px] border-[#E7C065] shadow-[0_16px_38px_-8px_rgba(74,2,56,0.28)]">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-3 right-5 font-serif text-7xl text-[#E7C065]/20 leading-none select-none"
-              >
-                &ldquo;
-              </span>
-              <p className="relative z-10 font-serif italic text-base sm:text-lg leading-relaxed">
-                &ldquo;Every saree we fold and every blouse we stitch is inspected as if it were for our own family celebration. Your design, our craft.&rdquo;
-              </p>
-              <footer className="relative z-10 mt-3 text-xs font-sans font-bold uppercase tracking-[0.18em] text-[#E7C065]">
-                — Nalmara Fashion Atelier, Thoothukudi
-              </footer>
+            {/* Royal quote card */}
+            <blockquote className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#3D0231] via-[#5C0444] to-[#2B0021] text-[#FCE8A8] p-5 sm:p-7 pl-6 sm:pl-9 border border-[#E7C065]/70 shadow-[0_20px_44px_-12px_rgba(74,2,56,0.38)]">
+              <span aria-hidden="true" className="absolute left-0 top-5 bottom-5 w-[3px] rounded-r-full bg-gradient-to-b from-[#FFF1C4] via-[#D4A03C] to-[#8A5A10]" />
+              <span aria-hidden="true" className="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-[#E7C065]/10 blur-2xl" />
+              <div className="relative z-10 flex items-start gap-3.5">
+                <span className="hidden sm:flex w-10 h-10 shrink-0 rounded-full bg-gradient-to-b from-[#FFF1C4] to-[#D4A03C] items-center justify-center font-serif text-2xl font-bold text-[#4A0238] leading-none pt-2">
+                  &ldquo;
+                </span>
+                <div>
+                  <p className="font-serif italic text-base sm:text-lg leading-relaxed">
+                    Every saree we fold and every blouse we stitch is inspected as if it were for our own family celebration. Your design, our craft.
+                  </p>
+                  <footer className="mt-3 text-[10.5px] sm:text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#E7C065]">
+                    — Nalmara Fashion Atelier, Thoothukudi
+                  </footer>
+                </div>
+              </div>
             </blockquote>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            {/* Signature promise tiles */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                'Full 6.3m Sarees with Blouse Piece',
-                'Direct Weaver Prices — Zero Middlemen',
-                '15+ Bespoke Custom Stitching Services',
-                'Live WhatsApp Video Saree Selection',
-              ].map((item) => (
+                { Icon: Gem, title: 'Full 6.3m Sarees', sub: 'With matching blouse piece' },
+                { Icon: HeartHandshake, title: 'Weaver-Direct Prices', sub: 'Zero middlemen markups' },
+                { Icon: Scissors, title: '15+ Stitching Services', sub: 'Blouses, gowns & kids couture' },
+                { Icon: MessageCircle, title: 'Live WhatsApp Video', sub: 'See sarees before you buy' },
+              ].map(({ Icon, title, sub }) => (
                 <div
-                  key={item}
-                  className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-[#E2BF71] shadow-xs"
+                  key={title}
+                  className="group flex items-center gap-3 p-3.5 rounded-2xl bg-white/90 backdrop-blur-sm border border-[#E2BF71]/80 shadow-[0_8px_22px_-12px_rgba(92,4,68,0.25)] hover:-translate-y-0.5 hover:border-[#C8942D] hover:shadow-[0_16px_30px_-12px_rgba(92,4,68,0.32)] transition-all duration-300"
                 >
-                  <span className="w-6 h-6 rounded-full bg-[#FAF0F6] border border-[#E5C47B]/75 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#720156]" />
+                  <span className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-[#7B0A60] to-[#3D0231] border border-[#E7C065] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <Icon className="w-[18px] h-[18px] text-[#FCE8A8]" />
                   </span>
-                  <span className="text-xs sm:text-sm text-[#2B1726] font-semibold">{item}</span>
+                  <span className="min-w-0">
+                    <span className="block text-xs sm:text-sm font-bold text-[#2B1726]">{title}</span>
+                    <span className="block text-[10.5px] sm:text-[11px] text-[#7A5A6E]">{sub}</span>
+                  </span>
                 </div>
               ))}
+            </div>
+
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              <Link
+                href="/shop"
+                className="royal-btn-shine inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#720156] to-[#3D0231] text-[#FCE8A8] text-xs sm:text-sm font-bold uppercase tracking-[0.14em] border border-[#E7C065] shadow-[0_12px_28px_-10px_rgba(74,2,56,0.55)] hover:scale-[1.02] transition-transform"
+              >
+                <span>Explore Collections</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#4A0D3F] text-xs sm:text-sm font-bold uppercase tracking-[0.14em] border-[1.5px] border-[#E2BF71] hover:bg-[#FAF3E6] transition-colors"
+              >
+                <MapPin className="w-4 h-4 text-[#C89428]" />
+                <span>Visit Our Boutique</span>
+              </Link>
             </div>
           </div>
         </div>
