@@ -43,7 +43,7 @@ export const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
     const timer = setTimeout(async () => {
       setIsLoading(true);
       try {
-        const res = await api.get(`/products?search=${encodeURIComponent(query)}&limit=6`);
+        const res = await api.get(`/products?search=${encodeURIComponent(query.trim())}&limit=6`);
         if (res.data?.success) {
           setResults(res.data.data || []);
         }
@@ -89,7 +89,7 @@ export const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search products, brands, or collections..."
+            placeholder="Search products, collections, or SKU..."
             className="w-full py-4 text-base bg-transparent text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none"
           />
           {isLoading && <Loader2 className="w-5 h-5 text-zinc-400 animate-spin mr-2" />}
@@ -134,7 +134,7 @@ export const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                   <div className="flex items-center gap-3">
                     <div className="relative w-12 h-14 rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-800 flex-shrink-0">
                       <Image
-                        src={product.images[0]?.url || 'https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=200&q=80'}
+                        src={product.images?.[0]?.url || 'https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=200&q=80'}
                         alt={product.name}
                         fill
                         className="object-cover"
@@ -146,6 +146,7 @@ export const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                       </h4>
                       <p className="text-xs text-zinc-500 dark:text-zinc-400">
                         {product.category && typeof product.category === 'object' ? product.category.name : 'Category'}
+                        {product.sku ? ` • SKU: ${product.sku}` : ''}
                       </p>
                     </div>
                   </div>

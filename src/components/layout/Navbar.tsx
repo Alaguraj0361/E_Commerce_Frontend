@@ -23,6 +23,7 @@ import {
   STITCHING_MENU_GROUPS,
   type StitchingGroupId,
 } from '../../data/stitchingServicesData';
+import { SearchModal } from '../search/SearchModal';
 
 const STITCHING_GROUP_VISUALS: Record<
   StitchingGroupId,
@@ -53,6 +54,7 @@ export const Navbar = () => {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileSearchQuery, setMobileSearchQuery] = useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
@@ -482,13 +484,18 @@ export const Navbar = () => {
           {/* Right: Clean Minimal Action Bar (Search | Sign In | Wishlist | Cart) */}
           <div className="flex items-center gap-3.5 sm:gap-5 text-[#2A1B24]">
             {/* Search */}
-            <Link
-              href="/shop"
-              className="hidden sm:inline-flex w-9 h-9 rounded-full items-center justify-center hover:bg-[#FAF1F6] hover:text-[#720156] transition-colors"
-              aria-label="Search collections"
+            <button
+              type="button"
+              onClick={() => {
+                setIsUserMenuOpen(false);
+                setIsMobileMenuOpen(false);
+                setIsSearchOpen(true);
+              }}
+              className="hidden sm:inline-flex w-9 h-9 rounded-full items-center justify-center hover:bg-[#FAF1F6] hover:text-[#720156] transition-colors cursor-pointer"
+              aria-label="Search collections or SKU"
             >
               <Search className="w-[18px] h-[18px] stroke-[1.75]" />
-            </Link>
+            </button>
 
             {/* Sign In / Account */}
             <div className="relative" ref={userMenuRef}>
@@ -595,7 +602,7 @@ export const Navbar = () => {
                 type="search"
                 value={mobileSearchQuery}
                 onChange={(e) => setMobileSearchQuery(e.target.value)}
-                placeholder="Search sarees, blouses, lehengas, gowns..."
+                placeholder="Search sarees, blouses, or SKU..."
                 className="w-full bg-transparent text-xs text-[#1E1326] placeholder:text-[#8A7582] focus:outline-none font-sans"
                 enterKeyHint="search"
               />
@@ -813,6 +820,7 @@ export const Navbar = () => {
           </div>
         </div>
       )}
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </>
   );
 };
