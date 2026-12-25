@@ -540,6 +540,7 @@ export default function ProductDetailPage() {
     price: currentPrice,
     sku: currentSku,
     variantLabel: selectedVariantLabel || undefined,
+    isOutOfStock,
   });
 
   return (
@@ -729,7 +730,7 @@ export default function ProductDetailPage() {
                 )}
               </div>
               <p className="text-[11.5px] text-[#5D4153] font-semibold">
-                Inclusive of all taxes • Free Delivery on Orders Above ₹2,999
+                5% GST applied at checkout • Free Delivery on Orders Above ₹2,999
               </p>
             </div>
 

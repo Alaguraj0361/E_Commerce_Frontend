@@ -90,16 +90,22 @@ export function buildWhatsAppEnquiryUrl(params: {
   price: number;
   sku?: string;
   variantLabel?: string;
+  isOutOfStock?: boolean;
 }): string {
   const productUrl = buildProductShareUrl(params.slug);
+  const outOfStock = params.isOutOfStock !== false;
   const lines = [
-    'Hi Nalmara Fashion! I would like to enquire about this out-of-stock product:',
+    outOfStock
+      ? 'Hi Nalmara Fashion! I would like to enquire about this out-of-stock product:'
+      : 'Hi Nalmara Fashion! I have a question about sizing or custom stitching for this product:',
     `• Product: ${params.name}`,
     params.sku ? `• SKU: ${params.sku}` : '',
     params.variantLabel ? `• Selected Option: ${params.variantLabel}` : '',
     `• Price: ${formatCurrency(params.price)}`,
     `• Link: ${productUrl}`,
-    'Please let me know about restock availability or custom order options.',
+    outOfStock
+      ? 'Please let me know about restock availability or custom order options.'
+      : 'Please help me with sizing, fabric details, or custom tailoring options.',
   ].filter(Boolean);
 
   return `https://wa.me/${NALMARA_WHATSAPP_NUMBER}?text=${encodeURIComponent(

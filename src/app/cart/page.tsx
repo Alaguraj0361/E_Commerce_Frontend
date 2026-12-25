@@ -155,14 +155,16 @@ export default function CartPage() {
 
                       {item.attributes && Object.keys(item.attributes).length > 0 && (
                         <div className="flex flex-wrap gap-2 pt-2 text-xs">
-                          {Object.entries(item.attributes).map(([key, value]) => (
-                            <span
-                              key={key}
-                              className="px-2.5 py-0.5 rounded-full bg-[#FAF3E6] border border-[#E2BF71] text-[#720156] capitalize font-semibold"
-                            >
-                              {key}: {Array.isArray(value) ? value.join(', ') : String(value)}
-                            </span>
-                          ))}
+                          {Object.entries(item.attributes)
+                            .filter(([key]) => key.toLowerCase() !== 'colorhex' && key !== '_id')
+                            .map(([key, value]) => (
+                              <span
+                                key={key}
+                                className="px-2.5 py-0.5 rounded-full bg-[#FAF3E6] border border-[#E2BF71] text-[#720156] capitalize font-semibold"
+                              >
+                                {key}: {Array.isArray(value) ? value.join(', ') : String(value)}
+                              </span>
+                            ))}
                         </div>
                       )}
                     </div>
@@ -279,7 +281,7 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex justify-between text-[#4A3243]">
-                  <span>GST (Included)</span>
+                  <span>GST (5%)</span>
                   <span className="font-semibold text-[#2B1726]">
                     {formatCurrency(tax)}
                   </span>
