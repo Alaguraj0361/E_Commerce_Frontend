@@ -5,7 +5,7 @@ const ENV_API_URL = process.env.NEXT_PUBLIC_API_URL;
 const API_BASE_URL =
   typeof window !== 'undefined'
     ? '/api/proxy'
-    : ENV_API_URL || 'https://e-commerce-backend-4c4d.onrender.com/api';
+    : ENV_API_URL || 'https://api.nalmarafashion.com/api';
 
 export const api = axios.create({
   baseURL: API_BASE_URL,

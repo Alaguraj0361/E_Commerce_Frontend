@@ -35,7 +35,7 @@ export function getGuestId(): string {
 
 const BACKEND_ORIGIN =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') ||
-  'https://e-commerce-backend-4c4d.onrender.com';
+  'https://api.nalmarafashion.com';
 
 export function resolveMediaUrl(rawUrl?: string, fallback: string = '/images/nalmara/hd/cat_sarees_hd.jpg'): string {
   if (!rawUrl || typeof rawUrl !== 'string') return fallback;
@@ -80,7 +80,7 @@ export function buildProductShareUrl(slug: string): string {
     return `${window.location.origin}/product/${slug}`;
   }
   const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://nalmarafashion.vercel.app';
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://nalmarafashion.com';
   return `${siteUrl.replace(/\/$/, '')}/product/${slug}`;
 }
 

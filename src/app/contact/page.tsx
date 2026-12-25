@@ -37,7 +37,7 @@ export default function ContactPage() {
 
     try {
       const apiUrl =
-        process.env.NEXT_PUBLIC_API_URL || 'https://e-commerce-backend-4c4d.onrender.com/api';
+        process.env.NEXT_PUBLIC_API_URL || 'https://api.nalmarafashion.com/api';
       const res = await fetch(`${apiUrl}/contact/enquiry`, {
         method: 'POST',
         headers: {

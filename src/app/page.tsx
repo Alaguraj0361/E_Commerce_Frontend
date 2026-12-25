@@ -37,7 +37,7 @@ import { toast } from 'sonner';
 // ============================================================================
 const BACKEND_ORIGIN =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') ||
-  'https://e-commerce-backend-4c4d.onrender.com';
+  'https://api.nalmarafashion.com';
 
 function resolveMediaUrl(rawUrl?: string): string {
   if (!rawUrl || typeof rawUrl !== 'string') return '';

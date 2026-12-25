@@ -82,7 +82,7 @@ export default function IndividualStitchingServicePage() {
         setIsGalleryLoading(true);
         const apiUrl =
           process.env.NEXT_PUBLIC_API_URL ||
-          'https://e-commerce-backend-4c4d.onrender.com/api';
+          'https://api.nalmarafashion.com/api';
         const res = await fetch(
           `${apiUrl}/stitching/gallery?serviceSlug=${encodeURIComponent(serviceConfig.slug)}`
         );
@@ -221,7 +221,7 @@ export default function IndividualStitchingServicePage() {
     try {
       const apiUrl =
         process.env.NEXT_PUBLIC_API_URL ||
-        'https://e-commerce-backend-4c4d.onrender.com/api';
+        'https://api.nalmarafashion.com/api';
 
       const res = await fetch(`${apiUrl}/stitching/book`, {
         method: 'POST',

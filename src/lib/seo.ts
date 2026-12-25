@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://nalmarafashion.vercel.app'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://nalmarafashion.com'
 ).replace(/\/$/, '');
 
 export const BACKEND_API_URL = (
-  process.env.NEXT_PUBLIC_API_URL || 'https://e-commerce-backend-4c4d.onrender.com/api'
+  process.env.NEXT_PUBLIC_API_URL || 'https://api.nalmarafashion.com/api'
 ).replace(/\/$/, '');
 
 export const BUSINESS_INFO = {

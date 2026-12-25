@@ -4,7 +4,7 @@ const LOCAL_BACKEND = 'http://localhost:5000/api';
 const CLOUD_BACKEND =
   process.env.NEXT_PUBLIC_API_URL && !process.env.NEXT_PUBLIC_API_URL.includes('localhost:5000')
     ? process.env.NEXT_PUBLIC_API_URL
-    : 'https://e-commerce-backend-4c4d.onrender.com/api';
+    : 'https://api.nalmarafashion.com/api';
 
 async function handleProxy(
   req: NextRequest,
@@ -63,7 +63,7 @@ async function handleProxy(
     // Local port 5000 is not running; proceed to live Cloud Backend
   }
 
-  // 2. Forward to Live Cloud Backend (https://e-commerce-backend-4c4d.onrender.com/api)
+  // 2. Forward to Live Cloud Backend (https://api.nalmarafashion.com/api)
   try {
     const cloudUrl = `${CLOUD_BACKEND}/${subPath}${search}`;
     const res = await fetch(cloudUrl, {

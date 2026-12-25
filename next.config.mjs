@@ -5,7 +5,7 @@ const storefrontCsp = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https: http://localhost:5000 http://127.0.0.1:5000",
-  "connect-src 'self' https://e-commerce-backend-4c4d.onrender.com https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com http://localhost:5000 http://127.0.0.1:5000 ws: wss:",
+  "connect-src 'self' https://api.nalmarafashion.com https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com http://localhost:5000 http://127.0.0.1:5000 ws: wss:",
   "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://maps.google.com https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",

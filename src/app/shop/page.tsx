@@ -22,7 +22,7 @@ import { InnerPageBanner } from '../../components/layout/InnerPageBanner';
 
 const BACKEND_ORIGIN =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') ||
-  'https://e-commerce-backend-4c4d.onrender.com';
+  'https://api.nalmarafashion.com';
 
 function resolveCategoryImageUrl(rawUrl?: string): string {
   if (!rawUrl || typeof rawUrl !== 'string') return '';
