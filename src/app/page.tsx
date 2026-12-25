@@ -879,23 +879,6 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, [categories.length, igPosts.length]);
 
-  const handleStitchingMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const el = stitchingSectionRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    el.style.setProperty('--mx', nx.toFixed(3));
-    el.style.setProperty('--my', ny.toFixed(3));
-  };
-
-  const handleStitchingMouseLeave = () => {
-    const el = stitchingSectionRef.current;
-    if (!el) return;
-    el.style.setProperty('--mx', '0');
-    el.style.setProperty('--my', '0');
-  };
-
   const handleStitchingTrackScroll = () => {
     const container = stitchingTrackRef.current;
     if (!container) return;
@@ -1727,8 +1710,6 @@ export default function HomePage() {
       {/* ================================================================= */}
       <section
         ref={stitchingSectionRef}
-        onMouseMove={handleStitchingMouseMove}
-        onMouseLeave={handleStitchingMouseLeave}
         className={`relative w-full pt-6 pb-8 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16 overflow-hidden border-y border-[#E9D5AC] ${
           isStitchingInView ? 'atelier-in-view' : ''
         }`}
@@ -1765,18 +1746,18 @@ export default function HomePage() {
           <span className="absolute top-6 left-28 w-3.5 h-3.5 rounded-full bg-[#FAE4AF] blur-[2px]" />
         </div>
 
-        {/* Top-Left: Draped Purple & Gold Silk Brocade Mannequin */}
+        {/* Top-Left: Royal Purple Embroidered Gown Boutique Mannequin */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden lg:block absolute -top-3 -left-2 xl:left-0 z-[2] w-40 lg:w-48 xl:w-56 2xl:w-64 atelier-parallax-tl"
+          className="pointer-events-none select-none hidden lg:block absolute -top-2 -left-2 xl:left-0 z-[2] w-36 lg:w-44 xl:w-52 2xl:w-56"
         >
           <div className="atelier-reveal" style={{ transitionDelay: '80ms' }}>
-            <div className="relative animate-atelier-mannequin">
+            <div className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/nalmara/atelier_mannequin.png"
+                src="/images/nalmara/hd/style_mannequin_transparent_hd.png"
                 alt=""
-                className="w-full h-auto object-contain drop-shadow-[0_14px_24px_rgba(78,12,56,0.22)]"
+                className="w-full h-auto object-contain drop-shadow-[0_14px_24px_rgba(78,12,56,0.24)]"
               />
             </div>
           </div>
@@ -1785,7 +1766,7 @@ export default function HomePage() {
         {/* Top-Right: Royal Purple Silk Drape with Cream Blossoms & Gold Ribbons */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute top-0 right-0 z-[2] w-48 sm:w-60 lg:w-72 xl:w-[340px] 2xl:w-[390px] atelier-parallax-tr"
+          className="pointer-events-none select-none hidden md:block absolute top-0 right-0 z-[2] w-48 sm:w-60 lg:w-72 xl:w-[340px] 2xl:w-[390px]"
         >
           <div className="atelier-reveal" style={{ transitionDelay: '120ms' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1800,7 +1781,7 @@ export default function HomePage() {
         {/* Bottom-Left: Purple & White Floral Bouquet with Gold Swirls */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute bottom-0 left-0 z-[2] w-36 sm:w-44 lg:w-56 xl:w-64 2xl:w-72 atelier-parallax-bl"
+          className="pointer-events-none select-none hidden md:block absolute bottom-0 left-0 z-[2] w-36 sm:w-44 lg:w-56 xl:w-64 2xl:w-72"
         >
           <div className="atelier-reveal" style={{ transitionDelay: '180ms' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1815,7 +1796,7 @@ export default function HomePage() {
         {/* Bottom-Right: Royal Purple Blossom Cluster with Gold Swirls */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute bottom-0 right-0 z-[2] w-36 sm:w-44 lg:w-52 xl:w-60 2xl:w-[272px] atelier-parallax-br"
+          className="pointer-events-none select-none hidden md:block absolute bottom-0 right-0 z-[2] w-36 sm:w-44 lg:w-52 xl:w-60 2xl:w-[272px]"
         >
           <div className="atelier-reveal" style={{ transitionDelay: '220ms' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
