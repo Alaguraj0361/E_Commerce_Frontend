@@ -365,6 +365,9 @@ export function RoyalAuthLayout({
 interface AuthFieldProps {
   icon: React.ReactNode;
   label: string;
+  id?: string;
+  name?: string;
+  autoComplete?: string;
   required?: boolean;
   optionalTag?: string;
   type?: string;
@@ -377,6 +380,9 @@ interface AuthFieldProps {
 export function AuthField({
   icon,
   label,
+  id,
+  name,
+  autoComplete,
   required,
   optionalTag,
   type = 'text',
@@ -385,9 +391,24 @@ export function AuthField({
   placeholder,
   minLength,
 }: AuthFieldProps) {
+  const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  const fieldId = id || `auth-${slug}`;
+  const fieldName = name || slug;
+  const inferredAutoComplete =
+    autoComplete ||
+    (type === 'email'
+      ? 'email'
+      : type === 'tel'
+        ? 'tel'
+        : slug.includes('first')
+          ? 'given-name'
+          : slug.includes('last')
+            ? 'family-name'
+            : undefined);
+
   return (
     <div className="space-y-1.5">
-      <label className="block text-[11.5px] font-bold text-[#4A0D3F] pl-1">
+      <label htmlFor={fieldId} className="block text-[11.5px] font-bold text-[#4A0D3F] pl-1">
         {label}
         {required && <span className="text-rose-600 ml-0.5">*</span>}
         {optionalTag && (
@@ -400,6 +421,9 @@ export function AuthField({
           {icon}
         </span>
         <input
+          id={fieldId}
+          name={fieldName}
+          autoComplete={inferredAutoComplete}
           type={type}
           required={required}
           minLength={minLength}
@@ -415,6 +439,9 @@ export function AuthField({
 
 interface AuthPasswordFieldProps {
   label: string;
+  id?: string;
+  name?: string;
+  autoComplete?: string;
   required?: boolean;
   value: string;
   onChange: (val: string) => void;
@@ -425,6 +452,9 @@ interface AuthPasswordFieldProps {
 
 export function AuthPasswordField({
   label,
+  id,
+  name,
+  autoComplete,
   required = true,
   value,
   onChange,
@@ -433,11 +463,17 @@ export function AuthPasswordField({
   rightLabelSlot,
 }: AuthPasswordFieldProps) {
   const [visible, setVisible] = useState(false);
+  const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  const fieldId = id || `auth-${slug}`;
+  const fieldName = name || slug;
+  const inferredAutoComplete =
+    autoComplete ||
+    (slug.includes('new') || slug.includes('confirm') ? 'new-password' : 'current-password');
 
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2 px-1">
-        <label className="text-[11.5px] font-bold text-[#4A0D3F]">
+        <label htmlFor={fieldId} className="text-[11.5px] font-bold text-[#4A0D3F]">
           {label}
           {required && <span className="text-rose-600 ml-0.5">*</span>}
         </label>
@@ -449,6 +485,9 @@ export function AuthPasswordField({
           <Lock className="w-3.5 h-3.5" />
         </span>
         <input
+          id={fieldId}
+          name={fieldName}
+          autoComplete={inferredAutoComplete}
           type={visible ? 'text' : 'password'}
           required={required}
           minLength={minLength}

@@ -397,11 +397,17 @@ export default function CheckoutPage() {
 
               <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="sm:col-span-2">
-                  <label className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5">
+                  <label
+                    htmlFor="checkout-full-name"
+                    className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5"
+                  >
                     Full Name
                   </label>
                   <input
+                    id="checkout-full-name"
+                    name="fullName"
                     type="text"
+                    autoComplete="name"
                     required
                     placeholder="Enter recipient full name"
                     value={shippingAddress.fullName}
@@ -413,7 +419,10 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5">
+                  <label
+                    htmlFor="checkout-phone"
+                    className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5"
+                  >
                     Mobile Number (+91)
                   </label>
                   <div className="relative">
@@ -421,7 +430,10 @@ export default function CheckoutPage() {
                       +91
                     </span>
                     <input
+                      id="checkout-phone"
+                      name="phone"
                       type="tel"
+                      autoComplete="tel-national"
                       required
                       placeholder="10-digit mobile number"
                       value={shippingAddress.phone.replace(/^\+91\s*/, '')}
@@ -437,11 +449,17 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5">
+                  <label
+                    htmlFor="checkout-country"
+                    className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5"
+                  >
                     Country
                   </label>
                   <input
+                    id="checkout-country"
+                    name="country"
                     type="text"
+                    autoComplete="country-name"
                     required
                     readOnly
                     value="India"
@@ -450,11 +468,17 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5">
+                  <label
+                    htmlFor="checkout-address-1"
+                    className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5"
+                  >
                     Street Address
                   </label>
                   <input
+                    id="checkout-address-1"
+                    name="addressLine1"
                     type="text"
+                    autoComplete="address-line1"
                     required
                     placeholder="House / Flat No., Street Name, Area"
                     value={shippingAddress.addressLine1}
@@ -464,7 +488,11 @@ export default function CheckoutPage() {
                     className="w-full bg-[#FFFDF8] border border-[#DFBE76]/80 rounded-xl p-3 text-sm text-[#2B1726] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35 mb-2"
                   />
                   <input
+                    id="checkout-address-2"
+                    name="addressLine2"
+                    aria-label="Apartment, suite, or landmark (optional)"
                     type="text"
+                    autoComplete="address-line2"
                     placeholder="Apartment, suite, landmark (optional)"
                     value={shippingAddress.addressLine2}
                     onChange={(e) =>
@@ -475,11 +503,17 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5">
+                  <label
+                    htmlFor="checkout-city"
+                    className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5"
+                  >
                     City / Town
                   </label>
                   <input
+                    id="checkout-city"
+                    name="city"
                     type="text"
+                    autoComplete="address-level2"
                     required
                     placeholder="e.g. Thoothukudi, Chennai, Madurai"
                     value={shippingAddress.city}
@@ -491,10 +525,16 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5">
+                  <label
+                    htmlFor="checkout-state"
+                    className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5"
+                  >
                     State / Union Territory
                   </label>
                   <select
+                    id="checkout-state"
+                    name="state"
+                    autoComplete="address-level1"
                     required
                     value={shippingAddress.state}
                     onChange={(e) =>
@@ -512,11 +552,17 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5">
+                  <label
+                    htmlFor="checkout-postal-code"
+                    className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5"
+                  >
                     PIN Code (6 digits)
                   </label>
                   <input
+                    id="checkout-postal-code"
+                    name="postalCode"
                     type="text"
+                    autoComplete="postal-code"
                     required
                     maxLength={6}
                     pattern="[0-9]{6}"
@@ -533,11 +579,17 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5">
+                  <label
+                    htmlFor="checkout-email"
+                    className="block font-bold uppercase tracking-wider text-[#6B4A60] mb-1.5"
+                  >
                     Email Address <span className="normal-case font-normal text-[#8E7785]">(Optional — for updates)</span>
                   </label>
                   <input
+                    id="checkout-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
                     placeholder="Enter email for order confirmation"
                     value={guestEmail}
                     onChange={(e) => setGuestEmail(e.target.value)}

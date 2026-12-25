@@ -77,11 +77,11 @@ function FooterLinkItem({ href, label }: { href: string; label: string }) {
 
 const SHOP_LINKS = [
   { name: 'All Collections', href: '/shop' },
-  { name: "Children's Wear", href: '/shop?category=childrens-wear' },
-  { name: 'Long Top', href: '/shop?category=long-top' },
-  { name: 'Maxi', href: '/shop?category=maxi' },
-  { name: 'Saree', href: '/shop?category=saree' },
-  { name: 'Sudidar', href: '/shop?category=sudidar' },
+  { name: 'Kids Wear', href: '/shop?category=kids-wear' },
+  { name: 'Sarees', href: '/shop?category=sarees' },
+  { name: 'New Arrivals', href: '/shop?sort=newest' },
+  { name: 'Best Sellers', href: '/shop?sort=best-seller' },
+  { name: 'Bespoke Stitching', href: '/stitching-services' },
 ];
 
 const CUSTOMER_CARE_LINKS = [
