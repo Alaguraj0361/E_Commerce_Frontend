@@ -74,8 +74,8 @@ function getCategoryHeroDetails(slug: string, categories: Category[]) {
   if (key.includes('kid') || key.includes('pattu') || key.includes('frock')) {
     return {
       badge: 'KIDS TRADITIONAL & PARTY WEAR',
-      line1: matchedCat ? matchedCat.name.toUpperCase() : 'KIDSWEAR &',
-      line2: 'Pattu Pavadai Edit',
+      line1: matchedCat ? matchedCat.name.toUpperCase() : 'KIDS WEAR',
+      line2: '',
       description:
         matchedCat?.description ||
         'Authentic South Indian Pattu Pavadai Sattai, festive silk frocks, and birthday party gowns crafted with ultra-soft breathable cotton lining for kids.',
