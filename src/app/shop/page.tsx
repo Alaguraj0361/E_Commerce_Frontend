@@ -425,9 +425,9 @@ function ShopContent() {
         </div>
 
         {/* Layout: Sidebar + Product Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 pt-7">
-          {/* Desktop Filters Sidebar */}
-          <aside className="hidden lg:block space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 lg:items-start gap-8 pt-7">
+          {/* Desktop Filters Sidebar — Sticky until end of right-side products */}
+          <aside className="hidden lg:block lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto no-scrollbar space-y-6">
             <div className="atelier-card-sheen bg-white rounded-[22px] border-[1.5px] border-[#E2BF71] p-5 space-y-5 shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)]">
               <div className="flex items-center justify-between pb-3 border-b border-[#E6C574]/50">
                 <h3 className="font-serif font-bold text-base text-[#4A0D3F] flex items-center gap-2">
