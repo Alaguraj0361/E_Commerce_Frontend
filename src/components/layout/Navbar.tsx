@@ -203,22 +203,28 @@ export const Navbar = () => {
               <Menu className="w-5 h-5" />
             </button>
 
-            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#D6B676]/80 bg-[#4D013A] shrink-0 transition-transform duration-300 group-hover:scale-105">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/nalmara-logo.jpg"
-                  alt="NALMARA FASHION"
-                  className="w-full h-full object-cover scale-[1.34]"
-                />
+            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full p-[2px] bg-gradient-to-br from-[#FFF1B8] via-[#DDA63A] to-[#9E6B12] shadow-[0_4px_12px_rgba(114,1,86,0.2)] shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <div className="w-full h-full rounded-full overflow-hidden bg-[#2A0021]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/nalmara-logo.jpg"
+                    alt="NALMARA FASHION"
+                    className="w-full h-full object-cover scale-[1.35] rounded-full"
+                  />
+                </div>
               </div>
-              <div className="flex flex-col leading-none">
-                <span className="font-serif text-lg sm:text-[22px] font-bold tracking-[0.08em] text-[#720156] uppercase">
+              <div className="flex flex-col items-center leading-none">
+                <span className="font-serif text-lg sm:text-[23px] font-semibold tracking-[0.12em] text-[#720156] uppercase leading-none">
                   NALMARA
                 </span>
-                <span className="text-[8.5px] sm:text-[9px] font-sans font-semibold tracking-[0.28em] text-[#A28142] uppercase mt-0.5">
-                  FASHION
-                </span>
+                <div className="flex items-center gap-1.5 sm:gap-2 mt-1">
+                  <span className="w-3.5 sm:w-5 h-[1px] bg-gradient-to-r from-transparent to-[#C99B3B]" />
+                  <span className="text-[8.5px] sm:text-[9.5px] font-sans font-semibold tracking-[0.32em] text-[#A28142] uppercase">
+                    FASHION
+                  </span>
+                  <span className="w-3.5 sm:w-5 h-[1px] bg-gradient-to-l from-transparent to-[#C99B3B]" />
+                </div>
               </div>
             </Link>
           </div>
@@ -659,21 +665,27 @@ export const Navbar = () => {
             <div>
               <div className="flex items-center justify-between px-5 py-4 bg-[linear-gradient(105deg,#4A0238_0%,#720156_60%,#580242_100%)] border-b border-[#E5C169]/60">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full overflow-hidden border border-[#E8C778]/90 bg-[#4D013A]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/images/nalmara-logo.jpg"
-                      alt="NALMARA FASHION"
-                      className="w-full h-full object-cover scale-[1.34]"
-                    />
+                  <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-br from-[#FFF1B8] via-[#DDA63A] to-[#9E6B12] shadow-sm shrink-0">
+                    <div className="w-full h-full rounded-full overflow-hidden bg-[#2A0021]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/images/nalmara-logo.jpg"
+                        alt="NALMARA FASHION"
+                        className="w-full h-full object-cover scale-[1.35] rounded-full"
+                      />
+                    </div>
                   </div>
-                  <div className="flex flex-col leading-none">
-                    <span className="font-serif font-bold text-base tracking-[0.1em] text-[#FFFDFB]">
+                  <div className="flex flex-col items-center leading-none">
+                    <span className="font-serif font-semibold text-lg tracking-[0.12em] text-white uppercase leading-none">
                       NALMARA
                     </span>
-                    <span className="text-[8.5px] font-sans font-semibold tracking-[0.26em] text-[#F2D27E] uppercase mt-0.5">
-                      FASHION
-                    </span>
+                    <div className="flex items-center gap-1.5 mt-1">
+                      <span className="w-4 h-[1px] bg-gradient-to-r from-transparent to-[#EBC46B]" />
+                      <span className="text-[8.5px] font-sans font-semibold tracking-[0.32em] text-[#EBC46B] uppercase">
+                        FASHION
+                      </span>
+                      <span className="w-4 h-[1px] bg-gradient-to-l from-transparent to-[#EBC46B]" />
+                    </div>
                   </div>
                 </div>
                 <button
