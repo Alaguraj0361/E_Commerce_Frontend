@@ -311,6 +311,12 @@ export default function CheckoutPage() {
             return;
           }
 
+          if (process.env.NODE_ENV === 'production') {
+            toast.error('Online payment gateway is currently unavailable. Please choose Cash on Delivery.');
+            setIsLoading(false);
+            return;
+          }
+
           setRazorpaySimulator({
             isOpen: true,
             orderId,

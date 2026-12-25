@@ -22,8 +22,6 @@ export interface GoogleReviewItem {
  * Decoded 64-bit Google Customer ID (CID): 4834753572782443059 (0x43187ec2423f8a33)
  */
 const DEFAULT_PLACE_ID = 'ChIJRQjZA-j3AzsRM4o_QsJ-GEM';
-const DEFAULT_SERPAPI_KEY =
-  'c72868066fa2ef302dc93778c1aa8738acdd3f83687df8a476d7604da58b3a88';
 const GOOGLE_REVIEW_SHORTLINK = 'https://g.page/r/CTOKP0LCfhhDEAE/review';
 const GOOGLE_BUSINESS_CID = '4834753572782443059';
 
@@ -161,10 +159,7 @@ const CURATED_GOOGLE_REVIEWS: GoogleReviewItem[] = [
 ];
 
 export async function GET() {
-  const serpApiKey =
-    process.env.SERPAPI_API_KEY ||
-    process.env.NEXT_PUBLIC_SERPAPI_API_KEY ||
-    DEFAULT_SERPAPI_KEY;
+  const serpApiKey = process.env.SERPAPI_API_KEY || '';
   const placeId =
     process.env.GOOGLE_PLACE_ID ||
     process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID ||
