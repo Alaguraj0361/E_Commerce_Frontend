@@ -1238,7 +1238,7 @@ export default function HomePage() {
       {
         id: 'curated-trendy-sarees',
         title: 'Trendy Saree',
-        image: '/images/nalmara/hd/inspire_5_hd.jpg',
+        image: '/images/nalmara/hd/style_trendy_saree_boutique.jpg',
         href: '/shop?category=sarees',
         external: false,
       },
