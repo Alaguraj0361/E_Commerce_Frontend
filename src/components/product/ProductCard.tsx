@@ -107,8 +107,6 @@ export const ProductCard = ({
       quantity: 1,
       variantId: firstAvailableVariant?._id,
     });
-
-    toast.success(`${product.name} added to cart!`);
   };
 
   const handleLike = (e: React.MouseEvent) => {

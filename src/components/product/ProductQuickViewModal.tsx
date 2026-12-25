@@ -267,7 +267,6 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
       attributes: Object.keys(attrs).length > 0 ? attrs : undefined,
     });
 
-    toast.success(`${product.name} added to cart!`);
     onClose();
     setIsCartOpen(true);
   };

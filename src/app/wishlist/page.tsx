@@ -54,7 +54,6 @@ export default function WishlistPage() {
       variantId: firstAvailableVariant?._id,
     });
     removeFromWishlist(product._id);
-    toast.success(`Moved "${product.name}" to your Shopping Bag`);
   };
 
   const handleShare = async (e: React.MouseEvent, product: Product) => {

@@ -1047,7 +1047,6 @@ export default function HomePage() {
       attributes: { Size: selectedHeroSize },
       quantity: 1,
     });
-    toast.success(`${activeHeroItem.name} (${selectedHeroSize}) added to your cart!`);
     setIsCartOpen(true);
   };
 
