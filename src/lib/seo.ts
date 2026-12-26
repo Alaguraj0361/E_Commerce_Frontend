@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://nalmarafashion.com'
+const rawSiteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nalmarafashion.com'
 ).replace(/\/$/, '');
+
+export const SITE_URL =
+  rawSiteUrl === 'https://nalmarafashion.com'
+    ? 'https://www.nalmarafashion.com'
+    : rawSiteUrl;
 
 export const BACKEND_API_URL = (
   process.env.NEXT_PUBLIC_API_URL || 'https://api.nalmarafashion.com/api'
@@ -15,10 +20,11 @@ export const BUSINESS_INFO = {
     'Nalmara Fashion Thoothukudi',
     'Nalmara Boutique & Tailoring',
     'Nalmara Sarees Tuticorin',
+    'Nalmara Girls Gowns & Kids Wear Thoothukudi',
   ],
-  tagline: 'Best Boutique, Tailoring Shop & Saree Collection in Thoothukudi',
+  tagline: 'Best Boutique, Saree Collections, Girls Gowns & Ladies Tailoring Shop in Thoothukudi',
   description:
-    'NALMARA FASHION is Thoothukudi (Tuticorin)’s #1 boutique, ladies tailoring shop, and handpicked saree collection destination — offering trending sarees collections in Thoothukudi, new model saree collections, latest saree collections in Thoothukudi, silk & cotton sarees, bridal Aari work blouses, custom chudithar, kids pattu pavadai, gown stitching, and professional saree pre-pleating & box folding.',
+    'NALMARA FASHION is Thoothukudi (Tuticorin)’s #1 designer boutique, ladies tailoring shop, girls party wear gown & dress showroom, and handpicked saree collection destination at 3rd Mile — offering trending silk, Banarasi, tissue & cotton sarees, girls party wear gowns, birthday frocks, butterfly gowns, kids pattu pavadai, bridal Aari work blouses, custom chudithar, lehenga & gown stitching, and professional saree pre-pleating & box folding.',
   streetAddress: 'Q4R8+3FC, 3rd Mile, Near Bus Stop',
   city: 'Thoothukudi',
   region: 'Tamil Nadu',
@@ -94,6 +100,21 @@ export const CORE_SEO_KEYWORDS: string[] = [
   'kids gown stitching thoothukudi',
   'lehenga choli half saree stitching thoothukudi',
   'western dress tailoring thoothukudi',
+  // Girls Gowns, Birthday Frocks & All Girls Dresses in Thoothukudi
+  'girls party wear gowns in thoothukudi',
+  'best girls dress shop in thoothukudi',
+  'girls gowns thoothukudi',
+  'birthday frocks for girls in thoothukudi',
+  'kids party wear dress shop thoothukudi',
+  'butterfly gown for kids thoothukudi',
+  'girls ethnic wear thoothukudi',
+  'girls western dress shop in thoothukudi',
+  'kids pattu pavadai shop in thoothukudi',
+  'baby girl birthday gown thoothukudi',
+  'long gown for girls in tuticorin',
+  'fancy frocks for girls thoothukudi',
+  'best kids wear boutique in thoothukudi',
+  'girls festive dresses tuticorin',
   'nalmara fashion',
   'nalmara fashion thoothukudi',
 ];
@@ -252,6 +273,10 @@ export function buildGlobalJsonLd() {
           { '@type': 'City', name: 'Thoothukudi' },
           { '@type': 'City', name: 'Tuticorin' },
           { '@type': 'City', name: 'Tirunelveli' },
+          { '@type': 'City', name: 'Kovilpatti' },
+          { '@type': 'City', name: 'Tiruchendur' },
+          { '@type': 'City', name: 'Kayalpattinam' },
+          { '@type': 'City', name: 'Srivaikuntam' },
           { '@type': 'State', name: 'Tamil Nadu' },
           { '@type': 'Country', name: 'India' },
         ],
@@ -270,8 +295,16 @@ export function buildGlobalJsonLd() {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
+                name: 'Girls Party Wear Gowns, Birthday Frocks, Butterfly Gowns & Kids Dresses in Thoothukudi',
+                url: `${SITE_URL}/shop?category=kids-wear`,
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
                 name: 'Trending, Latest & New Model Saree Collections in Thoothukudi (Bridal, Soft Silk, Festive & Cotton Sarees)',
-                url: `${SITE_URL}/shop`,
+                url: `${SITE_URL}/shop?category=sarees`,
               },
             },
             {
@@ -387,34 +420,98 @@ export function buildGlobalJsonLd() {
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'Which is the best boutique and tailoring shop in Thoothukudi for bridal blouses and sarees?',
+            name: 'Which is the best boutique and tailoring shop in Thoothukudi for sarees, girls dresses, and bridal blouses?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'NALMARA FASHION at Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi 628008 is a top-rated boutique and ladies tailoring studio offering direct-weaver silk sarees, bridal Aari work blouses, custom chudithar, long top, gown, pattu pavadai stitching, and saree pre-pleating.',
+              text: 'NALMARA FASHION at Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi 628008 is a top-rated 5.0-star boutique, saree showroom, girls dress store, and ladies tailoring studio open daily from 9:30 AM to 10:00 PM.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Do you provide Saree Pre-Pleating and Box Folding service in Thoothukudi?',
+            name: 'Where can I buy the best trending silk, Banarasi, soft silk, and cotton saree collections in Thoothukudi?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes! Nalmara Fashion offers professional saree pre-pleating, steam-ironed razor-crisp box folding, fall & pico edging, and kuchu tassels in Thoothukudi so your bridal or festive saree is ready to wear in 2 minutes.',
+              text: 'NALMARA FASHION in Thoothukudi offers curated trending saree collections including Kanchipuram cotton-silk double border sarees, Vairaoosi soft silk sarees, Banarasi zari silk sarees, mirror-work tissue peacock sarees, georgette sarees, and bridal weaves both in-store at 3rd Mile and online at www.nalmarafashion.com.',
             },
           },
           {
             '@type': 'Question',
-            name: 'What stitching services does Nalmara Fashion tailor shop in Thoothukudi offer?',
+            name: 'Where can I buy girls party wear gowns, birthday frocks, and kids dresses in Thoothukudi?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'We stitch Normal & Trending Blouses, Bridal Aari & Zardozi Blouses, Chudithar, Long Tops, Maxis, Gowns, Lehenga Cholis, Western Dresses, Saree-Converted Long Tops, and Kids Pattu Pavadai, Gowns & Lehengas with pure cotton lining and custom measurements.',
+              text: 'NALMARA FASHION in Thoothukudi stocks adorable girls party wear gowns, sparkle gowns, butterfly gowns, coat-model gowns, birthday frocks, and South Indian kids pattu pavadai starting from ₹399 with soft breathable cotton lining for all-day comfort.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Do you deliver sarees and stitched outfits outside Thoothukudi?',
+            name: 'Do you stitch custom girls gowns, birthday dresses, and kids pattu pavadai in Thoothukudi?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes, we ship across Tamil Nadu in 2–5 business days and Pan-India in 3–5 business days with free delivery on orders above ₹2,999, plus Cash on Delivery (COD) and Razorpay UPI online payment.',
+              text: 'Yes! Our master tailors in Thoothukudi custom-stitch girls party gowns, layered birthday frocks, kids lehengas, and traditional box-pleat pattu pavadai sattai with pure cotton lining and growth tucks tailored to your child’s exact measurements.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Which is the best ladies tailor in Thoothukudi for bridal Aari work and designer blouse stitching?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'NALMARA FASHION is widely trusted as one of the best ladies tailors in Thoothukudi for hand Aari work bridal blouses, zardozi embroidery, princess-cut, padded, boat-neck, and puff-sleeve designer blouses with exact fit guarantee and 2–5 day express stitching.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Do you provide Saree Pre-Pleating, Box Folding, and Fall-Pico service in Thoothukudi?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes! Nalmara Fashion offers professional saree pre-pleating, steam-ironed razor-crisp box folding, fall & pico edging, and silk kuchu tassels in Thoothukudi so your bridal or festive saree is ready to drape in 2 minutes.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can I convert my old silk saree into a designer long top, gown, or chudithar in Thoothukudi?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes! Nalmara Fashion specializes in saree-to-long-top, flared maxi gown, Anarkali, lehenga, and chudithar conversion in Thoothukudi, preserving zari borders beautifully with soft cotton lining.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can I send blouse or dress measurements on WhatsApp for custom stitching?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes! You can share your reference neck designs, gown styles, or measurement details on WhatsApp (+91 78712 07631 / +91 63831 63609) and our Thoothukudi master tailors will craft your outfit to your exact fit.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What types of stitching services does Nalmara Fashion boutique in Thoothukudi offer?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'We stitch Normal & Trending Blouses, Bridal Aari & Zardozi Blouses, Chudithar, Salwar Suits, Long Tops, Maxis, Party Gowns, Lehenga Cholis, Half Sarees, Western Dresses, Saree-Converted Gowns, and Kids Pattu Pavadai & Frocks.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How much does blouse stitching, chudithar stitching, or girls gown shopping cost at Nalmara Fashion?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Our boutique offers transparent, pocket-friendly pricing — girls party wear gowns start from ₹399, curated silk & fancy sarees range from ₹599 to ₹15,000, and custom stitching services are priced clearly on www.nalmarafashion.com/stitching-services.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Do you deliver sarees, girls gowns, and stitched outfits across Tamil Nadu and India?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes! We deliver across Thoothukudi, Tirunelveli, Kovilpatti, Tiruchendur, Chennai, Madurai, Coimbatore, and Pan-India in 2–5 business days with free delivery on orders above ₹2,999, plus Cash on Delivery (COD) and Razorpay UPI payment.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Where is Nalmara Fashion boutique located in Thoothukudi and what are the shop timings?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'NALMARA FASHION is located at Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi, Tamil Nadu 628008. We are open 7 days a week from 9:30 AM to 10:00 PM. Call or WhatsApp +91 78712 07631 or +91 63831 63609.',
             },
           },
         ],

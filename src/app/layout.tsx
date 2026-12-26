@@ -41,11 +41,11 @@ const alexBrush = Alex_Brush({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BUSINESS_INFO.name} | Best Boutique, Tailoring Shop & Saree Collection in Thoothukudi`,
+    default: `${BUSINESS_INFO.name} | Best Boutique, Sarees, Girls Gowns & Ladies Tailor in Thoothukudi`,
     template: `%s | ${BUSINESS_INFO.name} Thoothukudi`,
   },
   description:
-    'Visit NALMARA FASHION — Thoothukudi’s best boutique, ladies tailoring shop & saree collection spot at 3rd Mile. Shop trending sarees collections in Thoothukudi, new model saree collections & latest saree collections in Thoothukudi, or book bridal Aari blouse stitching, custom chudithar, long top, kids pattu pavadai, and saree pre-pleating & box folding.',
+    'Visit NALMARA FASHION — Thoothukudi’s #1 boutique, ladies tailoring shop & saree showroom at 3rd Mile. Shop trending silk & designer sarees, girls party wear gowns, birthday frocks, kids pattu pavadai & dresses, plus bridal Aari blouse stitching, custom chudithar, gown tailoring & saree pre-pleating.',
   keywords: CORE_SEO_KEYWORDS,
   authors: [{ name: BUSINESS_INFO.name, url: SITE_URL }],
   creator: BUSINESS_INFO.name,
@@ -110,6 +110,18 @@ export default function RootLayout({
 
   return (
     <html lang="en-IN" className={`${playfair.variable} ${plusJakarta.variable} ${alexBrush.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link rel="preconnect" href="https://api.nalmarafashion.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.nalmarafashion.com" />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/nalmara/hero_slide_1_purple_gown.jpg"
+          fetchPriority="high"
+        />
+      </head>
       <body className="font-sans min-h-screen flex flex-col bg-[#FCFBFD] text-[#1E1326] selection:bg-[#720156] selection:text-[#F7EED7] w-full max-w-full overflow-x-clip relative antialiased">
         <script
           type="application/ld+json"

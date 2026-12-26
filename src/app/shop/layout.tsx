@@ -3,20 +3,20 @@ import type { Metadata } from 'next';
 import { createPageMetadata } from '../../lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Trending, Latest & New Model Saree Collections in Thoothukudi | Silk, Festive & Cotton Sarees',
+  title: 'Sarees, Girls Party Wear Gowns & Kids Dresses in Thoothukudi | Best Boutique Collections',
   description:
-    'Shop trending sarees collections in Thoothukudi, new model saree collections, and latest saree collections in Thoothukudi at NALMARA FASHION — bridal & soft silk sarees, designer sarees, cotton sarees, festive sudidars, long tops & kids ethnic wear.',
+    'Shop trending silk, Banarasi, tissue & cotton saree collections, girls party wear gowns, birthday frocks, butterfly gowns & kids ethnic wear in Thoothukudi at NALMARA FASHION. COD & fast Tamil Nadu delivery.',
   path: '/shop',
   keywords: [
     'trending sarees collections in thoothukudi',
     'new model saree collections',
     'latest saree collections in thoothukudi',
-    'best saree collection in thoothukudi',
-    'best saree collection spot in thoothukudi',
-    'best saree collections',
-    'best saree shop thoothukudi',
-    'silk saree collections thoothukudi',
-    'party wear sarees thoothukudi',
+    'best saree shop in thoothukudi',
+    'girls party wear gowns in thoothukudi',
+    'best girls dress shop in thoothukudi',
+    'birthday frocks for girls thoothukudi',
+    'kids wear shop in thoothukudi',
+    'best boutique in thoothukudi',
   ],
   image: '/images/nalmara/hero_slide_4_silk_sarees.jpg',
 });

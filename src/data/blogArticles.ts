@@ -32,7 +32,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Match rich contrasting jewel-tone blouses with custom pot-neck or elbow-sleeve embroidery.',
       'Schedule a live WhatsApp daylight video call with our Thoothukudi stylists before finalizing wedding shades.',
     ],
-    relatedCategoryHref: '/shop?category=saree',
+    relatedCategoryHref: '/shop?category=sarees',
     relatedCategoryLabel: 'Explore Saree Collection',
   },
   {
@@ -100,6 +100,50 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     relatedCategoryHref: '/stitching-services/saree-pre-pleating',
     relatedCategoryLabel: 'Book Saree Pre-Pleating',
+  },
+  {
+    slug: 'best-girls-party-wear-gowns-kids-dresses-thoothukudi',
+    title: 'Best Girls Party Wear Gowns, Birthday Frocks & Kids Pattu Pavadai in Thoothukudi',
+    category: 'Girls Dresses & Gowns Guide',
+    readTime: '4 min read',
+    date: 'December 20, 2026',
+    excerpt:
+      'Looking for the best girls dress shop in Thoothukudi? Explore sparkle gowns, butterfly gowns, coat-model party frocks, and breathable cotton-lined kids pattu pavadai starting from ₹399 at NALMARA FASHION.',
+    image: '/images/nalmara/hero_butterfly_gown.jpg',
+    content: [
+      'Finding a birthday gown, party wear frock, or festive pattu pavadai in Thoothukudi that looks grand in photographs while keeping your little princess comfortable for hours can be a challenge. Many mass-market frocks use stiff net that irritates children’s skin.',
+      'At NALMARA FASHION (3rd Mile, Thoothukudi), every girls party wear gown, butterfly appliqué frock, sparkle gown, coat-model gown, and traditional South Indian pattu pavadai is crafted with ultra-soft breathable cotton inner lining, smooth concealed zippers, and generous twirl flare.',
+      'Whether you need a ready-to-wear birthday dress starting from ₹399 or custom-stitched matching mother-daughter gowns and kids lehengas tailored to exact measurements, our Thoothukudi boutique delivers across Tamil Nadu and India with Cash on Delivery and UPI options.',
+    ],
+    tips: [
+      'Always check for 100% soft mulmul or cotton lining inside party wear gowns and pattu pavadai for all-day comfort.',
+      'Order custom growth tucks in kids pattu pavadai sattai so your child can wear it comfortably across multiple festivals.',
+      'Explore ready-to-ship girls gowns online at www.nalmarafashion.com/shop?category=kids-wear or WhatsApp +91 78712 07631 for sizing help.',
+    ],
+    relatedCategoryHref: '/shop?category=kids-wear',
+    relatedCategoryLabel: 'Shop Girls Gowns & Kids Wear',
+  },
+  {
+    slug: 'best-ladies-tailor-blouse-stitching-boutique-thoothukudi',
+    title: 'Best Ladies Tailor & Designer Boutique in Thoothukudi: Complete Stitching Guide',
+    category: 'Thoothukudi Tailoring Guide',
+    readTime: '4 min read',
+    date: 'December 24, 2026',
+    excerpt:
+      'Everything you need to know about choosing the best ladies tailoring shop and designer boutique in Thoothukudi — bridal Aari work blouses, princess-cut fits, saree-to-gown conversion, and WhatsApp measurement support.',
+    image: '/images/nalmara/hero_slide_3_aari_blouse.jpg',
+    content: [
+      'A beautifully woven silk saree or festive lehenga truly shines only when the blouse and silhouette fit effortlessly without shoulder slipping, armhole tightness, or puckering. That is why brides and working women across Thoothukudi, Tirunelveli, and Kovilpatti rely on specialist boutique tailoring.',
+      'NALMARA FASHION’s in-house master tailors at 3rd Mile, Thoothukudi stitch every silhouette — from intricate hand Aari & zardozi bridal blouses, padded princess-cut blouses, and boat-neck designs to chudithars, flared long tops, maxis, party gowns, half sarees, and saree-converted Anarkalis.',
+      'Can’t visit the boutique in person? Share your reference design photos and sample garment measurements via WhatsApp (+91 63831 63609) for guided remote tailoring with 2–5 day express turnaround and Pan-India shipping.',
+    ],
+    tips: [
+      'Send a well-fitting sample blouse or share bust, waist, shoulder, and armhole measurements over WhatsApp for a zero-alteration fit.',
+      'Pair silk saree purchases with matching fall-pico, kuchu tassels, and pre-pleating in one single order.',
+      'Book bridal Aari work blouses 10–14 days ahead of Muhurtham week to allow fine hand embroidery finishing.',
+    ],
+    relatedCategoryHref: '/stitching-services',
+    relatedCategoryLabel: 'Explore Stitching Services',
   },
 ];
 

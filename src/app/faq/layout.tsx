@@ -3,14 +3,16 @@ import type { Metadata } from 'next';
 import { createPageMetadata } from '../../lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'FAQs — Silk Sarees, Custom Tailoring & Saree Pre-Pleating in Thoothukudi',
+  title: 'FAQs — Sarees, Girls Gowns, Custom Tailoring & Boutique in Thoothukudi',
   description:
-    'Frequently asked questions about NALMARA FASHION Thoothukudi: bridal blouse stitching, saree pre-pleating & box folding, WhatsApp measurements, COD & Tamil Nadu delivery.',
+    'Answers to all your questions about NALMARA FASHION Thoothukudi: best saree collections, girls party wear gowns & kids frocks, bridal Aari blouse stitching, saree pre-pleating & box folding, WhatsApp measurements, COD & delivery.',
   path: '/faq',
   keywords: [
+    'best saree shop in thoothukudi faq',
+    'girls party wear gowns thoothukudi questions',
     'saree pre pleating thoothukudi faq',
-    'tailoring shop thoothukudi questions',
-    'best saree collections thoothukudi',
+    'best ladies tailor in thoothukudi questions',
+    'best boutique in thoothukudi faq',
   ],
 });
 

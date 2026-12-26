@@ -1278,8 +1278,9 @@ export default function HomePage() {
               alt={item.name}
               width={2048}
               height={1152}
-              decoding="sync"
-              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={idx === 0 ? 'high' : 'low'}
               className={`absolute inset-0 w-full h-full object-cover ${item.imagePosition} select-none transition-opacity duration-500 ease-out ${
                 idx === currentHeroSlide
                   ? 'opacity-100'
