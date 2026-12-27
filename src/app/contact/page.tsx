@@ -183,10 +183,10 @@ export default function ContactPage() {
                     Email &amp; Social
                   </p>
                   <a
-                    href="mailto:support@nalmarafashion.com"
+                    href="mailto:nalmarafashion@gmail.com"
                     className="text-sm font-bold text-[#4A0D3F] hover:text-[#720156] transition-colors block"
                   >
-                    support@nalmarafashion.com
+                    nalmarafashion@gmail.com
                   </a>
                   <a
                     href="https://www.instagram.com/nalmarafashion"

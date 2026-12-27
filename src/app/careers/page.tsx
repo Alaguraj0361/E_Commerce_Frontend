@@ -95,7 +95,7 @@ export default function CareersPage() {
                   <span>Apply via WhatsApp</span>
                 </a>
                 <a
-                  href="mailto:support@nalmarafashion.com"
+                  href="mailto:nalmarafashion@gmail.com"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#720156] hover:underline"
                 >
                   <Mail className="w-3.5 h-3.5" />
