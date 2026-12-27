@@ -22,7 +22,7 @@ export default function ContactPage() {
     name: '',
     email: '',
     phone: '',
-    enquiryType: 'Silk Sarees & Soft Silk',
+    enquiryType: 'Sarees Collection (Silk, Festive & Daily Wear)',
     message: '',
   });
 
@@ -57,7 +57,7 @@ export default function ContactPage() {
         name: '',
         email: '',
         phone: '',
-        enquiryType: 'Silk Sarees & Soft Silk',
+        enquiryType: 'Sarees Collection (Silk, Festive & Daily Wear)',
         message: '',
       });
     } catch (err: unknown) {
@@ -339,12 +339,30 @@ export default function ContactPage() {
                         onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })}
                         className="w-full text-sm px-4 py-3 rounded-xl border border-[#DFBE76]/80 bg-[#FFFDF8] text-[#2B1726] focus:outline-none focus:border-[#720156] focus:ring-2 focus:ring-[#DFBE76]/35"
                       >
-                        <option value="Silk Sarees & Soft Silk">Silk Sarees &amp; Soft Silk</option>
-                        <option value="Wedding & Function Bulk Order">Wedding &amp; Function Bulk Order</option>
-                        <option value="Cotton & Daily Wear Sarees">Cotton &amp; Daily Wear Sarees</option>
-                        <option value="Salwar Suits & Kurtis">Salwar Suits &amp; Kurtis</option>
-                        <option value="Kids Pattu Pavadai & Gowns">Kids Pattu Pavadai &amp; Gowns</option>
-                        <option value="Order Tracking & Delivery Help">Order Tracking &amp; Delivery Help</option>
+                        <option value="Sarees Collection (Silk, Festive & Daily Wear)">
+                          Sarees Collection (Silk, Festive &amp; Daily Wear)
+                        </option>
+                        <option value="Kids Wear & Girls Party Gowns">
+                          Kids Wear &amp; Girls Party Gowns
+                        </option>
+                        <option value="Custom Blouse & Dress Stitching">
+                          Custom Blouse &amp; Dress Stitching
+                        </option>
+                        <option value="Bridal & Aari Work Blouse Design">
+                          Bridal &amp; Aari Work Blouse Design
+                        </option>
+                        <option value="Wedding & Function Bulk Orders">
+                          Wedding &amp; Function Bulk Orders
+                        </option>
+                        <option value="Live WhatsApp Video Call Selection">
+                          Live WhatsApp Video Call Selection
+                        </option>
+                        <option value="Order Tracking, Delivery & Exchange">
+                          Order Tracking, Delivery &amp; Exchange
+                        </option>
+                        <option value="General Boutique Enquiry">
+                          General Boutique Enquiry
+                        </option>
                       </select>
                     </div>
                   </div>
