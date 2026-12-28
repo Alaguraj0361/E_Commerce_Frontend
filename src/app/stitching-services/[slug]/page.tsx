@@ -22,6 +22,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Check,
+  Images,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -58,11 +59,19 @@ export default function IndividualStitchingServicePage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [galleryItems, setGalleryItems] = useState<
-    Array<{ _id: string; modelName: string; imageUrl: string }>
+    Array<{ _id: string; modelName: string; imageUrl: string; galleryImages?: string[] }>
   >([]);
   const [isGalleryLoading, setIsGalleryLoading] = useState(false);
   const [selectedModelName, setSelectedModelName] = useState<string>('');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [lightboxAngleIdx, setLightboxAngleIdx] = useState<number>(0);
+
+  const getItemImages = (item: { imageUrl: string; galleryImages?: string[] }): string[] => {
+    if (Array.isArray(item.galleryImages) && item.galleryImages.length > 0) {
+      return item.galleryImages.filter(Boolean);
+    }
+    return item.imageUrl ? [item.imageUrl] : [];
+  };
 
   const selectedService =
     getStitchingServiceBySlug(selectedServiceSlug) || serviceConfig;
@@ -162,8 +171,12 @@ export default function IndividualStitchingServicePage() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const activeLightboxItem =
+    lightboxIdx !== null ? displayGallery[lightboxIdx] || null : null;
+  const activeLightboxImages = activeLightboxItem ? getItemImages(activeLightboxItem) : [];
+
   useEffect(() => {
-    if (lightboxIdx === null || displayGallery.length === 0) return;
+    if (lightboxIdx === null || activeLightboxImages.length === 0) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -171,15 +184,11 @@ export default function IndividualStitchingServicePage() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLightboxIdx(null);
-      } else if (e.key === 'ArrowRight') {
-        setLightboxIdx((curr) =>
-          curr === null ? null : (curr + 1) % displayGallery.length
-        );
-      } else if (e.key === 'ArrowLeft') {
-        setLightboxIdx((curr) =>
-          curr === null
-            ? null
-            : (curr - 1 + displayGallery.length) % displayGallery.length
+      } else if (e.key === 'ArrowRight' && activeLightboxImages.length > 1) {
+        setLightboxAngleIdx((curr) => (curr + 1) % activeLightboxImages.length);
+      } else if (e.key === 'ArrowLeft' && activeLightboxImages.length > 1) {
+        setLightboxAngleIdx(
+          (curr) => (curr - 1 + activeLightboxImages.length) % activeLightboxImages.length
         );
       }
     };
@@ -189,10 +198,7 @@ export default function IndividualStitchingServicePage() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [lightboxIdx, displayGallery.length]);
-
-  const activeLightboxItem =
-    lightboxIdx !== null ? displayGallery[lightboxIdx] || null : null;
+  }, [lightboxIdx, activeLightboxImages.length]);
 
   const galleryGridClass =
     displayGallery.length === 1
@@ -385,16 +391,22 @@ export default function IndividualStitchingServicePage() {
           <div className={`grid gap-4 sm:gap-6 ${galleryGridClass}`}>
             {displayGallery.map((item, idx) => {
               const isSelected = selectedModelName === item.modelName;
+              const itemImgs = getItemImages(item);
+              const coverImg = itemImgs[0] || item.imageUrl;
               return (
                 <div
                   key={item._id || `${item.modelName}-${idx}`}
                   role="button"
                   tabIndex={0}
-                  onClick={() => setLightboxIdx(idx)}
+                  onClick={() => {
+                    setLightboxIdx(idx);
+                    setLightboxAngleIdx(0);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       setLightboxIdx(idx);
+                      setLightboxAngleIdx(0);
                     }
                   }}
                   aria-label={`View ${item.modelName} in gallery`}
@@ -404,10 +416,10 @@ export default function IndividualStitchingServicePage() {
                       : 'border-[1.5px] border-[#E2BF71]/85 hover:border-[#C8942D] shadow-[0_16px_36px_-10px_rgba(88,52,20,0.22)] hover:-translate-y-1'
                   }`}
                 >
-                  {/* Full-bleed Gallery Photograph */}
+                  {/* First Photo as Cover */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={item.imageUrl}
+                    src={coverImg}
                     alt={item.modelName}
                     className="w-full h-full object-cover object-top group-hover:scale-[1.08] transition-transform duration-700 ease-out"
                   />
@@ -423,12 +435,20 @@ export default function IndividualStitchingServicePage() {
                     </span>
                   ) : null}
 
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#24011A]/60 backdrop-blur-md border border-[#E7C065]/55 text-[#FCE8A8] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#720156] transition-all shadow-md"
-                  >
-                    <ZoomIn className="w-4 h-4" />
-                  </span>
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                    {itemImgs.length > 1 && (
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#24011A]/80 backdrop-blur-md border border-[#E7C065]/65 text-[10px] font-bold text-[#FCE8A8] shadow-md">
+                        <Images className="w-3 h-3" />
+                        <span>{itemImgs.length}</span>
+                      </span>
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className="w-9 h-9 rounded-full bg-[#24011A]/60 backdrop-blur-md border border-[#E7C065]/55 text-[#FCE8A8] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#720156] transition-all shadow-md"
+                    >
+                      <ZoomIn className="w-4 h-4" />
+                    </span>
+                  </div>
 
                   {/* Bottom Editorial Gradient + Model Name + Quick Select Pill */}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A0013]/95 via-[#2A0120]/55 to-transparent pt-16 pb-4 px-4 sm:px-5 flex flex-col justify-end">
@@ -851,8 +871,8 @@ export default function IndividualStitchingServicePage() {
           >
             <div className="flex items-center gap-3 min-w-0">
               <span className="px-3 py-1 rounded-full bg-white/10 border border-[#E7C065]/50 text-xs font-serif font-bold text-[#FCE8A8] shrink-0">
-                {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
-                {String(displayGallery.length).padStart(2, '0')}
+                {String(lightboxAngleIdx + 1).padStart(2, '0')} /{' '}
+                {String(activeLightboxImages.length).padStart(2, '0')}
               </span>
               <span className="text-xs sm:text-sm font-medium text-[#EFE1BD]/90 truncate">
                 {serviceConfig.name}
@@ -869,20 +889,21 @@ export default function IndividualStitchingServicePage() {
             </button>
           </div>
 
-          {/* Center Image & Navigation Arrows */}
+          {/* Center Image & Navigation Arrows (Slides All Angles of Clicked Dress) */}
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-5xl flex items-center justify-center gap-2 sm:gap-5"
           >
-            {displayGallery.length > 1 ? (
+            {activeLightboxImages.length > 1 ? (
               <button
                 type="button"
                 onClick={() =>
-                  setLightboxIdx(
-                    (lightboxIdx - 1 + displayGallery.length) % displayGallery.length
+                  setLightboxAngleIdx(
+                    (lightboxAngleIdx - 1 + activeLightboxImages.length) %
+                      activeLightboxImages.length
                   )
                 }
-                aria-label="Previous photo"
+                aria-label="Previous angle"
                 className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-[#720156] border border-[#E7C065]/60 text-[#FCE8A8] flex items-center justify-center transition-all cursor-pointer shrink-0"
               >
                 <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -892,19 +913,19 @@ export default function IndividualStitchingServicePage() {
             <div className="flex-1 flex justify-center min-w-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={activeLightboxItem.imageUrl}
-                alt={activeLightboxItem.modelName}
+                src={activeLightboxImages[lightboxAngleIdx] || activeLightboxItem.imageUrl}
+                alt={`${activeLightboxItem.modelName} view ${lightboxAngleIdx + 1}`}
                 className="max-h-[60vh] sm:max-h-[68vh] max-w-full object-contain rounded-2xl border border-[#E7C065]/60 shadow-[0_28px_70px_rgba(0,0,0,0.65)] bg-[#24011A]"
               />
             </div>
 
-            {displayGallery.length > 1 ? (
+            {activeLightboxImages.length > 1 ? (
               <button
                 type="button"
                 onClick={() =>
-                  setLightboxIdx((lightboxIdx + 1) % displayGallery.length)
+                  setLightboxAngleIdx((lightboxAngleIdx + 1) % activeLightboxImages.length)
                 }
-                aria-label="Next photo"
+                aria-label="Next angle"
                 className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-[#720156] border border-[#E7C065]/60 text-[#FCE8A8] flex items-center justify-center transition-all cursor-pointer shrink-0"
               >
                 <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -932,20 +953,20 @@ export default function IndividualStitchingServicePage() {
             </button>
           </div>
 
-          {/* Thumbnail Strip */}
-          {displayGallery.length > 1 ? (
+          {/* Thumbnail Strip for All Positions of This Dress */}
+          {activeLightboxImages.length > 1 ? (
             <div
               onClick={(e) => e.stopPropagation()}
               className="mt-3 flex items-center gap-2.5 overflow-x-auto max-w-full py-1 px-2 no-scrollbar"
             >
-              {displayGallery.map((thumb, tIdx) => {
-                const isActiveThumb = tIdx === lightboxIdx;
+              {activeLightboxImages.map((imgUrl, tIdx) => {
+                const isActiveThumb = tIdx === lightboxAngleIdx;
                 return (
                   <button
-                    key={thumb._id || `thumb-${tIdx}`}
+                    key={`${activeLightboxItem._id}-thumb-${tIdx}`}
                     type="button"
-                    onClick={() => setLightboxIdx(tIdx)}
-                    aria-label={`View ${thumb.modelName}`}
+                    onClick={() => setLightboxAngleIdx(tIdx)}
+                    aria-label={`View angle ${tIdx + 1}`}
                     className={`w-12 h-14 sm:w-14 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
                       isActiveThumb
                         ? 'border-[#E7C065] scale-105 ring-2 ring-[#E7C065]/45'
@@ -954,8 +975,8 @@ export default function IndividualStitchingServicePage() {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={thumb.imageUrl}
-                      alt={thumb.modelName}
+                      src={imgUrl}
+                      alt={`${activeLightboxItem.modelName} angle ${tIdx + 1}`}
                       className="w-full h-full object-cover object-top"
                     />
                   </button>

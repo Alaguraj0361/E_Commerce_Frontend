@@ -22,6 +22,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Images,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -94,12 +95,42 @@ function StitchingServicesContent() {
       serviceName: string;
       modelName: string;
       imageUrl: string;
+      galleryImages?: string[];
     }>
   >([]);
   const [isGalleryLoading, setIsGalleryLoading] = useState(true);
   const [selectedModelName, setSelectedModelName] = useState('');
   const [selectedModelImage, setSelectedModelImage] = useState('');
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [activeLightboxItem, setActiveLightboxItem] = useState<{
+    _id: string;
+    serviceSlug: string;
+    serviceName: string;
+    modelName: string;
+    imageUrl: string;
+    galleryImages?: string[];
+  } | null>(null);
+  const [lightboxSlideIdx, setLightboxSlideIdx] = useState(0);
+
+  const getItemImages = (item: { imageUrl: string; galleryImages?: string[] }): string[] => {
+    if (Array.isArray(item.galleryImages) && item.galleryImages.length > 0) {
+      return item.galleryImages.filter(Boolean);
+    }
+    return item.imageUrl ? [item.imageUrl] : [];
+  };
+
+  const activeLightboxImages = activeLightboxItem ? getItemImages(activeLightboxItem) : [];
+
+  const openGalleryLightbox = (item: {
+    _id: string;
+    serviceSlug: string;
+    serviceName: string;
+    modelName: string;
+    imageUrl: string;
+    galleryImages?: string[];
+  }) => {
+    setActiveLightboxItem(item);
+    setLightboxSlideIdx(0);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -160,27 +191,23 @@ function StitchingServicesContent() {
           : `Reference Model: ${item.modelName}`,
       };
     });
-    setLightboxIdx(null);
+    setActiveLightboxItem(null);
     toast.success(`Selected model: ${item.modelName}`);
     const el = document.getElementById('custom-stitching-booking');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
-    if (lightboxIdx === null || filteredGalleryItems.length === 0) return;
+    if (!activeLightboxItem || activeLightboxImages.length === 0) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIdx(null);
-      else if (e.key === 'ArrowRight') {
-        setLightboxIdx((curr) =>
-          curr === null ? null : (curr + 1) % filteredGalleryItems.length
-        );
-      } else if (e.key === 'ArrowLeft') {
-        setLightboxIdx((curr) =>
-          curr === null
-            ? null
-            : (curr - 1 + filteredGalleryItems.length) % filteredGalleryItems.length
+      if (e.key === 'Escape') setActiveLightboxItem(null);
+      else if (e.key === 'ArrowRight' && activeLightboxImages.length > 1) {
+        setLightboxSlideIdx((curr) => (curr + 1) % activeLightboxImages.length);
+      } else if (e.key === 'ArrowLeft' && activeLightboxImages.length > 1) {
+        setLightboxSlideIdx(
+          (curr) => (curr - 1 + activeLightboxImages.length) % activeLightboxImages.length
         );
       }
     };
@@ -189,10 +216,7 @@ function StitchingServicesContent() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [lightboxIdx, filteredGalleryItems.length]);
-
-  const activeLightboxItem =
-    lightboxIdx !== null ? filteredGalleryItems[lightboxIdx] || null : null;
+  }, [activeLightboxItem, activeLightboxImages.length]);
 
   const selectedServiceGalleryThumb =
     selectedModelImage ||
@@ -392,45 +416,56 @@ function StitchingServicesContent() {
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {filteredGalleryItems.map((item, idx) => {
+            {filteredGalleryItems.map((item) => {
               const isSelected = selectedModelName === item.modelName;
+              const itemImgs = getItemImages(item);
+              const coverImg = itemImgs[0] || item.imageUrl;
               return (
                 <div
                   key={item._id}
                   role="button"
                   tabIndex={0}
-                  onClick={() => setLightboxIdx(idx)}
+                  onClick={() => openGalleryLightbox(item)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setLightboxIdx(idx);
+                      openGalleryLightbox(item);
                     }
                   }}
-                  aria-label={`View ${item.modelName} in gallery`}
+                  aria-label={`View ${item.modelName} gallery (${itemImgs.length} photo${itemImgs.length > 1 ? 's' : ''})`}
                   className={`aspect-[3/4] rounded-[22px] overflow-hidden relative group cursor-pointer bg-[#2B0120] transition-all duration-500 ${
                     isSelected
                       ? 'border-2 border-[#720156] ring-2 ring-[#E7C065] shadow-[0_22px_45px_-12px_rgba(114,1,86,0.38)] -translate-y-1'
                       : 'border-[1.5px] border-[#E2BF71]/85 hover:border-[#C8942D] shadow-[0_16px_36px_-10px_rgba(88,52,20,0.22)] hover:-translate-y-1'
                   }`}
                 >
+                  {/* First Photo as Cover */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={item.imageUrl}
+                    src={coverImg}
                     alt={item.modelName}
                     className="w-full h-full object-cover object-top group-hover:scale-[1.08] transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-2.5 rounded-[14px] border border-[#FCE8A8]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-                  <span className="absolute top-3 left-3 max-w-[70%] truncate px-2.5 py-1 rounded-full bg-gradient-to-b from-[#7B0A60]/95 to-[#4A0238]/95 border border-[#E7C065] text-[9.5px] font-bold uppercase tracking-wider text-[#FCE8A8] shadow-md">
+                  <span className="absolute top-3 left-3 max-w-[65%] truncate px-2.5 py-1 rounded-full bg-gradient-to-b from-[#7B0A60]/95 to-[#4A0238]/95 border border-[#E7C065] text-[9.5px] font-bold uppercase tracking-wider text-[#FCE8A8] shadow-md">
                     {item.serviceName}
                   </span>
 
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#24011A]/60 backdrop-blur-md border border-[#E7C065]/55 text-[#FCE8A8] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#720156] transition-all shadow-md"
-                  >
-                    <ZoomIn className="w-3.5 h-3.5" />
-                  </span>
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                    {itemImgs.length > 1 && (
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#24011A]/80 backdrop-blur-md border border-[#E7C065]/65 text-[10px] font-bold text-[#FCE8A8] shadow-md">
+                        <Images className="w-3 h-3" />
+                        <span>{itemImgs.length}</span>
+                      </span>
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className="w-8 h-8 rounded-full bg-[#24011A]/60 backdrop-blur-md border border-[#E7C065]/55 text-[#FCE8A8] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#720156] transition-all shadow-md"
+                    >
+                      <ZoomIn className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
 
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A0013]/95 via-[#2A0120]/55 to-transparent pt-16 pb-3.5 px-3.5 sm:px-4 flex flex-col justify-end">
                     <div className="w-8 group-hover:w-14 h-[1.5px] bg-gradient-to-r from-[#FCE8A8] to-[#C8942D] transition-all duration-500 mb-1.5" />
@@ -442,7 +477,11 @@ function StitchingServicesContent() {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleSelectGalleryModel(item);
+                          handleSelectGalleryModel({
+                            serviceSlug: item.serviceSlug,
+                            modelName: item.modelName,
+                            imageUrl: coverImg,
+                          });
                         }}
                         className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-serif font-bold border transition-all cursor-pointer ${
                           isSelected
@@ -462,80 +501,139 @@ function StitchingServicesContent() {
         )}
       </section>
 
-      {/* Lightbox Modal for Gallery Photo */}
-      {activeLightboxItem && lightboxIdx !== null && (
+      {/* Gallery-Style Slider Lightbox Modal (All Angles of Clicked Dress) */}
+      {activeLightboxItem && activeLightboxImages.length > 0 && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setLightboxIdx(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeLightboxItem.modelName} gallery slider`}
+          className="fixed inset-0 z-[100] bg-[#160011]/92 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+          onClick={() => setActiveLightboxItem(null)}
         >
+          {/* Top Bar */}
           <div
-            className="relative max-w-2xl w-full bg-[#1C0115] rounded-3xl border border-[#E7C065]/70 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-4xl flex items-center justify-between gap-4 mb-4"
           >
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="px-3 py-1 rounded-full bg-white/10 border border-[#E7C065]/50 text-xs font-serif font-bold text-[#FCE8A8] shrink-0">
+                {String(lightboxSlideIdx + 1).padStart(2, '0')} /{' '}
+                {String(activeLightboxImages.length).padStart(2, '0')}
+              </span>
+              <span className="text-xs sm:text-sm font-medium text-[#EFE1BD]/90 truncate">
+                {activeLightboxItem.serviceName}
+              </span>
+            </div>
+
             <button
               type="button"
-              onClick={() => setLightboxIdx(null)}
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-[#720156] text-[#FCE8A8] border border-[#E7C065]/60 flex items-center justify-center cursor-pointer"
-              aria-label="Close gallery preview"
+              onClick={() => setActiveLightboxItem(null)}
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#720156] text-[#FCE8A8] border border-[#E7C065]/60 flex items-center justify-center cursor-pointer shrink-0"
+              aria-label="Close gallery slider"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
+          </div>
 
-            {filteredGalleryItems.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxIdx(
-                      (lightboxIdx - 1 + filteredGalleryItems.length) %
-                        filteredGalleryItems.length
-                    )
-                  }
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-[#720156] text-[#FCE8A8] border border-[#E7C065]/60 flex items-center justify-center cursor-pointer"
-                  aria-label="Previous photo"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxIdx((lightboxIdx + 1) % filteredGalleryItems.length)
-                  }
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-[#720156] text-[#FCE8A8] border border-[#E7C065]/60 flex items-center justify-center cursor-pointer"
-                  aria-label="Next photo"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </>
+          {/* Center Main Slide + Prev / Next Slider Arrows */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl flex items-center justify-center gap-2 sm:gap-5"
+          >
+            {activeLightboxImages.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxSlideIdx(
+                    (lightboxSlideIdx - 1 + activeLightboxImages.length) %
+                      activeLightboxImages.length
+                  )
+                }
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-[#720156] text-[#FCE8A8] border border-[#E7C065]/60 flex items-center justify-center cursor-pointer shrink-0 transition-all"
+                aria-label="Previous angle"
+              >
+                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
             )}
 
-            <div className="max-h-[72vh] overflow-hidden bg-black flex items-center justify-center">
+            <div className="flex-1 flex justify-center min-w-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={activeLightboxItem.imageUrl}
-                alt={activeLightboxItem.modelName}
-                className="w-full max-h-[72vh] object-contain"
+                src={activeLightboxImages[lightboxSlideIdx] || activeLightboxImages[0]}
+                alt={`${activeLightboxItem.modelName} view ${lightboxSlideIdx + 1}`}
+                className="max-h-[58vh] sm:max-h-[65vh] max-w-full object-contain rounded-2xl border border-[#E7C065]/60 shadow-[0_28px_70px_rgba(0,0,0,0.65)] bg-[#24011A]"
               />
             </div>
 
-            <div className="p-4 sm:p-5 bg-gradient-to-r from-[#3D0231] via-[#580344] to-[#2B0021] border-t border-[#E7C065]/50 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#E7C065]">
-                  {activeLightboxItem.serviceName}
-                </span>
-                <h3 className="font-serif text-base sm:text-lg font-bold text-white">
-                  {activeLightboxItem.modelName}
-                </h3>
-              </div>
+            {activeLightboxImages.length > 1 && (
               <button
                 type="button"
-                onClick={() => handleSelectGalleryModel(activeLightboxItem)}
-                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#FFF4C2] to-[#E7C065] text-[#3A012C] text-xs font-serif font-bold uppercase tracking-wider cursor-pointer hover:brightness-105"
+                onClick={() =>
+                  setLightboxSlideIdx((lightboxSlideIdx + 1) % activeLightboxImages.length)
+                }
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-[#720156] text-[#FCE8A8] border border-[#E7C065]/60 flex items-center justify-center cursor-pointer shrink-0 transition-all"
+                aria-label="Next angle"
               >
-                Select for Booking
+                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
-            </div>
+            )}
           </div>
+
+          {/* Caption + Select for Booking */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-3xl mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-[#2A0120]/90 border border-[#E7C065]/45"
+          >
+            <h3 className="font-serif text-base sm:text-xl font-bold text-[#FFF9EC] text-center sm:text-left">
+              {activeLightboxItem.modelName}
+            </h3>
+            <button
+              type="button"
+              onClick={() =>
+                handleSelectGalleryModel({
+                  serviceSlug: activeLightboxItem.serviceSlug,
+                  modelName: activeLightboxItem.modelName,
+                  imageUrl: activeLightboxImages[0] || activeLightboxItem.imageUrl,
+                })
+              }
+              className="royal-btn-shine shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#7B0A60] via-[#5B0446] to-[#3A012C] hover:brightness-110 border border-[#E7C065] text-xs font-serif font-bold uppercase tracking-wider text-[#FCE8A8] shadow-lg cursor-pointer transition-all"
+            >
+              <Check className="w-4 h-4" />
+              <span>Select for Booking</span>
+            </button>
+          </div>
+
+          {/* Clickable Thumbnail Slider Strip for All Positions of This Dress */}
+          {activeLightboxImages.length > 1 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="mt-3 flex items-center gap-2.5 overflow-x-auto max-w-full py-1 px-2 no-scrollbar"
+            >
+              {activeLightboxImages.map((imgUrl, tIdx) => {
+                const isActiveThumb = tIdx === lightboxSlideIdx;
+                return (
+                  <button
+                    key={`${activeLightboxItem._id}-angle-${tIdx}`}
+                    type="button"
+                    onClick={() => setLightboxSlideIdx(tIdx)}
+                    aria-label={`View photo ${tIdx + 1}`}
+                    className={`w-12 h-14 sm:w-14 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
+                      isActiveThumb
+                        ? 'border-[#E7C065] scale-105 ring-2 ring-[#E7C065]/45'
+                        : 'border-white/20 opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={imgUrl}
+                      alt={`${activeLightboxItem.modelName} angle ${tIdx + 1}`}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 
