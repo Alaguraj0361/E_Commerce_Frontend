@@ -138,14 +138,7 @@ export default function IndividualStitchingServicePage() {
   };
 
   const activeSlide = slides[slideIdx] || slides[0];
-  const displayGallery =
-    galleryItems.length > 0
-      ? galleryItems
-      : slides.map((sl) => ({
-          _id: sl.id,
-          modelName: sl.name,
-          imageUrl: sl.image,
-        }));
+  const displayGallery = galleryItems;
 
   const handleSelectGalleryModel = (modelName: string, idx: number) => {
     setSelectedModelName(modelName);
@@ -376,6 +369,18 @@ export default function IndividualStitchingServicePage() {
               />
             ))}
           </div>
+        ) : displayGallery.length === 0 ? (
+          <div className="max-w-lg mx-auto rounded-[24px] bg-white/90 border-[1.5px] border-[#E2BF71] p-8 sm:p-10 text-center space-y-3 shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-[#FAF3E6] border border-[#E2BF71] flex items-center justify-center mx-auto text-[#720156]">
+              <Scissors className="w-5 h-5" />
+            </div>
+            <h3 className="font-serif text-lg font-bold text-[#4A0D3F]">
+              No Gallery Photos Uploaded Yet
+            </h3>
+            <p className="text-xs sm:text-sm text-[#5B4152] leading-relaxed">
+              Photos added in Stitching Gallery for <strong>{serviceConfig.name}</strong> will show here automatically. You can book your custom tailoring request directly below.
+            </p>
+          </div>
         ) : (
           <div className={`grid gap-4 sm:gap-6 ${galleryGridClass}`}>
             {displayGallery.map((item, idx) => {
@@ -503,13 +508,20 @@ export default function IndividualStitchingServicePage() {
                 {/* Selected Service Showcase Mini-Card */}
                 <div className="space-y-2.5">
                   <div className="rounded-2xl bg-white/[0.07] border border-[#E7C065]/35 p-3.5 backdrop-blur-xs flex items-center gap-3.5">
-                    <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#E7C065]/70 bg-[#2E0123] shrink-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={selectedService.image}
-                        alt={selectedService.name}
-                        className="w-full h-full object-cover object-top"
-                      />
+                    <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#E7C065]/70 bg-[#2E0123] shrink-0 flex items-center justify-center">
+                      {galleryItems[0]?.imageUrl ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={
+                            galleryItems.find((g) => g.modelName === selectedModelName)?.imageUrl ||
+                            galleryItems[0].imageUrl
+                          }
+                          alt={selectedModelName || selectedService.name}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      ) : (
+                        <Scissors className="w-6 h-6 text-[#FCE8A8]" />
+                      )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <span className="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#E7C065]">

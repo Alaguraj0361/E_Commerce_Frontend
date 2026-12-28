@@ -17,6 +17,11 @@ import {
   Calendar,
   FileText,
   ChevronDown,
+  ZoomIn,
+  Check,
+  X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -80,6 +85,119 @@ function StitchingServicesContent() {
     STITCHING_SERVICES_CONFIG[currentIndex] || STITCHING_SERVICES_CONFIG[0];
   const outgoingService =
     prevIndex !== null ? STITCHING_SERVICES_CONFIG[prevIndex] : null;
+
+  // Live Stitching Gallery items from Admin Console (no static fallback images)
+  const [galleryItems, setGalleryItems] = useState<
+    Array<{
+      _id: string;
+      serviceSlug: string;
+      serviceName: string;
+      modelName: string;
+      imageUrl: string;
+    }>
+  >([]);
+  const [isGalleryLoading, setIsGalleryLoading] = useState(true);
+  const [selectedModelName, setSelectedModelName] = useState('');
+  const [selectedModelImage, setSelectedModelImage] = useState('');
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const fetchAllGallery = async () => {
+      try {
+        setIsGalleryLoading(true);
+        const apiUrl =
+          process.env.NEXT_PUBLIC_API_URL || 'https://api.nalmarafashion.com/api';
+        const res = await fetch(`${apiUrl}/stitching/gallery`);
+        if (!res.ok) {
+          if (!cancelled) setGalleryItems([]);
+          return;
+        }
+        const json = await res.json();
+        if (!cancelled && json?.success && Array.isArray(json.data)) {
+          setGalleryItems(json.data);
+        }
+      } catch {
+        if (!cancelled) setGalleryItems([]);
+      } finally {
+        if (!cancelled) setIsGalleryLoading(false);
+      }
+    };
+    fetchAllGallery();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const filteredGalleryItems = galleryItems.filter((item) => {
+    if (activeGroupFilter === 'all') return true;
+    const srv = getStitchingServiceBySlug(item.serviceSlug);
+    return srv?.groupId === activeGroupFilter;
+  });
+
+  const handleSelectGalleryModel = (item: {
+    serviceSlug: string;
+    modelName: string;
+    imageUrl: string;
+  }) => {
+    setSelectedModelName(item.modelName);
+    setSelectedModelImage(item.imageUrl);
+    const matchedIdx = STITCHING_SERVICES_CONFIG.findIndex(
+      (s) => s.slug === item.serviceSlug
+    );
+    if (matchedIdx >= 0) {
+      selectServiceSlide(matchedIdx);
+      setSelectedServiceSlug(item.serviceSlug);
+    }
+    setCustomerInfo((prev) => {
+      const cleaned = prev.notes
+        .replace(/^Reference Model:.*(\r?\n)?/im, '')
+        .trim();
+      return {
+        ...prev,
+        notes: cleaned
+          ? `Reference Model: ${item.modelName}\n${cleaned}`
+          : `Reference Model: ${item.modelName}`,
+      };
+    });
+    setLightboxIdx(null);
+    toast.success(`Selected model: ${item.modelName}`);
+    const el = document.getElementById('custom-stitching-booking');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    if (lightboxIdx === null || filteredGalleryItems.length === 0) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      else if (e.key === 'ArrowRight') {
+        setLightboxIdx((curr) =>
+          curr === null ? null : (curr + 1) % filteredGalleryItems.length
+        );
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIdx((curr) =>
+          curr === null
+            ? null
+            : (curr - 1 + filteredGalleryItems.length) % filteredGalleryItems.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxIdx, filteredGalleryItems.length]);
+
+  const activeLightboxItem =
+    lightboxIdx !== null ? filteredGalleryItems[lightboxIdx] || null : null;
+
+  const selectedServiceGalleryThumb =
+    selectedModelImage ||
+    galleryItems.find((g) => g.serviceSlug === selectedService.slug)?.imageUrl ||
+    '';
 
   // Streamlined 6-field Custom Stitching Booking Form State
   const [selectedServiceSlug, setSelectedServiceSlug] = useState(activeService.slug);
@@ -200,20 +318,20 @@ function StitchingServicesContent() {
       />
 
       {/* =================================================================== */}
-      {/* 02. ALL 15 SECTION-BASED STITCHING SUB-PAGES (GROUPED)             */}
+      {/* 02. LIVE STITCHING GALLERY (ONLY UPLOADED GALLERY PHOTOS)           */}
       {/* =================================================================== */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-16">
         <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-8">
           <span className="inline-flex items-center gap-2 px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.24em] text-[#FCE8A8] mb-1.5 sm:mb-2.5">
             <Sparkles className="w-3 h-3" />
-            <span>15 DEDICATED TAILORING STUDIOS</span>
+            <span>LIVE ATELIER STITCHING GALLERY</span>
           </span>
           <h2 className="font-serif text-[22px] sm:text-4xl font-bold text-[#4A0D3F]">
             Bespoke Tailoring{' '}
-            <span className="italic font-semibold text-[#5E0E4F]">Sub-Pages</span>
+            <span className="italic font-semibold text-[#5E0E4F]">Gallery</span>
           </h2>
           <p className="font-serif italic text-xs sm:text-sm text-[#4A3243] mt-1 sm:mt-1.5 line-clamp-2 sm:line-clamp-none">
-            Select any category or outfit style below to open its dedicated page with custom options and measurements
+            Browse real stitched designs from our Thoothukudi boutique. Tap any photo to zoom or select for your custom order.
           </p>
         </div>
 
@@ -228,91 +346,198 @@ function StitchingServicesContent() {
                 : 'bg-white text-[#4A0D3F] border-[#E2BF71] hover:border-[#720156]'
             }`}
           >
-            All Studios ({STITCHING_SERVICES_CONFIG.length})
+            All Designs ({galleryItems.length})
           </button>
-          {STITCHING_MENU_GROUPS.map((grp) => (
-            <button
-              key={grp.groupId}
-              type="button"
-              onClick={() => setActiveGroupFilter(grp.groupId)}
-              className={`px-5 py-2 rounded-full text-xs font-serif font-bold transition-all cursor-pointer border ${
-                activeGroupFilter === grp.groupId
-                  ? 'bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] border-[#E7C065] shadow-md'
-                  : 'bg-white text-[#4A0D3F] border-[#E2BF71] hover:border-[#720156]'
-              }`}
-            >
-              {grp.badgeNum}. {grp.title} ({grp.items.length})
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {STITCHING_SERVICES_CONFIG.filter(
-            (s) => activeGroupFilter === 'all' || s.groupId === activeGroupFilter
-          ).map((srv) => {
-            const actualIdx = STITCHING_SERVICES_CONFIG.findIndex(
-              (item) => item.slug === srv.slug
-            );
-            const isSelected = actualIdx === currentIndex;
+          {STITCHING_MENU_GROUPS.map((grp) => {
+            const count = galleryItems.filter(
+              (item) => getStitchingServiceBySlug(item.serviceSlug)?.groupId === grp.groupId
+            ).length;
             return (
-              <Link
-                key={srv.slug}
-                href={`/stitching-services/${srv.slug}`}
-                className={`atelier-card-sheen group rounded-[22px] border-[1.5px] bg-white p-4 cursor-pointer card-royal-lift flex flex-col justify-between transition-all ${
-                  isSelected
-                    ? 'border-[#C8942D] shadow-[0_18px_40px_rgba(88,1,66,0.20)] -translate-y-1'
-                    : 'border-[#E2BF71] hover:border-[#C8942D] shadow-[0_14px_34px_-8px_rgba(128,88,32,0.14)]'
+              <button
+                key={grp.groupId}
+                type="button"
+                onClick={() => setActiveGroupFilter(grp.groupId)}
+                className={`px-5 py-2 rounded-full text-xs font-serif font-bold transition-all cursor-pointer border ${
+                  activeGroupFilter === grp.groupId
+                    ? 'bg-gradient-to-b from-[#7B0A60] to-[#4A0238] text-[#FCE8A8] border-[#E7C065] shadow-md'
+                    : 'bg-white text-[#4A0D3F] border-[#E2BF71] hover:border-[#720156]'
                 }`}
               >
-                <div>
-                  <div className="relative h-56 rounded-[16px] overflow-hidden bg-[#4A0D3F] border border-[#E6C57B]/75 mb-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={srv.image}
-                      alt={srv.name}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-gradient-to-b from-[#7B0A60] to-[#4A0238] border border-[#E7C065] text-[9.5px] font-bold uppercase tracking-wider text-[#FCE8A8]">
-                      {srv.turnaround}
-                    </span>
-                    <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 border border-[#E2BF71] text-[9.5px] font-bold text-[#4A0D3F]">
-                      {srv.groupTitle}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#4A0D3F] group-hover:text-[#720156] transition-colors">
-                    {srv.name}
-                  </h3>
-                  <p className="text-xs text-[#4A3243] mt-1.5 leading-relaxed line-clamp-2">
-                    {srv.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {srv.popularStyles.map((st) => (
-                      <span
-                        key={st}
-                        className="px-2.5 py-0.5 rounded-full bg-[#FAF3E6] border border-[#E2BF71] text-[10px] font-semibold text-[#4A0D3F]"
-                      >
-                        {st}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-[#E6C574]/45 flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#9A7228]">
-                    Dedicated Form &amp; Fit
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-serif font-bold text-[#720156] group-hover:translate-x-1 transition-transform">
-                    <span>Open {srv.shortName}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </Link>
+                {grp.badgeNum}. {grp.title} ({count})
+              </button>
             );
           })}
         </div>
+
+        {isGalleryLoading ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="aspect-[3/4] rounded-[22px] bg-[#FAF3E6] border-[1.5px] border-[#E2BF71]/60 animate-pulse"
+              />
+            ))}
+          </div>
+        ) : filteredGalleryItems.length === 0 ? (
+          <div className="max-w-lg mx-auto rounded-[24px] bg-white/90 border-[1.5px] border-[#E2BF71] p-8 sm:p-10 text-center space-y-3 shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-[#FAF3E6] border border-[#E2BF71] flex items-center justify-center mx-auto text-[#720156]">
+              <Scissors className="w-5 h-5" />
+            </div>
+            <h3 className="font-serif text-lg font-bold text-[#4A0D3F]">
+              No Stitching Gallery Photos Yet
+            </h3>
+            <p className="text-xs sm:text-sm text-[#5B4152] leading-relaxed">
+              Photos uploaded in Stitching Gallery will appear here automatically. You can still book your custom stitching order directly below.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {filteredGalleryItems.map((item, idx) => {
+              const isSelected = selectedModelName === item.modelName;
+              return (
+                <div
+                  key={item._id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setLightboxIdx(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setLightboxIdx(idx);
+                    }
+                  }}
+                  aria-label={`View ${item.modelName} in gallery`}
+                  className={`aspect-[3/4] rounded-[22px] overflow-hidden relative group cursor-pointer bg-[#2B0120] transition-all duration-500 ${
+                    isSelected
+                      ? 'border-2 border-[#720156] ring-2 ring-[#E7C065] shadow-[0_22px_45px_-12px_rgba(114,1,86,0.38)] -translate-y-1'
+                      : 'border-[1.5px] border-[#E2BF71]/85 hover:border-[#C8942D] shadow-[0_16px_36px_-10px_rgba(88,52,20,0.22)] hover:-translate-y-1'
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.imageUrl}
+                    alt={item.modelName}
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.08] transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute inset-2.5 rounded-[14px] border border-[#FCE8A8]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                  <span className="absolute top-3 left-3 max-w-[70%] truncate px-2.5 py-1 rounded-full bg-gradient-to-b from-[#7B0A60]/95 to-[#4A0238]/95 border border-[#E7C065] text-[9.5px] font-bold uppercase tracking-wider text-[#FCE8A8] shadow-md">
+                    {item.serviceName}
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#24011A]/60 backdrop-blur-md border border-[#E7C065]/55 text-[#FCE8A8] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#720156] transition-all shadow-md"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </span>
+
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A0013]/95 via-[#2A0120]/55 to-transparent pt-16 pb-3.5 px-3.5 sm:px-4 flex flex-col justify-end">
+                    <div className="w-8 group-hover:w-14 h-[1.5px] bg-gradient-to-r from-[#FCE8A8] to-[#C8942D] transition-all duration-500 mb-1.5" />
+                    <div className="flex items-end justify-between gap-2">
+                      <h3 className="font-serif font-bold text-xs sm:text-base text-[#FFF9EC] leading-snug line-clamp-2 drop-shadow-sm">
+                        {item.modelName}
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSelectGalleryModel(item);
+                        }}
+                        className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-serif font-bold border transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#E7C065] text-[#3A012C] border-[#FFF3C4]'
+                            : 'bg-white/15 hover:bg-[#E7C065] text-[#FCE8A8] hover:text-[#3A012C] border-[#E7C065]/65 backdrop-blur-xs'
+                        }`}
+                      >
+                        {isSelected ? <Check className="w-3 h-3" /> : null}
+                        <span>{isSelected ? 'Selected' : 'Select'}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
+
+      {/* Lightbox Modal for Gallery Photo */}
+      {activeLightboxItem && lightboxIdx !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setLightboxIdx(null)}
+        >
+          <div
+            className="relative max-w-2xl w-full bg-[#1C0115] rounded-3xl border border-[#E7C065]/70 overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxIdx(null)}
+              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-[#720156] text-[#FCE8A8] border border-[#E7C065]/60 flex items-center justify-center cursor-pointer"
+              aria-label="Close gallery preview"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            {filteredGalleryItems.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIdx(
+                      (lightboxIdx - 1 + filteredGalleryItems.length) %
+                        filteredGalleryItems.length
+                    )
+                  }
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-[#720156] text-[#FCE8A8] border border-[#E7C065]/60 flex items-center justify-center cursor-pointer"
+                  aria-label="Previous photo"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIdx((lightboxIdx + 1) % filteredGalleryItems.length)
+                  }
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-[#720156] text-[#FCE8A8] border border-[#E7C065]/60 flex items-center justify-center cursor-pointer"
+                  aria-label="Next photo"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </>
+            )}
+
+            <div className="max-h-[72vh] overflow-hidden bg-black flex items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={activeLightboxItem.imageUrl}
+                alt={activeLightboxItem.modelName}
+                className="w-full max-h-[72vh] object-contain"
+              />
+            </div>
+
+            <div className="p-4 sm:p-5 bg-gradient-to-r from-[#3D0231] via-[#580344] to-[#2B0021] border-t border-[#E7C065]/50 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#E7C065]">
+                  {activeLightboxItem.serviceName}
+                </span>
+                <h3 className="font-serif text-base sm:text-lg font-bold text-white">
+                  {activeLightboxItem.modelName}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleSelectGalleryModel(activeLightboxItem)}
+                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#FFF4C2] to-[#E7C065] text-[#3A012C] text-xs font-serif font-bold uppercase tracking-wider cursor-pointer hover:brightness-105"
+              >
+                Select for Booking
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* =================================================================== */}
       {/* 03. COUTURE ATELIER SPLIT BOOKING FORM                              */}
@@ -360,13 +585,17 @@ function StitchingServicesContent() {
 
                 {/* Selected Service Showcase Mini-Card */}
                 <div className="rounded-2xl bg-white/[0.07] border border-[#E7C065]/35 p-3.5 backdrop-blur-xs flex items-center gap-3.5">
-                  <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#E7C065]/70 bg-[#2E0123] shrink-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={selectedService.image}
-                      alt={selectedService.name}
-                      className="w-full h-full object-cover object-top"
-                    />
+                  <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#E7C065]/70 bg-[#2E0123] shrink-0 flex items-center justify-center">
+                    {selectedServiceGalleryThumb ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={selectedServiceGalleryThumb}
+                        alt={selectedModelName || selectedService.name}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      <Scissors className="w-6 h-6 text-[#FCE8A8]" />
+                    )}
                   </div>
                   <div className="min-w-0 flex-1">
                     <span className="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#E7C065]">
