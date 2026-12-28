@@ -44,7 +44,6 @@ const DIRECTORY = [
       { label: "Careers at Our Atelier", href: "/careers" },
       { label: "Track Your Order", href: "/track-order" },
       { label: "Shipping & Tamil Nadu Delivery", href: "/shipping" },
-      { label: "Returns & Exchanges", href: "/returns" },
       { label: "Frequently Asked Questions", href: "/faq" },
       { label: "Contact Us (Thoothukudi)", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy" },

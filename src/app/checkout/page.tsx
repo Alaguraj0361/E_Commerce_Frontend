@@ -844,7 +844,7 @@ export default function CheckoutPage() {
 
               <div className="relative z-10 flex items-center gap-2 text-[11px] text-[#6B4A60] font-medium pt-2">
                 <ShieldCheck className="w-4 h-4 text-[#C8942D] flex-shrink-0" />
-                <span>Full buyer protection and 7-day effortless exchange policy.</span>
+                <span>100% quality-checked ensembles packed with care at our Thoothukudi boutique.</span>
               </div>
             </div>
           </div>

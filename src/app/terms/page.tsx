@@ -81,19 +81,12 @@ export default function TermsOfServicePage() {
             <p className="text-sm text-[#EFE1BD] font-medium">
               Review our{' '}
               <Link
-                href="/returns"
-                className="underline font-bold text-white hover:text-[#FCE8A8]"
-              >
-                Returns &amp; Exchange Policy
-              </Link>{' '}
-              or{' '}
-              <Link
                 href="/shipping"
                 className="underline font-bold text-white hover:text-[#FCE8A8]"
               >
                 Shipping Guidelines
-              </Link>
-              .
+              </Link>{' '}
+              or contact our Thoothukudi boutique concierge before placing your order.
             </p>
           </div>
           <Link

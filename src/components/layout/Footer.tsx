@@ -87,7 +87,6 @@ const SHOP_LINKS = [
 const CUSTOMER_CARE_LINKS = [
   { name: 'Track Order', href: '/track-order' },
   { name: 'Shipping Policy', href: '/shipping' },
-  { name: 'Return & Exchange', href: '/returns' },
   { name: 'FAQs', href: '/faq' },
   { name: 'Contact Us', href: '/contact' },
 ];

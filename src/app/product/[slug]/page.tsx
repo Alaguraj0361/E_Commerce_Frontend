@@ -1110,8 +1110,8 @@ export default function ProductDetailPage() {
                 <span>1–3 Days Dispatch</span>
               </div>
               <div className="flex flex-col items-center gap-1.5">
-                <RotateCcw className="w-4 h-4 text-[#720156]" />
-                <span>Easy Size Exchange</span>
+                <Sparkles className="w-4 h-4 text-[#720156]" />
+                <span>Boutique Quality</span>
               </div>
               <div className="flex flex-col items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#720156]" />
@@ -1128,7 +1128,7 @@ export default function ProductDetailPage() {
               { id: 'desc', label: 'Description & Craft', Icon: Sparkles },
               { id: 'fabric', label: 'Fabric & Wash Care', Icon: Scissors },
               { id: 'size', label: 'Fit & Alterations', Icon: Ruler },
-              { id: 'shipping', label: 'Shipping & Returns', Icon: Truck },
+              { id: 'shipping', label: 'Shipping & Policy', Icon: Truck },
             ].map((t) => {
               const TabIcon = t.Icon;
               const isActive = activeTab === t.id;
@@ -1200,8 +1200,8 @@ export default function ProductDetailPage() {
                   <p>WhatsApp us at <strong className="text-[#5B0847]">7871207631 (Orders &amp; Sarees)</strong> or <strong className="text-[#5B0847]">6383163609 (Custom Stitching)</strong> for bespoke bridal or international shipping queries.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDF9] border border-[#E5C682]/65 space-y-1">
-                  <strong className="text-[#4A0D3F] block text-xs uppercase tracking-wider">Returns & Exchange</strong>
-                  <p>7-day hassle-free size exchange policy for unused ensembles with original tags intact.</p>
+                  <strong className="text-[#4A0D3F] block text-xs uppercase tracking-wider">Quality &amp; Order Policy</strong>
+                  <p>Every saree and dress is thoroughly quality-checked before dispatch. Please check size and details via WhatsApp before ordering — all sales are final (no returns or exchanges).</p>
                 </div>
               </div>
             )}

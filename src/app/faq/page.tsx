@@ -84,13 +84,6 @@ const FAQ_DATA = [
       'Yes! We deliver across Bengaluru, Kerala, Hyderabad, Mumbai, Delhi, and all states in India within 3–5 working days.',
   },
   {
-    category: 'Returns & Exchange',
-    icon: RotateCcw,
-    question: 'What is your return and exchange policy?',
-    answer:
-      'We offer an easy 7-Day Return & Exchange policy for unused sarees and dresses with original tags intact. Please take a short parcel opening video when unboxing so we can help you immediately in case of any issue.',
-  },
-  {
     category: 'Saree Care',
     icon: Sparkle,
     question: 'How should I wash my silk and cotton sarees?',
@@ -105,7 +98,6 @@ const CATEGORIES = [
   'Saree Length & Stitching',
   'Payments',
   'Delivery Time',
-  'Returns & Exchange',
   'Saree Care',
 ];
 
