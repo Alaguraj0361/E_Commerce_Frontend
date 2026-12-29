@@ -248,14 +248,14 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center lg:items-stretch">
           {/* LEFT: Modern Bento Storefront Showcase */}
           <div className="lg:col-span-6 relative flex flex-col gap-4">
-            {/* Main storefront card — full image, natural 4:3 ratio */}
+            {/* Main storefront card — tall portrait frame to showcase full signboard & illuminated window display */}
             <div className="group relative rounded-[28px] p-[1.5px] bg-gradient-to-br from-[#F6D782] via-[#E2BF71]/60 to-[#720156]/50 shadow-[0_30px_60px_-24px_rgba(74,2,56,0.45)]">
-              <div className="relative aspect-[4/3] rounded-[26.5px] overflow-hidden bg-[#2B0021]">
+              <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-[26.5px] overflow-hidden bg-[#18071E]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/nalmara/hd/nalmara_boutique_storefront.jpg"
+                  src="/images/nalmara/nalmara_shop_front.jpg"
                   alt="Nalmara Fashion Boutique storefront in Thoothukudi"
-                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+                  className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]"
                 />
                 {/* Glossy sheen sweep on hover */}
                 <div
