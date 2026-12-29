@@ -3,6 +3,10 @@ import { NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+// Short in-memory cache (10 min) so paginated SerpApi fetches stay fast & conserve quota
+let cachedReviewsPayload: { data: any; expiresAt: number } | null = null;
+const CACHE_TTL_MS = 10 * 60 * 1000;
+
 export interface GoogleReviewItem {
   id: string;
   authorName: string;
@@ -159,6 +163,10 @@ const CURATED_GOOGLE_REVIEWS: GoogleReviewItem[] = [
 ];
 
 export async function GET() {
+  if (cachedReviewsPayload && Date.now() < cachedReviewsPayload.expiresAt) {
+    return NextResponse.json(cachedReviewsPayload.data);
+  }
+
   const serpApiKey = process.env.SERPAPI_API_KEY || '';
   const placeId =
     process.env.GOOGLE_PLACE_ID ||
@@ -171,75 +179,109 @@ export async function GET() {
   const resolvedCid =
     decodeGPageTokenToCid(configuredShortlink) || GOOGLE_BUSINESS_CID;
 
-  // 1. PRIMARY: Fetch live Google Reviews via SerpApi (google_maps_reviews engine)
+  // 1. PRIMARY: Fetch ALL live Google Reviews via SerpApi with full pagination (next_page_token)
   if (serpApiKey && placeId) {
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6000);
-      const serpUrl = `https://serpapi.com/search.json?engine=google_maps_reviews&place_id=${encodeURIComponent(
-        placeId
-      )}&api_key=${encodeURIComponent(serpApiKey)}&hl=en`;
+      const allRawReviews: any[] = [];
+      const seenIds = new Set<string>();
+      let placeInfo: any = null;
+      let nextPageToken: string | null = null;
+      const MAX_PAGES = 6; // Fetches up to ~100+ reviews cleanly
 
-      const serpRes = await fetch(serpUrl, {
-        signal: controller.signal,
-        cache: 'no-store',
-      }).catch(() => null);
-      clearTimeout(timeoutId);
+      for (let page = 0; page < MAX_PAGES; page++) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+        const tokenParam: string = nextPageToken
+          ? `&next_page_token=${encodeURIComponent(nextPageToken)}&num=20`
+          : '';
+        const serpUrl: string = `https://serpapi.com/search.json?engine=google_maps_reviews&place_id=${encodeURIComponent(
+          placeId
+        )}&api_key=${encodeURIComponent(serpApiKey)}&hl=en&sort_by=newestFirst${tokenParam}`;
 
-      if (serpRes && serpRes.ok) {
-        const serpData = await serpRes.json().catch(() => null);
-        if (Array.isArray(serpData?.reviews) && serpData.reviews.length > 0) {
-          const mapped: GoogleReviewItem[] = serpData.reviews.map(
-            (r: any, idx: number) => {
-              const rawComment = (
-                r.snippet ||
-                r.extracted_snippet?.original ||
-                ''
-              ).trim();
-              const comment =
-                rawComment ||
-                '5-Star Verified Google Rating for Nalmara Fashion! Excellent service & loom quality.';
-              const authorBadge =
-                r.user?.reviews && Number(r.user.reviews) > 1
-                  ? `Local Guide • ${r.user.reviews} reviews`
-                  : 'Verified Google Reviewer';
-              const avatar =
-                r.user?.thumbnail ||
-                CURATED_GOOGLE_REVIEWS[idx % CURATED_GOOGLE_REVIEWS.length].avatar;
+        const serpRes: Response | null = await fetch(serpUrl, {
+          signal: controller.signal,
+          cache: 'no-store',
+        }).catch(() => null);
+        clearTimeout(timeoutId);
 
-              return {
-                id: r.review_id || `serp-google-${idx}`,
-                authorName:
-                  r.user?.name ||
-                  CURATED_GOOGLE_REVIEWS[idx % CURATED_GOOGLE_REVIEWS.length].authorName,
-                authorBadge,
-                avatar,
-                rating: Math.max(1, Math.min(5, Number(r.rating) || 5)),
-                relativeTime: r.date || 'Recent on Google',
-                comment,
-                reviewUrl: r.link || configuredShortlink,
-                source: 'google' as const,
-              };
-            }
-          );
+        if (!serpRes || !serpRes.ok) break;
+        const serpData: any = await serpRes.json().catch(() => null);
+        if (!serpData) break;
 
-          return NextResponse.json({
-            success: true,
-            source: 'serpapi_google_maps_reviews',
-            placeId,
-            cid: resolvedCid,
-            businessName: serpData.place_info?.title || 'NALMARA FASHION',
-            address:
-              serpData.place_info?.address ||
-              'Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi, 628008, Tamil Nadu, India',
-            overallRating: Number(serpData.place_info?.rating) || 5.0,
-            totalReviews:
-              Number(serpData.place_info?.reviews) || mapped.length || 9,
-            googleMapsUrl: configuredShortlink,
-            googleReviewUrl: configuredShortlink,
-            reviews: mapped,
-          });
+        if (!placeInfo && serpData.place_info) {
+          placeInfo = serpData.place_info;
         }
+
+        const pageReviews = Array.isArray(serpData.reviews) ? serpData.reviews : [];
+        if (pageReviews.length === 0) break;
+
+        for (const r of pageReviews) {
+          const rid = String(
+            r.review_id || `${r.user?.name || ''}-${r.iso_date || r.date || ''}-${(r.snippet || '').slice(0, 24)}`
+          );
+          if (!seenIds.has(rid)) {
+            seenIds.add(rid);
+            allRawReviews.push(r);
+          }
+        }
+
+        const token: string | null =
+          typeof serpData.serpapi_pagination?.next_page_token === 'string'
+            ? serpData.serpapi_pagination.next_page_token
+            : null;
+        if (!token || token === nextPageToken) break;
+        nextPageToken = token;
+      }
+
+      if (allRawReviews.length > 0) {
+        const mapped: GoogleReviewItem[] = allRawReviews.map(
+          (r: any, idx: number) => {
+            const rawComment = (
+              r.snippet ||
+              r.extracted_snippet?.original ||
+              ''
+            ).trim();
+            const comment =
+              rawComment ||
+              '5-Star Verified Google Rating for Nalmara Fashion! Excellent service & loom quality.';
+            const authorBadge =
+              r.user?.reviews && Number(r.user.reviews) > 1
+                ? `Local Guide • ${r.user.reviews} reviews`
+                : 'Verified Google Reviewer';
+            const avatar = r.user?.thumbnail || '';
+
+            return {
+              id: r.review_id || `serp-google-${idx}`,
+              authorName: r.user?.name || 'Verified Customer',
+              authorBadge,
+              avatar,
+              rating: Math.max(1, Math.min(5, Number(r.rating) || 5)),
+              relativeTime: r.date || 'Recent on Google',
+              comment,
+              reviewUrl: r.link || configuredShortlink,
+              source: 'google' as const,
+            };
+          }
+        );
+
+        const payload = {
+          success: true,
+          source: 'serpapi_google_maps_reviews',
+          placeId,
+          cid: resolvedCid,
+          businessName: placeInfo?.title || 'NALMARA FASHION',
+          address:
+            placeInfo?.address ||
+            'Q4R8+3FC, 3rd Mile, Near Bus Stop, Thoothukudi, 628008, Tamil Nadu, India',
+          overallRating: Number(placeInfo?.rating) || 5.0,
+          totalReviews: Math.max(Number(placeInfo?.reviews) || 0, mapped.length),
+          googleMapsUrl: configuredShortlink,
+          googleReviewUrl: configuredShortlink,
+          reviews: mapped,
+        };
+
+        cachedReviewsPayload = { data: payload, expiresAt: Date.now() + CACHE_TTL_MS };
+        return NextResponse.json(payload);
       }
     } catch {
       // Fall through to next provider
