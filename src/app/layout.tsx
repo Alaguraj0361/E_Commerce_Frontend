@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Plus_Jakarta_Sans, Alex_Brush } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
@@ -15,28 +14,6 @@ import {
   SITE_URL,
   buildGlobalJsonLd,
 } from '../lib/seo';
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-});
-
-const alexBrush = Alex_Brush({
-  subsets: ['latin'],
-  variable: '--font-signature',
-  display: 'swap',
-  weight: '400',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -109,8 +86,15 @@ export default function RootLayout({
   const globalSchema = buildGlobalJsonLd();
 
   return (
-    <html lang="en-IN" className={`${playfair.variable} ${plusJakarta.variable} ${alexBrush.variable}`}>
+    <html lang="en-IN">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400..700&display=swap"
+        />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://api.nalmarafashion.com" crossOrigin="anonymous" />

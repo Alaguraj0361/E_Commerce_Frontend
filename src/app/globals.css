@@ -36,6 +36,9 @@
 
 @layer base {
   :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-signature: 'Alex Brush', Georgia, cursive;
     --background: #FCFBFD;
     --foreground: #1E1326;
     --card: #FFFFFF;
