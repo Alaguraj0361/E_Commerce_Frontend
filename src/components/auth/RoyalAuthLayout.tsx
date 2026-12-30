@@ -123,7 +123,7 @@ export function RoyalAuthLayout({
 }: RoyalAuthLayoutProps) {
   return (
     <div
-      className="relative min-h-[calc(100vh-80px)] w-full overflow-x-clip flex items-center py-10 lg:py-16 pb-28 lg:pb-36 text-[#2B1726]"
+      className="relative min-h-[calc(100vh-80px)] w-full overflow-x-clip flex items-center py-8 lg:py-16 pb-24 lg:pb-36 text-[#2B1726]"
       style={{
         background:
           'radial-gradient(ellipse 85% 75% at 52% 45%, #FFFDF8 0%, #FAF0D7 56%, #F3E0B8 100%)',
@@ -223,8 +223,8 @@ export function RoyalAuthLayout({
           {/* Zone 1: Portrait Breathing Column on Desktop */}
           <div className="hidden lg:block" />
 
-          {/* Zone 2: Brand Lockup & Welcome Editorial */}
-          <div className="text-center flex flex-col items-center space-y-3.5 animate-royal-fade-up px-2">
+          {/* Zone 2: Brand Lockup & Welcome Editorial (Desktop Only) */}
+          <div className="hidden lg:flex text-center flex-col items-center space-y-3.5 animate-royal-fade-up px-2">
             {/* Mobile / Tablet Gold-Rimmed Boutique Portrait Medallion */}
             <div className="lg:hidden w-20 h-20 rounded-full p-[2.5px] bg-gradient-to-br from-[#FCE79D] via-[#D8A33A] to-[#B07A18] shadow-[0_8px_20px_rgba(128,88,32,0.24)] mb-1">
               <div className="w-full h-full rounded-full overflow-hidden bg-[#FAF0D7]">
