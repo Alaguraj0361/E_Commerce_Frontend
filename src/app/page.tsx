@@ -1653,7 +1653,7 @@ export default function HomePage() {
             )}
 
             {isCategoriesLoading ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-7 justify-items-center">
+              <div className="flex flex-wrap justify-center items-start gap-y-8 gap-x-5 sm:gap-x-8 lg:gap-x-10">
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <div key={idx} className="flex flex-col items-center gap-3">
                     <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-[185px] lg:h-[185px] rounded-full bg-[#F5EBF2] animate-pulse" />
@@ -1663,7 +1663,7 @@ export default function HomePage() {
               </div>
             ) : (
               <div
-                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-8 gap-x-4 sm:gap-6 justify-items-center touch-pan-y"
+                className="flex flex-wrap justify-center items-start gap-y-8 gap-x-5 sm:gap-x-8 lg:gap-x-10 touch-pan-y"
                 {...makeSwipeHandlers(
                   'categories',
                   () => {
