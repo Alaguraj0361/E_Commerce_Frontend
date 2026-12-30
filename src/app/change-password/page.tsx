@@ -25,7 +25,7 @@ export default function ChangePasswordPage() {
   const [isSuccess, setIsSuccess] = useState(false);
 
   useEffect(() => {
-    checkAuth();
+    checkAuth(true);
   }, [checkAuth]);
 
   useEffect(() => {

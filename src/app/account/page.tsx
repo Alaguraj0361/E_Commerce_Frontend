@@ -38,7 +38,7 @@ export default function AccountPage() {
   const [isChangingPassword, setIsChangingPassword] = useState(false);
 
   useEffect(() => {
-    checkAuth();
+    checkAuth(true);
   }, [checkAuth]);
 
   useEffect(() => {
@@ -126,7 +126,7 @@ export default function AccountPage() {
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           {user.role === 'admin' && (
             <a
-              href="http://localhost:3001"
+              href="https://admin.nalmarafashion.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-[#FFF6D6] via-[#F3D480] to-[#DFB24D] text-[#3D0231] border border-[#FFFDF8] px-5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider transition-all shadow-md"

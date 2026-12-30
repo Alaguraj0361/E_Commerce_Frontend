@@ -19,9 +19,13 @@ api.interceptors.request.use(
   (config) => {
     if (typeof window !== 'undefined') {
       config.headers['x-guest-id'] = getGuestId();
-      const token = localStorage.getItem('auth_token');
-      if (token) {
-        config.headers['Authorization'] = `Bearer ${token}`;
+      try {
+        const token = localStorage.getItem('auth_token');
+        if (token) {
+          config.headers['Authorization'] = `Bearer ${token}`;
+        }
+      } catch {
+        // Ignore storage restriction errors; HttpOnly cookie still works
       }
     }
     return config;

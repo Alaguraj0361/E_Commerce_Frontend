@@ -17,7 +17,14 @@ import { toast } from 'sonner';
 function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectUrl = searchParams.get('redirect') || '/account';
+  const rawRedirect = searchParams.get('redirect') || '/account';
+  const redirectUrl =
+    rawRedirect.startsWith('/') &&
+    !rawRedirect.startsWith('//') &&
+    !rawRedirect.startsWith('/login') &&
+    !rawRedirect.startsWith('/signup')
+      ? rawRedirect
+      : '/account';
 
   const { setUser } = useAuthStore();
   const [email, setEmail] = useState('');
@@ -36,11 +43,15 @@ function LoginContent() {
 
       if (res.data?.success && res.data.data?.user) {
         if (res.data.data?.token) {
-          localStorage.setItem('auth_token', res.data.data.token);
+          try {
+            localStorage.setItem('auth_token', res.data.data.token);
+          } catch {
+            // Ignore storage restriction errors; HttpOnly cookie still works
+          }
         }
         setUser(res.data.data.user);
         toast.success(`Welcome back, ${res.data.data.user.firstName}!`);
-        router.push(redirectUrl);
+        router.replace(redirectUrl);
       }
     } catch (error: any) {
       toast.error(error.customMessage || 'Invalid email or password');
