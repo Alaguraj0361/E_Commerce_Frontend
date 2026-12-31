@@ -10,11 +10,8 @@ const DIRECTORY = [
     heading: "Saree & Ethnic Collections",
     links: [
       { label: "All Collections", href: "/shop" },
-      { label: "Sarees & Silk Drapes", href: "/shop?category=saree" },
-      { label: "Children's Wear", href: "/shop?category=childrens-wear" },
-      { label: "Long Top & Kurtis", href: "/shop?category=long-top" },
-      { label: "Maxi & Party Gowns", href: "/shop?category=maxi" },
-      { label: "Sudidar & Salwar Sets", href: "/shop?category=sudidar" },
+      { label: "Sarees & Silk Drapes", href: "/shop?category=sarees" },
+      { label: "Kids Wear & Girls Gowns", href: "/shop?category=kids-wear" },
       { label: "All Stitching Services", href: "/stitching-services" },
       { label: "Normal & Trending Blouses", href: "/stitching-services/normal-blouse" },
       { label: "Bridal & Aari Blouses", href: "/stitching-services/embroidery-aari-work-blouse" },

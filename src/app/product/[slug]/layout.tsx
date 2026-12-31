@@ -9,10 +9,10 @@ import {
 } from '../../../lib/seo';
 import type { Product } from '../../../types';
 
-async function loadProductForSeo(slug: string): Promise<Product | null> {
+async function loadLiveProductForSeo(slug: string): Promise<Product | null> {
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 3500);
+    const timeout = setTimeout(() => controller.abort(), 6500);
     const res = await fetch(`${BACKEND_API_URL}/products/slug/${encodeURIComponent(slug)}`, {
       signal: controller.signal,
       next: { revalidate: 300 },
@@ -25,9 +25,20 @@ async function loadProductForSeo(slug: string): Promise<Product | null> {
       }
     }
   } catch {
-    // Fall back to curated showcase data below
+    // Network timeout or backend unreachable
   }
-  return findShowcaseProductBySlug(slug) || null;
+  return null;
+}
+
+function isNonIndexableProduct(slug: string, product: Product | null): boolean {
+  const cleanSlug = (slug || '').trim().toLowerCase();
+  if (!product) return true;
+  if (product.isActive === false) return true;
+  if (cleanSlug === 'testing' || cleanSlug.startsWith('test-')) return true;
+  if (String(product.name || '').trim().toLowerCase() === 'testing') return true;
+  if (String(product.sku || '').trim().toUpperCase() === 'TEST-1RS') return true;
+  if (Number(product.price) <= 1) return true;
+  return false;
 }
 
 export async function generateMetadata({
@@ -36,16 +47,22 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await loadProductForSeo(slug);
+  const liveProduct = await loadLiveProductForSeo(slug);
 
-  if (!product) {
+  if (isNonIndexableProduct(slug, liveProduct)) {
+    const fallback = liveProduct || findShowcaseProductBySlug(slug);
     return createPageMetadata({
-      title: 'Handpicked Boutique Sarees & Ethnic Couture',
+      title: fallback?.name
+        ? `${fallback.name} | NALMARA FASHION`
+        : 'Product Not Available | NALMARA FASHION',
       description:
-        'Explore handloom sarees, festive gowns, chudithars, and custom-tailored ensembles at NALMARA FASHION, Thoothukudi.',
+        'Explore live silk sarees, kids party wear gowns, and bespoke tailoring collections at NALMARA FASHION, Thoothukudi.',
       path: `/product/${slug}`,
+      noIndex: true,
     });
   }
+
+  const product = liveProduct!;
 
   const categoryName =
     typeof product.category === 'object' && product.category?.name
@@ -83,10 +100,10 @@ export default async function ProductDetailLayout({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = await loadProductForSeo(slug);
+  const product = await loadLiveProductForSeo(slug);
 
   let productJsonLd: Record<string, unknown> | null = null;
-  if (product) {
+  if (product && !isNonIndexableProduct(slug, product)) {
     const rawImg = product.images?.[0]?.url || '/images/nalmara/hero_slide_4_silk_sarees.jpg';
     const fullImg = rawImg.startsWith('http')
       ? rawImg

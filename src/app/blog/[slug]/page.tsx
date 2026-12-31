@@ -1,9 +1,43 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, Clock, ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { InnerPageBanner } from '@/components/layout/InnerPageBanner';
 import { BLOG_ARTICLES, getBlogArticleBySlug } from '@/data/blogArticles';
+import { BUSINESS_INFO, SITE_URL, createPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getBlogArticleBySlug(slug);
+
+  if (!article) {
+    return createPageMetadata({
+      title: 'Royal Fashion Journal | Saree & Boutique Style Guides',
+      description:
+        'Read saree draping tips, silk care guides, and bridal blouse trends from NALMARA FASHION, Thoothukudi.',
+      path: `/blog/${slug}`,
+      noIndex: true,
+    });
+  }
+
+  return createPageMetadata({
+    title: `${article.title} | Royal Journal`,
+    description: article.excerpt,
+    path: `/blog/${article.slug}`,
+    image: article.image,
+    keywords: [
+      article.category.toLowerCase(),
+      'saree draping styles',
+      'best saree shop in thoothukudi',
+      'nalmara fashion blog',
+    ],
+  });
+}
 
 export default async function BlogDetailPage({
   params,
@@ -14,6 +48,23 @@ export default async function BlogDetailPage({
   const article = getBlogArticleBySlug(slug) || BLOG_ARTICLES[0];
   const otherArticles = BLOG_ARTICLES.filter((a) => a.slug !== article.slug);
 
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.excerpt,
+    image: article.image.startsWith('http') ? article.image : `${SITE_URL}${article.image}`,
+    url: `${SITE_URL}/blog/${article.slug}`,
+    author: {
+      '@type': 'Organization',
+      name: BUSINESS_INFO.name,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: BUSINESS_INFO.name,
+    },
+  };
+
   return (
     <div
       className="min-h-screen text-[#2B1726] overflow-x-clip"
@@ -22,6 +73,10 @@ export default async function BlogDetailPage({
           'radial-gradient(ellipse 80% 70% at 50% 42%, #FFFDF8 0%, #FDF5E6 56%, #F6E6C9 100%)',
       }}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <InnerPageBanner
         title={article.category}
         titleHighlight="Chronicle"

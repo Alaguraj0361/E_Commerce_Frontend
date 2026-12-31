@@ -1,12 +1,27 @@
 import { MetadataRoute } from 'next';
 import { STITCHING_SERVICES_CONFIG } from '../data/stitchingServicesData';
 import { BLOG_ARTICLES } from '../data/blogArticles';
-import { ALL_SHOWCASE_FALLBACK_PRODUCTS } from '../data/showcaseProductsData';
 import { BACKEND_API_URL, SITE_URL } from '../lib/seo';
+
+export const revalidate = 1800;
+
+function isTestOrHiddenProduct(item: any): boolean {
+  if (!item || typeof item.slug !== 'string') return true;
+  if (item.isActive === false) return true;
+  const slug = item.slug.trim().toLowerCase();
+  const name = String(item.name || '').trim().toLowerCase();
+  const sku = String(item.sku || '').trim().toUpperCase();
+  const price = Number(item.price);
+  if (!slug || slug === 'testing' || slug.startsWith('test-')) return true;
+  if (name === 'testing' || sku === 'TEST-1RS') return true;
+  if (!Number.isNaN(price) && price <= 1) return true;
+  return false;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
+  // Only high-value, canonical, indexable storefront pages (no redirect pages or utility/legal pages)
   const coreRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
     { url: `${SITE_URL}/shop`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
@@ -16,20 +31,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/stitching-services?group=blouse-varieties`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/stitching-services?group=traditional-party-wear`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/stitching-services?group=childrens-wear`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${SITE_URL}/collections`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${SITE_URL}/new-arrivals`, lastModified: now, changeFrequency: 'daily', priority: 0.85 },
-    { url: `${SITE_URL}/best-sellers`, lastModified: now, changeFrequency: 'daily', priority: 0.85 },
-    { url: `${SITE_URL}/offers`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/reviews`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
+    { url: `${SITE_URL}/reviews`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
-    { url: `${SITE_URL}/careers`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/shipping`, lastModified: now, changeFrequency: 'monthly', priority: 0.55 },
-    { url: `${SITE_URL}/track-order`, lastModified: now, changeFrequency: 'weekly', priority: 0.5 },
-    { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
   ];
 
   const stitchingRoutes: MetadataRoute.Sitemap = STITCHING_SERVICES_CONFIG.map((service) => ({
@@ -43,19 +49,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${SITE_URL}/blog/${article.slug}`,
     lastModified: now,
     changeFrequency: 'monthly',
-    priority: 0.75,
+    priority: 0.8,
   }));
 
-  const productSlugs = new Set<string>(
-    ALL_SHOWCASE_FALLBACK_PRODUCTS.map((p) => p.slug).filter(Boolean)
-  );
+  // Only include REAL active products from live MongoDB (never fake fallback demo products or test items)
+  const productRoutes: MetadataRoute.Sitemap = [];
+  const seenSlugs = new Set<string>();
 
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(`${BACKEND_API_URL}/products?limit=200`, {
       signal: controller.signal,
-      next: { revalidate: 3600 },
+      next: { revalidate: 1800 },
     });
     clearTimeout(timeoutId);
 
@@ -64,22 +70,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const items = json?.data?.products || json?.data || [];
       if (Array.isArray(items)) {
         for (const item of items) {
-          if (item?.slug && typeof item.slug === 'string') {
-            productSlugs.add(item.slug);
-          }
+          if (isTestOrHiddenProduct(item)) continue;
+          const cleanSlug = item.slug.trim();
+          if (seenSlugs.has(cleanSlug)) continue;
+          seenSlugs.add(cleanSlug);
+          productRoutes.push({
+            url: `${SITE_URL}/product/${cleanSlug}`,
+            lastModified: item.updatedAt ? new Date(item.updatedAt) : now,
+            changeFrequency: 'weekly',
+            priority: 0.85,
+          });
         }
       }
     }
   } catch {
-    // Fallback to showcase products when backend is unreachable during build
+    // Skip product URLs if backend is temporarily unreachable during build
   }
-
-  const productRoutes: MetadataRoute.Sitemap = Array.from(productSlugs).map((slug) => ({
-    url: `${SITE_URL}/product/${slug}`,
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
 
   return [...coreRoutes, ...stitchingRoutes, ...productRoutes, ...blogRoutes];
 }
