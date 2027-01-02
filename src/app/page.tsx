@@ -139,6 +139,8 @@ const HERO_SHOWCASE_ITEMS = [
     slug: 'emerald-silk-festive-kurti-set',
     sku: 'NLM-384276-945',
     highlights: ['Hand Aari Zardozi', 'Pearl Tassel Back', 'Custom Tailored'],
+    ctaLabel: 'Book Now',
+    ctaHref: '/stitching-services',
   },
   {
     id: 'hero-4',
@@ -1428,11 +1430,15 @@ export default function HomePage() {
               {/* Dual Pill CTA Buttons */}
               <div className="mt-2 sm:mt-3.5 md:mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 md:gap-3.5">
                 <Link
-                  href="/shop"
+                  href={(activeHeroItem as any).ctaHref || '/shop'}
                   className="royal-btn-shine group px-2.5 sm:px-5 md:px-7 py-1 sm:py-2 md:py-3 rounded-full bg-gradient-to-b from-[#8A0269] via-[#720156] to-[#52013D] hover:from-[#9A0375] hover:to-[#450133] text-white text-[8.5px] sm:text-xs md:text-sm font-sans font-semibold tracking-wide inline-flex items-center gap-1 md:gap-2 shadow-[0_6px_16px_rgba(114,1,86,0.3)] transition-all hover:-translate-y-0.5"
                 >
-                  <ShoppingBag className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" />
-                  <span>Shop Now</span>
+                  {(activeHeroItem as any).ctaHref === '/stitching-services' ? (
+                    <Scissors className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" />
+                  ) : (
+                    <ShoppingBag className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" />
+                  )}
+                  <span>{(activeHeroItem as any).ctaLabel || 'Shop Now'}</span>
                   <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
 
