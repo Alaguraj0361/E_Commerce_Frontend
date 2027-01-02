@@ -545,7 +545,7 @@ const CategoryCard = ({ cat, index = 0 }: { cat: Category; index?: number }) => 
       className="group flex flex-col items-center text-center focus:outline-none"
     >
       {/* Sculpted Royal Spinning Orbital Circle Composition */}
-      <div className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-[214px] lg:h-[214px] xl:w-[232px] xl:h-[232px] shrink-0 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-[1.03]">
+      <div className="relative w-36 h-36 sm:w-52 sm:h-52 lg:w-[214px] lg:h-[214px] xl:w-[232px] xl:h-[232px] shrink-0 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-[1.03]">
         {/* Ambient Soft Aura Glow Behind Medallion */}
         <div
           aria-hidden="true"
@@ -1653,17 +1653,17 @@ export default function HomePage() {
             )}
 
             {isCategoriesLoading ? (
-              <div className="flex flex-wrap justify-center items-start gap-y-8 gap-x-5 sm:gap-x-8 lg:gap-x-10">
+              <div className="grid grid-cols-2 gap-y-6 gap-x-3 justify-items-center sm:flex sm:flex-wrap sm:justify-center sm:items-start sm:gap-y-8 sm:gap-x-8 lg:gap-x-10">
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <div key={idx} className="flex flex-col items-center gap-3">
-                    <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-[185px] lg:h-[185px] rounded-full bg-[#F5EBF2] animate-pulse" />
-                    <div className="h-9 w-36 rounded-full bg-[#F5EBF2] animate-pulse" />
+                    <div className="w-36 h-36 sm:w-48 sm:h-48 lg:w-[185px] lg:h-[185px] rounded-full bg-[#F5EBF2] animate-pulse" />
+                    <div className="h-9 w-32 sm:w-36 rounded-full bg-[#F5EBF2] animate-pulse" />
                   </div>
                 ))}
               </div>
             ) : (
               <div
-                className="flex flex-wrap justify-center items-start gap-y-8 gap-x-5 sm:gap-x-8 lg:gap-x-10 touch-pan-y"
+                className="grid grid-cols-2 gap-y-6 gap-x-3 justify-items-center sm:flex sm:flex-wrap sm:justify-center sm:items-start sm:gap-y-8 sm:gap-x-8 lg:gap-x-10 touch-pan-y"
                 {...makeSwipeHandlers(
                   'categories',
                   () => {
